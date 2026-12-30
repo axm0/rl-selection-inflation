@@ -1,6 +1,6 @@
 
 ===== RL-1: 42 landscapes, 126 halvings, halves of 5 seeds =====
-A. The audited design re-run (prediction inputs = the half the selection seeds come from; values averaged over halvings first, as the report): median over landscapes of |pred - mx| / mx
+A. The main design re-run (prediction inputs = the half the selection seeds come from; values averaged over halvings first, as the report): median over landscapes of |pred - mx| / mx
 B. Per halving, medians over landscapes then mean over halvings (sd over halvings): in-sample |pred_h - mx_h| / mx_h ; out-of-sample |pred_h - m_other| / m_other ; replicate floor |m_1 - m_2| / mean(m_1, m_2)
 k4_n3    A: (a) 41.9% [signed +42%] (d) 24.6% [signed -25%] (d2) 7.2% [signed +2%]
          B: (a) in 58.0% (7.4) out 35.2% (3.7); (d) in 41.4% (3.6) out 25.2% (1.2); (d2) in 37.6% (4.5) out 13.6% (1.9); floor 10.0% (1.8)
@@ -15,7 +15,7 @@ k16_n3   relative s.e. of the measured inflation: median 11.2% (quartiles 8.9 to
 D. (b) Spearman of log((a)/meas) at k16 n3 with the top-quarter variance ratio, per halving: ratio from one half, formula and measurement from the OTHER half (no run shared): mean -0.655 (sd over halvings 0.028, range -0.73 to -0.57); all three from the same half: -0.661 (sd 0.037)
 
 ===== RL-2: 19 landscapes, 60 halvings, halves of 25 seeds =====
-A. The audited design re-run (prediction inputs = the half the selection seeds come from; values averaged over halvings first, as the report): median over landscapes of |pred - mx| / mx
+A. The main design re-run (prediction inputs = the half the selection seeds come from; values averaged over halvings first, as the report): median over landscapes of |pred - mx| / mx
 B. Per halving, medians over landscapes then mean over halvings (sd over halvings): in-sample |pred_h - mx_h| / mx_h ; out-of-sample |pred_h - m_other| / m_other ; replicate floor |m_1 - m_2| / mean(m_1, m_2)
 k4_n3    A: (a) 23.1% [signed +19%] (d) 3.8% [signed -3%] (d2) 5.8% [signed +6%]
          B: (a) in 28.7% (3.4) out 24.2% (2.2); (d) in 13.2% (3.1) out 6.9% (1.2); (d2) in 14.9% (2.5) out 10.3% (1.9); floor 5.5% (1.6)

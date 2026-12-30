@@ -2,7 +2,7 @@
 
     python -I -B pilots/rev13_f2_mc.py        -> pilots/out/rev13_f2_mc.{json,log}      (seconds; no data needed)
 
-Table F2 is the median over landscapes of (reported improvement - held-out improvement) / reported improvement, over
+Table F3 is the median over landscapes of (reported improvement - held-out improvement) / reported improvement, over
 the landscapes with a positive reported improvement (third_implementation/a6_default_<dataset>_s1.json holds, per
 landscape, both improvements with their Monte Carlo standard errors). Here every landscape's two improvements are
 redrawn from normal distributions with those standard errors, independently, 4,000 times, and the table entry is

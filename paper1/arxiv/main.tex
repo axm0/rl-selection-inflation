@@ -65,7 +65,7 @@
 
 \author{Abdul Aziz Mohammed\\[3pt]
 {\normalsize The University of Texas at Dallas}}
-\date{}
+\date{{\small Code and results: \url{https://github.com/axm0/rl-selection-inflation}}}
 \hypersetup{pdftitle={Selection inflation in tuned deep-RL scores: measurements on public multi-seed sweeps}}
 \maketitle
 
@@ -415,7 +415,7 @@ Each recommendation is for random search and rests on the datasets of the sectio
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{State the search for every method compared, baselines included:} how many configurations, on how many seeds, and how the winner was chosen \citep{dodge2019show}. Unequal searches are where the inflation enters conclusions (Section~\ref{sec:5}).
+  \textbf{State the search for every method compared, baselines included:} how many configurations, on how many seeds, and how the winner was chosen \citep{dodge2019show}. Unequal searches are one place where the inflation enters conclusions (Section~\ref{sec:5}).
 \item
   \textbf{Report a fresh-seed mean}, the second stage of the two-stage approach of \citet{patterson2024empirical}. It is unbiased for the selected configuration. On Risk-Aware ARLBench, the one dataset we could test, it was more accurate than the search-time score in every landscape once it had 2 more seeds than each configuration had in the search (Section~\ref{sec:4.1}).
 \item
@@ -712,7 +712,7 @@ Most numbers of the paper against the saved outputs & \texttt{verify/\allowbreak
 
 The ranges of Tables~\ref{tab:2} and \ref{tab:5} are a separate case. With the 4,000 resamples of the other bootstrap ranges their ends changed in the second decimal between repeats, because the resampled median takes few distinct values, and with 200,000 resamples one ARLBench end still depended on the random numbers. They are therefore the 2.5\% and 97.5\% points of the exact distribution of the resampled median, enumerated for Risk-Aware ARLBench, whose ten environments can be resampled in 92,378 ways, and computed from counts of landscapes for ARLBench. The ARLBench measured column of Table~\ref{tab:2} has no Monte Carlo error: every subset of selection seeds is used, and exact ties between search-time scores are averaged over, not broken by random keys. With the random tie keys of the saved run the lower end of the range at best of 16 on 1 seed, where ties are common, is 0.608; averaged over ties it is 0.6125. The Risk-Aware ARLBench columns of Tables~\ref{tab:2} and \ref{tab:3} come from a longer run than the other tables use (Appendix~\ref{app:B}).
 
-The upper quartiles of Table~\ref{tab:3} that exceed 1 rest on landscapes with near-zero error bars, and their second decimal changes when the simulation is repeated, so they are given to one decimal. The six medians of Table~\ref{tab:3} are the same in all three repeats at the two decimals shown; the one nearest a rounding boundary, at best of 16 on 3 seeds, is 1.0154, 1.0152 and 1.0153, and runs of 150,000 subsets print it as 1.01 or as 1.02. The numbers of the abstract and of the five claims were also recomputed three times by a separate script with other random numbers, except the narrowed-space ratio of Claim 1, the 64-configuration result of Claim 2 and the results of Claim 5 at budgets above 15 runs. They round to the printed values every time, except the count of Claim 3, which is 16 or 17 (Appendix~\ref{app:B}).
+The upper quartiles of Table~\ref{tab:3} that exceed 1 rest on landscapes with near-zero error bars, and their second decimal changes when the simulation is repeated, so they are given to one decimal. The six Risk-Aware ARLBench medians of Table~\ref{tab:3} are the same in all three repeats at the two decimals shown; the one nearest a rounding boundary, at best of 16 on 3 seeds, is 1.0154, 1.0152 and 1.0153, and runs of 150,000 subsets print it as 1.01 or as 1.02. The numbers of the abstract and of the five claims were also recomputed three times by a separate script with other random numbers, except the narrowed-space ratio of Claim 1, the 64-configuration result of Claim 2 and the results of Claim 5 at budgets above 15 runs. They round to the printed values every time, except the count of Claim 3, which is 16 or 17 (Appendix~\ref{app:B}).
 
 \begin{table}[htbp]
 \centering

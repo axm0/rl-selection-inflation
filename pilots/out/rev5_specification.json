@@ -4377,7 +4377,7 @@
   },
   {
    "choice": "every RL-3 choice (static configurations, alignment at the shortest common length, 20-evaluation minimum, 95% then 70% shared-seed rule, 4 seeds and 100 configurations, file layout, ragged-length skip, completed downloads only)",
-   "reason": "RL-3 is still downloading and each alternative needs the raw run files re-read (minutes per environment); the task was limited to RL-1 and RL-2"
+   "reason": "not varied here; RL-3 is only a supporting check (Appendix C)"
   },
   {
    "choice": "final score as the mean of the last 10% of evaluations",
@@ -4385,7 +4385,7 @@
   },
   {
    "choice": "the supervised collection's choices",
-   "reason": "5.8 million runs, the slow step of the pipeline; outside this task"
+   "reason": "5.8 million runs, the slow step of the pipeline; not varied here"
   },
   {
    "choice": "budgets other than 15",

@@ -19,7 +19,7 @@ RL-2 raw   dataset_raw/*.csv of the same repository and revision (22 files, 7.0 
 
 Not fetched by this script (needed only for the scripts named in docs/reproducing.md, not for the verification kit):
 RL-3   HPO-RL-Bench data              huggingface.co/datasets/gresashala/HPO-RL-Bench-data
-       revision 82be25c97b2fe7f4af4557cb13f7cceee4b96413, about 84 GB in about 370,000 files; MIT according to the
+       revision 82be25c97b2fe7f4af4557cb13f7cceee4b96413, about 80 GB on disk in about 370,000 files; MIT according to the
        benchmark's paper, no licence file in the hub repository.
        See docs/reproducing.md for the download command; no per-file manifest is shipped.
 TaskSet                               about 9 GB in 1,162 .npz files and tasks.json. The copy that was used has no

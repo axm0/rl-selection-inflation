@@ -8,7 +8,7 @@ log = c.Log(c.SC + "/a5_half_sum.log")
 for coll in ("RL-1", "RL-2"):
     H = json.load(open(c.SC + f"/a5_half_{coll}.json")); M = {r["name"]: r for r in json.load(open(c.SC + f"/a5_ab_{coll}_all.json"))}; nL = len(H); NS = (3,) if coll == "RL-1" else (3, 5)
     log(f"\n===== {coll}: {nL} landscapes, {len(H[0]['vr'])} halvings, halves of {5 if coll == 'RL-1' else 25} seeds =====")
-    log("A. The audited design re-run (prediction inputs = the half the selection seeds come from; values averaged over halvings first, as the report): median over landscapes of |pred - mx| / mx")
+    log("A. The main design re-run (prediction inputs = the half the selection seeds come from; values averaged over halvings first, as the report): median over landscapes of |pred - mx| / mx")
     log("B. Per halving, medians over landscapes then mean over halvings (sd over halvings): in-sample |pred_h - mx_h| / mx_h ; out-of-sample |pred_h - m_other| / m_other ; replicate floor |m_1 - m_2| / mean(m_1, m_2)")
     for n in NS:
         for k in (4, 8, 16):

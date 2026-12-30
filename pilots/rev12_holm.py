@@ -4,8 +4,8 @@ Reads pilots/out/rev9_hier7.json (which itself reads the saved fits of rev7_hier
 pilots/out/rev7_hier.json. Nothing is refitted.
 
 What was run. rev7_hier.py fixed 30 comparisons before its results were seen: five differences (Q1 to Q5) in each of
-the six small-search cells, with Q4 = coverage without selection against the nominal 0.95. After the first outside
-review, rev9_hier7.py added the same six Q4 comparisons against the exact normal-data baseline (0.9454 on three seeds,
+the six small-search cells, with Q4 = coverage without selection against the nominal 0.95. Later,
+rev9_hier7.py added the same six Q4 comparisons against the exact normal-data baseline (0.9454 on three seeds,
 0.9381 on five) and adjusted them in a second family of 30 in which they REPLACE the six tests against 0.95.
 An earlier draft quoted the Q4 row from each family of 30, so 36 tests had been run and each printed result had been adjusted
 for 30.

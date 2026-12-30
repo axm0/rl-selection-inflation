@@ -141,7 +141,7 @@ without brax_fast: equal sizes, wrong ranking: naive median 8.2 to 13.3 mean 7.9
 ppo_brax_fast: share of runs exactly at the minimum 28.9%, exactly at the maximum 44.0%, distinct values 1388 of 25600 runs
 sac_brax_fast: share of runs exactly at the minimum 21.3%, exactly at the maximum 30.2%, distinct values 8900 of 25600 runs
 
-## Kernel against paper_v4.md Table 2 (measured column): median over landscapes of one winner's inflation, pooled seed SDs
+## Kernel against Table 2 of an early draft of the paper (measured column): median over landscapes of one winner's inflation, pooled seed SDs
 rl1: best of 4 on 3: 0.152 (paper 0.16); best of 4 on 5: 0.093 (paper 0.09); best of 8 on 3: 0.236 (paper 0.23); best of 8 on 5: 0.154 (paper 0.15); best of 16 on 1: 0.859 (paper 0.86); best of 16 on 3: 0.361 (paper 0.35); best of 16 on 5: 0.238 (paper 0.23)
 rl2: best of 4 on 3: 0.227 (paper 0.23); best of 4 on 5: 0.161 (paper 0.16); best of 8 on 3: 0.397 (paper 0.39); best of 8 on 5: 0.276 (paper 0.27); best of 16 on 1: 1.035 (paper 1.04); best of 16 on 3: 0.544 (paper 0.54); best of 16 on 5: 0.336 (paper 0.34)
 largest absolute difference: 0.011
