@@ -1,0 +1,10 @@
+RL-1 model-free baseline for (c): the measurement repeated inside the selection half (truth = that half's other seeds) against the report's measurement (truth = the other half), both averaged over halvings; median relative difference: k4_n3 0.0% (signed +0.0%); k8_n3 0.0% (signed +0.0%); k16_n3 0.0% (signed +0.0%)
+RL-2 model-free baseline for (c): the measurement repeated inside the selection half (truth = that half's other seeds) against the report's measurement (truth = the other half), both averaged over halvings; median relative difference: k4_n3 0.1% (signed -0.0%); k8_n3 0.1% (signed -0.0%); k16_n3 0.2% (signed -0.0%); k4_n5 0.2% (signed -0.1%); k8_n5 0.2% (signed -0.0%); k16_n5 0.3% (signed -0.0%)
+RL-1 (b) from THEIR JSON, Spearman of log((a)/meas) with topq_var_ratio at every cell: k4n1 -0.30, k4n3 -0.26, k4n5 -0.23, k8n1 -0.59, k8n3 -0.54, k8n5 -0.50, k16n1 -0.75, k16n3 -0.65, k16n5 -0.60, k64n1 -0.78, k64n3 -0.70, k64n5 -0.64
+    RL-1 d median rel err six headline cells (main JSON): [24.5, 26.7, 24.6, 27.6, 26.3, 29.9]
+    RL-1 d2 median rel err six headline cells (main JSON): [7.1, 6.9, 6.9, 9.3, 7.8, 11.0]
+    RL-1 c median rel err six headline cells (main JSON): [8.6, 8.0, 9.6, 10.4, 21.7, 15.1]
+RL-2 (b) from THEIR JSON, Spearman of log((a)/meas) with topq_var_ratio at every cell: k4n1 +0.03, k4n3 +0.04, k4n5 -0.04, k8n1 -0.56, k8n3 -0.50, k8n5 -0.52, k16n1 -0.70, k16n3 -0.64, k16n5 -0.71, k64n1 -0.68, k64n3 -0.62, k64n5 -0.61
+    RL-2 d median rel err six headline cells (main JSON): [3.4, 5.0, 4.1, 4.7, 3.5, 5.3]
+    RL-2 d2 median rel err six headline cells (main JSON): [7.4, 5.9, 9.6, 8.3, 10.0, 8.9]
+    RL-2 c median rel err six headline cells (main JSON): [9.1, 8.7, 7.4, 10.3, 8.4, 12.1]

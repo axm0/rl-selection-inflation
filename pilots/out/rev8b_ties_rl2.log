@@ -1,0 +1,14 @@
+RL-2: 19 landscapes, 10 environments, 9 with two algorithms; R = 100000; non-truth seeds 20, truth seeds 30
+  brax_fast                    ppo v sac  16 v 16, n = 3, % (mcse): search-time wrong  23.6 (0.16) tie  62.8 (0.16) right  13.6 (0.10) | fresh wrong  24.6 (0.13) tie   8.8 (0.07) right  66.5 (0.15) | truth tie   0.1 (0.01)   [5s]
+  brax_halfcheetah             ppo v sac  16 v 16, n = 3, % (mcse): search-time wrong   0.0 (0.01) tie   0.0 (0.00) right 100.0 (0.01) | fresh wrong   0.1 (0.01) tie   0.0 (0.00) right 100.0 (0.01) | truth tie   0.0 (0.00)   [9s]
+  cc_acrobot                   dqn v ppo  16 v 16, n = 3, % (mcse): search-time wrong  20.2 (0.12) tie   0.0 (0.00) right  79.8 (0.12) | fresh wrong  16.9 (0.11) tie   0.0 (0.00) right  83.1 (0.11) | truth tie   0.0 (0.00)   [13s]
+  cc_cartpole                  dqn v ppo  16 v 16, n = 3, % (mcse): search-time wrong  14.1 (0.17) tie  21.5 (0.11) right  64.3 (0.18) | fresh wrong  16.8 (0.10) tie   3.1 (0.05) right  80.2 (0.10) | truth tie   0.0 (0.00)   [17s]
+  cc_continuous_mountain_car   ppo v sac  16 v 16, n = 3, % (mcse): search-time wrong  36.7 (0.18) tie   0.0 (0.00) right  63.3 (0.19) | fresh wrong  32.1 (0.16) tie   0.0 (0.00) right  67.9 (0.16) | truth tie   0.0 (0.00)   [21s]
+  cc_mountain_car              dqn v ppo  16 v 16, n = 3, % (mcse): search-time wrong  12.1 (0.08) tie   0.1 (0.01) right  87.6 (0.08) | fresh wrong  10.8 (0.10) tie   4.6 (0.08) right  84.6 (0.09) | truth tie   0.2 (0.01)   [24s]
+  cc_pendulum                  ppo v sac  16 v 16, n = 3, % (mcse): search-time wrong   0.0 (0.00) tie   0.0 (0.00) right 100.0 (0.00) | fresh wrong   0.1 (0.01) tie   0.0 (0.00) right  99.9 (0.01) | truth tie   0.0 (0.00)   [26s]
+  xland_empty_random           dqn v ppo  16 v 16, n = 3, % (mcse): search-time wrong   0.0 (0.00) tie   0.0 (0.00) right 100.0 (0.00) | fresh wrong   0.0 (0.01) tie   0.0 (0.00) right 100.0 (0.01) | truth tie   0.0 (0.00)   [28s]
+  xland_four_rooms             dqn v ppo  16 v 16, n = 3, % (mcse): search-time wrong  14.4 (0.13) tie   0.0 (0.00) right  85.6 (0.13) | fresh wrong  13.4 (0.09) tie   0.0 (0.00) right  86.6 (0.09) | truth tie   0.0 (0.00)   [31s]
+wrote pilots/out/rev8b_ties_rl2.json in 31s
+check, 729 report-cells: largest |tie rate - saved tie rate| = 0.00e+00 (expected 0: same repetitions)
+check: largest |saved coin-flip rate - (wrong + ties / 2)| in units of the coin's standard error = 2.88
+largest Monte Carlo standard error of a wrong, tie or right share: 0.23 points

@@ -1,0 +1,108 @@
+
+## A. RL-1: 42 landscapes (final checkpoint; shares in % of final returns)
+
+| landscape | at minimum % | equal to the floor % | missing % | clipped % | set to the floor % | set to the floor, all 10 checkpoints % | reliability | pooled seed SD | flagged cells of 6 | mostly at minimum |
+|---|---|---|---|---|---|---|---|---|---|---|
+| atari_battle_zone_dqn | 19.4 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.790 | 2877 | 0 |  |
+| atari_battle_zone_ppo | 15.2 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.736 | 4187 | 0 |  |
+| atari_double_dunk_dqn | 0.4 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.901 | 1.037 | 0 |  |
+| atari_double_dunk_ppo | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.850 | 0.9615 | 0 |  |
+| atari_phoenix_dqn | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.754 | 1194 | 0 |  |
+| atari_phoenix_ppo | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.906 | 814.7 | 0 |  |
+| atari_qbert_dqn | 24.4 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.898 | 1041 | 0 |  |
+| atari_qbert_ppo | 9.3 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.901 | 931.1 | 0 |  |
+| atari_this_game_dqn | 18.7 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.749 | 1252 | 0 |  |
+| atari_this_game_ppo | 12.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.768 | 1179 | 0 |  |
+| box2d_bipedal_walker_ppo | 18.9 | 18.9 | 18.9 | 0.0 | 18.9 | 16.4 | 0.834 | 74.34 | 0 |  |
+| box2d_bipedal_walker_sac | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.612 | 81.05 | 0 |  |
+| box2d_continuous_lunar_lander_ppo | 6.9 | 6.9 | 0.0 | 6.9 | 6.9 | 6.8 | 0.870 | 84.05 | 0 |  |
+| box2d_continuous_lunar_lander_sac | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.1 | 0.797 | 160.7 | 0 |  |
+| box2d_lunar_lander_dqn | 3.0 | 3.0 | 0.0 | 3.0 | 3.0 | 3.1 | 0.355 | 141.1 | 0 |  |
+| box2d_lunar_lander_ppo | 0.9 | 0.9 | 0.0 | 0.9 | 0.9 | 0.9 | 0.846 | 293.2 | 0 |  |
+| brax_ant_ppo | 23.0 | 23.0 | 0.1 | 22.9 | 23.0 | 21.9 | 0.896 | 800.6 | 0 |  |
+| brax_ant_sac | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.817 | 598 | 0 |  |
+| brax_halfcheetah_ppo | 45.2 | 45.2 | 30.1 | 15.0 | 45.2 | 35.9 | 0.466 | 1.122e+04 | 0 |  |
+| brax_halfcheetah_sac | 0.7 | 0.7 | 0.7 | 0.0 | 0.7 | 0.4 | 0.689 | 2133 | 0 |  |
+| brax_hopper_ppo | 6.6 | 6.6 | 0.0 | 6.6 | 6.6 | 5.8 | 0.733 | 910.8 | 0 |  |
+| brax_hopper_sac | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.561 | 722.6 | 0 |  |
+| brax_humanoid_ppo | 23.6 | 23.6 | 0.0 | 23.6 | 23.6 | 23.4 | 0.765 | 6.287e+04 | 0 |  |
+| brax_humanoid_sac | 3.8 | 3.8 | 3.8 | 0.0 | 3.8 | 3.3 | 0.566 | 2322 | 0 |  |
+| cc_acrobot_dqn | 41.7 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.690 | 110.4 | 0 |  |
+| cc_acrobot_ppo | 16.4 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.693 | 89.11 | 0 |  |
+| cc_cartpole_dqn | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.488 | 121.6 | 5 |  |
+| cc_cartpole_ppo | 0.3 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.650 | 109.6 | 6 |  |
+| cc_continuous_mountain_car_ppo | 4.6 | 4.6 | 4.6 | 0.0 | 4.6 | 2.0 | 0.704 | 48.15 | 0 |  |
+| cc_continuous_mountain_car_sac | 28.6 | 28.6 | 18.8 | 9.8 | 28.6 | 23.0 | 0.000 | 4.718 | 0 |  |
+| cc_mountain_car_dqn | 70.7 | 70.7 | 0.0 | 0.0 | 0.0 | 0.0 | 0.650 | 17.63 | 2 | yes |
+| cc_mountain_car_ppo | 96.6 | 96.6 | 0.0 | 0.0 | 0.0 | 0.0 | 0.395 | 7.584 | 6 | yes |
+| cc_pendulum_ppo | 0.4 | 0.4 | 0.0 | 0.4 | 0.4 | 0.5 | 0.575 | 139.7 | 0 |  |
+| cc_pendulum_sac | 15.7 | 15.7 | 11.7 | 4.1 | 15.7 | 10.2 | 0.737 | 153 | 0 |  |
+| minigrid_door_key_dqn | 95.7 | 95.7 | 0.0 | 0.0 | 0.0 | 0.0 | 0.279 | 0.03483 | 6 | yes |
+| minigrid_door_key_ppo | 70.7 | 70.7 | 0.0 | 0.0 | 0.0 | 0.0 | 0.965 | 0.07189 | 2 | yes |
+| minigrid_empty_random_dqn | 84.7 | 84.7 | 0.0 | 0.0 | 0.0 | 0.0 | 0.705 | 0.1157 | 4 | yes |
+| minigrid_empty_random_ppo | 14.6 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.846 | 0.1536 | 0 |  |
+| minigrid_four_rooms_dqn | 68.7 | 68.7 | 0.0 | 0.0 | 0.0 | 0.0 | 0.590 | 0.01026 | 0 | yes |
+| minigrid_four_rooms_ppo | 37.9 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.736 | 0.01799 | 0 |  |
+| minigrid_unlock_dqn | 99.4 | 99.4 | 0.0 | 0.0 | 0.0 | 0.0 | 0.064 | 0.0007011 | 6 | yes |
+| minigrid_unlock_ppo | 85.0 | 85.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.935 | 0.02521 | 4 | yes |
+
+RL-1: median reliability 0.736.
+RL-1: landscapes with more than 10% of FINAL returns set to the floor (missing or clipped): 6: box2d_bipedal_walker_ppo 18.9%, brax_ant_ppo 23.0%, brax_halfcheetah_ppo 45.2%, brax_humanoid_ppo 23.6%, cc_continuous_mountain_car_sac 28.6%, cc_pendulum_sac 15.7%
+RL-1: landscapes with more than 10% of the values of ALL TEN checkpoints set to the floor: 6: box2d_bipedal_walker_ppo 16.4% (final checkpoint 18.9%), brax_ant_ppo 21.9% (final checkpoint 23.0%), brax_halfcheetah_ppo 35.9% (final checkpoint 45.2%), brax_humanoid_ppo 23.4% (final checkpoint 23.6%), cc_continuous_mountain_car_sac 23.0% (final checkpoint 28.6%), cc_pendulum_sac 10.2% (final checkpoint 15.7%)
+RL-1: landscapes with any final return equal to the floor: 23; with any set to it: 15; largest share missing 30.1%, clipped 23.6%.
+RL-1: landscapes with more than half of final returns at the minimum: 8: cc_mountain_car_dqn 70.7%, cc_mountain_car_ppo 96.6%, minigrid_door_key_dqn 95.7%, minigrid_door_key_ppo 70.7%, minigrid_empty_random_dqn 84.7%, minigrid_four_rooms_dqn 68.7%, minigrid_unlock_dqn 99.4%, minigrid_unlock_ppo 85.0%
+RL-1: flagged in at least one of the six cells: 9; by cell {'k4_n3': 9, 'k4_n5': 8, 'k8_n3': 7, 'k8_n5': 7, 'k16_n3': 5, 'k16_n5': 5}; mostly at the minimum and flagged: 7.
+
+## A. RL-2: 19 landscapes (final checkpoint; shares in % of final returns)
+
+| landscape | at minimum % | equal to the floor % | missing % | clipped % | set to the floor % | reliability | pooled seed SD | flagged cells of 6 | mostly at minimum |
+|---|---|---|---|---|---|---|---|---|---|
+| dqn_cc_acrobot | 71.2 | 0.0 | 0.0 | 0.0 | 0.0 | 0.517 | 97.82 | 1 | yes |
+| dqn_cc_cartpole | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.512 | 114.4 | 4 |  |
+| dqn_cc_mountain_car | 83.1 | 83.1 | 0.0 | 0.0 | 0.0 | 0.537 | 13.13 | 3 | yes |
+| dqn_xland_empty_random | 81.8 | 81.8 | 0.0 | 0.0 | 0.0 | 0.455 | 0.08492 | 2 | yes |
+| dqn_xland_four_rooms | 45.5 | 0.0 | 0.0 | 0.0 | 0.0 | 0.727 | 0.0207 | 0 |  |
+| ppo_brax_fast | 28.9 | 0.0 | 0.0 | 0.0 | 0.0 | 0.393 | 2.367e+04 | 6 |  |
+| ppo_brax_halfcheetah | 3.5 | 3.5 | 0.0 | 3.5 | 3.5 | 0.943 | 445.7 | 0 |  |
+| ppo_cc_acrobot | 35.2 | 0.0 | 0.0 | 0.0 | 0.0 | 0.491 | 134.5 | 0 |  |
+| ppo_cc_cartpole | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.698 | 95.9 | 6 |  |
+| ppo_cc_continuous_mountain_car | 20.5 | 0.0 | 0.0 | 0.0 | 0.0 | 0.655 | 27.08 | 0 |  |
+| ppo_cc_mountain_car | 95.9 | 95.9 | 0.0 | 0.0 | 0.0 | 0.354 | 7.281 | 6 | yes |
+| ppo_cc_pendulum | 0.3 | 0.3 | 0.0 | 0.3 | 0.3 | 0.381 | 126.7 | 0 |  |
+| ppo_xland_door_key | 81.2 | 81.2 | 0.0 | 0.0 | 0.0 | 0.871 | 0.1076 | 4 | yes |
+| ppo_xland_empty_random | 13.2 | 0.0 | 0.0 | 0.0 | 0.0 | 0.874 | 0.1365 | 0 |  |
+| ppo_xland_four_rooms | 32.6 | 0.0 | 0.0 | 0.0 | 0.0 | 0.822 | 0.02252 | 0 |  |
+| sac_brax_fast | 21.3 | 0.0 | 0.0 | 0.0 | 0.0 | 0.233 | 2.367e+04 | 6 |  |
+| sac_brax_halfcheetah | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.643 | 299.7 | 0 |  |
+| sac_cc_continuous_mountain_car | 19.2 | 19.2 | 0.0 | 19.2 | 19.2 | 0.057 | 6.25 | 0 |  |
+| sac_cc_pendulum | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.937 | 134.2 | 0 |  |
+
+RL-2: median reliability 0.537.
+RL-2: landscapes with more than 10% of FINAL returns set to the floor (missing or clipped): 1: sac_cc_continuous_mountain_car 19.2%
+RL-2: landscapes with any final return equal to the floor: 7; with any set to it: 3; largest share missing 0.0%, clipped 19.2%.
+RL-2: landscapes with more than half of final returns at the minimum: 5: dqn_cc_acrobot 71.2%, dqn_cc_mountain_car 83.1%, dqn_xland_empty_random 81.8%, ppo_cc_mountain_car 95.9%, ppo_xland_door_key 81.2%
+RL-2: flagged in at least one of the six cells: 9; by cell {'k4_n3': 9, 'k4_n5': 7, 'k8_n3': 7, 'k8_n5': 5, 'k16_n3': 5, 'k16_n5': 5}; mostly at the minimum and flagged: 5.
+
+## B. Medians over landscapes of the inflation, all landscapes / without those mostly at the minimum / those alone
+
+RL-1: 42 landscapes, 8 mostly at the minimum, 34 kept
+| Search | Seeds | pooled SDs: all | without | those alone | own SEs: all | without | those alone |
+|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | 0.155 | 0.149 | 0.184 | 0.38 | 0.44 | 0.35 |
+| best of 4 | 5 | 0.095 | 0.091 | 0.129 | 0.30 | 0.32 | 0.26 |
+| best of 8 | 3 | 0.233 | 0.222 | 0.410 | 0.60 | 0.63 | 0.44 |
+| best of 8 | 5 | 0.154 | 0.136 | 0.258 | 0.45 | 0.47 | 0.35 |
+| best of 16 | 3 | 0.354 | 0.318 | 0.574 | 0.88 | 0.99 | 0.57 |
+| best of 16 | 5 | 0.229 | 0.200 | 0.368 | 0.68 | 0.76 | 0.47 |
+
+RL-2: 19 landscapes, 5 mostly at the minimum, 14 kept
+| Search | Seeds | pooled SDs: all | without | those alone | own SEs: all | without | those alone |
+|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | 0.226 | 0.221 | 0.242 | 0.49 | 0.76 | 0.35 |
+| best of 4 | 5 | 0.160 | 0.155 | 0.160 | 0.38 | 0.57 | 0.28 |
+| best of 8 | 3 | 0.390 | 0.372 | 0.443 | 0.75 | 0.90 | 0.46 |
+| best of 8 | 5 | 0.270 | 0.244 | 0.289 | 0.59 | 0.76 | 0.36 |
+| best of 16 | 3 | 0.547 | 0.522 | 0.699 | 1.02 | 1.33 | 0.64 |
+| best of 16 | 5 | 0.340 | 0.327 | 0.432 | 0.82 | 1.02 | 0.49 |
+
+wrote pilots/out/rev11_landscapes.json

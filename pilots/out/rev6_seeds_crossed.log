@@ -1,0 +1,183 @@
+rev6_seeds_crossed.py  numpy 2.5.5; ties uniformly random, seeded; 4000 permutations per landscape
+
+## C1. Seed-index main effect, two-way analysis (configuration x seed index), with a within-configuration permutation test
+
+| Collection | Landscapes | F for seed index: median (quartiles; max) | Share with F > 2 | Seed-index component as a share of within-configuration variance: median; max | Permutation test: landscapes with p < 0.05 / significant after Holm at 0.05 / at the smallest attainable p (0.00025) | Separate check: F; F > 2; share median; share max |
+|---|---|---|---|---|---|---|
+| RL-1 | 42 | 1.51 (1.04 to 2.81; 61.7) | 38% | 0.2%; 19% | 16 / 10 / 7 | 1.51 (1.05 to 2.85; 61.7); 38%; 0.2%; 19% |
+| RL-2, 19 landscapes | 19 | 5.63 (2.95 to 12.27; 116.4) | 89% | 0.9%; 18% | 18 / 18 / 17 | - |
+| RL-2, 20 files (duplicate counted twice) | 20 | 5.81 (3.03 to 12.08; 116.4) | 90% | 0.9%; 18% | 19 / 19 / 18 | 5.81 (3.03 to 12.08; 116.4); 90%; 0.9%; 18% |
+
+RL-1 per landscape, sorted by the seed-index share: F, share of within-configuration variance, permutation p, 95th percentile of the share under permutation; one-way reliability and two-way consistency reliability of one run
+
+| Landscape | F | share | p (permutation) | null 95th pct of share | reliability, one-way | reliability, two-way consistency |
+|---|---|---|---|---|---|---|
+| minigrid_four_rooms_ppo | 61.67 | 19.16% | 0.0002 | 0.33% | 0.736 | 0.777 |
+| cc_pendulum_ppo | 13.29 | 4.58% | 0.0002 | 0.35% | 0.575 | 0.587 |
+| minigrid_unlock_ppo | 6.46 | 2.09% | 0.0002 | 0.32% | 0.935 | 0.936 |
+| box2d_lunar_lander_ppo | 6.12 | 1.96% | 0.0002 | 0.35% | 0.846 | 0.848 |
+| cc_cartpole_dqn | 5.33 | 1.66% | 0.0002 | 0.35% | 0.488 | 0.492 |
+| cc_continuous_mountain_car_ppo | 4.37 | 1.30% | 0.0002 | 0.35% | 0.704 | 0.707 |
+| atari_qbert_dqn | 4.03 | 1.17% | 0.0002 | 0.33% | 0.898 | 0.899 |
+| minigrid_empty_random_ppo | 3.63 | 1.01% | 0.0005 | 0.35% | 0.846 | 0.848 |
+| cc_acrobot_dqn | 3.34 | 0.90% | 0.0007 | 0.34% | 0.690 | 0.692 |
+| cc_acrobot_ppo | 3.16 | 0.84% | 0.0012 | 0.33% | 0.693 | 0.695 |
+| cc_pendulum_sac | 2.88 | 0.73% | 0.0025 | 0.35% | 0.737 | 0.738 |
+| brax_humanoid_ppo | 2.63 | 0.63% | 0.0065 | 0.35% | 0.765 | 0.766 |
+| cc_cartpole_ppo | 2.62 | 0.63% | 0.0040 | 0.35% | 0.650 | 0.651 |
+| brax_halfcheetah_sac | 2.42 | 0.55% | 0.0087 | 0.35% | 0.689 | 0.690 |
+| atari_phoenix_dqn | 2.32 | 0.51% | 0.0120 | 0.33% | 0.754 | 0.755 |
+| minigrid_four_rooms_dqn | 2.16 | 0.45% | 0.0230 | 0.34% | 0.590 | 0.591 |
+| atari_double_dunk_ppo | 1.69 | 0.27% | 0.0782 | 0.32% | 0.850 | 0.850 |
+| atari_battle_zone_ppo | 1.60 | 0.23% | 0.1142 | 0.36% | 0.736 | 0.736 |
+| minigrid_door_key_ppo | 1.58 | 0.22% | 0.1155 | 0.34% | 0.965 | 0.965 |
+| box2d_continuous_lunar_lander_ppo | 1.55 | 0.21% | 0.1180 | 0.34% | 0.870 | 0.870 |
+| minigrid_empty_random_dqn | 1.54 | 0.21% | 0.1257 | 0.33% | 0.705 | 0.705 |
+| atari_this_game_ppo | 1.48 | 0.19% | 0.1437 | 0.35% | 0.768 | 0.769 |
+| box2d_bipedal_walker_sac | 1.45 | 0.18% | 0.1700 | 0.37% | 0.612 | 0.612 |
+| brax_humanoid_sac | 1.41 | 0.16% | 0.1762 | 0.34% | 0.566 | 0.566 |
+| atari_this_game_dqn | 1.41 | 0.16% | 0.1850 | 0.34% | 0.749 | 0.750 |
+| cc_continuous_mountain_car_sac | 1.35 | 0.14% | 0.1830 | 0.30% | 0.000 | 0.000 |
+| box2d_continuous_lunar_lander_sac | 1.28 | 0.11% | 0.2344 | 0.32% | 0.797 | 0.797 |
+| minigrid_unlock_dqn | 1.25 | 0.10% | 0.2554 | 0.30% | 0.064 | 0.064 |
+| brax_hopper_ppo | 1.23 | 0.09% | 0.2707 | 0.33% | 0.733 | 0.733 |
+| brax_ant_sac | 1.14 | 0.05% | 0.3414 | 0.34% | 0.817 | 0.817 |
+| cc_mountain_car_ppo | 1.10 | 0.04% | 0.3679 | 0.33% | 0.395 | 0.395 |
+| box2d_lunar_lander_dqn | 1.02 | 0.01% | 0.4156 | 0.35% | 0.355 | 0.355 |
+| atari_battle_zone_dqn | 0.40 | 0.00% | 0.9375 | 0.34% | 0.790 | 0.790 |
+| atari_double_dunk_dqn | 0.71 | 0.00% | 0.6933 | 0.33% | 0.901 | 0.901 |
+| atari_phoenix_ppo | 0.59 | 0.00% | 0.8068 | 0.33% | 0.906 | 0.906 |
+| atari_qbert_ppo | 0.66 | 0.00% | 0.7513 | 0.34% | 0.901 | 0.901 |
+| box2d_bipedal_walker_ppo | 0.92 | 0.00% | 0.5086 | 0.33% | 0.834 | 0.834 |
+| brax_ant_ppo | 0.71 | 0.00% | 0.7128 | 0.35% | 0.896 | 0.896 |
+| brax_halfcheetah_ppo | 0.67 | 0.00% | 0.7368 | 0.35% | 0.466 | 0.466 |
+| brax_hopper_sac | 0.69 | 0.00% | 0.7176 | 0.33% | 0.561 | 0.561 |
+| cc_mountain_car_dqn | 0.96 | 0.00% | 0.4644 | 0.35% | 0.650 | 0.650 |
+| minigrid_door_key_dqn | 0.54 | 0.00% | 0.8603 | 0.33% | 0.279 | 0.278 |
+
+RL-1: two-way consistency reliability minus one-way reliability: median +0.0003, max +0.040 (minigrid_four_rooms_ppo)
+
+RL-2 per landscape, sorted by the seed-index share: F, share of within-configuration variance, permutation p, 95th percentile of the share under permutation; one-way reliability and two-way consistency reliability of one run
+
+| Landscape | F | share | p (permutation) | null 95th pct of share | reliability, one-way | reliability, two-way consistency |
+|---|---|---|---|---|---|---|
+| ppo_xland_four_rooms | 116.41 | 18.40% | 0.0002 | 0.07% | 0.822 | 0.850 |
+| ppo_brax_fast | 66.39 | 11.33% | 0.0002 | 0.07% | 0.393 | 0.423 |
+| dqn_cc_cartpole | 24.95 | 4.47% | 0.0002 | 0.07% | 0.512 | 0.524 |
+| dqn_xland_empty_random | 17.25 | 3.08% | 0.0002 | 0.07% | 0.455 | 0.463 |
+| ppo_cc_pendulum | 12.65 | 2.30% | 0.0002 | 0.07% | 0.381 | 0.387 |
+| ppo_cc_acrobot | 11.89 | 2.08% | 0.0002 | 0.07% | 0.491 | 0.496 |
+| ppo_xland_empty_random | 7.27 | 1.21% | 0.0002 | 0.07% | 0.874 | 0.876 |
+| ppo_xland_door_key | 6.36 | 1.04% | 0.0002 | 0.07% | 0.871 | 0.872 |
+| dqn_cc_acrobot | 6.00 | 0.97% | 0.0002 | 0.07% | 0.517 | 0.520 |
+| ppo_cc_cartpole | 5.63 | 0.90% | 0.0002 | 0.07% | 0.698 | 0.700 |
+| dqn_xland_four_rooms | 4.73 | 0.72% | 0.0002 | 0.07% | 0.727 | 0.728 |
+| dqn_cc_mountain_car | 4.69 | 0.71% | 0.0002 | 0.07% | 0.537 | 0.539 |
+| ppo_cc_mountain_car | 4.10 | 0.60% | 0.0002 | 0.07% | 0.354 | 0.356 |
+| sac_brax_fast | 3.10 | 0.41% | 0.0002 | 0.07% | 0.233 | 0.233 |
+| ppo_brax_halfcheetah | 2.20 | 0.38% | 0.0002 | 0.11% | 0.943 | 0.943 |
+| sac_cc_continuous_mountain_car | 2.80 | 0.35% | 0.0002 | 0.07% | 0.057 | 0.057 |
+| ppo_cc_continuous_mountain_car | 2.51 | 0.32% | 0.0002 | 0.07% | 0.655 | 0.656 |
+| sac_cc_pendulum | 1.83 | 0.16% | 0.0017 | 0.07% | 0.937 | 0.937 |
+| sac_brax_halfcheetah | 1.09 | 0.02% | 0.3047 | 0.07% | 0.643 | 0.643 |
+
+RL-2: two-way consistency reliability minus one-way reliability: median +0.0014, max +0.030 (ppo_brax_fast)
+
+## C2. Inflation in pooled seed SDs: shared seed indices (the draft's design) against each configuration on its own seeds
+
+
+RL-1 (42 landscapes); with n = 5 the two designs are the same on RL-1 (all five selection seeds are used)
+
+| Search | Seeds | median, shared | median, own seeds | own / shared per landscape: median (quartiles; max) | median MC s.e. of the difference | landscapes where the designs differ by more than 3 MC s.e. and more than 5% |
+|---|---|---|---|---|---|---|
+| best of 4 | 1 | 0.370 | 0.387 | 1.004 (1.000 to 1.008; max 1.44) | 0.0006 | 3: minigrid_four_rooms_ppo x1.44, minigrid_unlock_ppo x1.12, cc_pendulum_ppo x1.09 |
+| best of 4 | 3 | 0.155 | 0.162 | 1.002 (1.000 to 1.006; max 1.21) | 0.0003 | 2: minigrid_four_rooms_ppo x1.21, cc_pendulum_ppo x1.05 |
+| best of 4 | 5 | 0.095 | 0.095 | 1.000 (1.000 to 1.000; max 1.01) | 0.0000 | 0 |
+| best of 8 | 1 | 0.592 | 0.592 | 1.003 (0.999 to 1.008; max 1.45) | 0.0009 | 3: minigrid_four_rooms_ppo x1.45, minigrid_unlock_ppo x1.20, cc_pendulum_ppo x1.07 |
+| best of 8 | 3 | 0.233 | 0.253 | 1.001 (0.999 to 1.006; max 1.24) | 0.0004 | 2: minigrid_four_rooms_ppo x1.24, minigrid_unlock_ppo x1.09 |
+| best of 8 | 5 | 0.154 | 0.154 | 1.000 (1.000 to 1.000; max 1.01) | 0.0000 | 0 |
+| best of 16 | 1 | 0.855 | 0.867 | 1.003 (0.997 to 1.012; max 1.42) | 0.0013 | 4: minigrid_four_rooms_ppo x1.42, minigrid_unlock_ppo x1.27, minigrid_empty_random_ppo x0.85, cc_pendulum_ppo x1.05 |
+| best of 16 | 3 | 0.354 | 0.366 | 1.002 (0.997 to 1.006; max 1.26) | 0.0007 | 2: minigrid_four_rooms_ppo x1.26, minigrid_unlock_ppo x1.14 |
+| best of 16 | 5 | 0.229 | 0.229 | 1.000 (1.000 to 1.000; max 1.01) | 0.0000 | 0 |
+| best of 64 | 1 | 1.368 | 1.482 | 1.003 (0.987 to 1.035; max 1.31) | 0.0027 | 11: minigrid_four_rooms_ppo x1.31, minigrid_empty_random_ppo x0.74, minigrid_door_key_ppo x0.85, minigrid_unlock_ppo x1.14, cc_pendulum_ppo x1.14, cc_continuous_mountain_car_ppo x1.09 |
+| best of 64 | 3 | 0.612 | 0.625 | 0.998 (0.989 to 1.011; max 1.25) | 0.0011 | 5: minigrid_four_rooms_ppo x1.25, minigrid_door_key_ppo x0.76, minigrid_empty_random_ppo x0.80, minigrid_unlock_ppo x1.09, brax_humanoid_ppo x0.93 |
+| best of 64 | 5 | 0.349 | 0.349 | 1.000 (1.000 to 1.000; max 1.01) | 0.0000 | 0 |
+
+RL-1: own / shared at best of 16 on 3 seeds against the normal-theory yardstick, landscapes with a seed-index share above 2%:
+   minigrid_four_rooms_ppo            share  19.2%   measured own / shared 1.264 (difference +0.075 seed SDs, MC s.e. 0.001)   yardstick 1.224
+   cc_pendulum_ppo                    share   4.6%   measured own / shared 1.019 (difference +0.010 seed SDs, MC s.e. 0.001)   yardstick 1.043
+   minigrid_unlock_ppo                share   2.1%   measured own / shared 1.143 (difference +0.015 seed SDs, MC s.e. 0.002)   yardstick 1.021
+
+RL-2 (19 landscapes)
+
+| Search | Seeds | median, shared | median, own seeds | own / shared per landscape: median (quartiles; max) | median MC s.e. of the difference | landscapes where the designs differ by more than 3 MC s.e. and more than 5% |
+|---|---|---|---|---|---|---|
+| best of 4 | 1 | 0.518 | 0.531 | 1.020 (1.007 to 1.029; max 1.54) | 0.0039 | 3: ppo_xland_four_rooms x1.54, ppo_brax_fast x1.11, dqn_cc_cartpole x1.07 |
+| best of 4 | 3 | 0.225 | 0.231 | 1.022 (1.007 to 1.034; max 1.46) | 0.0019 | 3: ppo_xland_four_rooms x1.46, ppo_brax_fast x1.11, dqn_xland_empty_random x1.09 |
+| best of 4 | 5 | 0.162 | 0.163 | 1.017 (1.000 to 1.034; max 1.46) | 0.0014 | 3: ppo_xland_four_rooms x1.46, ppo_brax_fast x1.11, dqn_xland_empty_random x1.08 |
+| best of 8 | 1 | 0.787 | 0.858 | 1.019 (1.005 to 1.035; max 1.57) | 0.0042 | 3: ppo_xland_four_rooms x1.57, dqn_xland_empty_random x1.08, ppo_brax_fast x1.05 |
+| best of 8 | 3 | 0.390 | 0.398 | 1.016 (1.006 to 1.032; max 1.54) | 0.0025 | 3: ppo_xland_four_rooms x1.54, ppo_brax_fast x1.10, dqn_xland_empty_random x1.10 |
+| best of 8 | 5 | 0.273 | 0.275 | 1.013 (1.006 to 1.028; max 1.52) | 0.0018 | 3: ppo_xland_four_rooms x1.52, ppo_brax_fast x1.10, dqn_xland_empty_random x1.09 |
+| best of 16 | 1 | 1.035 | 1.101 | 1.017 (1.003 to 1.038; max 1.55) | 0.0035 | 3: ppo_xland_four_rooms x1.55, dqn_xland_empty_random x1.10, ppo_brax_halfcheetah x1.05 |
+| best of 16 | 3 | 0.552 | 0.554 | 1.010 (1.005 to 1.034; max 1.57) | 0.0027 | 3: ppo_xland_four_rooms x1.57, dqn_xland_empty_random x1.10, ppo_brax_fast x1.09 |
+| best of 16 | 5 | 0.341 | 0.341 | 1.015 (1.004 to 1.031; max 1.55) | 0.0019 | 4: ppo_xland_four_rooms x1.55, dqn_xland_empty_random x1.09, ppo_brax_fast x1.09, ppo_xland_empty_random x1.07 |
+| best of 64 | 1 | 1.432 | 1.538 | 1.020 (1.000 to 1.046; max 1.49) | 0.0067 | 5: ppo_xland_four_rooms x1.49, ppo_xland_empty_random x0.79, dqn_xland_empty_random x1.10, sac_cc_continuous_mountain_car x1.09, ppo_cc_mountain_car x1.08 |
+| best of 64 | 3 | 0.846 | 0.876 | 1.009 (0.997 to 1.045; max 1.61) | 0.0044 | 6: ppo_xland_four_rooms x1.61, ppo_xland_empty_random x0.82, ppo_brax_fast x1.06, ppo_cc_mountain_car x1.06, sac_cc_continuous_mountain_car x1.05, ppo_xland_door_key x1.05 |
+| best of 64 | 5 | 0.513 | 0.535 | 1.009 (1.000 to 1.032; max 1.60) | 0.0036 | 4: ppo_xland_four_rooms x1.60, ppo_xland_empty_random x0.94, ppo_brax_fast x1.06, ppo_xland_door_key x1.05 |
+
+RL-2: own / shared at best of 16 on 3 seeds against the normal-theory yardstick, landscapes with a seed-index share above 2%:
+   ppo_xland_four_rooms               share  18.4%   measured own / shared 1.572 (difference +0.197 seed SDs, MC s.e. 0.010)   yardstick 1.218
+   ppo_brax_fast                      share  11.3%   measured own / shared 1.086 (difference +0.053 seed SDs, MC s.e. 0.003)   yardstick 1.106
+   dqn_cc_cartpole                    share   4.5%   measured own / shared 1.004 (difference +0.003 seed SDs, MC s.e. 0.002)   yardstick 1.041
+   dqn_xland_empty_random             share   3.1%   measured own / shared 1.100 (difference +0.078 seed SDs, MC s.e. 0.009)   yardstick 1.027
+   ppo_cc_pendulum                    share   2.3%   measured own / shared 1.008 (difference +0.005 seed SDs, MC s.e. 0.004)   yardstick 1.019
+   ppo_cc_acrobot                     share   2.1%   measured own / shared 1.010 (difference +0.001 seed SDs, MC s.e. 0.001)   yardstick 1.019
+
+## C3. RL-2 reporting under the two designs (pooled seed SD units; truth = 30 seeds). Per cell: median over 19 landscapes, shared / own; then the landscapes where the two differ by more than 3 Monte Carlo s.e. of the difference and by more than 5% (errors) or 2 points (coverage)
+
+| Search | Seeds | naive bias | fresh bias, m = 15 | naive RMSE | fresh RMSE, m = n | pooled RMSE, m = n | pooled RMSE, m = 15 | coverage, selection seeds | coverage, n unused seeds | coverage, pooled m = n |
+|---|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | 0.226 / 0.230 (3) | -0.000 / -0.001 (0) | 0.801 / 0.803 (0) | 0.637 / 0.639 (0) | 0.569 / 0.569 (0) | 0.343 / 0.344 (0) | 0.823 / 0.823 (1) | 0.780 / 0.778 (0) | 0.856 / 0.857 (0) |
+| best of 4 | 5 | 0.162 / 0.163 (3) | -0.000 / -0.001 (0) | 0.635 / 0.636 (0) | 0.561 / 0.560 (0) | 0.464 / 0.464 (0) | 0.359 / 0.359 (0) | 0.865 / 0.868 (0) | 0.806 / 0.805 (0) | 0.876 / 0.875 (0) |
+| best of 8 | 3 | 0.391 / 0.394 (3) | 0.000 / -0.001 (1) | 0.890 / 0.895 (1) | 0.740 / 0.734 (0) | 0.604 / 0.607 (0) | 0.376 / 0.377 (0) | 0.799 / 0.801 (1) | 0.758 / 0.754 (0) | 0.877 / 0.875 (0) |
+| best of 8 | 5 | 0.271 / 0.272 (3) | 0.000 / -0.001 (1) | 0.672 / 0.676 (1) | 0.596 / 0.596 (0) | 0.476 / 0.476 (0) | 0.364 / 0.364 (0) | 0.861 / 0.861 (1) | 0.770 / 0.770 (0) | 0.872 / 0.872 (0) |
+| best of 16 | 3 | 0.551 / 0.553 (3) | 0.000 / -0.001 (1) | 1.024 / 1.027 (1) | 0.862 / 0.866 (0) | 0.696 / 0.698 (0) | 0.433 / 0.433 (0) | 0.710 / 0.711 (1) | 0.765 / 0.767 (0) | 0.841 / 0.839 (0) |
+| best of 16 | 5 | 0.341 / 0.342 (4) | 0.000 / -0.001 (1) | 0.798 / 0.800 (1) | 0.667 / 0.667 (0) | 0.546 / 0.547 (0) | 0.414 / 0.415 (0) | 0.758 / 0.756 (1) | 0.788 / 0.790 (0) | 0.858 / 0.857 (0) |
+| best of 64 | 3 | 0.849 / 0.859 (5) | 0.000 / -0.001 (1) | 1.131 / 1.177 (2) | 0.870 / 0.877 (1) | 0.705 / 0.744 (1) | 0.441 / 0.443 (0) | 0.781 / 0.797 (1) | 0.765 / 0.778 (2) | 0.837 / 0.832 (2) |
+| best of 64 | 5 | 0.518 / 0.526 (3) | 0.000 / -0.002 (1) | 0.888 / 0.884 (2) | 0.661 / 0.680 (1) | 0.560 / 0.571 (1) | 0.426 / 0.425 (1) | 0.797 / 0.794 (1) | 0.831 / 0.827 (2) | 0.840 / 0.842 (1) |
+
+Note on the fresh bias under own seeds: the winner's fresh seeds are the indices of the 20-seed pool that its search did not use. Where a seed-index effect exists, a winner chosen partly for lucky indices leaves the less lucky ones for the fresh mean, so the fresh mean is biased low; with an unlimited supply of seeds this would not occur. It is a property of replaying a finite pool, shown here so that it is not read as a property of fresh seeds.
+
+Landscapes flagged, by quantity (cell: landscapes):
+   naive bias: dqn_xland_empty_random (7 of 8 cells), ppo_brax_fast (8 of 8 cells), ppo_xland_empty_random (3 of 8 cells), ppo_xland_four_rooms (8 of 8 cells), sac_cc_continuous_mountain_car (1 of 8 cells)
+   fresh bias, m = 15: ppo_xland_four_rooms (6 of 8 cells)
+   naive RMSE: ppo_brax_fast (6 of 8 cells), ppo_xland_four_rooms (2 of 8 cells)
+   fresh RMSE, m = n: ppo_xland_empty_random (2 of 8 cells)
+   pooled RMSE, m = n: ppo_xland_empty_random (1 of 8 cells), ppo_xland_four_rooms (1 of 8 cells)
+   pooled RMSE, m = 15: ppo_xland_empty_random (1 of 8 cells)
+   coverage, selection seeds: ppo_brax_fast (5 of 8 cells), ppo_xland_four_rooms (2 of 8 cells)
+   coverage, n unused seeds: ppo_brax_fast (2 of 8 cells), ppo_xland_empty_random (2 of 8 cells)
+   coverage, pooled m = n: ppo_brax_fast (1 of 8 cells), ppo_xland_empty_random (2 of 8 cells)
+
+Per landscape at best of 16 on 3 seeds: seed-index share; naive bias shared / own; naive RMSE shared / own; coverage on the selection seeds shared / own (Monte Carlo s.e. of one value: bias 0.001, RMSE 0.001, coverage 0.001 at the median)
+   ppo_xland_four_rooms                18.4%   +0.348 / +0.525   0.945 / 0.976   0.942 / 0.936
+   ppo_brax_fast                       11.3%   +0.608 / +0.661   0.745 / 0.789   0.090 / 0.054
+   dqn_cc_cartpole                      4.5%   +0.832 / +0.835   1.052 / 1.054   0.539 / 0.536
+   dqn_xland_empty_random               3.1%   +0.776 / +0.861   1.635 / 1.681   0.962 / 0.965
+   ppo_cc_pendulum                      2.3%   +0.642 / +0.655   1.082 / 1.091   0.907 / 0.902
+   ppo_cc_acrobot                       2.1%   +0.141 / +0.142   0.309 / 0.310   0.547 / 0.545
+   ppo_xland_empty_random               1.2%   +0.034 / +0.036   0.105 / 0.109   0.654 / 0.644
+   ppo_xland_door_key                   1.0%   +0.350 / +0.365   1.024 / 1.027   0.615 / 0.612
+   dqn_cc_acrobot                       1.0%   +0.392 / +0.396   0.806 / 0.808   0.710 / 0.711
+   ppo_cc_cartpole                      0.9%   +0.429 / +0.430   0.602 / 0.602   0.112 / 0.111
+   dqn_xland_four_rooms                 0.7%   +0.551 / +0.553   1.186 / 1.182   0.946 / 0.946
+   dqn_cc_mountain_car                  0.7%   +0.700 / +0.709   1.335 / 1.339   0.911 / 0.913
+   ppo_cc_mountain_car                  0.6%   +0.752 / +0.767   1.874 / 1.879   0.910 / 0.912
+   sac_brax_fast                        0.4%   +0.750 / +0.754   0.978 / 0.979   0.139 / 0.130
+   ppo_brax_halfcheetah                 0.4%   +0.051 / +0.051   0.368 / 0.374   0.938 / 0.936
+   sac_cc_continuous_mountain_car       0.4%   +0.888 / +0.911   2.059 / 2.078   0.620 / 0.623
+   ppo_cc_continuous_mountain_car       0.3%   +0.494 / +0.502   1.130 / 1.139   0.689 / 0.671
+   sac_cc_pendulum                      0.2%   +0.054 / +0.055   0.245 / 0.247   0.894 / 0.893
+   sac_brax_halfcheetah                 0.0%   +0.810 / +0.809   1.130 / 1.129   0.896 / 0.895
+
+done in 162s

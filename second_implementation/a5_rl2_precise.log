@@ -1,0 +1,45 @@
+RL-2  0 dqn_cc_acrobot                     m16_3 0.3924 (0.0004) main 0.3916 (0.0015)  10-seed groups [0.394, 0.41, 0.361, 0.405, 0.401]  t=6s
+RL-2  1 dqn_cc_cartpole                    m16_3 0.8326 (0.0005) main 0.8279 (0.0025)  10-seed groups [0.848, 0.848, 0.841, 0.795, 0.818]  t=12s
+RL-2  2 dqn_cc_mountain_car                m16_3 0.7015 (0.0011) main 0.6919 (0.0047)  10-seed groups [0.695, 0.714, 0.677, 0.698, 0.735]  t=17s
+RL-2  3 dqn_xland_empty_random             m16_3 0.7831 (0.0025) main 0.7711 (0.0119)  10-seed groups [0.863, 0.795, 0.79, 0.738, 0.797]  t=22s
+RL-2  4 dqn_xland_four_rooms               m16_3 0.5471 (0.0007) main 0.5451 (0.0054)  10-seed groups [0.539, 0.569, 0.559, 0.568, 0.522]  t=28s
+RL-2  5 ppo_brax_fast                      m16_3 0.6092 (0.0007) main 0.6066 (0.0059)  10-seed groups [0.63, 0.613, 0.593, 0.591, 0.623]  t=34s
+RL-2  6 ppo_brax_halfcheetah               m16_3 0.0509 (0.0004) main 0.0484 (0.0020)  10-seed groups [0.059, 0.048, 0.045, 0.052, 0.052]  t=39s
+RL-2  7 ppo_cc_acrobot                     m16_3 0.1407 (0.0002) main 0.1417 (0.0007)  10-seed groups [0.123, 0.159, 0.141, 0.15, 0.142]  t=46s
+RL-2  8 ppo_cc_cartpole                    m16_3 0.4293 (0.0002) main 0.4295 (0.0007)  10-seed groups [0.414, 0.434, 0.448, 0.422, 0.438]  t=53s
+RL-2  9 ppo_cc_continuous_mountain_car     m16_3 0.4978 (0.0010) main 0.4991 (0.0054)  10-seed groups [0.513, 0.513, 0.558, 0.389, 0.494]  t=60s
+RL-2 10 ppo_cc_mountain_car                m16_3 0.7505 (0.0025) main 0.7399 (0.0130)  10-seed groups [0.757, 0.664, 0.712, 0.773, 0.834]  t=66s
+RL-2 11 ppo_cc_pendulum                    m16_3 0.6413 (0.0009) main 0.6425 (0.0047)  10-seed groups [0.623, 0.654, 0.628, 0.657, 0.65]  t=72s
+RL-2 12 ppo_xland_door_key                 m16_3 0.3512 (0.0011) main 0.3584 (0.0074)  10-seed groups [0.389, 0.375, 0.352, 0.305, 0.318]  t=80s
+RL-2 13 ppo_xland_empty_random             m16_3 0.0344 (0.0001) main 0.0346 (0.0003)  10-seed groups [0.032, 0.041, 0.033, 0.041, 0.036]  t=88s
+RL-2 14 ppo_xland_four_rooms               m16_3 0.3383 (0.0028) main 0.3135 (0.0138)  10-seed groups [0.361, 0.275, 0.351, 0.367, 0.369]  t=96s
+RL-2 15 sac_brax_fast                      m16_3 0.7496 (0.0005) main 0.7514 (0.0016)  10-seed groups [0.765, 0.764, 0.766, 0.789, 0.735]  t=102s
+RL-2 16 sac_brax_halfcheetah               m16_3 0.8079 (0.0006) main 0.8096 (0.0028)  10-seed groups [0.803, 0.868, 0.823, 0.746, 0.786]  t=108s
+RL-2 17 sac_cc_continuous_mountain_car     m16_3 0.8986 (0.0034) main 0.8938 (0.0118)  10-seed groups [0.832, 0.914, 0.893, 0.942, 0.877]  t=113s
+RL-2 18 sac_cc_pendulum                    m16_3 0.0544 (0.0001) main 0.0549 (0.0005)  10-seed groups [0.047, 0.06, 0.055, 0.058, 0.048]  t=119s
+RL-1 jackknife done t=142s
+
+RL-2, cell | MAIN median rel err | HERE precise: median rel err (MC se from 30 batches), med(a)/med(meas) (MC se), within 20% | max over landscapes of |main - here| in main MC s.e. units; landscapes beyond 3 of main s.e.
+k4_n3   | 26.6% | 23.1% (0.5; one batch of 1,000 subsets moves it by sd 2.7), 1.244 (0.002), 8 | max z 1.7; beyond 3: 0;  sorted per-landscape rel err around the median (8th to 12th of 19), here: [17.0, 20.8, 23.1, 25.3, 25.6] main: [17.8, 25.6, 26.6, 27.1, 32.4]
+k4_n5   | 24.9% | 23.6% (0.4; one batch of 1,000 subsets moves it by sd 2.1), 1.098 (0.002), 9 | max z 1.9; beyond 3: 0;  sorted per-landscape rel err around the median (8th to 12th of 19), here: [19.5, 19.6, 23.6, 24.1, 30.3] main: [18.2, 23.9, 24.9, 30.3, 31.5]
+k8_n3   | 21.7% | 22.3% (0.1; one batch of 1,000 subsets moves it by sd 0.7), 0.995 (0.002), 9 | max z 1.9; beyond 3: 0;  sorted per-landscape rel err around the median (8th to 12th of 19), here: [14.3, 16.1, 22.3, 25.3, 29.5] main: [14.2, 14.8, 21.7, 25.3, 28.7]
+k8_n5   | 27.5% | 23.1% (0.4; one batch of 1,000 subsets moves it by sd 2.2), 0.903 (0.002), 8 | max z 2.0; beyond 3: 0;  sorted per-landscape rel err around the median (8th to 12th of 19), here: [18.6, 22.4, 23.1, 33.6, 34.9] main: [17.5, 19.8, 27.5, 33.8, 33.9]
+k16_n3  | 29.0% | 30.9% (0.2; one batch of 1,000 subsets moves it by sd 0.8), 0.881 (0.001), 6 | max z 2.0; beyond 3: 0;  sorted per-landscape rel err around the median (8th to 12th of 19), here: [21.9, 26.5, 30.9, 31.3, 37.0] main: [20.9, 26.6, 29.0, 30.4, 37.6]
+k16_n5  | 30.5% | 32.6% (0.2; one batch of 1,000 subsets moves it by sd 1.0), 0.893 (0.003), 4 | max z 2.2; beyond 3: 0;  sorted per-landscape rel err around the median (8th to 12th of 19), here: [28.2, 30.2, 32.6, 36.1, 38.5] main: [28.5, 28.9, 30.5, 35.1, 37.0]
+
+RL-2 cut to 10 seeds per configuration (5 disjoint groups, RL-1's protocol): median over landscapes of the relative error of (a), per group; and the relative sd of the measured value between groups (direct noise of a 10-seed measurement)
+k4_n3   rel err per group [18.6, 23.7, 24.5, 22.7, 23.9] mean 22.7% | relative sd of a 10-seed measurement: median over landscapes 2.9% | med(a)/med(meas) per group [1.23, 1.09, 1.19, 1.23, 1.29]
+k4_n5   rel err per group [25.7, 25.9, 25.9, 18.4, 22.9] mean 23.8% | relative sd of a 10-seed measurement: median over landscapes 4.9% | med(a)/med(meas) per group [1.08, 1.0, 1.12, 1.17, 1.19]
+k8_n3   rel err per group [19.8, 25.6, 19.0, 27.7, 21.0] mean 22.6% | relative sd of a 10-seed measurement: median over landscapes 4.8% | med(a)/med(meas) per group [0.98, 0.86, 0.9, 0.95, 0.93]
+k8_n5   rel err per group [25.6, 32.8, 29.9, 28.7, 22.4] mean 27.9% | relative sd of a 10-seed measurement: median over landscapes 6.5% | med(a)/med(meas) per group [0.86, 0.78, 0.85, 0.83, 0.87]
+k16_n3  rel err per group [31.3, 31.7, 33.6, 32.9, 32.2] mean 32.3% | relative sd of a 10-seed measurement: median over landscapes 5.6% | med(a)/med(meas) per group [0.88, 0.74, 0.8, 0.82, 0.97]
+k16_n5  rel err per group [31.7, 33.4, 36.2, 33.6, 33.6] mean 33.7% | relative sd of a 10-seed measurement: median over landscapes 8.6% | med(a)/med(meas) per group [0.9, 0.73, 0.81, 0.82, 0.95]
+
+RL-1 delete-one-seed jackknife (all 10 seeds; formula from all seeds): relative s.e. of the measured inflation; s.e. of log((a)/meas); landscapes with |log ratio| > 2 s.e.; noise share of the across-landscape variance of the log ratio
+k4_n3   rel s.e. of measured: median 6.3% (quartiles 5.0 to 9.0; max 40%) | s.e. of log ratio median 0.057 | |log ratio| median 0.347; > 2 s.e. in 36 of 42 | noise variance share 3.1% | off by > 25% and within 2 s.e.: 0
+k4_n5   rel s.e. of measured: median 7.2% (quartiles 5.8 to 10.4; max 40%) | s.e. of log ratio median 0.075 | |log ratio| median 0.357; > 2 s.e. in 36 of 42 | noise variance share 4.3% | off by > 25% and within 2 s.e.: 0
+k8_n3   rel s.e. of measured: median 8.1% (quartiles 6.4 to 11.7; max 40%) | s.e. of log ratio median 0.069 | |log ratio| median 0.299; > 2 s.e. in 35 of 42 | noise variance share 2.4% | off by > 25% and within 2 s.e.: 1
+k8_n5   rel s.e. of measured: median 9.4% (quartiles 8.3 to 13.8; max 44%) | s.e. of log ratio median 0.088 | |log ratio| median 0.318; > 2 s.e. in 31 of 42 | noise variance share 3.8% | off by > 25% and within 2 s.e.: 2
+k16_n3  rel s.e. of measured: median 11.0% (quartiles 8.7 to 17.0; max 43%) | s.e. of log ratio median 0.090 | |log ratio| median 0.449; > 2 s.e. in 35 of 42 | noise variance share 2.6% | off by > 25% and within 2 s.e.: 0
+k16_n5  rel s.e. of measured: median 14.1% (quartiles 11.4 to 20.0; max 59%) | s.e. of log ratio median 0.123 | |log ratio| median 0.483; > 2 s.e. in 33 of 42 | noise variance share 4.7% | off by > 25% and within 2 s.e.: 1
+done 142 s

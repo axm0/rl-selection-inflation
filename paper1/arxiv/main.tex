@@ -1,0 +1,1311 @@
+% LaTeX source of the paper. It is generated from the manuscript's Markdown source, which is not in this repository.
+% Compile with: tectonic main.tex   (XeTeX; pdflatex, bibtex, pdflatex twice also works: the body is plain ASCII LaTeX)
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  \usepackage{textcomp}
+\else
+  \usepackage{fontspec}% Latin Modern, the default
+\fi
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xltabular}% Table A1 runs over several pages
+\usepackage{pdflscape}
+\usepackage[section]{placeins}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage{microtype}
+\usepackage[colorlinks=true,allcolors=blue!45!black,bookmarksnumbered=true]{hyperref}
+\usepackage{xurl}
+
+% floats: allow more of a page to be floats before LaTeX defers them
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+% tables: captions above, a little air in the rows
+\captionsetup[table]{position=top}
+\renewcommand{\arraystretch}{1.12}
+
+% pandoc's list helper
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+
+
+% appendices: "Appendix A" headings, tables numbered A1, B1, ..., supplementary figures S1, S2, ...
+\makeatletter
+\newcommand{\appendixsetup}{%
+  \renewcommand{\@seccntformat}[1]{\ifcsname ##1@appendixprefix\endcsname\csname ##1@appendixprefix\endcsname\fi\csname the##1\endcsname.\quad}%
+  \@namedef{section@appendixprefix}{Appendix\ }%
+  \counterwithin{table}{section}%
+  \renewcommand{\thetable}{\thesection\arabic{table}}%
+  \setcounter{figure}{0}%
+  \renewcommand{\thefigure}{S\arabic{figure}}%
+  \renewcommand{\theHfigure}{S\arabic{figure}}%
+}
+\makeatother
+
+\emergencystretch=1.5em
+
+% a page of floats only: set from the top of the page, not centred with white space above
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{24pt}\makeatother
+
+\usepackage{float}
+\begin{document}
+
+\title{Selection inflation in tuned deep-RL scores: measurements on public multi-seed sweeps}
+
+\author{Abdul Aziz Mohammed\\[3pt]
+{\normalsize The University of Texas at Dallas}}
+\date{}
+\hypersetup{pdftitle={Selection inflation in tuned deep-RL scores: measurements on public multi-seed sweeps}}
+\maketitle
+
+\begin{abstract}
+
+Deep RL papers often report a tuned configuration's mean return on the few seeds that selected it. This search-time score is biased upward, an instance of maximization bias, also known as the winner's curse. We measure the bias without new training by replaying random search on two public multi-seed sweeps from one codebase, which together hold 61 algorithm-environment combinations and 580,820 training runs. For searches of four to sixteen configurations on three or five seeds, the search-time score exceeds the selected configuration's held-out mean by 0.3 to 1.0 standard errors at the median combination, where the standard error is computed from the selection seeds. On the dataset with 50 seeds per configuration, we reserve 30 for the held-out mean and use separate seeds for selection and fresh evaluation. When fresh evaluation uses as many seeds as selection did per configuration, the fresh-seed mean has slightly lower root-mean-square error against that reference than the search-time score in 16 or 17 of 19 combinations. With two more fresh seeds, it has lower error in all 19. Averaging the selection and fresh runs together is usually more accurate still. When two algorithms are compared and one is tuned over sixteen configurations and the other over four, on three seeds each, the winner of the larger search is reported ahead in 66\% of comparisons on that dataset and is ahead on held-out seeds in 60\%. Three of the nine environments account for most of that gap. Because the average of selection and fresh runs keeps part of the bias, we recommend fresh-seed means for comparing methods, with the search behind every tuned score stated.
+
+\end{abstract}
+
+\section{Introduction}\label{sec:1}
+
+Deep reinforcement learning (RL) methods are compared on a handful of training runs \citep{henderson2018deep,agarwal2021deep}, and usually through \emph{tuned scores}. Authors search over hyperparameter configurations, select the one with the best mean return over a few random seeds, and report a score for it \citep{patterson2024empirical,eimer2023hyperparameters}. One such score is the selected configuration's mean on the seeds it was selected on, the \emph{search-time score}. \citet{patterson2024empirical} count tuning without a second stage on new seeds, ``one-stage tuning'', among practices ``common in the literature''. The search-time score is the largest of several noisy means, and it is too high in expectation, because selection favours configurations whose seeds were lucky. \citet{patterson2024empirical} call this upward bias of a maximum \emph{maximization bias}. It is also known as the optimizer's curse in decision analysis \citep{smith2006optimizer}, the winner's curse in online experiments and benchmark tuning \citep{lee2018winners,zhang2026towards}, and selection bias in model selection \citep{cawley2010overfitting}. We call its size for a given search the \emph{selection inflation}, the expected difference between the selected configuration's search-time score and its mean on seeds the search never used.
+
+\textbf{An example in return units.} Take DQN on Acrobot as recorded in the Risk-Aware ARLBench dataset \citep{che2026efficient}, where every configuration has 50 seeds, and search 16 random configurations on 3 seeds each. Of the dataset's 19 algorithm-environment combinations, this one has the median inflation for such a search, in units of the standard error computed from the selection seeds (Table~\ref{tab:3}). Averaged over replayed searches, the selected configuration has a search-time score of \(-150.2\) and a mean of \(-188.6\) on held-out seeds. The score is 38.4 too high, about one standard error of its 3-seed mean. A reader would place tuned DQN near \(-150\) on this environment. PPO's winner there is inflated by only 18.9, so the search-time scores put PPO ahead of DQN by 65.2, whereas the held-out means put it ahead by 84.7.
+
+Scoring a selected configuration on separate seeds is not new. Algorithm configuration has separated tuning seeds from test seeds since the work of \citet{hutter2009paramils}. In RL, \citet{eimer2023hyperparameters} recommend the practice and print tuning-seed scores beside test-seed scores for four optimisers, and it is the second stage of the two-stage approach that \citet{patterson2024empirical} describe as ``a reasonable place to start''. The published measurements in RL are on a few tasks and in raw scores (Section~\ref{sec:7}). Outside RL the size of the effect has been measured by replaying selection on stored runs \citep{vermetten2022analyzing}, an order-statistic formula for it has been proposed and checked \citep{mclatchie2024efficient,hu2026winner}, and bias-corrected reports of a selected model have been proposed \citep{tsamardinos2018bootstrapping,zhang2026towards}.
+
+This paper brings these three lines of work to deep RL, on two public datasets from one codebase. We measure the inflation in standardised units by replaying random search for a grid of numbers of configurations and seeds, test a normal-theory formula against those measurements, and compare three ways to report the selected configuration's score. Claims 1 to 3 below are in that sense replications in a new domain, and Claims 4 and 5 examine two consequences. We know of no earlier work that reports any of these three results on deep-RL runs. Appendix~\ref{app:I} describes the literature search and what it could not cover.
+
+Public data allow these measurements without new training. ARLBench \citep{becktepe2026arlbench} and the Risk-Aware ARLBench Performance Dataset \citep{che2026efficient} record the final return of a few hundred sampled hyperparameter configurations for each algorithm and environment, on 10 seeds each in the first and on 50 in the second. Following the ARLBench paper, we call one algorithm on one environment, with all its configurations and seeds, a \emph{landscape}. ARLBench has 42 landscapes and Risk-Aware ARLBench 19, with 580,820 training runs between them. We replay random search on each landscape and score the selected configuration, the \emph{winner}, on seeds the search never used. Its mean on those seeds is its \emph{held-out mean}.
+
+We study searches of 4, 8 and 16 configurations on 3 or 5 seeds each, six \emph{search sizes} in all. The seed counts follow documented practice. For evaluation runs, \citet{agarwal2021deep} write that ``5 or less runs are common in the field'' (their Figure 1) and \citet{patterson2024empirical} list ``Averaging over 3 or 5 runs'' among common errors (their Section 7). For tuning seeds, \citet{eimer2023hyperparameters} state that ``tuning only a few seeds of the target RL algorithm is still the norm'' (their Section 4.2). The numbers of configurations are our choice, and Table~\ref{tab:2} and Figure~\ref{fig:1} also cover searches of 64.
+
+The paper makes five claims. Each is for replayed random search on these datasets, and Claims 1 to 4 are for the six search sizes.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Size (Section~\ref{sec:3.1}).} At the median landscape, the search-time score exceeds the winner's held-out mean by 0.3 to 1.0 of the winner's own standard error, which is computed from its selection seeds. In units of the landscape's pooled seed standard deviation, the root of the mean seed variance of its configurations, the excess is 0.095 to 0.547. Inside the top quarter of a landscape's configurations, a stand-in for a tuned range, the inflation in own standard errors is 1.4 to 2.0 times that of the full space (on ARLBench measured on 3 seeds only).
+\item
+  \textbf{Predictability (Section~\ref{sec:3.2}).} As a ratio of dataset medians, a normal-theory formula reproduces each dataset's median inflation within 26\% at the six search sizes. At 64 configurations on 3 seeds it is about a quarter too low. Across landscapes, the median absolute relative error ranges from 22\% to 42\%, depending on the dataset and search size. The runs of a single search are too few to estimate the inflation expected for a search of that size on that landscape.
+\item
+  \textbf{Reporting (Section~\ref{sec:4}).} On Risk-Aware ARLBench, the mean of as many fresh seeds as each configuration had in the search has lower error than the search-time score in 16 or 17 of 19 landscapes, depending on the random draw, and by a small margin. With 2 more fresh seeds it has lower error in all 19. The mean of all runs, selection and fresh, has the lowest error of the three in 17 to 19 of 19, but it keeps part of the inflation, so for comparisons between methods we recommend the fresh-seed mean. Nominal 95\% Student-t intervals on 3 or 5 fresh seeds contain the held-out mean in 0.76 to 0.81 of searches at the median landscape, against 0.938 to 0.945 for the same intervals on normally distributed returns.
+\item
+  \textbf{Comparisons (Section~\ref{sec:5}).} When two algorithms get equal searches, search-time scores and fresh-seed means misorder the two winners about equally often at the median environment. When one algorithm gets 16 configurations and the other 4, on 3 seeds each, the winner of the larger search is reported ahead in 66\% of comparisons on Risk-Aware ARLBench and is ahead on held-out seeds in 60\%, a gap that comes mostly from three of the nine environments. On ARLBench, whose pairs we treat as illustrative, the rates are 70\% and 67\%.
+\item
+  \textbf{Seeds during the search (Section~\ref{sec:6}).} At a budget of 15 runs, searching on 5 seeds per configuration instead of 1 lowers the percentile rank of the selected configuration among its landscape's configurations. On a scale from 0 to 1, the mean loss over landscapes is 0.14 on ARLBench and 0.09 on Risk-Aware ARLBench. The cost shrinks as the budget grows. For 2 seeds instead of 1 it is gone at about 55 runs on ARLBench (95\% bootstrap range 35 to 103) and at 18 on Risk-Aware ARLBench (under 10 to 43), and for 5 seeds it lasts longer. On Risk-Aware ARLBench the cost turns into a gain in mean percentile rank at larger budgets, but a gain in return units is not established.
+\end{enumerate}
+
+\section{Data and method}\label{sec:2}
+
+\textbf{Datasets.} Table~\ref{tab:1} describes the two main datasets. ARLBench and Risk-Aware ARLBench were produced with the ARLBench code and share most environments, so the second is not an independent replication of the first. A third dataset, HPO-RL-Bench \citep{shala2024hporlbench}, holds runs made with Stable-Baselines3. About 3\% of its distinct runs fail, and it has too few seeds for the analyses of Section~\ref{sec:4}. We use it only to check the size of the inflation on a second codebase (Appendix~\ref{app:C}). Appendix~\ref{app:A} lists the hyperparameters and ranges of each dataset.
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{The datasets.} A \emph{run} is one training of one configuration on 1 seed.}
+\label{tab:1}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.701\hsize\raggedright\arraybackslash}X>{\hsize=1.356\hsize\raggedright\arraybackslash}X>{\hsize=1.686\hsize\raggedright\arraybackslash}X>{\hsize=0.848\hsize\raggedright\arraybackslash}X>{\hsize=0.409\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Dataset & Source & Contents used & Seeds per configuration & Runs \\
+\midrule
+ARLBench & landscape data released with ARLBench \citep{becktepe2026arlbench} & 42 landscapes in 21 environments (PPO 21, DQN 13, SAC 8); 256 configurations each & 10 & 107,520 \\
+\addlinespace[2pt]
+Risk-Aware ARLBench & The Risk-Aware ARLBench Performance Dataset, released with \citet{che2026efficient} & 19 landscapes in 10 environments (PPO 10, DQN 5, SAC 4); 318 to 512 configurations; final returns only & 50 & 473,300 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Replayed search.} A random search \citep{bergstra2012random} draws \(k\) of a landscape's configurations uniformly at random without replacement and selects the one with the best mean final return over \(n\) \emph{selection seeds}. We write this as ``best of \(k\) on \(n\) seeds''.
+
+\textbf{Scores and seeds.} The winner's search-time score is its mean on the \(n\) selection seeds. Its held-out mean is its mean on \emph{held-out seeds}, which the search never used. These are all remaining seeds or a fixed part of them, depending on the analysis, and 30 of Risk-Aware ARLBench's 50 seeds throughout Sections~\ref{sec:4} and \ref{sec:5}. A held-out mean is itself an average of a finite number of seeds. Its noise does not change the expected inflation, and where it changes another result we say so.
+
+Sections~\ref{sec:4} and \ref{sec:5} also score the winner on \emph{fresh seeds}, used neither in the search nor for the held-out mean. The \emph{fresh-seed mean} is its mean on those, and the \emph{pooled mean} its mean on selection and fresh seeds together. Selection, fresh and held-out seeds are disjoint in every analysis, except where Section~\ref{sec:6} selects on the held-out seeds on purpose to bound a search with perfect information.
+
+Missing or non-finite returns are set to a \emph{floor}, the first quartile minus three interquartile ranges of the landscape's values, and lower values are clipped to it. Ties are broken at random. All configurations of a search are scored on the same seed indices of the dataset (Appendix~\ref{app:A}).
+
+\textbf{Units.} ``Points'' always means percentage points, and Table~\ref{tab:A8} lists the terms and symbols. Inflation is given in two units.
+
+\begin{itemize}
+\tightlist
+\item
+  The \emph{own standard error} of a winner is the error bar a practitioner would draw from its \(n\) selection-seed returns. When all of these returns are equal the error bar is exactly zero, so in this unit we divide the mean inflation by the mean own standard error and do not average a ratio per search. In a quarter to a half of Risk-Aware ARLBench's landscapes the error bar is zero in more than 5\% of searches. We call these \emph{zero-error-bar landscapes}, and because of them we also give the inflation in pooled seed SDs.
+\item
+  The \emph{pooled seed SD} (standard deviation) of a landscape is the root of the mean seed variance of its configurations. Sections~\ref{sec:5} and \ref{sec:6} compare good configurations with one another, and their seed noise differs from that of the whole landscape. There we use the \emph{top-quarter seed SD}, the root of the mean seed variance of the top quarter of configurations.
+\end{itemize}
+
+\textbf{Summaries and ranges.} Tables give medians over landscapes or environments unless they say otherwise. Where two quantities are compared we give the median of the landscapes' own differences, which is not the difference of the two medians. A range in square brackets is a 95\% bootstrap range with whole environments resampled. It describes variation over the environments of these datasets, which are not a sample of RL tasks. It is also rough, because ARLBench's 21 environments are dependent and Risk-Aware ARLBench has only 10. For the latter we therefore count landscapes as well.
+
+Most results come from simulated searches, and the last printed digit of a value can change when a simulation is repeated. Appendix~\ref{app:A} gives the size of that error for every table (Table~\ref{tab:A7}) and what is needed to rerun the work (Tables~\ref{tab:A1} and \ref{tab:A6}).
+
+\textbf{What the landscapes look like.} In 8 of the 42 ARLBench landscapes and 5 of the 19 Risk-Aware ARLBench landscapes more than half of the final returns equal the landscape's minimum. These are Mountain Car, MiniGrid and XLand landscapes and one Acrobot landscape. In three Risk-Aware ARLBench landscapes the released files omit the configurations that diverged (Section~\ref{sec:8}).
+
+\textbf{Dependence.} The landscapes are not independent replications. For each algorithm, ARLBench uses one set of 256 configurations in all its environments, apart from a few hyperparameters whose range depends on the environment, and by a rough measure its 42 landscapes are worth at most about ten independent ones. Risk-Aware ARLBench's 19 landscapes lie in 10 environments and are worth 8 to 15 by similarly rough measures (Appendix~\ref{app:A}).
+
+\section{The size of the inflation and how far it can be predicted}\label{sec:3}
+
+\subsection{How large it is}\label{sec:3.1}
+
+At the six search sizes the inflation is 0.095 to 0.547 pooled seed SDs at the median landscape (Table~\ref{tab:2}). It grows with the number of configurations and shrinks with the number of seeds (Figure~\ref{fig:1}; Figure~\ref{fig:S2}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.60\textwidth]{figures/fig1_inflation_by_search_size.pdf}
+\caption{\textbf{Inflation of the winner's search-time score against the number of configurations searched, for 1, 3 and 5 seeds per configuration.} Both axes are logarithmic. Solid lines: measured median over landscapes; shaded bands: bootstrap ranges. Dashed lines: the formula of Section~\ref{sec:3.2}. Dotted line (``ceiling'' in the legend): the formula's upper bound for 1 seed.}
+\label{fig:1}
+\end{figure}
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Inflation of the winner's search-time score in pooled seed SDs, measured and predicted by the formula of Section~\ref{sec:3.2} (medians over 42 ARLBench and 19 Risk-Aware ARLBench landscapes; bootstrap ranges in brackets).} The rows for best of 16 on 1 seed and best of 64 on 3 seeds lie outside the six search sizes.}
+\label{tab:2}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.821\hsize\raggedright\arraybackslash}X>{\hsize=0.491\hsize\raggedright\arraybackslash}X>{\hsize=1.377\hsize\raggedright\arraybackslash}X>{\hsize=0.951\hsize\raggedright\arraybackslash}X>{\hsize=0.975\hsize\raggedright\arraybackslash}X>{\hsize=1.404\hsize\raggedright\arraybackslash}X>{\hsize=0.978\hsize\raggedright\arraybackslash}X>{\hsize=1.002\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Search & Seeds & ARLBench: measured & ARLBench: formula & ARLBench: formula / measured & Risk-Aware ARLBench: measured & Risk-Aware ARLBench: formula & Risk-Aware ARLBench: formula / measured \\
+\midrule
+best of 4 & 3 & 0.155 {[}0.13, 0.19{]} & 0.195 & 1.26 & 0.226 {[}0.18, 0.29{]} & 0.281 & 1.24 \\
+best of 4 & 5 & 0.095 {[}0.08, 0.13{]} & 0.120 & 1.26 & 0.160 {[}0.11, 0.20{]} & 0.176 & 1.10 \\
+best of 8 & 3 & 0.233 {[}0.17, 0.32{]} & 0.270 & 1.16 & 0.390 {[}0.28, 0.48{]} & 0.388 & 0.99 \\
+best of 8 & 5 & 0.154 {[}0.10, 0.20{]} & 0.165 & 1.07 & 0.270 {[}0.17, 0.30{]} & 0.244 & 0.90 \\
+best of 16 & 1 & 0.855 {[}0.61, 1.03{]} & 0.910 & 1.06 & 1.035 {[}0.85, 1.47{]} & 1.201 & 1.16 \\
+best of 16 & 3 & 0.354 {[}0.26, 0.46{]} & 0.334 & 0.95 & 0.547 {[}0.39, 0.70{]} & 0.481 & 0.88 \\
+best of 16 & 5 & 0.229 {[}0.17, 0.30{]} & 0.205 & 0.89 & 0.340 {[}0.25, 0.43{]} & 0.303 & 0.89 \\
+best of 64 & 3 & 0.612 {[}0.38, 0.89{]} & 0.444 & 0.73 & 0.838 {[}0.39, 1.19{]} & 0.639 & 0.76 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:3} gives the inflation at the six search sizes in units of the winner's own standard error. At the median landscape it is 0.30 to 0.88 on ARLBench and 0.38 to 1.02 on Risk-Aware ARLBench. The search-time score of a single search is more than one own standard error above the held-out mean in 29\% to 55\% of searches at the median landscape, over the six search sizes and both datasets. Unselected means of normally distributed returns, scored in the same way, give 21\% to 26\% (Appendix~\ref{app:B}).
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Inflation in the winner's own standard error for the six search sizes (medians over landscapes; quartiles in round brackets).} Zero error bar: the number of zero-error-bar landscapes (Section~\ref{sec:2}). Upper quartiles above 1 are given to one decimal (Appendix~\ref{app:A}).}
+\label{tab:3}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.673\hsize\raggedright\arraybackslash}X>{\hsize=0.402\hsize\raggedright\arraybackslash}X>{\hsize=1.251\hsize\raggedright\arraybackslash}X>{\hsize=1.009\hsize\raggedright\arraybackslash}X>{\hsize=1.454\hsize\raggedright\arraybackslash}X>{\hsize=1.212\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Search & Seeds & ARLBench: inflation & ARLBench: zero error bar & Risk-Aware ARLBench: inflation & Risk-Aware ARLBench: zero error bar \\
+\midrule
+best of 4 & 3 & 0.38 (0.28 to 0.65) & 9 of 42 & 0.49 (0.33 to 0.90) & 9 of 19 \\
+best of 4 & 5 & 0.30 (0.21 to 0.48) & 8 of 42 & 0.38 (0.25 to 0.71) & 7 of 19 \\
+best of 8 & 3 & 0.60 (0.38 to 0.97) & 7 of 42 & 0.75 (0.45 to 2.0) & 7 of 19 \\
+best of 8 & 5 & 0.45 (0.28 to 0.72) & 7 of 42 & 0.59 (0.36 to 1.4) & 5 of 19 \\
+best of 16 & 3 & 0.88 (0.53 to 1.26) & 5 of 42 & 1.02 (0.61 to 5.0) & 5 of 19 \\
+best of 16 & 5 & 0.68 (0.40 to 0.98) & 5 of 42 & 0.82 (0.48 to 2.8) & 5 of 19 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Sensitivity.} In 5 to 9 landscapes of each dataset, depending on the search size, winners sit at a return bound or at the floor often enough to be zero-error-bar landscapes. Without them the medians of Table~\ref{tab:3} lie between 0.31 and 0.91 (Appendix~\ref{app:A}). On HPO-RL-Bench, a second codebase, the inflation at the same six search sizes is 0.35 to 0.87 own standard errors at the median landscape (Appendix~\ref{app:C}). The sizes above are for wide search spaces. Inside the top quarter of a landscape's configurations, a stand-in for a tuned range, the median inflation in own standard errors is 1.4 to 2.0 times that of the full space (Appendix~\ref{app:D}; on ARLBench measured on 3 seeds only).
+
+\subsection{A normal-theory formula}\label{sec:3.2}
+
+Selecting the largest of \(k\) noisy means favours configurations whose noise was positive, so the inflation cannot be negative. If configuration means are normal and noise is normal with one variance, the size follows as well (Appendix~\ref{app:B}):
+\begin{equation*}
+\text{inflation of the best of $k$ on $n$ seeds} = \frac{e_{k}\,\sqrt{1 - R_{n}}\,s}{\sqrt{n}},\qquad\text{with}\quad R_{n} = \frac{n r}{1 + (n - 1) r}.
+\end{equation*}
+
+Here \(s\) is the pooled seed SD and \(e_{k}\) is the expected largest of \(k\) standard normal draws: 1.03, 1.42, 1.77 and 2.34 for \(k = 4\), 8, 16 and 64. The \emph{reliability} \(r\) of one run is the share of one run's variance that is due to the configuration, and \(R_{n}\) is the reliability of an \(n\)-seed mean. At the median landscape \(r\) is 0.74 on ARLBench and 0.54 on Risk-Aware ARLBench. With equally good configurations the inflation reaches its upper bound of \(e_{k}\,s/\sqrt{n}\).
+
+None of the ingredients is new. The formula is the optimizer's curse of decision analysis \citep{smith2006optimizer,harrison1984decision}, written with the reliability of test theory (Appendix~\ref{app:B}). \citet{hu2026winner} give the same expression for self-improvement loops of language models, and \citet{mclatchie2024efficient} use its upper bound, the expected largest of \(k\) normal draws times a standard deviation, to estimate and correct selection-induced bias in cross-validated model selection.
+
+\textbf{For a dataset the formula is within 26\% at the six search sizes, with wide ranges.} Over these six sizes, the formula's median divided by the measured median lies between 0.88 and 1.26 (Table~\ref{tab:2}), and the bootstrap ranges of these ratios run from about 0.6 to 1.6. A second summary, the median over landscapes of each landscape's own ratio, runs from 0.81 to 1.42 (Appendix~\ref{app:B}). This is a check of the formula's form and not an out-of-sample test, because the formula's two inputs are estimated from half of each landscape's seeds and the measurement uses all of them.
+
+The formula rises too slowly with \(k\). Over all search sizes we measured, the ratio of the formula's median to the measured median runs from 0.73 at best of 64 on 3 seeds to 1.43 at best of 4 on 1 seed, both on ARLBench (Figure~\ref{fig:1}).
+
+\textbf{For a single landscape it misses by more.} For each search size, we compute the formula's absolute relative error on each landscape and take the median across landscapes. Across the six search sizes, these medians range from 29\% to 42\% on ARLBench and 22\% to 32\% on Risk-Aware ARLBench. The direction of the miss follows the noise of good configurations: the formula over-predicts where they are quieter than the rest and under-predicts where they are noisier (Appendix~\ref{app:B}, Figure~\ref{fig:S1} and Table~\ref{tab:B1}).
+
+\textbf{The runs of a single search are too few to predict the inflation.} When its inputs are estimated from the \(k \times n\) runs of a single search, the formula is within a factor of two of the landscape's inflation in about a third to two thirds of searches at the median landscape. Subtracting this estimate from the search-time score lowers the error of the score in only part of the landscapes (Appendix~\ref{app:B}). A full sweep of a landscape, with every configuration on every seed, does better. Resampling it predicts the inflation with a median relative error of 7\% to 8\% on Risk-Aware ARLBench and less closely on ARLBench (Table~\ref{tab:B2}). A practitioner tuning a new task has no such sweep, so the remedy there is fresh seeds.
+
+\section{How to report the winner}\label{sec:4}
+
+This section compares three ways to report the winner's score (Section~\ref{sec:4.1}) and measures the coverage of Student-t intervals for it (Section~\ref{sec:4.2}). All of its results are for one dataset, Risk-Aware ARLBench, in which 10 of the 19 landscapes are classic control tasks and many returns are bounded or bimodal.
+
+\subsection{Fresh seeds and pooling}\label{sec:4.1}
+
+The three reports are the search-time score, the fresh-seed mean on \(m\) fresh seeds, and the pooled mean of all \(n + m\) (Figure~\ref{fig:2}; Figure~\ref{fig:S3}). \citet{patterson2024empirical} write of the fresh-seed mean, the second stage of their approach, that it gives ``an unbiased, confident estimate of performance for that chosen hyperparameter configuration''. Its target is the chosen configuration, which need not be the best one.
+
+Under a normal model with constant noise the order of the three reports is partly known in advance (Appendix~\ref{app:B}). With as many fresh seeds as selection seeds, \(m = n\), the fresh-seed mean already has a lower error than the search-time score for any search of 3 or more configurations. The pooled mean keeps \(n/(n + m)\) of the inflation and always beats the search-time score, and it loses to the fresh-seed mean only at low reliability.
+
+Each repetition splits the 50 seeds at random into 30 held-out seeds and 20 seeds from which the selection seeds and the fresh seeds are taken. The \emph{error} of a report is its root-mean-square error against the 30-seed held-out mean, and so includes that mean's own noise. We run the same code on \emph{normal simulations}, which are synthetic landscapes with normal means and constant normal noise at each landscape's reliability.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/fig3_report_error.pdf}
+\caption{\textbf{Error of three reports of the winner's score on Risk-Aware ARLBench against the number of fresh seeds (best of 8; left: search on 3 seeds, right: on 5).} Root-mean-square error in pooled seed SDs, medians over the 19 landscapes. Thin lines: the fresh-seed mean in single landscapes. Dashed lines: the normal simulations. The dotted vertical line marks \(m = n\).}
+\label{fig:2}
+\end{figure}
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Three reports of the winner's score on Risk-Aware ARLBench (bias and root-mean-square error in pooled seed SDs, medians over 19 landscapes; fresh and pooled at \(m = n\)).} The bias of the search-time score is its inflation. Paired: the median over landscapes of each landscape's own difference in error, fresh minus search-time. Table~\ref{tab:B3} has the same columns, except the last, for the normal simulations.}
+\label{tab:4}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.804\hsize\raggedright\arraybackslash}X>{\hsize=0.480\hsize\raggedright\arraybackslash}X>{\hsize=1.094\hsize\raggedright\arraybackslash}X>{\hsize=1.146\hsize\raggedright\arraybackslash}X>{\hsize=0.813\hsize\raggedright\arraybackslash}X>{\hsize=0.896\hsize\raggedright\arraybackslash}X>{\hsize=1.767\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Search & Seeds & Search-time: bias & Search-time: error & Fresh: error & Pooled: error & Fresh minus search-time, paired \\
+\midrule
+best of 4 & 3 & \(+0.23\) & 0.80 & 0.64 & 0.57 & \(-0.028\) \\
+best of 4 & 5 & \(+0.16\) & 0.63 & 0.56 & 0.46 & \(-0.016\) \\
+best of 8 & 3 & \(+0.39\) & 0.88 & 0.74 & 0.61 & \(-0.092\) \\
+best of 8 & 5 & \(+0.27\) & 0.67 & 0.60 & 0.48 & \(-0.045\) \\
+best of 16 & 3 & \(+0.55\) & 1.02 & 0.86 & 0.70 & \(-0.151\) \\
+best of 16 & 5 & \(+0.34\) & 0.81 & 0.67 & 0.55 & \(-0.083\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{The fresh-seed mean against the search-time score.} With \(m = n\), the fresh-seed mean has lower error than the search-time score in 16 or 17 of the 19 landscapes at each search size, depending on the random draw (Appendix~\ref{app:B}), and in all 19 on the normal simulations. The advantage is small in most landscapes (Table~\ref{tab:4}, paired column). Where the fresh-seed mean loses, its error is at most 6\% above the search-time score's. Four of the five landscapes in which that happens have a reliability of 0.87 or more, so one run already identifies their configurations well. A mixed model with a random environment effect and fixed algorithm effects puts the mean difference below zero at every search size, but after adjustment for the number of tests its smallest p-value is 0.07 (Appendix~\ref{app:A}).
+
+With 2 more fresh seeds, \(m = n + 2\), the fresh-seed mean has lower error in all 19 landscapes at every search size, each time by more than two Monte Carlo standard errors. The same holds at \(m = 10\) and 15. Part of this advantage comes from the larger sample alone: with constant noise, a mean of \(n + 2\) runs has lower error than a mean of \(n\) runs even without any selection. With fewer fresh seeds than selection seeds the fresh-seed mean loses: after a 5-seed search, 3 fresh seeds give lower error in 1 to 3 of the 19 landscapes.
+
+\textbf{The pooled mean.} The pooled mean has lower error than the search-time score in every landscape, at every search size and number of fresh seeds we ran, and lower error than the fresh-seed mean in 17 to 19 of the 19 landscapes. The exceptions are the two least reliable landscapes of the dataset, and the normal model also predicts exceptions only at low reliability (Appendix~\ref{app:B}). But the part of the inflation that the pooled mean keeps differs between methods tuned with different numbers of configurations or seeds. For such comparisons the fresh-seed mean, or both numbers, is the safer report.
+
+\textbf{Corrections computed from the search alone.} We tested seven estimators that need no fresh seed, and they do not replace the fresh-seed mean. None has lower error than that mean at \(m = n\) in more than 7 of the 19 landscapes (8 in some repeats of the simulation), and the best three have lower error than the search-time score in 10 to 15 (Appendix~\ref{app:G}, Table~\ref{tab:G1}).
+
+\subsection{Confidence intervals for the winner}\label{sec:4.2}
+
+The \emph{coverage} of an interval is the share of searches in which it contains the held-out mean, and differences in coverage are in points. Table~\ref{tab:5} gives the coverage of two nominal 95\% Student-t intervals. The interval ``with selection'' is computed on the winner's \(n\) selection seeds and the one ``without'' on \(n\) fresh seeds of the same winner.
+
+A t-interval is exact for normal data, but coverage is scored against the 30-seed held-out mean, which is itself noisy. On exactly normal data the interval therefore contains the held-out mean in less than 0.95 of searches: 0.945 on 3 seeds and 0.938 on 5. We call this the \emph{normal baseline}.
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Coverage of nominal 95\% Student-t intervals against the 30-seed held-out mean, with and without selection, on Risk-Aware ARLBench and on its normal simulations (medians over 19 landscapes; range over landscapes in round brackets).} Paired difference: with minus without selection, the median over landscapes of each landscape's own difference, with its bootstrap range. Last column: coverage with selection on the normal simulations; without selection they give the normal baseline, 0.945 on 3 seeds and 0.938 on 5.}
+\label{tab:5}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.673\hsize\raggedright\arraybackslash}X>{\hsize=0.402\hsize\raggedright\arraybackslash}X>{\hsize=1.278\hsize\raggedright\arraybackslash}X>{\hsize=1.266\hsize\raggedright\arraybackslash}X>{\hsize=1.630\hsize\raggedright\arraybackslash}X>{\hsize=0.752\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Search & Seeds & Data: with selection & Data: without & Paired difference & Normal: with selection \\
+\midrule
+best of 4 & 3 & 0.823 (0.48 to 0.95) & 0.779 (0.61 to 0.93) & \(-0.002\) {[}\(-0.067\), \(+0.032\){]} & 0.940 \\
+best of 4 & 5 & 0.864 (0.62 to 0.95) & 0.806 (0.69 to 0.93) & \(-0.005\) {[}\(-0.035\), \(+0.024\){]} & 0.932 \\
+best of 8 & 3 & 0.800 (0.26 to 0.95) & 0.758 (0.62 to 0.94) & \(-0.028\) {[}\(-0.086\), \(+0.010\){]} & 0.931 \\
+best of 8 & 5 & 0.860 (0.42 to 0.95) & 0.772 (0.69 to 0.94) & \(-0.024\) {[}\(-0.056\), \(+0.008\){]} & 0.923 \\
+best of 16 & 3 & 0.712 (0.09 to 0.96) & 0.764 (0.56 to 0.95) & \(-0.048\) {[}\(-0.211\), \(-0.001\){]} & 0.921 \\
+best of 16 & 5 & 0.756 (0.22 to 0.96) & 0.786 (0.64 to 0.94) & \(-0.034\) {[}\(-0.129\), \(+0.001\){]} & 0.912 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Without selection the interval already falls short.} At the median landscape, the coverage of the interval on 3 or 5 fresh seeds is 13 to 19 points below the normal baseline (Table~\ref{tab:5}). More seeds close most of the gap. Measured against the normal baseline at each number of seeds, the shortfall at the median landscape is 17 to 19 points on 3 fresh seeds and 4 to 6 points on 15 (Figure~\ref{fig:S4}; Appendix~\ref{app:E}). Intervals that fall short of their nominal level at small samples are known in RL evaluation for aggregate scores and for two-sample tests \citep{jordan2024position,colas2019hitchhiker}. What we measure is the one-sample coverage for one configuration (Appendix~\ref{app:I}).
+
+\textbf{The shortfall is largest where winners tie at a bound, and it is not confined to those landscapes.} Winners in Risk-Aware ARLBench often sit at a return bound or mix floor values with occasional successes, which is where a t-interval on three returns fails. In the zero-error-bar landscapes of a search size the median coverage on fresh seeds is 0.67 to 0.78. In the other 10 to 14 landscapes it is 0.80 to 0.90, still about 5 to 15 points below the normal baseline (Appendix~\ref{app:E}, Table~\ref{tab:E1}). The size of the noise alone cannot be the cause, because the coverage of a t-interval on normal data does not depend on it. We did not examine what lowers the coverage in those other landscapes.
+
+\textbf{Whether selection lowers coverage further is not established.} The median paired difference is negative at all six search sizes, but its range excludes zero at only one, and the widest range reaches \(-0.211\) (Table~\ref{tab:5}). An effect on the median is therefore neither shown nor excluded. In single landscapes selection moves coverage in both directions: it raises coverage in sparse-reward landscapes and lowers it where winners tie at a return bound (Figure~\ref{fig:S5}; Appendix~\ref{app:E}).
+
+\section{Consequences for comparisons}\label{sec:5}
+
+This section measures how selection inflation affects the comparison of two tuned winners, after equal and unequal searches, and of a tuned winner with a default. Inflation distorts a comparison only as far as it differs between the two sides. The bias of a reported gap between two winners, its expected value minus the expected gap between their held-out means, is the difference of their two inflations.
+
+\textbf{Protocol.} Every ARLBench environment has two algorithms, which gives 21 pairs. Risk-Aware ARLBench gives 9. Its tenth environment, in which one algorithm scores zero in every run, is left out. We tune each algorithm by best of \(k\) on \(n\) seeds, with its own configurations and seeds. We compare the two winners by their search-time scores, by their fresh-seed means on \(n\) fresh seeds each, and by their pooled means over the \(n\) selection and \(n\) fresh seeds. We also compare each landscape with itself, in two searches that share no configuration. Those two searches draw their selection seeds from the same pool and share their held-out seeds; on ARLBench at 5 seeds they use the same five.
+
+\textbf{What is compared.} The reference for a comparison is the difference between the held-out means of the two winners of that repetition. The two winners are \emph{misordered} when the reported difference and this difference have opposite signs. A winner is \emph{ahead on held-out seeds} when its held-out mean is the higher one. We define no reference for the algorithms themselves, such as the expected held-out mean of each algorithm's winner. \citet{jordan2020evaluating} ask for evaluation at that level, with the setting of hyperparameters as part of the algorithm. A misordering of two winners is therefore not a wrong ranking of two algorithms (Recommendation 5).
+
+We treat the ARLBench pair results as illustrative. In 12 of its 21 pairs the two algorithms were trained for different numbers of steps, by factors of 2 to 10. Its 10 seeds per configuration also leave only 4 or 5 for the held-out mean, which is then noisy. That noise raises the rates of misordering and pulls the rates of ``ahead on held-out seeds'' toward 50\%. An exact tie between two reported scores counts as half a misordering. Appendix~\ref{app:F} gives the two ways we divide ARLBench's seeds and the rates under other tie rules.
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Best of 16 against best of 4, on 3 or 5 seeds per configuration (\% of comparisons; last row: a share).} Upper block: two algorithms on one environment, with the larger search given to each in turn; shares of all comparisons. Lower block: one algorithm against itself; medians over landscapes. ARLBench has 4 held-out seeds in the upper block and 5 in the lower (Appendix~\ref{app:F}); n/a: no fresh seeds.}
+\label{tab:6}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.007\hsize\raggedright\arraybackslash}X>{\hsize=1.298\hsize\raggedright\arraybackslash}X>{\hsize=0.853\hsize\raggedright\arraybackslash}X>{\hsize=0.853\hsize\raggedright\arraybackslash}X>{\hsize=0.994\hsize\raggedright\arraybackslash}X>{\hsize=0.994\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Comparison & Winner of the larger search is & ARLBench, 3 seeds & ARLBench, 5 seeds & Risk-Aware ARLBench, 3 seeds & Risk-Aware ARLBench, 5 seeds \\
+\midrule
+Two algorithms & reported ahead & 70.2 & 69.7 & 66.2 & 66.0 \\
+ & ahead on held-out seeds\textdagger{} & 66.7 & 67.1 & 59.7 & 61.5 \\
+ & reported ahead on fresh seeds & 66.6 & n/a & 59.5 & 60.9 \\
+\addlinespace
+One algorithm & reported ahead & 79.9 & 80.0 & 79.7 & 79.8 \\
+ & ahead on held-out seeds\textdagger{} & 74.8 & 75.8 & 71.8 & 73.9 \\
+ & share of the reported gap that is inflation & 0.10 & 0.06 & 0.28 & 0.20 \\
+\bottomrule
+\end{tabularx}
+
+\par\vspace{3pt}\begin{minipage}{\linewidth}\footnotesize\raggedright
+\textdagger{} Noise in the held-out mean pulls these rates toward 50\% (Appendix~\ref{app:F}). In the lower block they are therefore lower bounds; the upper block averages over combinations on both sides of 50\%, where the effects partly cancel.
+\end{minipage}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=1.00\textwidth]{figures/fig4_rankings.pdf}
+\caption{\textbf{Selection inflation and the ordering of two tuned winners (3 seeds per configuration).} (a) Two algorithms on one Risk-Aware ARLBench environment, both tuned by best of 16: share of comparisons in which the two winners are misordered (solid bars) and in which the two reported scores are exactly equal (hatched bars). Environments are ordered by the held-out gap, smallest at the bottom (Table~\ref{tab:F2}). (b) Best of 16 for one algorithm and best of 4 for the other: the winner of the larger search reported ahead against ahead on held-out seeds, one point per algorithm and environment (18 on Risk-Aware ARLBench: nine pairs, each algorithm in turn). (c) One algorithm against itself, best of 16 against best of 4; the dashed line is the rate of 16 / (16 + 4) = 80\% that the counting argument of Section~\ref{sec:5} predicts. In (b) and (c) the diagonal marks equal rates.}
+\label{fig:3}
+\end{figure}
+
+\textbf{Equal searches.} At the median environment, search-time scores and fresh-seed means misorder the two winners about equally often. At best of 16 on 3 seeds the rates are 14.4\% for search-time scores and 13.4\% for fresh-seed means on Risk-Aware ARLBench, and 9.0\% and 11.4\% on ARLBench (Appendix~\ref{app:F}, Table~\ref{tab:F1}).
+
+The medians hide one environment. On Risk-Aware ARLBench the mean rate over the nine environments is 18.2\% for search-time scores against 13.7\% for fresh-seed means, a difference of 4.5 points {[}0.6, 10.5{]}, and most of that difference comes from Brax Fast, where both winners often sit at the return bound. There the search-time scores are exactly equal in 62.8\% of comparisons. Of the comparisons that report an ordering at all, search-time scores misorder 63\% and fresh-seed means 27\% (Figure~\ref{fig:3}a; Table~\ref{tab:F2}).
+
+Equal searches do not make the two inflations cancel. At the median environment the absolute difference between them is more than half of their mean. The order of the winners mostly survives because the held-out gaps are larger (Appendix~\ref{app:F}).
+
+\textbf{Unequal searches.} We give one algorithm best of 16 and the other best of 4, on 3 seeds (Table~\ref{tab:6}; Figure~\ref{fig:3}b). On Risk-Aware ARLBench the winner of the larger search is reported ahead in 66\% of all comparisons and is ahead on held-out seeds in 60\%, a mean gap of 6.5 points {[}2.0, 11.8{]}. On ARLBench the rates are 70\% and 67\%, a mean gap of 3.6 points {[}2.2, 5.0{]}. The gap on Risk-Aware ARLBench is uneven. Its median over the 18 combinations of environment and algorithm is 1.6 points, and three environments, Brax Fast, Continuous Mountain Car and CartPole, account for most of the mean. Scored on fresh seeds instead, the winner of the larger search is reported ahead in 59.5\% of comparisons on Risk-Aware ARLBench and 66.6\% on ARLBench, about as often as it is ahead on held-out seeds.
+
+A counting argument predicts the rate for one algorithm against itself under the same two searches (Figure~\ref{fig:3}c). If the 20 configuration means that a best-of-16 and a best-of-4 search compute on their selection seeds are exchangeable, the highest belongs to the larger search in 16 of 20 comparisons, and ties pull that rate toward one half. Exchangeability needs seeds to have no effect common to the configurations of a search. That effect is under 1\% of the within-configuration variance at the median landscape (Appendix~\ref{app:A}). The measured rate is close to 80\% in all four columns of Table~\ref{tab:6}. At the median landscape and on 3 seeds, the share of the reported gap between the two winners that is inflation is 0.28 on Risk-Aware ARLBench and 0.10 on ARLBench (Table~\ref{tab:6}, last row).
+
+\textbf{Against a default.} A default is not selected, so the winner's inflation enters a tuned-against-untuned comparison in full. We take a best-of-16 winner on 3 seeds and ask what share of its reported improvement is inflation. Against a stand-in default near the median of its landscape the share is 0.09 on ARLBench and 0.23 on Risk-Aware ARLBench. We also take a default from the top tenth, where the top tenth is chosen on all seeds but one and the default is scored on the seed left out. On held-out seeds the tuned winner is on average no better than this default in about 30 of the 42 ARLBench landscapes and in all 19 Risk-Aware ARLBench landscapes, so an improvement reported there is typically all inflation (Appendix~\ref{app:F}, Table~\ref{tab:F3}).
+
+\textbf{Significance between two winners.} A Welch test on the selection seeds of two winners of the same algorithm, from two searches of the same size, finds a significant difference in up to 39\% of comparisons at the median landscape (Appendix~\ref{app:F}). The two configurations do differ, but a significant difference between two tuned winners says nothing by itself about the algorithms that produced them.
+
+\textbf{Scope.} Each environment has two algorithms, every search has at most 16 configurations, and we used one test. The pairs differ by more than one top-quarter seed SD at the median, so these results say little about a new method set against a close baseline. We have no census of how unequally methods are tuned in practice.
+
+\section{Seeds per configuration during the search}\label{sec:6}
+
+At a fixed budget of runs, extra seeds per configuration have a cost, because fewer configurations can be tried, and a gain, because the choice among those left is better. With 15 runs, 5 seeds per configuration leave 3 configurations, and the best of 3 random draws sits near the 75th percentile even with \emph{perfect information}, that is, when the true mean of every configuration is known. We measure the cost and the gain in the held-out mean of the selected configuration and in its \emph{percentile rank}, its rank by held-out mean among the landscape's configurations on a scale from 0 to 1. Selection seeds come from one half of a landscape's seeds and the held-out mean from the other half. We cannot run a search with perfect information, so we bracket it between two that we can run: one that selects on the held-out seeds themselves, which is too optimistic, and one that selects on all the seeds that are not held out, which is slightly too pessimistic.
+
+At a budget of 15 runs and in the mean over landscapes, 5 seeds per configuration instead of 1 cost 1.88 top-quarter seed SDs of return on ARLBench and 1.30 on Risk-Aware ARLBench (Appendix~\ref{app:F}, Table~\ref{tab:F4}). The medians are smaller, 1.27 and 0.57, because a few landscapes dominate the means. These figures are net: at every number of seeds, the better choice among the configurations left recovers only part of the cost of having fewer of them.
+
+On ARLBench, searches on 2, 3 and 5 seeds all select worse configurations than searches on 1 seed, in both units. On Risk-Aware ARLBench the same holds for 5 seeds, while for 2 and 3 seeds the ranges of the means include zero in percentile rank. Reliability accounts for part of that difference: when one run nearly identifies a configuration, extra seeds have little to add (Appendix~\ref{app:F}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig5_seed_cost_by_budget.pdf}
+\caption{\textbf{Cost of 2, 3 and 5 seeds per configuration against 1 seed at equal budget, in percentile rank.} Solid lines: percentile rank of the selected configuration with \(n\) seeds minus the same with 1 seed, mean over landscapes; shaded bands: bootstrap ranges. Dashed lines: the same under perfect information, drawn at the midpoint of the two bounds of Table~\ref{tab:F4}. Figure~\ref{fig:S7} gives the same in return units.}
+\label{fig:4}
+\end{figure}
+
+The cost fades as the budget grows, and on Risk-Aware ARLBench it turns into a gain (Figure~\ref{fig:4}). At 240 runs on that dataset, 5 seeds per configuration select a configuration 0.07 higher in mean percentile rank than 1 seed does {[}0.03, 0.12{]}, though in return units the range of that difference includes zero. The mean cost of a second seed in percentile rank crosses zero at a budget of 55 runs {[}35, 103{]} on ARLBench and 18 {[}under 10, 43{]} on Risk-Aware ARLBench. In return units the crossing comes later, with a range that extends beyond the 240 runs we replayed (Figure~\ref{fig:S7}).
+
+The cost is smaller in narrowed spaces. Inside the top quarter of each landscape, 2 and 3 seeds at 15 runs cost about half as much in percentile rank as in the full space on ARLBench, and an amount indistinguishable from zero on Risk-Aware ARLBench (Appendix~\ref{app:D}).
+
+\textbf{What this supports.} At 15 runs of random search in these wide spaces, a run spent on one more configuration was on average worth more than a run spent on one more seed, although on Risk-Aware ARLBench the ranges for 2 and 3 seeds include zero in percentile rank. We do not make this a recommendation in Section~\ref{sec:9}, for four reasons. First, the cost of a second seed in percentile rank is gone at moderate budgets, and that of 5 seeds only at about 130 runs on ARLBench. Second, a 1-seed search has the largest inflation of Table~\ref{tab:2} and no error bar. Third, the budget here excludes the fresh seeds that Section~\ref{sec:4} calls for. Fourth, other work points the other way for other tuners and other measures. \citet{eimer2023hyperparameters} advise at least 5 tuning seeds, to avoid overtuning to a few seeds. \citet{adkins2026tuning} find for the model-based tuner SMAC that the number of seeds per candidate is the one tuner setting, of seven, that is significantly correlated with incumbents that diverge on test seeds. Our measure is the held-out mean of the selected configuration, not how often it diverges.
+
+\section{Related work}\label{sec:7}
+
+\textbf{Tuned scores in RL are optimistic.} \citet{eimer2023hyperparameters} print the selected configuration's score on its tuning seeds beside its score on test seeds for eight tasks, in raw returns (their Table 2 and their Appendix F). For one optimiser on Acrobot, where a lower score is better, they write that the configurations it found ``perform more than four times worse on test seeds''. \citet{patterson2024empirical} report that about 96\% of 1,000 experiments, each a hyperparameter sweep of DQN on Mountain Car, over-report the performance of the best configuration, without reporting the size of the excess. \citet{agarwal2021deep} discuss evaluation protocols with a maximum inside them, one of which takes the maximum over eight hyperparameter configurations with three runs each, and write that they introduce ``an additional source of positive statistical bias'' (their Appendix A.4).
+
+\citet{jordan2020evaluating} name the ``tune-and-report method'', in which hyperparameters are tuned and the best ones are then run for a number of trials, and object that those trials ``do not account for the randomness due to hyperparameter tuning''. On six small control environments, \citet{patterson2024cross} give a chance of 7\% to 54\% that per-environment tuning on three runs misorders four algorithms relative to their order on 250 runs. This is the closest precedent for Section~\ref{sec:5}, but its reference is at the level of algorithms, whereas ours is the order of the two selected configurations.
+
+\textbf{The same bias outside RL.} \citet{vermetten2022analyzing} replay selection among 33 configurations of an evolutionary algorithm on stored runs and report how far the selected configuration's sample mean misses its mean over 200 runs. \citet{hu2026winner} report that the expression of Section~\ref{sec:3.2} agrees with their measurements on average and misses single settings, and recommend fresh data. Section~\ref{sec:3} finds the same pattern on RL runs. \citet{du2026silent} show that selection on a reported metric gives non-negative expected optimism without a normality assumption.
+
+Appendix~\ref{app:I} covers further related work and describes the literature search.
+
+\section{Limitations}\label{sec:8}
+
+\textbf{Search spaces.} Inflation, reliability and the trade-off between seeds and configurations are properties of the space that was sampled, and ARLBench's spaces are deliberately wide (Table~\ref{tab:A5}). The top quarter of a landscape is our stand-in for the narrow ranges that practitioners often tune in. We did not test a range picked by hand, and Section~\ref{sec:5} was run in the wide spaces only.
+
+\textbf{One codebase for most results.} ARLBench and Risk-Aware ARLBench share the ARLBench code and most environments, and Section~\ref{sec:4} rests on Risk-Aware ARLBench alone, because its protocol needs 50 seeds per configuration. HPO-RL-Bench agrees on the size of the inflation, but its data loader was not checked by a second, separately written implementation (Appendix~\ref{app:C}); Appendix~\ref{app:H} lists the other results that were computed only once.
+
+\textbf{No outside replication.} For most tables, separately written implementations agree (Appendix~\ref{app:H}). That guards against coding errors and is not an independent replication.
+
+\textbf{Scope of the replay.} Every search is a random search that selects on the final return of one landscape. Nothing here applies to Bayesian optimisation or population-based methods, or to one configuration tuned for a suite of environments. Nor does it apply to selection on an average of late checkpoints or on the best checkpoint of a run, for which \citet{machado2018revisiting} already call for ``a second, independent evaluation''.
+
+\textbf{Data.} Risk-Aware ARLBench omits diverged configurations: its files for three landscapes leave out up to 194 of 512 configurations, so those landscapes are narrower than the space that was searched. With the omitted configurations restored and set to the floor, the medians of Tables~\ref{tab:2} and \ref{tab:3} do not change (Appendix~\ref{app:A}).
+
+\textbf{Choices made after seeing results.} Table~\ref{tab:J1} in Appendix~\ref{app:J} lists the analysis choices that were made after results had been seen, with what else was computed and how each alternative changes a number reported in the main text.
+
+\section{Recommendations}\label{sec:9}
+
+Each recommendation is for random search and rests on the datasets of the section it cites.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{State the search for every method compared, baselines included:} how many configurations, on how many seeds, and how the winner was chosen \citep{dodge2019show}. Unequal searches are where the inflation enters conclusions (Section~\ref{sec:5}).
+\item
+  \textbf{Report a fresh-seed mean}, the second stage of the two-stage approach of \citet{patterson2024empirical}. It is unbiased for the selected configuration. On Risk-Aware ARLBench, the one dataset we could test, it was more accurate than the search-time score in every landscape once it had 2 more seeds than each configuration had in the search (Section~\ref{sec:4.1}).
+\item
+  \textbf{If you keep the selection runs, pool them with the fresh ones and say so.} The pooled mean keeps \(n/(n + m)\) of the inflation, which, unlike noise, does not average out when scores are aggregated over the environments of a suite. For such aggregates, and when methods were tuned with different search sizes, report the fresh-seed mean, or both (Section~\ref{sec:4.1}). We give no interval for the pooled mean.
+\item
+  \textbf{Score a tuned method on fresh seeds before claiming an improvement over an untuned default or baseline.} The tuned side's inflation enters such a comparison in full; our evidence uses stand-in defaults (Section~\ref{sec:5}). \citet{eimer2023hyperparameters} call reporting tuned seeds for the proposed method and test seeds for the baselines ``an unfair comparison which can lead to wrong conclusions''.
+\item
+  \textbf{Do not read a difference between two tuned winners as a difference between two methods without repeating the search} (Section~\ref{sec:5}).
+\item
+  \textbf{Do not read a Student-t interval on 3 or 5 seeds as a 95\% interval, least of all on bounded or bimodal returns.} On Risk-Aware ARLBench such intervals fell short, most where winners tie at a return bound (Section~\ref{sec:4.2}).
+\item
+  \textbf{Do not rely on a prediction or correction of your own inflation computed from the search's own runs} (Sections~\ref{sec:3.2} and \ref{sec:4.1}).
+\end{enumerate}
+
+In short, at 16 configurations on 3 seeds, a tuned score read off the search is about one of its own standard errors too high at the median landscape. No correction computed from the search's own runs repairs it reliably, but a few fresh seeds do. They do not make a t-interval on 3 or 5 runs a 95\% interval. They remove the inflated part of a larger search's advantage only if both sides of a comparison are scored on them, and a larger search still tends to find the better configuration.
+
+\section*{Code and data availability}
+\addcontentsline{toc}{section}{Code and data availability}
+
+All analyses use public data and ran on one laptop without a GPU (Appendix~\ref{app:A}). With the first posted version of this paper, we release at \url{https://github.com/axm0/rl-selection-inflation} the analysis scripts, their saved outputs, a script that fetches the two main datasets at the versions we used, a table that maps each table and figure to its script, and a script that checks most of the paper's numbers against the saved outputs.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\clearpage
+\appendix
+\appendixsetup
+
+\section{Data and intervals}\label{app:A}
+
+\textbf{Provenance.} Tables~\ref{tab:A1} and \ref{tab:A6} are the record of what is needed to rerun the work: Table~\ref{tab:A1} for the data and Table~\ref{tab:A6}, at the end of this appendix, for the analyses. All three datasets were downloaded from the Hugging Face hub on 24 December 2026. We redistribute none of the data: tables derived from Risk-Aware ARLBench are offered under its share-alike licence, and for HPO-RL-Bench the release holds only statistics computed from it. The revisions of the three datasets on the hub, in the order of Table~\ref{tab:A1}, are:
+
+\texttt{b23ab1c4\allowbreak{}ccbd9a73\allowbreak{}66561a3d\allowbreak{}e4c61cec\allowbreak{}a6f8a13c}
+
+\texttt{1fc86f3d\allowbreak{}8c71f0b7\allowbreak{}1a709898\allowbreak{}05ccba93\allowbreak{}91cf7542}
+
+\texttt{82be25c9\allowbreak{}7b2fe7f4\allowbreak{}af4557cb\allowbreak{}13f7ccee\allowbreak{}e4b96413}
+
+The release has one manifest for each of the first two datasets, with the SHA-256 hash of every file. The hashes of the two manifest files themselves, ARLBench first, are:
+
+\texttt{833bb720\allowbreak{}539557cb\allowbreak{}93e43eb7\allowbreak{}8f35b2e3\allowbreak{}61afbe11\allowbreak{}16b3b1aa\allowbreak{}064ac6ea\allowbreak{}46a56d66}
+
+\texttt{e2bc61a9\allowbreak{}18cf493d\allowbreak{}3090313a\allowbreak{}2b98c541\allowbreak{}b67fb9ec\allowbreak{}b9d2c850\allowbreak{}403f5880\allowbreak{}4326ee46}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{The datasets: sources, licences and files.} The revisions are given above the table.}
+\label{tab:A1}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Dataset & Source & Licence & Files \\
+\midrule
+ARLBench & Hugging Face dataset \texttt{autorl-org/\allowbreak{}arlbench}; code release \texttt{0.1.3}; paper \texttt{arXiv:2409.18827v2} & licence BSD-3-Clause & \texttt{landscapes/\allowbreak{}<environment>\_\allowbreak{}<algorithm>.csv}, 42 files; hashes in \texttt{data/\allowbreak{}MANIFEST.rl1.sha256} \\
+Risk-Aware ARLBench & Hugging Face dataset \texttt{autorl-org/\allowbreak{}Risk-aware\_\allowbreak{}ARLbench}; paper \texttt{arXiv:2607.26680v1} & licence CC BY-SA 4.0 (code BSD-3-Clause) & \texttt{dataset/\allowbreak{}<algorithm>\_\allowbreak{}<environment>.csv}, 19 of the 22 files; hashes of all 22 in \texttt{data/\allowbreak{}MANIFEST.rl2.sha256}; for the restored configurations also \texttt{dataset\_\allowbreak{}raw/\allowbreak{}}, 22 files, with their own manifest \\
+HPO-RL-Bench & Hugging Face dataset \texttt{gresashala/\allowbreak{}HPO-RL-Bench-data}; \citet{shala2024hporlbench} & MIT according to the paper (their appendix on the licence); the hub repository and the code repository carry no licence file & \texttt{data\_\allowbreak{}hpo\_\allowbreak{}rl\_\allowbreak{}bench/\allowbreak{}}, about 80 GB; no manifest \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{File selection.} ARLBench has 42 landscape files, each with 256 configurations on 10 seeds and 10 checkpoints. We use the return at the last checkpoint, which ARLBench and Risk-Aware ARLBench both compute from 128 evaluation episodes. Risk-Aware ARLBench's release has 22 processed files, and we use 19. We leave out two files in which every configuration has a return of zero and one of two files whose contents are identical (\texttt{ppo\_\allowbreak{}minigrid\_\allowbreak{}door\_\allowbreak{}key} and \texttt{ppo\_\allowbreak{}xland\_\allowbreak{}door\_\allowbreak{}key}; we keep the second). Nineteen is also the number of combinations of algorithm and environment that \citet{che2026efficient} report.
+
+Fifteen of the 19 files hold all 512 configurations. Three PPO files hold 494, 464 and 318 (\texttt{ppo\_\allowbreak{}cc\_\allowbreak{}pendulum}, \texttt{ppo\_\allowbreak{}cc\_\allowbreak{}continuous\_\allowbreak{}mountain\_\allowbreak{}car} and \texttt{ppo\_\allowbreak{}brax\_\allowbreak{}halfcheetah}). \citet{che2026efficient} state that they ``filter out these nan configurations''. By our count of the raw files these are 18, 48 and 182 configurations in the three landscapes, and the dataset's preprocessing script also removes 12 further configurations of the third, whose absolute mean return exceeds \(10^{5}\), so that 18, 48 and 194 of 512 configurations are missing. One file has 510 configurations in the raw release as well. We use the files as released.
+
+\textbf{The omitted configurations restored.} The raw files of the release hold all 512 configurations of these three landscapes. We passed them through the floor rule, which sets every non-finite return to the floor of the restored landscape, and measured the three landscapes again with 30,000 selection subsets. The dataset medians of Tables~\ref{tab:2} and \ref{tab:3} do not change at any of the six search sizes, because none of the three landscapes is at a median or crosses one. The three landscapes themselves change. Their reliability rises from 0.38, 0.66 and 0.94 to 0.49, 0.89 and 0.98, in the order of the three files above, because the restored configurations lie far below the others. At best of 16 on 3 seeds their inflation moves from 0.64, 0.50 and 0.05 pooled seed SDs to 0.64, 0.37 and 0.05, and from 0.91, 1.27 and 0.19 own standard errors to 0.91, 1.33 and 0.18. The formula's prediction falls with the higher reliability, from 0.60, 0.39 and 0.14 pooled seed SDs to 0.52, 0.20 and 0.07. Over the six search sizes the largest change of one landscape is 0.13 pooled seed SDs and 0.08 own standard errors, both in \texttt{ppo\_\allowbreak{}cc\_\allowbreak{}continuous\_\allowbreak{}mountain\_\allowbreak{}car}.
+
+\textbf{The floor.} Missing or non-finite values are set to a floor at the first quartile minus three interquartile ranges of the landscape's values, and values below the floor are clipped to it. At the final checkpoint, the one we analyse, six ARLBench landscapes have 16\% to 45\% of their returns set to the floor, counting missing runs; over all ten checkpoints the same six have 10\% to 36\%. In Risk-Aware ARLBench three landscapes have values clipped, 19\%, 4\% and under 1\% of them, and none has missing runs. For ARLBench the floor is computed over all ten checkpoints. With a floor computed from final returns alone, 16 ARLBench landscapes change. In the second implementation (Appendix~\ref{app:H}), the ARLBench medians of Table~\ref{tab:2} then move by at most 0.005 at the six search sizes and those of Table~\ref{tab:3} by at most 0.014, the counts of zero-error-bar landscapes do not change, and the ratio of the formula's median to the measured median runs from 0.89 to 1.29 in place of 0.89 to 1.26.
+
+\textbf{Search draws and ties.} The \(k\) configurations of a search are a uniformly random subset of the landscape's configurations, drawn without replacement. In Tables~\ref{tab:2} to \ref{tab:5} and \ref{tab:F4} the draw is integrated out exactly through the probability that the configuration at each rank is the best of a random \(k\)-subset. It is simulated where a computation needs every run of a search: for the single-search prediction of Section~\ref{sec:3.2}, for the corrections of Section~\ref{sec:4.1} and in Section~\ref{sec:5}. The replays behind Tables~\ref{tab:2} to \ref{tab:6} and \ref{tab:F1} to \ref{tab:F4} round scores to \(10^{-9}\) of the landscape's range and break ties uniformly at random: every configuration gets an independent uniform random number, its \emph{tie key}, and equal scores are ordered by it.
+
+\textbf{Search sizes.} The six search sizes are best of 4, 8 and 16 on 3 and on 5 seeds. ``Twelve search sizes'' below means best of 4, 8, 16 and 64 on 1, 3 and 5 seeds.
+
+\textbf{Dependence between landscapes.} For each algorithm, ARLBench uses one set of 256 configurations in all its environments; the ARLBench paper describes the set as ``256 Sobol-sampled configurations''. In the files, the hyperparameters whose range depends on the environment (the batch size; for DQN and SAC also buffer size and learning starts; for DQN also the target update interval) differ between environments in value and agree in rank order, and all other hyperparameters are identical. Across configurations, ARLBench landscapes of the same algorithm correlate, with mean Spearman correlations of \(+0.16\) to \(+0.42\) by algorithm. We use the participation ratio of the correlation matrix as a rough effective number of independent landscapes. It is 3.8, 4.0 and 3.2 for PPO, DQN and SAC. For all 42 landscapes together, with the correlations between landscapes of different algorithms set to zero, it is 9.9. This is the participation ratio of the whole 42 by 42 matrix and not the sum of the three values. Setting those correlations to zero can only raise the ratio, so 9.9 is an upper bound. The ratio describes the dependence of configuration means and is not an effective sample size for the statistics we report.
+
+For Risk-Aware ARLBench the design gives 10 clusters. Three other calculations give effective numbers of 12.1, 7.6 and 15.0: the participation ratio of the correlation of configuration means between landscapes that share configurations; the same with the two landscapes of an environment set to perfectly dependent; and the Kish size implied by the within-environment intraclass correlation of the statistics of Section~\ref{sec:4}. We read the range as 8 to 15.
+
+\textbf{Seed indices.} Every replay scores all configurations of a repetition on the same seed indices. A two-way analysis of variance of configuration by seed index, with a permutation test, finds a seed-index effect in 18 of 19 Risk-Aware ARLBench landscapes with and without a Holm correction, and in 10 of 42 ARLBench landscapes with the correction and 16 without it. At the median landscape it is 0.9\% of the within-configuration variance on Risk-Aware ARLBench and 0.2\% on ARLBench.
+
+Sharing indices removes this component from the comparison of configurations. We measured its size with a second design in which each configuration draws its own seed indices. The median over landscapes of the per-landscape ratio of the two inflations, own seeds over shared seeds, is 0.998 to 1.022 over the twelve search sizes (on ARLBench at 5 seeds the two designs coincide, so the ratio is 1), and at most 1.025 in the two repeats of the simulation, so own seeds give at most 2.5\% more inflation at the median landscape. The ratio of the two dataset medians is 1.00 to 1.08 on ARLBench and 1.00 to 1.09 on Risk-Aware ARLBench in the saved simulation, and up to 1.09 and 1.12 in its two repeats. The Risk-Aware ARLBench medians of Section~\ref{sec:4} change by at most 0.03 pooled seed SDs in search-time bias and by at most 2 points in coverage over the three simulations (0.011 and 1.6 points in the saved one).
+
+In ARLBench the seed label is the integer passed to the ARLBench code, 0 to 9. The sweep is crossed, so every configuration is run on the same ten values. In the ARLBench code (main branch, read on 25 December 2026) that integer seeds the training environment and the initialisation of the algorithm, and the evaluation environment is seeded with the integer plus one; the ARLBench paper speaks of ``a dedicated evaluation environment with a different random seed''. The data agree with a shared seed: at the first checkpoint of one landscape, 203 of the 256 configurations, those that have not yet made an update, share one exact return per seed. The seed-index effect is therefore common random numbers by design, and scoring all configurations of a search on the same seed indices matches how the data were generated.
+
+Risk-Aware ARLBench does not document this. Its files carry no seed column, only a list of 50 returns per configuration, and its generating code is not public. Exact ties between configurations fall in the same list position in 9 of the 19 landscapes, which is consistent with a shared seed index. The other 10 show no excess over shuffled positions: eight have at most 48 exact ties, and two have 271 and 425, within the range of the shuffles. Of the 11 landscapes with enough ties to test, 9 therefore show a shared position. On HPO-RL-Bench the same analysis of variance finds a seed-index effect in 28 of 38 landscapes, with a median of 0.8\% of the within-configuration variance (25 and 0.5\% with the repeated configurations of Appendix~\ref{app:C} merged).
+
+\textbf{Summaries, ranges and intervals.} Most tables give medians over landscapes or environments. The medians of two columns can fall on different landscapes, so the difference of two column medians is not the median of the landscapes' own differences. Where two quantities are compared we give the median of the paired differences, or the mean difference from the mixed model below. Ratios and differences are computed before rounding. A range in square brackets is an \emph{environment-resampling range}, a 95\% percentile bootstrap range with whole environments resampled, unless we say otherwise; the main text calls it a bootstrap range. For ARLBench it treats 21 dependent environments as independent and is conditional on the three sets of configurations, and it is too narrow as a statement about ARLBench's search spaces. A percentile bootstrap over 10 clusters is unreliable in its tails, so for Risk-Aware ARLBench we also give counts of landscapes. The p-values of the mixed model are adjusted for the number of tests; no other range or interval is corrected for the number of comparisons. A difference is \emph{beyond Monte Carlo error} when it exceeds two Monte Carlo standard errors of the difference.
+
+\textbf{The mixed model.} The mixed model of Section~\ref{sec:4} is fitted by restricted maximum likelihood to the 19 landscape values of each quantity, with a random environment effect and fixed algorithm effects coded so that the intercept is the mean of the three algorithm means. Its intervals are Student-t intervals on 7 degrees of freedom, the 10 environments less the three algorithm means. The family for the Holm adjustment holds the 36 tests that were run with the model. Thirty were fixed before the model was fitted: five differences at each of the six search sizes, with coverage without selection tested against the nominal 0.95. The held-out mean is noisy, so the reference that test needs is the normal baseline of 0.945 on 3 seeds and 0.938 on 5 (Section~\ref{sec:4.2}). The six tests against the baseline were added afterwards (Table~\ref{tab:J1}), and the fourth row of Table~\ref{tab:A2} reports them. Of the six tests against 0.95, four have an adjusted p-value below 0.05, which we do not use as a result. At the median of the 30 quantities fixed in advance the model's interval is 1.5 times as wide as the environment-resampling range of the median (range 0.6 to about 5). A version with the algorithm as a second random effect gives intervals 2.0 times as wide as the environment-resampling ranges and rests on three algorithm levels.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Five differences at the six search sizes, by method (Risk-Aware ARLBench).} First, second and fourth columns: number of search sizes at which the interval for the difference excludes zero. Third column: number of search sizes with a Holm-adjusted p-value below 0.05 in the family of 36 tests. Mixed-model intervals are on 7 degrees of freedom.}
+\label{tab:A2}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.502\hsize\raggedright\arraybackslash}X>{\hsize=1.147\hsize\raggedright\arraybackslash}X>{\hsize=0.443\hsize\raggedright\arraybackslash}X>{\hsize=0.841\hsize\raggedright\arraybackslash}X>{\hsize=1.068\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Difference & Environment bootstrap of the median & Mixed model & Mixed model, Holm-adjusted & Algorithm as a second random effect \\
+\midrule
+Error: fresh at \(m = n\) against search-time & 6 & 6 & 0 & 2 \\
+\addlinespace[2pt]
+Error: pooled against search-time & 6 & 6 & 6 & 6 \\
+\addlinespace[2pt]
+Error: pooled against fresh & 6 & 6 & 6 & 5 \\
+\addlinespace[2pt]
+Coverage without selection against the normal baseline & 6 & 6 & 3 & 6 \\
+\addlinespace[2pt]
+Coverage with against without selection & 1 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{The 42 ARLBench landscapes at the final checkpoint.} At the minimum: share of the 2,560 final returns equal to the landscape's lowest final return, after the floor rule. Set to the floor: share that was missing or clipped. Reliability: of one run, over all 10 seeds. Pooled seed SD: in units of return. Zero error bar: number of the six search sizes at which the winner's own standard error is zero in more than 5\% of searches. The pooled seed SD is given to three significant figures.}
+\label{tab:A3}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}l*{5}{>{\raggedleft\arraybackslash}X}@{}}
+\toprule
+Landscape & At the minimum, \% & Set to the floor, \% & Reliability & Pooled seed SD & Zero error bar \\
+\midrule
+\texttt{atari\_\allowbreak{}battle\_\allowbreak{}zone\_\allowbreak{}dqn} & 19 & 0 & 0.79 & 2,880 & 0 \\
+\texttt{atari\_\allowbreak{}battle\_\allowbreak{}zone\_\allowbreak{}ppo} & 15 & 0 & 0.74 & 4,190 & 0 \\
+\texttt{atari\_\allowbreak{}double\_\allowbreak{}dunk\_\allowbreak{}dqn} & 0 & 0 & 0.90 & 1.04 & 0 \\
+\texttt{atari\_\allowbreak{}double\_\allowbreak{}dunk\_\allowbreak{}ppo} & 0 & 0 & 0.85 & 0.961 & 0 \\
+\texttt{atari\_\allowbreak{}phoenix\_\allowbreak{}dqn} & 0 & 0 & 0.75 & 1,190 & 0 \\
+\texttt{atari\_\allowbreak{}phoenix\_\allowbreak{}ppo} & 0 & 0 & 0.91 & 815 & 0 \\
+\texttt{atari\_\allowbreak{}qbert\_\allowbreak{}dqn} & 24 & 0 & 0.90 & 1,040 & 0 \\
+\texttt{atari\_\allowbreak{}qbert\_\allowbreak{}ppo} & 9 & 0 & 0.90 & 931 & 0 \\
+\texttt{atari\_\allowbreak{}this\_\allowbreak{}game\_\allowbreak{}dqn} & 19 & 0 & 0.75 & 1,250 & 0 \\
+\texttt{atari\_\allowbreak{}this\_\allowbreak{}game\_\allowbreak{}ppo} & 12 & 0 & 0.77 & 1,180 & 0 \\
+\texttt{box2d\_\allowbreak{}bipedal\_\allowbreak{}walker\_\allowbreak{}ppo} & 19 & 19 & 0.83 & 74.3 & 0 \\
+\texttt{box2d\_\allowbreak{}bipedal\_\allowbreak{}walker\_\allowbreak{}sac} & 0 & 0 & 0.61 & 81.1 & 0 \\
+\texttt{box2d\_\allowbreak{}continuous\_\allowbreak{}lunar\_\allowbreak{}lander\_\allowbreak{}ppo} & 7 & 7 & 0.87 & 84.0 & 0 \\
+\texttt{box2d\_\allowbreak{}continuous\_\allowbreak{}lunar\_\allowbreak{}lander\_\allowbreak{}sac} & 0 & 0 & 0.80 & 161 & 0 \\
+\texttt{box2d\_\allowbreak{}lunar\_\allowbreak{}lander\_\allowbreak{}dqn} & 3 & 3 & 0.36 & 141 & 0 \\
+\texttt{box2d\_\allowbreak{}lunar\_\allowbreak{}lander\_\allowbreak{}ppo} & 1 & 1 & 0.85 & 293 & 0 \\
+\texttt{brax\_\allowbreak{}ant\_\allowbreak{}ppo} & 23 & 23 & 0.90 & 801 & 0 \\
+\texttt{brax\_\allowbreak{}ant\_\allowbreak{}sac} & 0 & 0 & 0.82 & 598 & 0 \\
+\texttt{brax\_\allowbreak{}halfcheetah\_\allowbreak{}ppo} & 45 & 45 & 0.47 & 11,200 & 0 \\
+\texttt{brax\_\allowbreak{}halfcheetah\_\allowbreak{}sac} & 1 & 1 & 0.69 & 2,130 & 0 \\
+\texttt{brax\_\allowbreak{}hopper\_\allowbreak{}ppo} & 7 & 7 & 0.73 & 911 & 0 \\
+\texttt{brax\_\allowbreak{}hopper\_\allowbreak{}sac} & 0 & 0 & 0.56 & 723 & 0 \\
+\texttt{brax\_\allowbreak{}humanoid\_\allowbreak{}ppo} & 24 & 24 & 0.77 & 62,900 & 0 \\
+\texttt{brax\_\allowbreak{}humanoid\_\allowbreak{}sac} & 4 & 4 & 0.57 & 2,320 & 0 \\
+\texttt{cc\_\allowbreak{}acrobot\_\allowbreak{}dqn} & 42 & 0 & 0.69 & 110 & 0 \\
+\texttt{cc\_\allowbreak{}acrobot\_\allowbreak{}ppo} & 16 & 0 & 0.69 & 89.1 & 0 \\
+\texttt{cc\_\allowbreak{}cartpole\_\allowbreak{}dqn} & 0 & 0 & 0.49 & 122 & 5 \\
+\texttt{cc\_\allowbreak{}cartpole\_\allowbreak{}ppo} & 0 & 0 & 0.65 & 110 & 6 \\
+\texttt{cc\_\allowbreak{}continuous\_\allowbreak{}mountain\_\allowbreak{}car\_\allowbreak{}ppo} & 5 & 5 & 0.70 & 48.2 & 0 \\
+\texttt{cc\_\allowbreak{}continuous\_\allowbreak{}mountain\_\allowbreak{}car\_\allowbreak{}sac} & 29 & 29 & 0.00 & 4.72 & 0 \\
+\texttt{cc\_\allowbreak{}mountain\_\allowbreak{}car\_\allowbreak{}dqn} & 71 & 0 & 0.65 & 17.6 & 2 \\
+\texttt{cc\_\allowbreak{}mountain\_\allowbreak{}car\_\allowbreak{}ppo} & 97 & 0 & 0.39 & 7.58 & 6 \\
+\texttt{cc\_\allowbreak{}pendulum\_\allowbreak{}ppo} & 0 & 0 & 0.58 & 140 & 0 \\
+\texttt{cc\_\allowbreak{}pendulum\_\allowbreak{}sac} & 16 & 16 & 0.74 & 153 & 0 \\
+\texttt{minigrid\_\allowbreak{}door\_\allowbreak{}key\_\allowbreak{}dqn} & 96 & 0 & 0.28 & 0.0348 & 6 \\
+\texttt{minigrid\_\allowbreak{}door\_\allowbreak{}key\_\allowbreak{}ppo} & 71 & 0 & 0.97 & 0.0719 & 2 \\
+\texttt{minigrid\_\allowbreak{}empty\_\allowbreak{}random\_\allowbreak{}dqn} & 85 & 0 & 0.70 & 0.116 & 4 \\
+\texttt{minigrid\_\allowbreak{}empty\_\allowbreak{}random\_\allowbreak{}ppo} & 15 & 0 & 0.85 & 0.154 & 0 \\
+\texttt{minigrid\_\allowbreak{}four\_\allowbreak{}rooms\_\allowbreak{}dqn} & 69 & 0 & 0.59 & 0.0103 & 0 \\
+\texttt{minigrid\_\allowbreak{}four\_\allowbreak{}rooms\_\allowbreak{}ppo} & 38 & 0 & 0.74 & 0.0180 & 0 \\
+\texttt{minigrid\_\allowbreak{}unlock\_\allowbreak{}dqn} & 99 & 0 & 0.06 & 0.000701 & 6 \\
+\texttt{minigrid\_\allowbreak{}unlock\_\allowbreak{}ppo} & 85 & 0 & 0.93 & 0.0252 & 4 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{The 19 Risk-Aware ARLBench landscapes.} Columns as in Table~\ref{tab:A3}, over 50 seeds per configuration. File names put the algorithm first here and the environment first in Table~\ref{tab:A3}, as the two releases do.}
+\label{tab:A4}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}l*{5}{>{\raggedleft\arraybackslash}X}@{}}
+\toprule
+Landscape & At the minimum, \% & Set to the floor, \% & Reliability & Pooled seed SD & Zero error bar \\
+\midrule
+\texttt{dqn\_\allowbreak{}cc\_\allowbreak{}acrobot} & 71 & 0 & 0.52 & 97.8 & 1 \\
+\texttt{dqn\_\allowbreak{}cc\_\allowbreak{}cartpole} & 0 & 0 & 0.51 & 114 & 4 \\
+\texttt{dqn\_\allowbreak{}cc\_\allowbreak{}mountain\_\allowbreak{}car} & 83 & 0 & 0.54 & 13.1 & 3 \\
+\texttt{dqn\_\allowbreak{}xland\_\allowbreak{}empty\_\allowbreak{}random} & 82 & 0 & 0.46 & 0.0849 & 2 \\
+\texttt{dqn\_\allowbreak{}xland\_\allowbreak{}four\_\allowbreak{}rooms} & 45 & 0 & 0.73 & 0.0207 & 0 \\
+\texttt{ppo\_\allowbreak{}brax\_\allowbreak{}fast} & 29 & 0 & 0.39 & 23,700 & 6 \\
+\texttt{ppo\_\allowbreak{}brax\_\allowbreak{}halfcheetah} & 4 & 4 & 0.94 & 446 & 0 \\
+\texttt{ppo\_\allowbreak{}cc\_\allowbreak{}acrobot} & 35 & 0 & 0.49 & 134 & 0 \\
+\texttt{ppo\_\allowbreak{}cc\_\allowbreak{}cartpole} & 0 & 0 & 0.70 & 95.9 & 6 \\
+\texttt{ppo\_\allowbreak{}cc\_\allowbreak{}continuous\_\allowbreak{}mountain\_\allowbreak{}car} & 20 & 0 & 0.66 & 27.1 & 0 \\
+\texttt{ppo\_\allowbreak{}cc\_\allowbreak{}mountain\_\allowbreak{}car} & 96 & 0 & 0.35 & 7.28 & 6 \\
+\texttt{ppo\_\allowbreak{}cc\_\allowbreak{}pendulum} & 0 & 0 & 0.38 & 127 & 0 \\
+\texttt{ppo\_\allowbreak{}xland\_\allowbreak{}door\_\allowbreak{}key} & 81 & 0 & 0.87 & 0.108 & 4 \\
+\texttt{ppo\_\allowbreak{}xland\_\allowbreak{}empty\_\allowbreak{}random} & 13 & 0 & 0.87 & 0.137 & 0 \\
+\texttt{ppo\_\allowbreak{}xland\_\allowbreak{}four\_\allowbreak{}rooms} & 33 & 0 & 0.82 & 0.0225 & 0 \\
+\texttt{sac\_\allowbreak{}brax\_\allowbreak{}fast} & 21 & 0 & 0.23 & 23,700 & 6 \\
+\texttt{sac\_\allowbreak{}brax\_\allowbreak{}halfcheetah} & 0 & 0 & 0.64 & 300 & 0 \\
+\texttt{sac\_\allowbreak{}cc\_\allowbreak{}continuous\_\allowbreak{}mountain\_\allowbreak{}car} & 19 & 19 & 0.06 & 6.25 & 0 \\
+\texttt{sac\_\allowbreak{}cc\_\allowbreak{}pendulum} & 0 & 0 & 0.94 & 134 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In the first row the mixed model puts the mean difference at \(-0.077\) {[}\(-0.141\), \(-0.013\){]} at best of 4 on 3 seeds, and its unadjusted interval excludes zero at each of the six search sizes. The adjusted p-values are 0.07 to 0.18, so none of the six is below 0.05. In the fourth row the model's mean shortfall against the baseline is 12.2 to 16.1 points over the six search sizes, and the adjusted p-values run from 0.031 to 0.066. The three below 0.05 are at best of 4 on 3 and 5 seeds and at best of 8 on 3 seeds.
+
+\textbf{The landscapes.} Tables~\ref{tab:A3} and \ref{tab:A4} describe every landscape at the final checkpoint. In 8 ARLBench landscapes and 5 Risk-Aware ARLBench landscapes more than half of the final returns equal the landscape's lowest final return. Of these 13, 12 are zero-error-bar landscapes at one search size or more. Without them, the medians over the six search sizes are 0.091 to 0.318 pooled seed SDs on ARLBench and 0.155 to 0.522 on Risk-Aware ARLBench, and 0.32 to 0.99 and 0.57 to 1.33 own standard errors; against Tables~\ref{tab:2} and \ref{tab:3} they move by at most 0.04 pooled seed SDs and at most 0.31 own standard errors. Without the zero-error-bar landscapes of each search size, the medians of Table~\ref{tab:3} are 0.31 to 0.91 on ARLBench and 0.42 to 0.90 on Risk-Aware ARLBench. At each search size, 5 to 9 landscapes of each dataset are zero-error-bar landscapes, and in each dataset's extreme landscape a best-of-16 winner has three identical selection-seed returns in 90\% of searches. Where a share at the minimum exceeds the share set to the floor, the minimum is a return that the task itself produces.
+
+\textbf{Search spaces.} Table~\ref{tab:A5} gives the hyperparameters and ranges of each dataset. For ARLBench and HPO-RL-Bench they are those printed in the dataset's paper; for Risk-Aware ARLBench they are the ranges we observed in its files. Its paper says that it ``use{[}\(s\){]} the configuration spaces proposed in ARLBench and its default network architectures'' \citep{che2026efficient}, and its PPO files agree with that except for smaller batch sizes on Brax (32 to 128, against 512 to 2,048 in ARLBench's files), but its DQN and SAC files do not: prioritised sampling is always on, as is the target network wherever it is recorded, and several ranges differ. ARLBench's own files also depart from its printed table in places. Learning starts reach about 32,700 for DQN on Atari, 8,200 for SAC on Classic Control and Box2D, and 16,400 for SAC on Brax; the buffer size of SAC reaches 2 million on Brax; the buffer epsilon of SAC spans \(10^{-9}\) to \(10^{-4}\); and the update interval of DQN stops at 100 outside Atari. The ARLBench paper describes its 256 configurations per algorithm as ``Sobol-sampled''; for Risk-Aware ARLBench the paper speaks of ``512 configurations generated by a Sobol sequence'' and the dataset card of ``512 configurations generated by a random search''; we did not determine which applies. ARLBench trains for 20,000 to 50 million environment steps, depending on the environment (their Tables 2 to 4; \citet{becktepe2026arlbench}). HPO-RL-Bench trains every agent for one million steps and evaluates every configuration of a full grid.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Search spaces of the three datasets.} ARLBench and HPO-RL-Bench as printed in their papers; Risk-Aware ARLBench as observed in its files. Ranges in square brackets are continuous or integer intervals; ``log'' marks a logarithmic scale. Batch sizes in ARLBench take one of three values that depend on the group of environments. The number after each algorithm of ARLBench is its number of hyperparameters.}
+\label{tab:A5}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.696\hsize\raggedright\arraybackslash}X>{\hsize=0.434\hsize\raggedright\arraybackslash}X>{\hsize=2.278\hsize\raggedright\arraybackslash}X>{\hsize=0.593\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Dataset & Algorithm & Hyperparameters and ranges & Source \\
+\midrule
+ARLBench & PPO (9) & learning rate, log {[}\(10^{-6}\), \(10^{-1}\){]}; entropy coefficient {[}0, 0.5{]}; GAE lambda {[}0.8, 0.9999{]}; policy clipping {[}0, 0.5{]}; value clipping {[}0, 0.5{]}; value-function coefficient {[}0, 1{]}; maximum gradient norm {[}0, 1{]}; normalise advantages \{yes, no\}; batch size, three values per group of environments, between 32 and 2,048 & \citet{becktepe2026arlbench}, their Table 9 \\
+ & DQN (12) & learning rate, log {[}\(10^{-6}\), \(10^{-1}\){]}; buffer size {[}1,024, \(10^{6}\){]}; learning starts {[}1, 2,048{]}; initial epsilon {[}0.5, 1{]}; target epsilon {[}0.001, 0.2{]}; prioritised sampling \{yes, no\}, with buffer alpha {[}0.01, 1{]}, beta {[}0.01, 1{]} and epsilon, log {[}\(10^{-7}\), \(10^{-3}\){]}; target network \{yes, no\}, with update interval {[}1, 2,000{]}; batch size, three values per group, between 16 and 256 & the same, their Table 10 \\
+ & SAC (11) & learning rate, log {[}\(10^{-6}\), \(10^{-1}\){]}; buffer size {[}1,024, \(10^{6}\){]}; learning starts {[}1, 2,048{]}; prioritised sampling \{yes, no\}, with buffer alpha, beta and epsilon as for DQN; target network \{yes, no\}, with \(\tau\) {[}0.01, 1{]}; reward scale, log {[}0.1, 10{]}; batch size, three values per group, between 128 and 2,048 & the same, their Table 11 \\
+\addlinespace
+Risk-Aware ARLBench & PPO & as ARLBench; batch size between 32 and 512 & our reading of the files \\
+ & DQN & learning rate, log {[}\(10^{-6}\), \(10^{-1}\){]}; buffer size {[}1,024, \(1.2 \times 10^{5}\){]}; learning starts {[}1, 2,048{]}; initial epsilon {[}0.5, 1{]}; target epsilon {[}0.001, 0.2{]}; buffer alpha and beta {[}0.01, 1{]} and epsilon, log {[}\(10^{-7}\), \(10^{-3}\){]}; update interval {[}1, 100{]}; \(\tau\) {[}0.01, 1{]}; batch size 64 to 256 & the same \\
+ & SAC & learning rate, log {[}\(10^{-6}\), \(10^{-1}\){]}; learning starts {[}1, 2,048{]}; buffer alpha and beta {[}0.01, 1{]} and epsilon, log {[}\(10^{-9}\), \(10^{-4}\){]}; \(\tau\) {[}0.01, 1{]}; batch size 256 to 1,024. On Brax learning starts {[}1, 1,024{]} and batch size 64 to 512, and also buffer size {[}1,024, \(10^{6}\){]}; alpha up to 1, automatic alpha \{yes, no\}; update interval {[}1, 1,000{]} & the same \\
+\addlinespace
+HPO-RL-Bench & PPO & learning rate \(10^{-6}\) to \(10^{-1}\) in powers of ten; discount 0.8, 0.9, 0.95, 0.98, 0.99, 1.0; clip 0.1, 0.2, 0.3 (108 configurations); on Classic Control and MuJoCo also 1, 2 or 3 layers of 32, 64, 128 or 256 units (1,296) & \citet{shala2024hporlbench}, their Tables 1 and 2 \\
+ & DQN & learning rate and discount as for PPO; epsilon 0.1, 0.2, 0.3 (108, of which 36 are distinct on Atari; Appendix~\ref{app:C}); the Classic Control files also vary layers and units (1,296) & the same, their Table 1; file names \\
+ & SAC & learning rate and discount as for PPO; \(\tau\) 0.001, 0.005, 0.01; layers and units as above; the files of three environments hold further values of \(\tau\) (1,180 to 2,057 configurations after our loader) & the same, their Table 1; file names \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier{}A reader who wants to rerun or inspect one result can find its script in Table~\ref{tab:A6}, which names, for each table and figure, the script, the seed split, the repetitions and the first element of each random seed; each script extends that seed by the index of the landscape. Scripts are named by their file name in the analysis folder of the release, or by their path where they are in another folder. All analyses ran on one laptop (Apple M4 Max, 16 cores, 128 GB of memory, no GPU), each script in one to three processes. No model was trained for this paper. Every analysis script but one runs in under twenty minutes on this laptop, and the release lists the time of each; the exception is the pass over the 80 GB of HPO-RL-Bench behind the last row of Table~\ref{tab:C1}. The hardware, the run times and the times at which choices were made (Table~\ref{tab:J1}) are our own record; nothing in the release demonstrates them.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.12\linewidth}@{}}
+\caption{\textbf{The analyses: script, seed split, repetitions and random seed behind each table and figure.} Seed splits give the selection, fresh and held-out seeds per configuration.}\label{tab:A6}\\
+\toprule
+Item & Script & Seed split and repetitions & Random seed \\
+\midrule
+\endfirsthead
+\toprule
+Item & Script & Seed split and repetitions & Random seed \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Table~\ref{tab:2}, ARLBench, measured column; lines and bands of Figures~\ref{fig:1} and \ref{fig:S2} & \texttt{rev14\_\allowbreak{}arlbench\_\allowbreak{}exact.py} & selection \(n\), no fresh seeds, held-out: all other seeds; every subset of \(n\) seeds; exact ties averaged; ranges from the exact distribution of the resampled median. Risk-Aware ARLBench in the two figures: the values of \texttt{rev13\_\allowbreak{}precise.py} at 1, 3 and 5 seeds and of \texttt{rev7\_\allowbreak{}inflation.py} at 2 and 4 seeds, with the same exact ranges & none \\
+\addlinespace[2pt]
+Table~\ref{tab:2}, ARLBench, formula columns; Table~\ref{tab:3}, ARLBench columns; Figure~\ref{fig:S1} & \texttt{rev7\_\allowbreak{}inflation.py} (Table~\ref{tab:2}, Figure~\ref{fig:S1}); \texttt{rev6\_\allowbreak{}units.py} (Table~\ref{tab:3}) & Table~\ref{tab:2}: formula from all 252 halvings; the measurement of Figure~\ref{fig:S1} with 6 replicates of random tie keys. Table~\ref{tab:3}: selection \(n\), no fresh seeds, held-out: 5, every split and subset, 8 replicates of the tie keys & 710; 620 \\
+\addlinespace[2pt]
+Tables~\ref{tab:2} and \ref{tab:3}, Risk-Aware ARLBench columns & \texttt{rev13\_\allowbreak{}precise.py} & selection \(n\), no fresh seeds, held-out: all other seeds; 300,000 subsets per landscape; formula from 20,000 halvings; 4,000,000 further subsets of the median landscape for two medians of Table~\ref{tab:3} & 1320; 1321 \\
+\addlinespace[2pt]
+Rates for single searches (Section~\ref{sec:3.1}, Appendix~\ref{app:B}); the formula from one search (Section~\ref{sec:3.2}) & \texttt{rev6\_\allowbreak{}units.py}; \texttt{rev6\_\allowbreak{}predict.py} & selection \(n\), no fresh seeds, held-out: 25 of 50, 6,000 splits per landscape; 40 subsets in each of the splits of \texttt{rev6\_\allowbreak{}predict.py} & 620; 610 \\
+\addlinespace[2pt]
+Tables~\ref{tab:4}, \ref{tab:5}, \ref{tab:B3} and \ref{tab:E2}; Table~\ref{tab:A2}; Figures~\ref{fig:2}, \ref{fig:S3}, \ref{fig:S4}, \ref{fig:S5} & \texttt{rev6\_\allowbreak{}reporting.py}; mixed model: \texttt{rev7\_\allowbreak{}hier.py}, \texttt{rev9\_\allowbreak{}hier7.py}, \texttt{rev12\_\allowbreak{}holm.py} & selection \(n\), fresh \(m\), held-out: 30 of 50; 10,000 repetitions per landscape & 640 (data), 641 (normal simulations); 750 \\
+\addlinespace[2pt]
+Table~\ref{tab:F1}; Table~\ref{tab:F2}; Figure~\ref{fig:3} & \texttt{rev8\_\allowbreak{}pairs.py}, \texttt{rev8b\_\allowbreak{}ties.py}, \texttt{rev9\_\allowbreak{}ties\_\allowbreak{}rl1b.py}, \texttt{rev9\_\allowbreak{}rankings.py}, \texttt{rev12\_\allowbreak{}digest.py} & Risk-Aware ARLBench: selection \(n\), fresh \(n\), held-out: 30. ARLBench: selection \(n\), fresh \(n\), held-out: 4. 100,000 repetitions per environment at each search size & 81, 82, 83 \\
+\addlinespace[2pt]
+Table~\ref{tab:6} & \texttt{rev8\_\allowbreak{}pairs.py}, \texttt{rev8\_\allowbreak{}null.py}, \texttt{rev8\_\allowbreak{}tables.py} & upper block as Table~\ref{tab:F1}; lower block: ARLBench selection \(n\), no fresh seeds, held-out: 5, Risk-Aware ARLBench selection \(n\), fresh \(n\), held-out: 30; 100,000 repetitions per landscape & 81 to 85 \\
+\addlinespace[2pt]
+Table~\ref{tab:F3}; Figure~\ref{fig:S6} & \texttt{third\_\allowbreak{}implementation/\allowbreak{}a6\_\allowbreak{}cmp.py} (table), \texttt{rev13\_\allowbreak{}f2\_\allowbreak{}mc.py} (its Monte Carlo error); \texttt{rev8\_\allowbreak{}default.py} (figure) & as Table~\ref{tab:6}; 60,000 repetitions per landscape (table), 100,000 (figure); 4,000 redraws & 1; 1340; 86, 87 \\
+\addlinespace[2pt]
+Appendix~\ref{app:F}: defaults ranked on other seeds & \texttt{rev18\_\allowbreak{}default\_\allowbreak{}ranking.py} & best of 16; selection \(n\), no fresh seeds, held-out: all other seeds; 3,000 seed subsets per landscape; run with seeds 1 and 2 & 1800 \\
+\addlinespace[2pt]
+Table~\ref{tab:F4}; Figures~\ref{fig:4} and \ref{fig:S7} & \texttt{rev7\_\allowbreak{}seedcost.py} & selection from one half of the seeds, no fresh seeds, held-out: the other half; 4,000 repetitions per landscape & 730 \\
+\addlinespace[2pt]
+Tables~\ref{tab:A3} and \ref{tab:A4} & \texttt{rev11\_\allowbreak{}landscapes.py} & no simulation beyond those of Tables~\ref{tab:2} and \ref{tab:3} & none \\
+\addlinespace[2pt]
+Table~\ref{tab:B1} & \texttt{rev7\_\allowbreak{}gap7.py} & from the run of \texttt{rev7\_\allowbreak{}inflation.py} with 30,000 subsets and 300 halvings; 2,000 halvings of the environments & 770 \\
+\addlinespace[2pt]
+Table~\ref{tab:B2} & \texttt{second\_\allowbreak{}implementation/\allowbreak{}a5\_\allowbreak{}half.py} & Risk-Aware ARLBench: 60 random halvings of the seeds; in each half 400 random selection subsets, and 100 resamples per prediction. ARLBench: all 126 halvings; in each half every selection subset with 3 replicates of the tie keys, and 100 resamples per prediction & 55 \\
+\addlinespace[2pt]
+Table~\ref{tab:C1} & \texttt{rev7\_\allowbreak{}rl3\_\allowbreak{}cache.py}, \texttt{rev7\_\allowbreak{}inflation.py}; last row: \texttt{hporl\_\allowbreak{}v4.py} & selection \(n\), no fresh seeds, held-out: all other seeds, every subset; last row: selection 5, no fresh seeds, held-out: 5 & 710; 2028 \\
+\addlinespace[2pt]
+Table~\ref{tab:D1} & \texttt{rev7\_\allowbreak{}narrow.py} & 4 of 10 or 10 of 50 seeds choose the narrowed space and the others measure; 24 and 12 draws of the narrowed space per landscape & 740 \\
+\addlinespace[2pt]
+Table~\ref{tab:E1} & \texttt{rev15\_\allowbreak{}coverage\_\allowbreak{}split.py} & no simulation: the per-landscape coverages behind Table~\ref{tab:5}, grouped by the zero-error-bar shares behind Table~\ref{tab:3} & none \\
+\addlinespace[2pt]
+Table~\ref{tab:G1} & \texttt{rev7\_\allowbreak{}gap8\_\allowbreak{}estimators.py} & as Table~\ref{tab:4}; 12,000 repetitions per landscape & 708, 709 \\
+\addlinespace[2pt]
+Risk-Aware ARLBench rows of Table~\ref{tab:A5}; merged copies (Appendices~\ref{app:A} and \ref{app:C}) & \texttt{rev17\_\allowbreak{}dataset\_\allowbreak{}checks.py} & no simulation: smallest and largest values in the files; every subset, and 2,000 permutations for the seed indices & none; 1700 \\
+\addlinespace[2pt]
+Appendix~\ref{app:A}: restored configurations; seed indices & \texttt{rev13\_\allowbreak{}restored.py}; \texttt{rev6\_\allowbreak{}seeds\_\allowbreak{}crossed.py} & 30,000 subsets per landscape; 60 own-seed draws per case & 1330; 630 \\
+\addlinespace[2pt]
+Abstract, claims and example, recomputed apart from the scripts above & \texttt{v10\_\allowbreak{}own\_\allowbreak{}recompute.py} & 150,000 subsets (sizes), 20,000 (reports), 100,000 (comparisons) and 8,000 (budget) repetitions & 2610, 2620, 2630 and 2640 for the four parts, each extended by the number of the run, 1, 2 or 3 \\
+\addlinespace[2pt]
+Ranges of Tables~\ref{tab:2} and \ref{tab:5} & \texttt{rev13\_\allowbreak{}ranges.py}; \texttt{rev14\_\allowbreak{}arlbench\_\allowbreak{}exact.py} & the exact distribution of the resampled median: enumerated for Risk-Aware ARLBench (Tables~\ref{tab:2} and \ref{tab:5}), computed from counts of landscapes for ARLBench (Table~\ref{tab:2}); 200,000 resamples with three seeds as a cross-check & 1360 \\
+\addlinespace[2pt]
+Tables~\ref{tab:B1}, \ref{tab:B2} and \ref{tab:G1}, the formula column of Table~\ref{tab:D1} and the numbers quoted from Appendices~\ref{app:A} to \ref{app:G} in Sections~\ref{sec:3.2}, \ref{sec:4.1} and \ref{sec:6}, recomputed apart from the scripts above & \texttt{v12\_\allowbreak{}own\_\allowbreak{}checks.py} & by part: 60,000 searches per landscape (formula from one search); 48 and 24 draws of the narrowed space; 20,000 subsets and 300 halvings (variance ratio); 6,000 searches (corrections); 20,000 seed permutations (count of Section~\ref{sec:4.1}); all 126 or 60 halvings (resampling); 4,000 permutations and 3,000 splits (seed indices) & 1220 to 1290 by part, each extended by the number of the run \\
+\addlinespace[2pt]
+Table~\ref{tab:A7} & \texttt{rev13\_\allowbreak{}seedrun.py}, \texttt{rev13\_\allowbreak{}replicates.py} & each script above run twice more & the script's seed extended by 977001 and 977002 \\
+\addlinespace[2pt]
+Most numbers of the paper against the saved outputs & \texttt{verify/\allowbreak{}verify\_\allowbreak{}paper.py} & its second and third parts: 3,000 seed splits & 20261224 \\
+\end{xltabular}
+\endgroup
+
+\textbf{Monte Carlo error.} Table~\ref{tab:A7} says how far the last printed digit of each table can be trusted. Every script fixes its random seeds (Table~\ref{tab:A6}); the release's log lists the scripts whose rerun was compared with the saved outputs. To measure how far the printed values depend on those seeds, every simulation was repeated twice with independent random numbers for the seed draws, the tie keys and the bootstrap resamples, and every check of the checking script was repeated on each of the three sets of outputs. Table~\ref{tab:A7} gives the result for each table. A value whose standard deviation between the three repeats exceeded three units of its last digit is printed with one digit fewer than the precision of its table would give: the ranges of Table~\ref{tab:B1}, the bias column of Table~\ref{tab:G1}, Table~\ref{tab:B2}, the last row of Table~\ref{tab:F3} and a few numbers of Appendices~\ref{app:A}, \ref{app:B} and \ref{app:F}.
+
+The ranges of Tables~\ref{tab:2} and \ref{tab:5} are a separate case. With the 4,000 resamples of the other bootstrap ranges their ends changed in the second decimal between repeats, because the resampled median takes few distinct values, and with 200,000 resamples one ARLBench end still depended on the random numbers. They are therefore the 2.5\% and 97.5\% points of the exact distribution of the resampled median, enumerated for Risk-Aware ARLBench, whose ten environments can be resampled in 92,378 ways, and computed from counts of landscapes for ARLBench. The ARLBench measured column of Table~\ref{tab:2} has no Monte Carlo error: every subset of selection seeds is used, and exact ties between search-time scores are averaged over, not broken by random keys. With the random tie keys of the saved run the lower end of the range at best of 16 on 1 seed, where ties are common, is 0.608; averaged over ties it is 0.6125. The Risk-Aware ARLBench columns of Tables~\ref{tab:2} and \ref{tab:3} come from a longer run than the other tables use (Appendix~\ref{app:B}).
+
+The upper quartiles of Table~\ref{tab:3} that exceed 1 rest on landscapes with near-zero error bars, and their second decimal changes when the simulation is repeated, so they are given to one decimal. The six medians of Table~\ref{tab:3} are the same in all three repeats at the two decimals shown; the one nearest a rounding boundary, at best of 16 on 3 seeds, is 1.0154, 1.0152 and 1.0153, and runs of 150,000 subsets print it as 1.01 or as 1.02. The numbers of the abstract and of the five claims were also recomputed three times by a separate script with other random numbers, except the narrowed-space ratio of Claim 1, the 64-configuration result of Claim 2 and the results of Claim 5 at budgets above 15 runs. They round to the printed values every time, except the count of Claim 3, which is 16 or 17 (Appendix~\ref{app:B}).
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Monte Carlo error of each table and of the numbers quoted in the text, from three repeats of each simulation.} Second column: standard deviation of a value between the three repeats, the largest one among the table's values, in units of the value's last printed digit. A value with a standard deviation of 0.3 changes its last digit in about one repeat in three, and one with 2 in most repeats; the other values of the table are less noisy. Third column: of the checks that the release's checking script makes of the table, how many do not round to the same printed value in all three repeats. An entry stored in several output files is checked, and counted, once for each, and some checks concern a caption or note, so a total can exceed the number of entries in the table. The last two rows cover the numbers quoted in the text; three values that Appendices~\ref{app:A} and \ref{app:B} give together with their repeats are left out of them.}
+\label{tab:A7}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=2.375\hsize\raggedright\arraybackslash}X>{\hsize=0.308\hsize\raggedright\arraybackslash}X>{\hsize=0.317\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Table & Largest SD, in units of the last digit & Checks that change at the printed digits \\
+\midrule
+Table~\ref{tab:2}, ARLBench & 0 & 0 of 40 \\
+Table~\ref{tab:2}, Risk-Aware ARLBench & 0.6 & 4 of 42 \\
+Table~\ref{tab:3}, ARLBench & below 0.1 & 0 of 24 \\
+Table~\ref{tab:3}, Risk-Aware ARLBench & below 0.1 & 0 of 26 \\
+Table~\ref{tab:4} & 2.2 & 14 of 36 \\
+Table~\ref{tab:5} & 1.1 & 23 of 63 \\
+Table~\ref{tab:6} & 1.3 & 24 of 50 \\
+Table~\ref{tab:A2} & 1.0 & 1 of 42 \\
+Table~\ref{tab:B1} & 1.1 & 17 of 40 \\
+Table~\ref{tab:B2} & 0.4 & 2 of 14 \\
+Table~\ref{tab:B3} & 0.2 & 3 of 24 \\
+Table~\ref{tab:C1} & 1.7 & 4 of 45 \\
+Table~\ref{tab:D1} & 2.2 & 25 of 34 \\
+Table~\ref{tab:E1} & 1.2 & 13 of 54 \\
+Table~\ref{tab:E2} & 0.5 & 8 of 18 \\
+Table~\ref{tab:F1} & 2.7 & 71 of 86 \\
+Table~\ref{tab:F2} & 2.8 & 59 of 100 \\
+Table~\ref{tab:F3} & 0.8 & 10 of 20 \\
+Table~\ref{tab:F4} & 1.4 & 30 of 120 \\
+Table~\ref{tab:G1} & 1.8 & 20 of 43 \\
+Numbers quoted in the abstract, Sections~\ref{sec:1} to \ref{sec:4} and Appendices~\ref{app:A} to \ref{app:E} and \ref{app:G} & 1.9 & 80 of 574 \\
+Numbers quoted in Sections~\ref{sec:5} and \ref{sec:6} and Appendix~\ref{app:F} & 1.9 & 98 of 291 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Terms and symbols.} Table~\ref{tab:A8} collects the terms and symbols that Sections~\ref{sec:1} to \ref{sec:6} define.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Terms and symbols.}}
+\label{tab:A8}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.641\hsize\raggedright\arraybackslash}X>{\hsize=1.359\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Term or symbol & Meaning \\
+\midrule
+winner & the configuration a search selects \\
+\addlinespace[2pt]
+search-time score & the winner's mean on its \(n\) selection seeds \\
+\addlinespace[2pt]
+held-out mean & the winner's mean on seeds used neither in the search nor as fresh seeds \\
+\addlinespace[2pt]
+fresh-seed mean; pooled mean & the winner's mean on \(m\) fresh seeds; on its \(n\) selection and \(m\) fresh seeds together \\
+\addlinespace[2pt]
+(selection) inflation & expected difference between the winner's search-time score and its held-out mean \\
+\addlinespace[2pt]
+own standard error & standard deviation of the winner's \(n\) selection-seed returns over the square root of \(n\) \\
+\addlinespace[2pt]
+top-quarter seed SD & the pooled seed SD of the top quarter of configurations by mean return: the root of the mean within-configuration variance over that quarter \\
+\addlinespace[2pt]
+zero-error-bar landscape & the winner's own standard error is zero in more than 5\% of searches \\
+\addlinespace[2pt]
+environment-resampling range (bootstrap range) & 95\% percentile bootstrap range with whole environments resampled, in square brackets \\
+\addlinespace[2pt]
+report; its error & one of three ways to state the winner's score (search-time score, fresh-seed mean, pooled mean); its root-mean-square error against the held-out mean \\
+\addlinespace[2pt]
+coverage & share of searches in which an interval contains the held-out mean \\
+\addlinespace[2pt]
+normal simulations; normal baseline & synthetic landscapes with normal means and normal noise at each landscape's reliability; the coverage of a t-interval on exactly normal returns \\
+\addlinespace[2pt]
+variance ratio & seed variance of the top quarter of configurations over that of all configurations \\
+\addlinespace[2pt]
+misordered; ahead on held-out seeds & two winners whose reported difference and difference of held-out means have opposite signs; the winner with the higher held-out mean \\
+\addlinespace[2pt]
+budget & total runs of a search, \(k\) times \(n\) \\
+\addlinespace[2pt]
+percentile rank & rank of a configuration among its landscape's configurations by held-out mean, from 0 (worst) to 1 (best) \\
+\addlinespace[2pt]
+search size & a pair of \(k\) and \(n\); the six search sizes are best of 4, 8 and 16 on 3 and on 5 seeds \\
+\addlinespace[2pt]
+main seed split; seed split with fresh seeds & the two ways ARLBench's 10 seeds are divided in Section~\ref{sec:5} (Appendix~\ref{app:F}) \\
+\addlinespace[2pt]
+cost of fewer configurations; gain from better selection & at a fixed budget, the difference under perfect information between a search on \(n\) seeds and one on 1 seed; the measured difference minus that part \\
+\addlinespace[2pt]
+\(k\), \(n\), \(m\) & configurations in a search; selection seeds per configuration; fresh seeds of the winner \\
+\addlinespace[2pt]
+best of \(k\) on \(n\) seeds & a random search of \(k\) configurations that selects on the mean of \(n\) seeds \\
+\addlinespace[2pt]
+pooled seed SD, \(s\) & root of the mean within-configuration variance of a landscape \\
+\addlinespace[2pt]
+reliability, \(r\); \(R_{n}\) & share of one run's variance that is due to the configuration; the same for an \(n\)-seed mean \\
+\addlinespace[2pt]
+\(e_{k}\) & expected largest of \(k\) standard normal draws \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The formula}\label{app:B}
+
+\textbf{Model.} A search draws \(k\) configurations. Configuration \(i\) has a true mean \(\mu_{i}\), drawn from a normal distribution with mean \(\mu\) and variance \(\tau^{2}\). Its search-time score is the mean of \(n\) seeds, \(X_{i} = \mu_{i} + \varepsilon_{i}\), where the noise \(\varepsilon_{i}\) is normal with mean zero and variance \(s^{2}/n\), independent of \(\mu_{i}\) and of the other configurations. The noise variance \(s^{2}\) is the same for every configuration; \(s\) is the pooled seed SD.
+
+\textbf{Derivation.} The pair \((\mu_{i}, X_{i})\) is bivariate normal, so the expected noise of a configuration given its score is a fixed fraction of the score's distance from the mean:
+\begin{equation*}
+\mathrm{E}[\varepsilon_{i} \mid X_{i}] = (1 - R_{n})\,(X_{i} - \mu),\qquad\text{with}\quad R_{n} = \frac{\tau^{2}}{\tau^{2} + s^{2}/n}.
+\end{equation*}
+
+\(R_{n}\) is the reliability of an \(n\)-seed mean. With the single-run reliability \(r = \tau^{2}/(\tau^{2} + s^{2})\), it equals \(n r/(1 + (n - 1) r)\), the Spearman-Brown formula \citep{spearman1910correlation,brown1910some}. The step from a score to its expected noise is Kelley's regression \citep{kelley1947fundamental}, and the product below has the form of the breeder's equation \citep{lush1943animal}. Write \(w\) for the winner, the configuration with the largest \(X_{i}\). In the model its held-out mean has the expectation \(\mu_{w}\), the true mean of the configuration that was selected. That is not the largest true mean among the \(k\), which is the target of the bootstrap of \citet{patterson2024empirical}. The held-out mean is measured on other seeds, so the expected inflation is the expected noise of the winner:
+\begin{equation*}
+\mathrm{E}[X_{w} - \mu_{w}] = (1 - R_{n})\,\mathrm{E}[X_{w} - \mu] = (1 - R_{n})\,e_{k}\,\sqrt{\tau^{2} + s^{2}/n}.
+\end{equation*}
+
+Here \(e_{k}\) is the expected largest of \(k\) standard normal draws. Because \(1 - R_{n} = (s^{2}/n)/(\tau^{2} + s^{2}/n)\), the right-hand side simplifies to
+
+\begin{equation*}
+\text{inflation} = \frac{e_{k}\,\sqrt{1 - R_{n}}\,s}{\sqrt{n}}.
+\end{equation*}
+
+The inflation is zero when one run identifies the configuration \((r = 1)\) and reaches its upper bound of \(e_{k}\,s/\sqrt{n}\) when all configurations are equally good \((r = 0)\).
+
+\textbf{Estimation.} The formula has two inputs, \(s^{2}\) and \(\tau^{2}\), and they can come from a sweep whose number of seeds per configuration, written \(N\) here, differs from the \(n\) of the search. In a one-way analysis of variance of a sweep with \(N\) seeds per configuration, the within-configuration mean square \(\mathrm{MSW}\) estimates \(s^{2}\) and the between-configuration mean square \(\mathrm{MSB}\) estimates \(N \tau^{2} + s^{2}\). We therefore estimate \(\tau^{2}\) by \((\mathrm{MSB} - \mathrm{MSW})/N\), set to zero when negative, and evaluate
+
+\begin{equation*}
+\text{inflation} = \frac{e_{k}\,(\mathrm{MSW}/n)}{\sqrt{\tau^{2} + \mathrm{MSW}/n}}.
+\end{equation*}
+
+This is what every ``formula'' value in the paper is; it is valid for any \(n\) of 1 or more and any \(N\) of 2 or more. Only when \(N = n\) does it reduce to \(e_{k}\,\mathrm{MSW}/\sqrt{n \times \mathrm{MSB}}\). For a prediction from one search alone, \(N = n\) and the mean squares come from the \(k \times n\) runs of that search, with \(\mathrm{MSB}\) replaced by the larger of \(\mathrm{MSB}\) and \(\mathrm{MSW}\); this needs \(n\) of at least 2, since 1 seed per configuration gives no \(\mathrm{MSW}\).
+
+\textbf{How we tested it.} The measured inflation of Table~\ref{tab:2} is the winner's mean on \(n\) selection seeds minus its mean on all other seeds, over every subset of \(n\) seeds on ARLBench and 300,000 random subsets per landscape on Risk-Aware ARLBench. The formula's inputs come from one half of each landscape's seeds, so \(N\) is 5 on ARLBench and 25 on Risk-Aware ARLBench: all 252 halvings on ARLBench and 20,000 random halvings on Risk-Aware ARLBench. ARLBench's values are enumerated up to the random tie keys. The ARLBench columns of Table~\ref{tab:3} come from a separate run with the held-out mean on a held-out half of the seeds: every split into halves and every selection subset, with eight replicates of the random tie keys. The Risk-Aware ARLBench columns of Table~\ref{tab:3} come from the run of 300,000 subsets, because the expected inflation and the expected own standard error do not depend on which of the other seeds form the held-out mean. Two medians of that column lie close to a rounding boundary of the second decimal, at best of 16 on 3 seeds and at best of 8 on five; for each, the median landscape was measured with 4,000,000 further subsets. Shorter runs stand behind the rates for single searches below (6,000 random splits of the seeds per landscape) and behind Figures~\ref{fig:1}, \ref{fig:S1} and \ref{fig:S2}, Table~\ref{tab:B1} and the ranges of the ratios in Section~\ref{sec:3.2} (30,000 subsets, 300 halvings).
+
+\textbf{Rates for single searches.} Two rates describe single searches, and each needs a baseline, because an unselected mean also misses a noisy held-out mean. In 29\% to 55\% of searches of the six sizes the score is more than one own standard error above the held-out mean; in 5\% to 20\% it is more than one below. Without selection, normal data and the same held-out means give 21\% to 26\% on each side. The held-out mean lies below the winner's own 95\% t-interval in 9\% to 28\% of searches and above it in 0.8\% to 3.8\%, whereas the same baseline is 2.8\% to 6.1\% on each side. Selection is not the only cause of the excess: intervals on unselected seeds also miss far more often than on normal data (Section~\ref{sec:4.2}). In both rates, a search whose own standard error is zero counts as above or below according to the sign of its error.
+
+\textbf{Accuracy per landscape.} At the six search sizes the formula is within 20\% of the measured inflation in 8 to 16 of the 42 ARLBench landscapes and in 4 to 9 of the 19 Risk-Aware ARLBench landscapes. A second summary of the dataset-level accuracy, the median over landscapes of each landscape's own ratio, runs from 0.81 to 1.42 over those search sizes. About three quarters of the combinations of landscape and search size on ARLBench and four fifths on Risk-Aware ARLBench are within a factor of two.
+
+\textbf{The formula from one search.} Fed with the runs of one search alone (Section~\ref{sec:3.2}), the formula is within a factor of two of its landscape's inflation in 34\% to 64\% of searches at the median landscape, over the six search sizes and both datasets; the upper end is 63\% in the two repeats of the simulation. The formula can also be subtracted from the search-time score. That lowers the error of the score in 12 to 26 of the 42 ARLBench landscapes and in 10 to 14 of the 19 Risk-Aware ARLBench landscapes over the six search sizes, and the ends of these two ranges move by up to 2 landscapes in the repeats. Table~\ref{tab:G1} has 10 to 15 for the same correction, in the replay of Section~\ref{sec:4.1}, which holds out 30 seeds where this one holds out 25.
+
+\textbf{Errors of the three reports under the model.} Write \(Q = R_{n} + (1 - R_{n}) \mathrm{E}[Z^{2}]\), where \(Z\) is the largest of \(k\) standard normal draws; \(\mathrm{E}[Z^{2}]\) is 1.55, 2.40 and 3.41 for \(k = 4\), 8 and 16, and exceeds 1 for \(k\) of 3 or more. Against an exact held-out mean the mean squared errors are \(Q s^{2}/n\) for the search-time score, \(s^{2}/m\) for the fresh-seed mean and \((n Q + m) s^{2}/(n + m)^{2}\) for the pooled mean. Fresh seeds beat the search-time score at \(m = n\) when \(Q\) exceeds 1. Pooling beats the search-time score when \(Q\) exceeds \(n/(2 n + m)\), which always holds, and beats fresh seeds when \(Q\) is at most \(2 + n/m\). For best of 4 the last condition holds at every reliability. For best of 16 on 3 seeds it fails when \(r\) is below 0.065, 0.145, 0.222 and 0.252 at \(m = 3\), 5, 10 and 15; on 5 seeds it holds at \(m = 3\) and fails below 0.040, 0.109 and 0.139 at \(m = 5\), 10 and 15. For best of 8 it fails only when \(r\) is below 0.053. A noisy held-out mean adds the same amount to all three errors and leaves the conditions unchanged. On the data, the two landscapes in which pooling loses to fresh seeds have reliabilities of 0.06 and 0.23 and lose at more search sizes than these thresholds allow, so the model gives the direction of that result and not its extent. In the replay of Section~\ref{sec:4.1} the 30-seed held-out mean has a noise of 0.19 to 0.26 pooled seed SDs. There the pooled mean has lower error than the search-time score in 19 of 19 landscapes in all 24 combinations of the six search sizes with \(m = 3\), 5, 10 and 15, and the normal simulations give 17 to 19 landscapes in which it has lower error than the fresh-seed mean, as the data do.
+
+\textbf{The count of Section~\ref{sec:4.1}.} In the saved simulation the fresh-seed mean at \(m = n\) has lower error than the search-time score in 16 of 19 landscapes at each search size. The count depends on a few landscapes in which the two errors are nearly equal. In five repeats of the simulation, two with the same script and three with a separate script and twice the repetitions, it was 16 at every search size but one in three of the repeats, where it was 17 at that one, and 16 at all six in the other two. In the saved simulation the fresh-seed mean is better beyond Monte Carlo error in 15 or 16 landscapes and worse in 2 or 3. With each landscape's difference redrawn within its standard error, the count is between 15 and 18 in all 20,000 draws of each search size; it is 16 in 64\% to 100\% of draws in the saved simulation and in 48\% to 100\% in the two repeats. Where the fresh-seed mean loses, its error is at most 6\% above the search-time score's. In the saved simulation \texttt{ppo\_\allowbreak{}xland\_\allowbreak{}door\_\allowbreak{}key} loses at all six search sizes, \texttt{ppo\_\allowbreak{}xland\_\allowbreak{}empty\_\allowbreak{}random} and \texttt{sac\_\allowbreak{}cc\_\allowbreak{}pendulum} at four, and \texttt{ppo\_\allowbreak{}brax\_\allowbreak{}halfcheetah} and \texttt{sac\_\allowbreak{}brax\_\allowbreak{}halfcheetah} at two. Four of these five have a reliability of 0.87 or more (Table~\ref{tab:A4}).
+
+\textbf{The direction of the miss.} The formula assumes one noise variance for every configuration. It over-predicts where good configurations are quieter than the rest and under-predicts where they are noisier. We measure this by the \emph{variance ratio}, the seed variance of the top quarter of configurations over that of all. At best of 16 on 3 seeds, its rank correlation across landscapes with the log of predicted over measured is \(-0.69\) on ARLBench and \(-0.74\) on Risk-Aware ARLBench, and it is weaker at smaller searches (Table~\ref{tab:B1}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fig2_measured_vs_predicted.pdf}
+\caption{\textbf{Measured inflation against the formula's prediction, landscape by landscape, at best of 16 on 3 seeds.} Pooled seed SDs on log scales. Solid line: prediction equals measurement, with a band for predictions within 20\% of the measurement. Dashed lines: a factor of two. Colour: ratio of top-quarter to pooled seed variance (blue: good configurations quieter). Squares: zero-error-bar landscapes.}
+\label{fig:S1}
+\end{figure}
+
+A correction built on the variance ratio, a line fitted to the log of predicted over measured, works only in part. Out of sample it lowers the relative error on ARLBench and not on Risk-Aware ARLBench, except at best of 64 (Table~\ref{tab:B1}).
+
+\textbf{The variance ratio.} Table~\ref{tab:B1} gives the rank correlation of Section~\ref{sec:3.2} at every search size on 3 seeds. The ratio is computed from the half of the seeds that feeds the formula, with the top quarter chosen and its variance measured on separate seeds inside that half. With the ratio computed from all seeds, the correlations at best of 16 are \(-0.65\) and \(-0.68\).
+
+In the out-of-sample test, a straight line of the log of predicted over measured on the log of the variance ratio is fitted on half of the environments, and the formula corrected by that line is tested on the other half, over 2,000 halvings, and the errors of Table~\ref{tab:B1} are means over the test halves. They therefore differ by a few points from the errors over all landscapes that Section~\ref{sec:3.2} quotes for the six search sizes. Across datasets the pattern is the same, with errors again over all landscapes of the target dataset. A line fitted on Risk-Aware ARLBench and applied to ARLBench lowers the median error at best of 16 on 3 seeds from 38\% to 23\%, and a line fitted on ARLBench and applied to Risk-Aware ARLBench gives 30\% to 32\%.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{The variance ratio and the formula's error, 3 seeds per configuration.} Rank correlation across landscapes between the ratio and the log of predicted over measured {[}environment-resampling range{]}, and the out-of-sample median relative error per landscape, formula / corrected by the ratio. The ranges are given to one decimal, because their ends change by several hundredths when the simulation is repeated.}
+\label{tab:B1}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.548\hsize\raggedright\arraybackslash}X>{\hsize=1.143\hsize\raggedright\arraybackslash}X>{\hsize=0.771\hsize\raggedright\arraybackslash}X>{\hsize=1.455\hsize\raggedright\arraybackslash}X>{\hsize=1.083\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Search & ARLBench: correlation & ARLBench: error & Risk-Aware ARLBench: correlation & Risk-Aware ARLBench: error \\
+\midrule
+best of 4 & \(-0.32\) {[}\(-0.7\), \(+0.1\){]} & 38\% / 30\% & \(-0.06\) {[}\(-0.5\), \(+0.4\){]} & 24\% / 25\% \\
+best of 8 & \(-0.60\) {[}\(-0.8\), \(-0.2\){]} & 34\% / 25\% & \(-0.59\) {[}\(-0.9\), \(-0.1\){]} & 21\% / 26\% \\
+best of 16 & \(-0.69\) {[}\(-0.9\), \(-0.4\){]} & 40\% / 26\% & \(-0.74\) {[}\(-0.9\), \(-0.4\){]} & 29\% / 31\% \\
+best of 64 & \(-0.72\) {[}\(-0.9\), \(-0.4\){]} & 58\% / 45\% & \(-0.63\) {[}\(-0.9\), \(-0.2\){]} & 48\% / 32\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{The resampling predictions.} Both versions predict the inflation of a landscape from a sweep of it and assume no distribution. The \emph{plain} version resamples, for each configuration, \(n\) of its recorded returns with replacement and takes the configuration's sample mean as its true mean. Its noise variance is too small by the factor \((N - 1)/N\) and its means are not shrunk. The \emph{variance-corrected} version first shrinks the configuration means linearly toward their average until their variance equals the estimate of \(\tau^{2}\) above, then resamples each configuration's residuals around its shrunk mean, multiplied by \(\sqrt{N/(N - 1)}\).
+
+Table~\ref{tab:B2} gives both versions on both datasets. A prediction is fitted on one half of the seeds, and the inflation is measured, with selection and held-out mean, inside the other half. The last column is the difference between two such measurements on disjoint halves, the least error any prediction could show. ARLBench's halves have 5 seeds, so only 3-seed searches can be measured inside one. On the runs a version was fitted to, its error is smaller (3.0\% to 4.6\% for the plain version on Risk-Aware ARLBench), which is not a prediction.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Median relative error per landscape of two resampling predictions of the inflation, on runs they were not fitted to (ranges over search sizes).}}
+\label{tab:B2}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.240\hsize\raggedright\arraybackslash}X>{\hsize=1.379\hsize\raggedright\arraybackslash}X>{\hsize=0.642\hsize\raggedright\arraybackslash}X>{\hsize=0.898\hsize\raggedright\arraybackslash}X>{\hsize=0.841\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Dataset & Search sizes & Plain & Variance-corrected & Two measurements \\
+\midrule
+Risk-Aware ARLBench & the six search sizes & 7\% to 8\% & 9\% to 16\% & 5\% to 7\% \\
+ARLBench & best of 4, 8, 16 on 3 seeds & 25\% to 28\% & 14\% to 21\% & 10\% to 18\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{The reports on the normal simulations.} Table~\ref{tab:B3} gives the columns of Table~\ref{tab:4} for the normal simulations. On Risk-Aware ARLBench all three reports have larger errors than on the normal simulations, by 5\% to 46\% (computed from unrounded values).
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{The three reports of Table~\ref{tab:4} on the normal simulations of Risk-Aware ARLBench (medians over 19 landscapes; fresh and pooled at \(m = n\)).}}
+\label{tab:B3}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Search & Seeds & Search-time: bias & Search-time: error & Fresh: error & Pooled: error \\
+\midrule
+best of 4 & 3 & \(+0.28\) & 0.64 & 0.61 & 0.46 \\
+best of 4 & 5 & \(+0.18\) & 0.50 & 0.48 & 0.37 \\
+best of 8 & 3 & \(+0.39\) & 0.69 & 0.61 & 0.48 \\
+best of 8 & 5 & \(+0.24\) & 0.52 & 0.48 & 0.38 \\
+best of 16 & 3 & \(+0.48\) & 0.74 & 0.61 & 0.49 \\
+best of 16 & 5 & \(+0.30\) & 0.55 & 0.48 & 0.39 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{HPO-RL-Bench: supporting evidence from a second codebase}\label{app:C}
+
+HPO-RL-Bench \citep{shala2024hporlbench} was trained with Stable-Baselines3. We use its static configurations only: 38 landscapes in 22 environments (PPO 22, DQN 12, SAC 4), with 106 to 2,057 configurations in the files and 10 seeds per configuration, 219,920 runs in all. Six further DQN Atari landscapes are left out: Alien has runs of uneven length, Skiing and Tennis have too few configurations with a common set of seeds, and Bowling, Boxing and Enduro have only 36 distinct configurations. The measurement is that of Table~\ref{tab:2}, over every subset of selection seeds.
+
+Some HPO-RL-Bench runs stop before the last evaluation, and some seed files are absent from the copy we downloaded. Of the 219,920 runs, 11,252 fail, which is 5.1\%. The failures are concentrated: in nine DQN Atari landscapes 57.5\% to 90.0\% of the runs fail, and in PPO on Tennis 35\%. The results depend on how such runs are treated, so we report three variants (Table~\ref{tab:C1}). The \emph{main} variant sets failed runs to the floor of Appendix~\ref{app:A} and drops a configuration with a missing seed file (on Atari these include the PPO configurations with clip 0.4, which Table~\ref{tab:A5} does not list and which were run on only some of the seeds). The second sets failed runs to the landscape's lowest finite return. The third keeps configurations with missing seed files and counts each missing file as a failed run.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{HPO-RL-Bench under three treatments of failed and missing runs (medians over 38 landscapes).} Ranges are over the six search sizes.}
+\label{tab:C1}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.387\hsize\raggedright\arraybackslash}X>{\hsize=0.692\hsize\raggedright\arraybackslash}X>{\hsize=0.978\hsize\raggedright\arraybackslash}X>{\hsize=0.943\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Quantity & Main & Failed runs at the lowest finite return & Missing seed files counted as failed \\
+\midrule
+Reliability of one run, all configurations & 0.664 & 0.677 & 0.531 \\
+\addlinespace[2pt]
+Inflation, own standard errors & 0.35 to 0.87 & 0.33 to 0.84 & 0.40 to 0.97 \\
+\addlinespace[2pt]
+Zero-error-bar landscapes, of 38 & 3 to 17 & 3 to 17 & 3 to 21 \\
+\addlinespace[2pt]
+Inflation, pooled seed SDs, best of 16 on 3 seeds & 0.47 {[}0.41, 0.64{]} & 0.47 {[}0.41, 0.68{]} & 0.31 {[}0.19, 0.54{]} \\
+\addlinespace[2pt]
+Formula over measured, ratio of dataset medians & 0.79 to 1.16 & 0.77 to 1.09 & 1.59 to 1.86 \\
+\addlinespace[2pt]
+Formula, median relative error per landscape & 13\% to 41\% & 15\% to 39\% & 36\% to 59\% \\
+\addlinespace[2pt]
+5 seeds minus 1 seed at 15 runs, percentile rank: median; landscapes negative & \(-0.127\); 32 of 38 & \(-0.127\); 33 of 38 & \(-0.089\); 32 of 38 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Repeated configurations.} In the DQN Atari files the three exploration levels of the grid hold identical runs, so each configuration appears three times. Our loader merges such copies only where no run failed, and then leaves out a landscape with fewer than 100 configurations. That removes Bowling, Boxing and Enduro, whereas nine of the landscapes above have failed runs and keep the copies: they have 36 distinct configurations, not 106 to 108. With the three copies of each configuration merged there are 213,460 runs, of which 6,450 fail (3.0\%), and the main column of Table~\ref{tab:C1} hardly moves: the reliability is still 0.664, the inflation 0.35 to 0.87 own standard errors and 0.47 pooled seed SDs at best of 16 on 3 seeds, and the formula's ratio 0.80 to 1.16. Without the nine landscapes the inflation is 0.28 to 0.78 own standard errors and the ratio 0.70 to 1.30.
+
+\textbf{Results.} In own standard errors the inflation is close to that of ARLBench and Risk-Aware ARLBench under all three variants. For the 28 landscapes with less than a quarter of their final returns imputed, the main variant gives 0.28 to 0.77, and for the other ten 0.52 to 1.07.
+
+The formula behaves as on the other datasets under the first two variants and over-predicts by more than half when missing files count as failed runs. Many of the zero-error-bar landscapes are Atari landscapes with few configurations and ties at a floor.
+
+\textbf{Limits.} The loader and its two other variants were not written a second time. The last row of the table comes from a separate run with 5 selection and 5 held-out seeds. The configurations form a grid, so random search draws grid points that share levels.
+
+\section{Narrowed search spaces}\label{app:D}
+
+As a stand-in for a tuned range, we restricted each landscape to its top half or top quarter of configurations. Narrowed spaces are chosen by the mean of 4 seeds on ARLBench and 10 seeds on Risk-Aware ARLBench, and everything is measured on the other 6 or 40 seeds, over 24 and 12 draws of the narrowed space per landscape. Table~\ref{tab:D1} gives one search size: at best of 8 on 3 seeds the inflation in the winner's own standard errors grows from 0.60 in the full space to 1.01 in the top quarter on ARLBench, and from 0.75 to 1.19 on Risk-Aware ARLBench, at the median landscape. Over the nine combinations of dataset and search size that we ran, best of 4, 8 and 16 on 3 seeds on ARLBench and on 3 and 5 seeds on Risk-Aware ARLBench, the top quarter's median inflation in the winner's own standard errors is 1.4 to 2.0 times the full space's.
+
+The share of the upper bound is in a different unit. It is the inflation in the narrowed space's seed SD over the square root of \(n\), a nominal standard error, divided by \(e_{k}\). In that unit the top quarter's share is about half or less at the median landscape, and above one half in 14 to 17 of the 42 ARLBench landscapes and 7 to 10 of the 19 Risk-Aware ARLBench landscapes. Read in the winner's own standard errors instead, the top-quarter inflation is 0.66 to 0.86 of \(e_{k}\) at the median landscape. The formula over-predicts more in narrowed spaces.
+
+Inside the top quarter, where the reliability of one run is 0.37 on ARLBench and 0.21 on Risk-Aware ARLBench, 2 and 3 seeds per configuration at 15 runs change the percentile rank of the selected configuration by \(-0.018\) and \(-0.037\) on ARLBench, about half of the full space's cost (Section~\ref{sec:6}), and by an amount indistinguishable from zero on Risk-Aware ARLBench.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Inflation inside narrowed spaces at best of 8 on 3 seeds (medians over landscapes; full space / top half / top quarter).} The share of the upper bound is in nominal standard errors. Reliability is computed on the measurement seeds, which is why the full-space value for ARLBench differs slightly from that of Section~\ref{sec:3.2}. The last column counts the landscapes in which the top quarter has the larger inflation in own standard errors than the full space, with the median paired difference and its environment-resampling range.}
+\label{tab:D1}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.691\hsize\raggedright\arraybackslash}X>{\hsize=1.086\hsize\raggedright\arraybackslash}X>{\hsize=1.086\hsize\raggedright\arraybackslash}X>{\hsize=1.086\hsize\raggedright\arraybackslash}X>{\hsize=1.086\hsize\raggedright\arraybackslash}X>{\hsize=0.964\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Dataset & Reliability of one run & Inflation, own standard errors & Share of the upper bound & Formula over measured & Top quarter larger \\
+\midrule
+ARLBench & 0.73 / 0.55 / 0.37 & 0.60 / 0.82 / 1.01 & 0.28 / 0.37 / 0.46 & 1.17 / 1.24 / 1.29 & 36 of 42; \(+0.38\)\newline {[}\(+0.16\), \(+0.62\){]} \\
+\addlinespace[2pt]
+Risk-Aware ARLBench & 0.54 / 0.36 / 0.21 & 0.75 / 0.97 / 1.19 & 0.47 / 0.50 / 0.52 & 1.01 / 1.22 / 1.45 & 16 of 19; \(+0.43\)\newline {[}\(+0.14\), \(+3.21\){]} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Supplementary figures and coverage tables}\label{app:E}
+
+\textbf{Coverage by kind of landscape.} Section~\ref{sec:4.2} says that the shortfall of the t-interval is largest where winners sit at a return bound or mix floor values with occasional successes, and that it is not confined to those landscapes. Table~\ref{tab:E1} shows this on the per-landscape coverages behind Table~\ref{tab:5} and Figure~\ref{fig:S5}: it splits the 19 landscapes, at each search size, into the zero-error-bar landscapes and the others. The shortfall is larger in the zero-error-bar landscapes, whose median coverage is 16 to 27 points below the normal baseline, and it is not confined to them: the other landscapes are about 5 to 15 points below, and 5 to 8 of them have a coverage under 0.90. The separate recomputation of Appendix~\ref{app:H} gives the same groups, and medians within 0.003 of these.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Coverage of the nominal 95\% Student-t interval on \(n\) fresh seeds of the winner, by kind of landscape (Risk-Aware ARLBench; medians, with the lowest and highest landscape in round brackets).} Zero-error-bar landscapes: the winner's own standard error is zero in more than 5\% of searches of that size. The normal baseline is 0.945 on 3 seeds and 0.938 on 5.}
+\label{tab:E1}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.781\hsize\raggedright\arraybackslash}X>{\hsize=0.466\hsize\raggedright\arraybackslash}X>{\hsize=0.918\hsize\raggedright\arraybackslash}X>{\hsize=1.500\hsize\raggedright\arraybackslash}X>{\hsize=0.902\hsize\raggedright\arraybackslash}X>{\hsize=1.484\hsize\raggedright\arraybackslash}X>{\hsize=0.949\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Search & Seeds & Zero-error-bar landscapes: number & Zero-error-bar landscapes: coverage & Other landscapes: number & Other landscapes: coverage & Other landscapes: below the normal baseline, points \\
+\midrule
+best of 4 & 3 & 9 & 0.709 (0.61 to 0.80) & 10 & 0.899 (0.72 to 0.93) & 4.7 \\
+best of 4 & 5 & 7 & 0.782 (0.73 to 0.81) & 12 & 0.886 (0.69 to 0.93) & 5.2 \\
+best of 8 & 3 & 7 & 0.736 (0.62 to 0.79) & 12 & 0.836 (0.67 to 0.94) & 10.9 \\
+best of 8 & 5 & 5 & 0.754 (0.69 to 0.77) & 14 & 0.847 (0.71 to 0.94) & 9.1 \\
+best of 16 & 3 & 5 & 0.672 (0.56 to 0.77) & 14 & 0.800 (0.67 to 0.95) & 14.5 \\
+best of 16 & 5 & 5 & 0.722 (0.64 to 0.88) & 14 & 0.846 (0.67 to 0.94) & 9.2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Selection and coverage.} Coverage is lower with selection than without in 10 to 15 of the 19 landscapes, depending on the search size. The environment-resampling range of the median paired difference excludes zero at one search size (Table~\ref{tab:5}), and the mixed model's interval for the mean difference includes zero at every one (Table~\ref{tab:E2}). Because selection raises coverage in some landscapes and lowers it in others, the ``with selection'' column of Table~\ref{tab:5} has the higher median in four of its six rows although the median paired difference is negative in all six.
+
+\begin{figure}[!hbp]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/figS1_inflation_by_seeds.pdf}
+\caption{\textbf{Inflation against 1 to 5 seeds per configuration.} Lines and bands as in Figure~\ref{fig:1}. At 2 and 4 seeds the inflation lies between the values for the neighbouring seed counts. Colours here stand for the number of configurations, not for the number of seeds.}
+\label{fig:S2}
+\end{figure}
+
+\begin{figure}[!hbp]
+\centering
+\includegraphics[width=0.74\textwidth]{figures/figS2_report_error_k4_k16.pdf}
+\caption{\textbf{As Figure~\ref{fig:2}, for searches of 4 and of 16 configurations.}}
+\label{fig:S3}
+\end{figure}
+
+\begin{figure}[!hbp]
+\centering
+\includegraphics[width=0.68\textwidth]{figures/figS3_coverage_vs_seeds.pdf}
+\caption{\textbf{Coverage of the nominal 95\% t-interval against the number of fresh seeds, for winners of best-of-8 searches on 3 seeds on Risk-Aware ARLBench.} Thin lines: single landscapes. Dashed line: exact normal data scored against the same 30-seed held-out mean, the baseline at each number of seeds; it falls because the held-out mean is noisy, which is why coverage must be compared with the baseline at the same number of seeds. The distance between the two thick lines is the shortfall. Over the six search sizes the median coverage on \(m\) fresh seeds is 0.758 to 0.779 at \(m = 3\) (baseline 0.945), 0.772 to 0.820 at \(m = 5\) (0.938), 0.819 to 0.861 at \(m = 10\) (0.918) and 0.842 to 0.861 at \(m = 15\) (0.898); the shortfalls quoted in Section~\ref{sec:4.2} are computed before rounding. On the normal simulations, selection lowers the coverage of the interval computed from the selection seeds by 0.6 to 2.6 points at the six search sizes, at the median paired difference.}
+\label{fig:S4}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1.00\textwidth]{figures/figS4_coverage_with_without_selection.pdf}
+\caption{\textbf{Coverage with and without selection, landscape by landscape.} Each line is one Risk-Aware ARLBench landscape, joining its coverage with selection (on the selection seeds) to its coverage without (on \(n\) fresh seeds); its colour says in which direction selection moves the coverage. Black bars: medians of the normal simulations. Dotted line: the nominal 0.95. At best of 8 on 5 seeds, coverage is 0.948 with selection and 0.772 without on \texttt{dqn\_\allowbreak{}xland\_\allowbreak{}empty\_\allowbreak{}random}, a sparse-reward landscape, and 0.418 and 0.694 on \texttt{ppo\_\allowbreak{}cc\_\allowbreak{}cartpole}, where winners tie at a return bound.}
+\label{fig:S5}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Coverage with selection minus coverage without, on Risk-Aware ARLBench: the mixed model's mean with its 95\% interval.}}
+\label{tab:E2}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Search & Seeds & Mixed model: mean difference {[}95\% interval{]} \\
+\midrule
+best of 4 & 3 & \(+0.005\) {[}\(-0.050\), \(+0.059\){]} \\
+best of 4 & 5 & \(+0.011\) {[}\(-0.029\), \(+0.051\){]} \\
+best of 8 & 3 & \(-0.035\) {[}\(-0.137\), \(+0.066\){]} \\
+best of 8 & 5 & \(-0.020\) {[}\(-0.096\), \(+0.056\){]} \\
+best of 16 & 3 & \(-0.089\) {[}\(-0.234\), \(+0.055\){]} \\
+best of 16 & 5 & \(-0.064\) {[}\(-0.182\), \(+0.055\){]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1.00\textwidth]{figures/figS5_default.pdf}
+\caption{\textbf{A tuned configuration against a stand-in default (best of 16 on 3 seeds; one point per landscape).} Horizontal axis: share of comparisons in which the tuned winner is ahead of the default on held-out seeds. Vertical axis: share in which it is reported ahead. The ``median'', ``good'' and ``strong'' defaults are drawn from the 45th to 55th, 70th to 80th and 85th to 95th percentile bands of Table~\ref{tab:F3}. The diagonal marks equal shares.}
+\label{fig:S6}
+\end{figure}
+
+\FloatBarrier
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.74\textwidth]{figures/figS7_seed_cost_return.pdf}
+\caption{\textbf{Cost of 2, 3 and 5 seeds per configuration against 1 seed at equal budget, in return units.} As Figure~\ref{fig:4}, for the held-out mean return of the selected configuration in top-quarter seed SDs.}
+\label{fig:S7}
+\end{figure}
+
+\section{Qualifications to Sections~\texorpdfstring{\ref{sec:5}}{5} and \texorpdfstring{\ref{sec:6}}{6}}\label{app:F}
+
+\textbf{ARLBench's two seed splits.} ARLBench records only 10 seeds per configuration, which we divide in one of two ways. The \emph{main seed split} has 5 seeds for the search and 5 held-out seeds. The \emph{seed split with fresh seeds} has 6 seeds for the search and the fresh-seed means and 4 held-out seeds, so it leaves fresh seeds only for 3-seed searches. Table~\ref{tab:F1} and the upper block of Table~\ref{tab:6} use the second, so that their reports share one held-out mean; the lower block of Table~\ref{tab:6} uses the main one.
+
+\textbf{Tie rules.} An exact tie between the two held-out means, rare except in one environment of each dataset, is decided by a fair coin. In Section~\ref{sec:5} and in Tables~\ref{tab:6} and \ref{tab:F1} an exact tie between the two reported scores counts as half a misordering. This appendix also gives rates with ties not counted, defined under ``Ties in the reports'' below.
+
+\textbf{Noise in the held-out mean.} A rate of misordered winners rises, and a rate of ``ahead on held-out seeds'' above 50\% falls, when the held-out mean is a mean of few seeds. For two algorithms both tuned by best of 16 on 3 seeds, the Risk-Aware ARLBench rate of misordered winners at the median environment is 17.3\% against a held-out mean of 5 seeds, whereas Table~\ref{tab:F1} has 14.4\% against 30. In ARLBench's main seed split, with a 5-seed held-out mean, search-time scores misorder the winners in 7.0\% to 10.6\% of comparisons over the six search sizes, 8.5\% and 7.0\% at best of 16 on 3 and 5 seeds. We did not estimate how much of these ARLBench rates is noise of the held-out mean.
+
+For one algorithm against itself, best of 16 against best of 4 on 3 seeds, the larger search is ahead on held-out seeds on Risk-Aware ARLBench in 67.9\% of comparisons against a 5-seed held-out mean, whereas Table~\ref{tab:6} has 71.8\% against a 30-seed held-out mean, and the rate is still rising at 30 seeds. ARLBench's rates of this kind rest on 4 or 5 held-out seeds and are therefore too low, by an amount we did not estimate.
+
+\textbf{Ties in the held-out means.} Exact ties between the two held-out means are rare. Averaged over environments they occur in 0.01\% to 1.2\% of comparisons on Risk-Aware ARLBench and in 0.5\% to 3.4\% on ARLBench, in its seed split with fresh seeds, over the six search sizes; in ARLBench's main seed split the share is 0.4\% to 3.1\%. Most come from one environment in each dataset, Mountain Car and MiniGrid Unlock, where they reach 11\% and 43\% at best of 4 and fall to 0.2\% and 7\% at best of 16. For best of 16 against best of 4 the share averaged over the combinations of Table~\ref{tab:6} is 0.2\% to 0.3\% on Risk-Aware ARLBench and 1.5\% to 1.7\% on ARLBench.
+
+\textbf{Equal searches at the median environment.} On Risk-Aware ARLBench, over the six search sizes, search-time scores misorder the two winners in 8.5\% to 14.4\% of comparisons at the median of the nine environments and fresh-seed means in 8.4\% to 13.4\%. The median paired difference, search-time minus fresh, is 0.0 to 1.0 points, and at best of 16 on 3 seeds its environment-resampling range is {[}\(-0.0\), \(+6.6\){]}, where the lower end is negative and rounds to zero. At the median environment, the absolute bias of the reported gap is 0.60 to 0.82 of the mean of the two winners' inflations on Risk-Aware ARLBench and 0.6 to 1.0 on ARLBench, and the held-out gaps are 1.1 to 1.6 top-quarter seed SDs. The pooled mean has the lowest median rate throughout; it uses twice the runs of either other report. On Risk-Aware ARLBench at best of 16 on 3 seeds, the environment-resampling range of the mean difference between the search-time and the fresh-seed rate excludes zero (Table~\ref{tab:F1}, last row).
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Two algorithms on one environment, both tuned by best of 16: winners misordered, in \% of comparisons, by 3 or 5 seeds per configuration.} Medians over 21 ARLBench or 9 Risk-Aware ARLBench environments, with an exact tie between the two reported scores counted as half a misordering. Last row: the mean over environments of each environment's own difference, with its environment-resampling range. ARLBench is in its seed split with fresh seeds, which has none at 5 seeds per configuration (n/a).}
+\label{tab:F1}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.437\hsize\raggedright\arraybackslash}X>{\hsize=0.786\hsize\raggedright\arraybackslash}X>{\hsize=0.752\hsize\raggedright\arraybackslash}X>{\hsize=1.033\hsize\raggedright\arraybackslash}X>{\hsize=0.993\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Winners compared by & ARLBench, 3 seeds & ARLBench, 5 seeds & Risk-Aware ARLBench, 3 seeds & Risk-Aware ARLBench, 5 seeds \\
+\midrule
+search-time scores\textdagger{} & 9.0 & 7.5 & 14.4 & 11.1 \\
+\addlinespace[2pt]
+fresh-seed means & 11.4 & n/a & 13.4 & 11.0 \\
+\addlinespace[2pt]
+pooled means & 8.8 & n/a & 10.1 & 7.7 \\
+\addlinespace[2pt]
+search-time minus fresh, mean over environments, points & \(+0.2\)\newline {[}\(-0.7\), \(+1.4\){]} & n/a & \(+4.5\)\newline {[}\(+0.6\), \(+10.5\){]} & \(+2.9\)\newline {[}\(-0.1\), \(+8.6\){]} \\
+\bottomrule
+\end{tabularx}
+
+\par\vspace{3pt}\begin{minipage}{\linewidth}\footnotesize\raggedright
+\textdagger{} With ties not counted, the search-time entries are 14.1 and 10.4 on Risk-Aware ARLBench, and no other entry of the first three rows changes.
+\end{minipage}
+\end{table}
+
+\textbf{Ties in the reports.} Table~\ref{tab:F2} gives the numbers of Figure~\ref{fig:3}a: the nine Risk-Aware ARLBench environments with exact ties as their own outcome. Misordered and tied are shares of all comparisons. A comparison is misordered there only if the two reported scores differ, the two held-out means differ, and the two orders disagree; no coin is used, so a tie of either kind is not counted as a misordering. This is what ``ties not counted'' means throughout this appendix. The ``ties as half'' columns add half of the ties to the misordered share, as Table~\ref{tab:F1} does; the last column removes ties from the denominator. In Table~\ref{tab:F2} the search-time scores tie in 62.8\% and 21.5\% of comparisons in two environments, where winners sit at a return bound, and in 0.1\% in a third. Over the six search sizes the largest tie share is 8.1\% to 62.8\% for search-time scores. The mean over the nine environments is 13.5\% for search-time scores against 12.7\% for fresh-seed means with ties not counted, and 18.2\% against 13.7\% with ties as half (means of the unrounded rates; the rounded column of Table~\ref{tab:F2} averages to 12.8\%). In ARLBench's main seed split the search-time scores tie in 37.8\% of comparisons on CartPole at best of 16 on 3 seeds.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Two algorithms on one Risk-Aware ARLBench environment, both best of 16 on 3 seeds: outcomes of the comparison in \% of comparisons, environments ordered by the held-out gap.} Brax Fast is the environment that the dataset's files call \texttt{brax\_\allowbreak{}fast}. The entries with ties as half and among untied comparisons are computed before rounding.}
+\label{tab:F2}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.686\hsize\raggedright\arraybackslash}X>{\hsize=0.722\hsize\raggedright\arraybackslash}X>{\hsize=0.870\hsize\raggedright\arraybackslash}X>{\hsize=0.823\hsize\raggedright\arraybackslash}X>{\hsize=0.884\hsize\raggedright\arraybackslash}X>{\hsize=1.014\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Environment & Held-out gap, top-quarter seed SDs & Search-time: misordered / tied & Fresh: misordered / tied & Ties as half: search-time / fresh & Misordered among untied: search-time / fresh \\
+\midrule
+Brax Fast & 0.19 & 23.6 / 62.8 & 24.6 / 8.8 & 55.0 / 29.1 & 63.4 / 27.0 \\
+Continuous Mountain Car & 0.35 & 36.7 / 0.0 & 32.1 / 0.0 & 36.7 / 32.1 & 36.7 / 32.1 \\
+Acrobot & 0.74 & 20.2 / 0.0 & 16.9 / 0.0 & 20.2 / 16.9 & 20.2 / 16.9 \\
+CartPole & 0.94 & 14.1 / 21.5 & 16.8 / 3.1 & 24.9 / 18.3 & 18.0 / 17.3 \\
+XLand Four Rooms & 1.08 & 14.4 / 0.0 & 13.4 / 0.0 & 14.4 / 13.4 & 14.4 / 13.4 \\
+Mountain Car & 1.41 & 12.1 / 0.1 & 10.8 / 4.6 & 12.2 / 13.1 & 12.1 / 11.3 \\
+XLand Empty Random & 6.72 & 0.0 / 0.0 & 0.0 / 0.0 & 0.0 / 0.0 & 0.0 / 0.0 \\
+Brax HalfCheetah & 6.89 & 0.0 / 0.0 & 0.1 / 0.0 & 0.0 / 0.1 & 0.0 / 0.1 \\
+Pendulum & 9.56 & 0.0 / 0.0 & 0.1 / 0.0 & 0.0 / 0.1 & 0.0 / 0.1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The threshold of 3 points in this paragraph and the next is a post hoc choice (Table~\ref{tab:J1}). With ties as half, the search-time rate is more than 3 points above the fresh-seed rate in 4 of the 9 environments at best of 16 on 3 seeds, in 2 at best of 8 on 3 seeds and in 1 at each of the other four search sizes; it is more than 3 points below in one environment at best of 4, where the fresh-seed means tie more often, and in none elsewhere. In the environment with the most ties, at best of 16 on 3 seeds, the search-time rate with ties not counted is the lower one by about 1 point, a figure that hides how seldom these scores order the pair at all. With ties not counted it is more than 3 points above in 1 or 2 environments, depending on the search size, and never more than 3 points below. Counted with ties removed from the denominator, it is more than 3 points above in 1 to 3 of the 9 environments over the six search sizes and never more than 3 points below. With ties as half, the mean over environments of the difference, search-time minus fresh, is \(+0.5\) to \(+4.5\) points over the six search sizes, and single environments range from \(-4\) to \(+26\) points. At best of 16 on 3 seeds, six environments have a rate above 0.5\% under either report, and the search-time rate is the higher one in five of them. The pooled mean misorders the winners in 6.1\% to 10.1\% of comparisons at the median environment over the six search sizes.
+
+\textbf{Equal searches on ARLBench.} In the seed split with fresh seeds, at best of 4, 8 and 16 on 3 seeds, the median over the 21 environments is 11.3\%, 9.3\% and 9.0\% for search-time scores, 11.3\%, 10.7\% and 11.4\% for fresh seeds and 9.8\%, 8.9\% and 8.8\% for pooled means, and the median paired difference, search-time minus fresh, is negative and above \(-0.3\) points at all three search sizes. The mean over environments of the same difference is \(-0.2\) to \(+0.2\) points, and at best of 16 single environments differ by \(-3.5\) to \(+6.9\) points. With ties as half the search-time rate is more than 3 points above the fresh-seed rate in 0, 0 and 3 environments and more than 3 points below in 0, 1 and 1; with ties not counted, in 0, 0 and 2 and in 0, 0 and 2.
+
+\textbf{Unequal searches.} The upper block of Table~\ref{tab:6} gives shares of all comparisons, which are means over the 18 combinations of environment and algorithm with the larger search on Risk-Aware ARLBench and the 42 on ARLBench. The medians over the same combinations are further apart on Risk-Aware ARLBench: at 3 seeds 78.2\% reported ahead against 58.3\% ahead on held-out seeds, whereas ARLBench has 79.0\% against 76.5\%. The two medians fall on different combinations: the median of the combinations' own gaps is 1.6 points on Risk-Aware ARLBench and 2.3 on ARLBench, against means of 6.5 and 3.6. On Risk-Aware ARLBench three of the nine environments supply 86\% of the sum of the gaps. In ARLBench's main seed split the winner of the larger search is reported ahead in 70.2\% of comparisons, is ahead on held-out seeds in 66.7\%, and is reported ahead but behind on held-out seeds in 7.5\% at 3 seeds; at 5 seeds the three shares are 69.7\%, 67.1\% and 6.3\%. The first two shares agree with Table~\ref{tab:6} to the printed decimal, although the held-out seeds differ (the unrounded values differ by up to 0.06 points). The winner of the larger search is reported ahead but is behind on held-out seeds in 7.8\% and 6.6\% of all comparisons on ARLBench at 3 and 5 seeds, in its seed split with fresh seeds, and in 11.1\% and 8.3\% on Risk-Aware ARLBench. With fresh-seed means in place of search-time scores the same shares are 6.0\% on ARLBench at 3 seeds and 6.1\% and 4.9\% on Risk-Aware ARLBench. With ties not counted, the winner of the larger search is reported ahead while behind on held-out seeds in 9.9\% of all comparisons on Risk-Aware ARLBench at 3 seeds, and in 5.5\% with fresh seeds, against the 11.1\% and 6.1\% just given.
+
+\textbf{Pairs.} Of the 21 ARLBench pairs, only the five Atari and four MiniGrid pairs were trained for equal numbers of steps. With Risk-Aware ARLBench's tenth environment included, the median search-time rate of misordered winners is 8.8\% to 13.3\% over the six search sizes.
+
+\textbf{Significance between the winners of two searches of one algorithm.} Significance is a two-sided Welch test at 0.05; when both winners have zero variance the test is undefined, and we call the difference significant if the two scores differ. For two searches of the same size on the same algorithm, a Welch test finds a significant difference between the winners in 5\% to 13\% of comparisons on Risk-Aware ARLBench and 12\% to 27\% on ARLBench with 3 seeds, and in 10\% to 24\% and 25\% to 39\% with five, at the median landscape. The lowest of these is the nominal level of the test, and fresh seeds do not lower the rates.
+
+\textbf{Defaults.} Table~\ref{tab:F3} gives the share of the reported improvement that is inflation for stand-in defaults from five percentile bands of the landscape's configurations, ranked by their mean over all seeds. In each repetition one configuration is drawn uniformly from the band, kept out of the search and scored on its own \(n\) seeds, like a method that was not tuned. The share is the median over landscapes of a per-landscape ratio of means, over the landscapes whose mean reported improvement is positive. That is every landscape or nearly every one in the first four rows, but in the last row only 35 and 33 of the 42 ARLBench landscapes and 16 and 15 of the 19 Risk-Aware ARLBench landscapes, at 3 and 5 seeds. Other summaries of the same search sizes give other values: for the 85th to 95th band on 3 seeds, the ratio of sums over landscapes is 0.27 on ARLBench and 0.55 on Risk-Aware ARLBench. At the median landscape, the winner of a best-of-16 search on 3 seeds sits at a mean percentile of 0.929 on ARLBench and 0.896 on Risk-Aware ARLBench (0.91 and 0.87 in the mean over landscapes), so a default from that region leaves a held-out improvement near zero and a share near one. Figure~\ref{fig:S6} plots, for three of the bands, how often the tuned winner is reported ahead of the default against how often it is ahead on held-out seeds. The last row of the table divides by improvements near zero and is printed to one decimal. In the three repeats of the simulation its four entries have a standard deviation of 0.01 to 0.05, against at most 0.008 in the other rows, and redrawing each landscape's two improvements within their saved standard errors gives up to 0.18. The row shows only that the inflation is larger than the whole improvement.
+
+The bands of Table~\ref{tab:F3} are chosen on the same seeds that score the default, so a default from the top tenth profits from a selection of its own, which matters most on ARLBench with its 10 seeds. We therefore repeated the comparison with the band chosen on all seeds but one and the default scored on the seed left out. In the top tenth, at best of 16 on 3 seeds, the tuned winner is then on average no better than the default in 29 or 30 of the 42 ARLBench landscapes, depending on the random draw, instead of 37, and still in all 19 of Risk-Aware ARLBench. The shares in the last row fall to 1.3 and 1.2 on ARLBench and to 1.7 and 1.8 on Risk-Aware ARLBench, at 3 and 5 seeds. In the other rows they change by at most 0.04.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Share of the reported improvement over a stand-in default that is inflation, best of 16 (3 seeds, 5 seeds).}}
+\label{tab:F3}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Stand-in default, percentile band & ARLBench & Risk-Aware ARLBench \\
+\midrule
+45th to 55th (``median'' in Figure~\ref{fig:S6}) & 0.09, 0.06 & 0.23, 0.16 \\
+70th to 80th (``good'') & 0.17, 0.12 & 0.30, 0.22 \\
+80th to 90th & 0.30, 0.19 & 0.50, 0.35 \\
+85th to 95th (``strong'') & 0.50, 0.34 & 0.86, 0.74 \\
+90th to 100th & 2.7, 3.9 & 2.1, 2.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Seeds per configuration.} Table~\ref{tab:F4} gives the differences behind Section~\ref{sec:6}. The normal model at each landscape's own reliability predicts differences in percentile rank of \(-0.038\), \(-0.068\) and \(-0.136\) for 2, 3 and 5 seeds on ARLBench, and \(-0.029\), \(-0.053\) and \(-0.116\) on Risk-Aware ARLBench, against mean differences in Table~\ref{tab:F4} of \(-0.042\), \(-0.074\) and \(-0.143\), and \(-0.010\), \(-0.029\) and \(-0.090\). The model thus predicts the ARLBench costs in percentile rank closely and gives the direction of the difference between the datasets. On Risk-Aware ARLBench the gain from better selection is larger than the model predicts, and we have no explanation for the difference. At 15 runs 2, 3 and 5 seeds do better than 1 seed in return in 3, 1 and 0 of the 42 ARLBench landscapes, and 5 seeds do better in 4 of the 19 Risk-Aware ARLBench landscapes. The means of Table~\ref{tab:F4} are dominated by a few landscapes, which is why the table gives medians beside them. The median cost of fewer configurations for 5 seeds at 15 runs is 1.50 to 1.64 top-quarter seed SDs on ARLBench and 0.88 to 0.91 on Risk-Aware ARLBench, beside median costs of 1.27 and 0.57. In percentile rank the medians and means of Table~\ref{tab:F4} differ by at most 0.03, which on Risk-Aware ARLBench at 2 and 3 seeds is comparable to the cost itself.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Searching on \(n\) seeds per configuration instead of 1 at a budget of 15 runs (difference, \(n\) seeds minus 1 seed).} Mean over landscapes with its environment-resampling range in brackets. The cost of fewer configurations is the mean of the same difference under perfect information, given as two bounds; they are bounds if the error of each bracketing search does not shrink as the number of configurations grows, which we assume. The gain from better selection is the mean difference minus that cost, computed before rounding. The last column is the median over landscapes of the same difference. With 2 seeds per configuration a budget of 15 runs gives 7 configurations and uses 14 runs.}
+\label{tab:F4}
+\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.886\hsize\raggedright\arraybackslash}X>{\hsize=0.830\hsize\raggedright\arraybackslash}X>{\hsize=0.434\hsize\raggedright\arraybackslash}X>{\hsize=1.755\hsize\raggedright\arraybackslash}X>{\hsize=1.300\hsize\raggedright\arraybackslash}X>{\hsize=1.285\hsize\raggedright\arraybackslash}X>{\hsize=0.511\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Quantity & Dataset & Seeds & Mean & Cost of fewer configurations & Gain from better selection & Median \\
+\midrule
+Return, top-quarter seed SDs & ARLBench & 2 & \(-0.52\) {[}\(-0.67\), \(-0.37\){]} & \(-0.76\) to \(-0.79\) & \(+0.24\) to \(+0.27\) & \(-0.42\) \\
+ & ARLBench & 3 & \(-0.91\) {[}\(-1.13\), \(-0.69\){]} & \(-1.23\) to \(-1.27\) & \(+0.32\) to \(+0.36\) & \(-0.77\) \\
+ & ARLBench & 5 & \(-1.88\) {[}\(-2.51\), \(-1.37\){]} & \(-2.27\) to \(-2.32\) & \(+0.39\) to \(+0.44\) & \(-1.27\) \\
+ & Risk-Aware ARLBench & 2 & \(-0.28\) {[}\(-0.59\), \(-0.02\){]} & \(-0.56\) to \(-0.58\) & \(+0.28\) to \(+0.30\) & \(-0.14\) \\
+ & Risk-Aware ARLBench & 3 & \(-0.56\) {[}\(-1.06\), \(-0.13\){]} & \(-0.94\) to \(-0.96\) & \(+0.38\) to \(+0.40\) & \(-0.28\) \\
+ & Risk-Aware ARLBench & 5 & \(-1.30\) {[}\(-2.19\), \(-0.50\){]} & \(-1.75\) to \(-1.79\) & \(+0.46\) to \(+0.49\) & \(-0.57\) \\
+\addlinespace
+Percentile rank & ARLBench & 2 & \(-0.042\) {[}\(-0.049\), \(-0.033\){]} & \(-0.063\) to \(-0.069\) & \(+0.022\) to \(+0.027\) & \(-0.047\) \\
+ & ARLBench & 3 & \(-0.074\) {[}\(-0.084\), \(-0.061\){]} & \(-0.104\) to \(-0.112\) & \(+0.030\) to \(+0.039\) & \(-0.078\) \\
+ & ARLBench & 5 & \(-0.143\) {[}\(-0.158\), \(-0.127\){]} & \(-0.181\) to \(-0.196\) & \(+0.037\) to \(+0.053\) & \(-0.154\) \\
+ & Risk-Aware ARLBench & 2 & \(-0.010\) {[}\(-0.041\), \(+0.021\){]} & \(-0.063\) to \(-0.066\) & \(+0.053\) to \(+0.056\) & \(-0.028\) \\
+ & Risk-Aware ARLBench & 3 & \(-0.029\) {[}\(-0.072\), \(+0.016\){]} & \(-0.105\) to \(-0.110\) & \(+0.076\) to \(+0.081\) & \(-0.057\) \\
+ & Risk-Aware ARLBench & 5 & \(-0.090\) {[}\(-0.143\), \(-0.033\){]} & \(-0.187\) to \(-0.197\) & \(+0.097\) to \(+0.107\) & \(-0.105\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The corrections of Section~\texorpdfstring{\ref{sec:4.1}}{4.1}}\label{app:G}
+
+Write \(x_{c}\) for the mean of configuration \(c\) over its \(n\) seeds in the \(k \times n\) table of the search's returns, and \(w\) for the winner. Each estimator below is an estimate of the winner's held-out mean that uses that table alone. Table~\ref{tab:G1} gives the results of all seven in the protocol of Section~\ref{sec:4.1}.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Shrinkage} \citep{efron1973stein}: \(g + B (x_{w} - g)\), where \(g\) is the mean of the \(k\) configuration means and \(B = a/(a + b)\). Here \(b\) is the mean within-configuration variance divided by \(n\), and \(a\) is the variance of the \(k\) configuration means minus \(b\), set to zero when negative.
+\item
+  \emph{Shrinkage within the better half}: the same estimator, with all three quantities computed from the best configurations of the search by mean: half of them, and at least three.
+\item
+  \emph{Formula subtracted}: \(x_{w}\) minus the formula of Appendix~\ref{app:B} evaluated on the \(k \times n\) runs of the search, the one-search prediction of Section~\ref{sec:3.2}.
+\item
+  \emph{The correction of \citet{tibshirani2009bias}}, with seeds in the role of folds: \(x_{w}\) minus the mean over seeds \(j\) of the best single-seed return among the \(k\) configurations on seed \(j\) less the winner's return on seed \(j\).
+\item
+  \emph{Bootstrap bias correction}, after \citet{tsamardinos2018bootstrapping}: 200 bootstrap resamples of the \(n\) seed indices, the same for all configurations. In each, the configuration with the best mean on the resampled seeds is scored on the seeds left out; the estimate is the mean over the resamples that leave a seed out.
+\item
+  \emph{Leave 1 seed out}: for each seed \(j\), the configuration with the best mean on the other \(n - 1\) seeds is scored on seed \(j\); the estimate is the mean over \(j\).
+\item
+  \emph{Bootstrap of the maximum} \citep{patterson2024empirical}: 200 resamples in which each configuration's \(n\) returns are resampled with replacement; the estimate is the mean over resamples of the largest configuration mean. Its stated target is the best true mean among the \(k\) configurations, not the winner's held-out mean, so its upward bias against our target is expected.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Seven corrections computed from the search alone, on Risk-Aware ARLBench (ranges over the six search sizes).} Bias is the median over landscapes, in pooled seed SDs; the last two columns count the landscapes of 19 in which the estimator has lower root-mean-square error than the search-time score and than the fresh-seed mean at \(m = n\).}
+\label{tab:G1}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.394\hsize\raggedright\arraybackslash}X>{\hsize=0.644\hsize\raggedright\arraybackslash}X>{\hsize=1.017\hsize\raggedright\arraybackslash}X>{\hsize=0.944\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Estimator & Bias & Better than the search-time score & Better than the fresh-seed mean \\
+\midrule
+Shrinkage & \(-0.06\) to \(-0.02\) & 11 to 14 & 4 to 7 \\
+Shrinkage within the better half & \(-0.08\) to \(-0.05\) & 10 to 13 & 4 to 7 \\
+Formula subtracted & \(-0.05\) to \(+0.07\) & 10 to 15 & 2 to 6 \\
+Tibshirani-Tibshirani & \(-0.04\) to \(+0.12\) & 3 to 10 & 0 to 2 \\
+Bootstrap bias correction & \(-0.12\) to \(-0.04\) & 2 to 7 & 0 \\
+Leave 1 seed out & \(-0.09\) to \(-0.01\) & 1 to 2 & 0 \\
+Bootstrap of the maximum & \(+0.21\) to \(+0.68\) & 0 to 1 & 1 to 3 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Shrinkage is better than the search-time score in 11 landscapes at best of 4, and it over-corrects on both Acrobot landscapes. At best of 4 the median over landscapes of the ratio of the shrinkage estimator's error to the search-time score's is 0.99 on 3 seeds and 1.00 on five, and it is 0.90 to 0.95 at the other four search sizes.
+
+\section{Checks of the computations}\label{app:H}
+
+This appendix says which results were computed more than once by separately written code, and which only once. The analysis scripts behind every table are the first of three implementations. None was written by an outside group, so their agreement is not an independent replication. A second implementation, with its own data loaders and search loops, recomputed Table~\ref{tab:3}, the formula's accuracy for a dataset and per landscape, its association with the variance ratio, the resampling predictions, and Table~\ref{tab:5} with its normal baseline. A third recomputed the narrowed-space inflation, the HPO-RL-Bench inflation from the same loaded arrays, the mixed-model fits, the order-statistics part at 15 runs and the search-time and fresh-seed medians of Table~\ref{tab:F1}, and it produced Table~\ref{tab:F3}. The checking script of the release replays the ARLBench and Risk-Aware ARLBench columns of Tables~\ref{tab:2} to \ref{tab:5} and the cost columns of Table~\ref{tab:F4} from the datasets and recounts Table~\ref{tab:1} and the shares of Tables~\ref{tab:A3} and \ref{tab:A4}. The numbers of the abstract, of the five claims of Section~\ref{sec:1} (with the exceptions named under ``Monte Carlo error'' in Appendix~\ref{app:A}) and of the worked example were recomputed from the raw files by one more script with its own loader. A further script with that loader recomputed the seed-index analysis of Appendix~\ref{app:A}, the formula from one search, Tables~\ref{tab:B1} and \ref{tab:B2}, the narrowed spaces of Appendix~\ref{app:D} with their seed costs, the count of Section~\ref{sec:4.1} with its redraws, and the seven corrections of Table~\ref{tab:G1}. Its values agree with the printed ones within tolerances that the checking script states for each, which are of the size of the Monte Carlo errors of Table~\ref{tab:A7}.
+
+Computed by one implementation only: the inflation at 2 and 4 seeds on Risk-Aware ARLBench, the break-even budgets and the other results of Section~\ref{sec:6} at budgets above 15 runs, the HPO-RL-Bench loader with its two other variants, the restored configurations of Appendix~\ref{app:A}, the per-environment counts, the pooled rows, the mean differences and the rates with ties not counted of Section~\ref{sec:5} and Table~\ref{tab:F2}, the shares of tied held-out means, the Monte Carlo errors, the 7-degree-of-freedom intervals, and the normal-model predictions of Sections~\ref{sec:4.1} and \ref{sec:6}.
+
+\section{Further related work}\label{app:I}
+
+\textbf{Estimating a maximum in RL.} \citet{vanhasselt2010double} showed that the single estimator of a maximum, the largest of the estimates, is biased upward, and that the double estimator, which selects on one sample and evaluates on another as fresh seeds do, is not. \citet{vanhasselt2013estimating} proved that this cross-validation estimator has non-positive bias.
+
+\textbf{Seeds per configuration during tuning.} At matched compute on two tasks, \citet{hertel2020quantity} report 1-seed random search ahead of random search with three repetitions at every budget, and ahead of five repetitions at every budget but the largest on one of the tasks. On the Risk-Aware ARLBench data, \citet{che2026efficient} report for a risk-averse model-based optimiser that with few repetitions per configuration it ``is very efficient for small budgets, but cannot effectively utilize larger optimization budgets'', and that with twenty it ``becomes inefficient with small budgets''.
+
+\textbf{Tuning seeds and test seeds outside RL.} Algorithm configuration has separated tuning seeds from test seeds since \citep{hutter2009paramils}, and \citet{eggensperger2019pitfalls} list ``Over-tuning to Random Seeds'' among its pitfalls.
+
+\textbf{Tuning budgets and rankings.} \citet{dodge2019show} report the expected best-of-\(k\) validation score as a function of the search budget, and \citet{tang2020showing} and \citet{dodge2021expected} study the estimators of that curve. \citet{sivaprasad2020optimizer}, \citet{lucic2018gans} and \citet{melis2018state} show that the ranking of optimisers, generative models and language models depends on how much tuning they receive, and \citet{cooper2021hyperparameter} formalise how searching different hyperparameter subspaces can lead to opposite conclusions about two algorithms. \citet{bouthillier2021accounting} decompose the variance of machine-learning benchmarks, hyperparameter optimisation included, and study the error rate of detecting an improvement. \citet{schneider2025overtuning} reanalyse hyperparameter-optimisation benchmarks for selected configurations that are worse than they look.
+
+\textbf{Tuned scores and statistical practice in RL.} \citet{adkins2026tuning} name maximization bias for candidate sets of unequal size without measuring it. \citet{obandoceron2024consistency} study how consistent selected hyperparameters are across settings in value-based deep RL. Broader accounts of statistical practice in RL are \citet{henderson2018deep} and \citet{agarwal2021deep}. For offline RL, \citet{kurenkov2022showing} show that the preference between algorithms depends on the budget of online evaluation and that published algorithms were tuned to different extents, and \citet{jackson2025clean} replay tuning on stored evaluation scores and report the true expected score of the selected policy. Neither measures the excess of the reported score. \citet{omi2026jumpstart} report on 160,000 training runs in offline policy learning; among the top quarter of configurations they find the variability between configurations comparable to that between seeds, as in our narrowed spaces, and they write that ``additional seeds cannot compensate for an inadequately explored search space'', which is what Section~\ref{sec:6} finds for random search at a small budget. The bias that \citet{patterson2024cross} plot is the true mean of the best setting minus that of the selected one, a loss from selection and not the excess of the reported score, and \citet{patterson2024empirical} propose a bootstrap of the maximum whose target is the best true mean among the tested configurations (Appendix~\ref{app:G}).
+
+\textbf{Intervals at small samples.} \citet{jordan2024position} measure how often nominal 95\% bootstrap and t-intervals for aggregate performance miss a ground truth built from very many runs, and write that researchers ``should not rely on'' bootstrap intervals ``for general benchmarks with less than 100 seeds per algorithm-environment pair''. \citet{burushkina2026confidence} give example results ``suggesting there exist scenarios in which the percentile bootstrap confidence intervals fail to achieve the required coverage'', lowest at small samples, and derive intervals for the interquartile mean with guaranteed coverage. \citet{colas2019hitchhiker} find the t-test and Welch's t-test ``more robust than others to violations of their assumptions'', with a false-positive rate of about 0.1 at a nominal 0.05 when a distribution is skewed. Those results are for aggregate scores and for two-sample tests; Section~\ref{sec:4.2} gives the one-sample coverage for one configuration.
+
+\textbf{Selection bias outside RL.} \citet{lee2018winners} estimate the winner's curse in online experiments. On the other side, \citet{roelofs2019meta} compare public and final rankings in over one hundred Kaggle competitions and find little evidence of substantial overfitting to a reused holdout set. \citet{fregonara2026hyperparameter} report that tuning on the test set in supervised learning inflates scores by less than run-to-run noise in most cases and preserves rankings.
+
+\textbf{Allocating replications.} How many replications to give each candidate is the allocation problem of racing \citep{maron1993hoeffding,birattari2002racing}, of SMAC's intensification \citep{hutter2011sequential} and of ranking and selection \citep{chen2000simulation}; successive halving \citep{jamieson2016nonstochastic,li2018hyperband} poses the same problem for training budget in place of replications.
+
+\textbf{Reporting a selected score.} Conditional inference after selection and corrections for inference on a winner are active topics \citep{fithian2014optimal,zrnic2025flexible,andrews2024inference}. Shrinkage estimators of the empirical-Bayes kind go back to \citet{efron1973stein}; \citet{mudd2026breaking} propose one for selected A/B tests, the family to which the shrinkage estimator of Section~\ref{sec:4.1} belongs. In supervised learning, \citet{cawley2010overfitting}, \citet{varma2006bias} and \citet{tibshirani2009bias} are classical references on the optimism of tuned scores, \citet{tsamardinos2018bootstrapping} and \citet{paraschakis2024confidence} study bootstrap corrections and intervals for a search's winner, and \citet{zhang2026towards} study reports of a winner in prompt search for language models. The target of \citet{zhang2026towards} is ``the fresh-data performance of the full tune-then-deploy procedure'', the reference at the level of algorithms that Section~\ref{sec:5} does not define.
+
+\textbf{The literature search of Section~\ref{sec:1}.} On 25 and 26 December 2026 we searched the arXiv API, the search interface of OpenReview, the lists of works citing ten related papers in OpenAlex and four in Semantic Scholar, the tables of contents of the Reinforcement Learning Journal, volumes 1 to 7, and a general web search engine. The queries covered maximization bias, the winner's curse, selection bias and inference after selection in hyperparameter tuning and model selection, tuning seeds against test seeds, tuning budgets, and the two datasets by name. About 2,700 records, some of them in more than one source, were screened by title: 2,294 from the four indexes and about 400 journal titles. Of these, 473 of the OpenAlex records and the journal titles were only filtered by keyword, and the lists of works citing two of the ten papers were cut at 200 entries. Beyond the titles, about 30 abstracts and the relevant sections of 14 works were read, and 36 further works were checked by keyword only. Google Scholar and DBLP could not be searched, and OpenReview gave titles and abstracts only: three submissions to ICLR 2027 on selection bias in tuned or selected scores of language models, and one on the cost of hyperparameter tuning in online RL, were found there and read in abstract only. The search found no work that reports, on deep-RL runs, the inflation in standardised units from replayed searches, a test of a closed-form formula for it, or a comparison of the three reports. It is not exhaustive.\clearpage{}
+
+\section{Analysis choices made after seeing results}\label{app:J}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Analysis choices made after results had been seen.} Each row gives when the choice was made, by our record, what else was computed, and what the alternative does to a number of the main text.}
+\label{tab:J1}
+\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.201\hsize\raggedright\arraybackslash}X>{\hsize=0.780\hsize\raggedright\arraybackslash}X>{\hsize=0.830\hsize\raggedright\arraybackslash}X>{\hsize=1.189\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+Choice & Made & Also computed & Effect on a reported number \\
+\midrule
+The six search sizes as the main slice & after the full grid had been computed & best of 64; 1, 2 and 4 seeds & over the full grid the formula's ratio runs from 0.73 to 1.43, against 0.88 to 1.26 at the six search sizes \\
+\addlinespace[2pt]
+Ratio of dataset medians as the summary of the formula (Section~\ref{sec:3.2}) & after both summaries had been computed & median over landscapes of each landscape's ratio & 0.81 to 1.42 in place of 0.88 to 1.26 \\
+\addlinespace[2pt]
+Setting aside landscapes with more than half of their returns at the minimum (Section~\ref{sec:3.1}) & after Tables~\ref{tab:2} and \ref{tab:3} had been computed & all landscapes (Tables~\ref{tab:2} and \ref{tab:3}) & medians differ by up to 0.04 pooled seed SDs and 0.31 own standard errors \\
+\addlinespace[2pt]
+Search sizes quoted from the narrowed spaces (Appendix~\ref{app:D}) & after all nine had been computed & nine combinations of dataset and search size & the ratio of 1.4 to 2.0 covers all nine \\
+\addlinespace[2pt]
+The comparison at 2 more fresh seeds; the rule for ``beyond Monte Carlo error'' (Section~\ref{sec:4.1}) & after the counts at \(m = n\) had been seen & \(m = 3\), 5, 7, 10, 11 and 15 & 16 or 17 of 19 at \(m = n\); all 19 at \(m = n + 2\), 10 and 15 \\
+\addlinespace[2pt]
+Selection and coverage stated through the mixed model's mean (Section~\ref{sec:4.2}) & after Table~\ref{tab:5} had been computed & median paired difference with its environment-resampling range & the range of the median excludes zero at one search size; the model's interval at none \\
+\addlinespace[2pt]
+The normal baseline as the reference of the coverage test & after the six tests against the nominal 0.95 had been run & the nominal 0.95 & against 0.95, four of six adjusted p-values are below 0.05; against the baseline, three \\
+\addlinespace[2pt]
+Seven degrees of freedom for the mixed model & after the tests had been run on nine & nine & six adjusted p-values move above 0.05: one comparison of errors, three coverage tests against the baseline and two against 0.95 \\
+\addlinespace[2pt]
+Best of 16 as the search size of Tables~\ref{tab:F1} and \ref{tab:6}; the pooled row and the row of mean differences of Table~\ref{tab:F1} & after the other rows had been seen & all six search sizes (Section~\ref{sec:5}, Appendix~\ref{app:F}) & none: Appendix~\ref{app:F} gives the other search sizes \\
+\addlinespace[2pt]
+The 3-point threshold of Appendix~\ref{app:F} & after the per-environment differences had been seen & no other threshold & none in the main text \\
+\addlinespace[2pt]
+The percentile bands and the summary of Table~\ref{tab:F3} & after results for the bands had been seen & ratio of sums over landscapes & 0.27 and 0.55 in place of 0.50 and 0.86 for the 85th to 95th band \\
+\addlinespace[2pt]
+How Monte Carlo error is reported (Section~\ref{sec:2}); the longer run behind the Risk-Aware ARLBench columns of Tables~\ref{tab:2} and \ref{tab:3} & after runs with independent random streams had been compared & the shorter runs (Appendix~\ref{app:A}) & the median of Table~\ref{tab:3} at best of 16 on 3 seeds is 1.02; shorter runs gave 1.01 or 1.02 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

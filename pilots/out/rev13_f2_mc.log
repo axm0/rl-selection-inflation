@@ -1,0 +1,23 @@
+rev13_f2_mc.py  numpy 2.5.5; 4000 redraws per entry
+RL-1 q50      n=3: 0.092  redraw SD 0.002  [0.09, 0.10]  landscapes 42
+RL-1 q50      n=5: 0.060  redraw SD 0.001  [0.06, 0.06]  landscapes 42
+RL-1 q75      n=3: 0.173  redraw SD 0.002  [0.17, 0.18]  landscapes 42
+RL-1 q75      n=5: 0.117  redraw SD 0.002  [0.11, 0.12]  landscapes 42
+RL-1 q80_90   n=3: 0.295  redraw SD 0.004  [0.29, 0.30]  landscapes 42
+RL-1 q80_90   n=5: 0.186  redraw SD 0.003  [0.18, 0.19]  landscapes 42
+RL-1 q90      n=3: 0.497  redraw SD 0.006  [0.48, 0.51]  landscapes 41
+RL-1 q90      n=5: 0.342  redraw SD 0.005  [0.33, 0.35]  landscapes 40
+RL-1 q90_100  n=3: 2.732  redraw SD 0.038  [2.68, 2.83]  landscapes 35
+RL-1 q90_100  n=5: 3.882  redraw SD 0.178  [3.33, 4.00]  landscapes 33
+RL-2 q50      n=3: 0.225  redraw SD 0.001  [0.22, 0.23]  landscapes 19
+RL-2 q50      n=5: 0.163  redraw SD 0.001  [0.16, 0.17]  landscapes 19
+RL-2 q75      n=3: 0.304  redraw SD 0.006  [0.29, 0.32]  landscapes 19
+RL-2 q75      n=5: 0.216  redraw SD 0.005  [0.21, 0.23]  landscapes 19
+RL-2 q80_90   n=3: 0.497  redraw SD 0.005  [0.49, 0.51]  landscapes 19
+RL-2 q80_90   n=5: 0.351  redraw SD 0.006  [0.34, 0.36]  landscapes 19
+RL-2 q90      n=3: 0.863  redraw SD 0.003  [0.86, 0.87]  landscapes 19
+RL-2 q90      n=5: 0.735  redraw SD 0.005  [0.73, 0.74]  landscapes 19
+RL-2 q90_100  n=3: 2.063  redraw SD 0.031  [2.01, 2.13]  landscapes 16
+RL-2 q90_100  n=5: 2.033  redraw SD 0.047  [1.96, 2.14]  landscapes 15
+
+largest redraw SD outside the last band: 0.0060; in the last band: 0.031 to 0.178

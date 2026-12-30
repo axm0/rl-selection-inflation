@@ -1,0 +1,332 @@
+rev5_units.py  numpy 2.5.5
+RL loaded at 0s
+RL-1 done at 9s
+RL-2 done at 17s
+RL-3 done at 20s
+   SL 200 tasks at 24s
+   SL 400 tasks at 28s
+   SL 600 tasks at 32s
+   SL 800 tasks at 37s
+   SL 1000 tasks at 41s
+SL done (1159 tasks, all used, no subsampling) at 45s
+
+## B4a. Landscapes with a degenerate 95th-percentile-to-median gap
+
+Flag (a): gap (configuration means over all seeds) < 1 pooled seed SD. Flag (b): more than half the configurations have their median run at the landscape's lowest value.
+
+RL-1: 11 of 42 flagged ((a) 5, (b) 8, both 2); gap / seed SD over all landscapes: median 3.03, quartiles 1.52 to 4.63, minimum 0.008; 95th percentile tied with the best configuration in 1; landscapes with zero seed variance (no noise, seed-SD units undefined): 0
+   brax_humanoid_ppo                    gap/SD 0.13  configurations at floor 0.20  runs at floor 0.24  flags a
+   cc_acrobot_ppo                       gap/SD 0.12  configurations at floor 0.14  runs at floor 0.16  flags a
+   cc_continuous_mountain_car_sac       gap/SD 0.01  configurations at floor 0.25  runs at floor 0.29  flags a
+   cc_mountain_car_dqn                  gap/SD 4.17  configurations at floor 0.69  runs at floor 0.71  flags b
+   cc_mountain_car_ppo                  gap/SD 0.97  configurations at floor 0.98  runs at floor 0.97  flags ab
+   minigrid_door_key_dqn                gap/SD 1.76  configurations at floor 0.96  runs at floor 0.96  flags b
+   minigrid_door_key_ppo                gap/SD 13.41  configurations at floor 0.72  runs at floor 0.71  flags b
+   minigrid_empty_random_dqn            gap/SD 5.01  configurations at floor 0.85  runs at floor 0.85  flags b
+   minigrid_four_rooms_dqn              gap/SD 2.95  configurations at floor 0.74  runs at floor 0.69  flags b
+   minigrid_unlock_dqn                  gap/SD 0.27  configurations at floor 1.00  runs at floor 0.99  flags ab
+   minigrid_unlock_ppo                  gap/SD 5.50  configurations at floor 0.88  runs at floor 0.85  flags b
+RL-2: 12 of 19 flagged ((a) 7, (b) 5, both 0); gap / seed SD over all landscapes: median 1.84, quartiles 0.94 to 3.75, minimum 0.223; 95th percentile tied with the best configuration in 0; landscapes with zero seed variance (no noise, seed-SD units undefined): 0
+   dqn_cc_acrobot                       gap/SD 3.62  configurations at floor 0.83  runs at floor 0.71  flags b
+   dqn_cc_mountain_car                  gap/SD 2.88  configurations at floor 0.85  runs at floor 0.83  flags b
+   dqn_xland_empty_random               gap/SD 1.84  configurations at floor 0.91  runs at floor 0.82  flags b
+   ppo_brax_fast                        gap/SD 0.83  configurations at floor 0.20  runs at floor 0.29  flags a
+   ppo_cc_cartpole                      gap/SD 0.98  configurations at floor 0.00  runs at floor 0.00  flags a
+   ppo_cc_continuous_mountain_car       gap/SD 0.22  configurations at floor 0.23  runs at floor 0.20  flags a
+   ppo_cc_mountain_car                  gap/SD 1.11  configurations at floor 0.97  runs at floor 0.96  flags b
+   ppo_cc_pendulum                      gap/SD 0.93  configurations at floor 0.00  runs at floor 0.00  flags a
+   ppo_xland_door_key                   gap/SD 8.12  configurations at floor 0.81  runs at floor 0.81  flags b
+   ppo_xland_empty_random               gap/SD 0.78  configurations at floor 0.16  runs at floor 0.13  flags a
+   sac_brax_fast                        gap/SD 0.96  configurations at floor 0.16  runs at floor 0.21  flags a
+   sac_cc_continuous_mountain_car       gap/SD 0.52  configurations at floor 0.20  runs at floor 0.19  flags a
+RL-3: 7 of 27 flagged ((a) 3, (b) 4, both 0); gap / seed SD over all landscapes: median 3.90, quartiles 2.07 to 7.23, minimum 0.385; 95th percentile tied with the best configuration in 1; landscapes with zero seed variance (no noise, seed-SD units undefined): 0
+   DQN|MountainCar-v0                   gap/SD 2.25  configurations at floor 0.92  runs at floor 0.89  flags b
+   PPO|Acrobot-v1                       gap/SD 0.61  configurations at floor 0.32  runs at floor 0.34  flags a
+   PPO|Bowling-v0                       gap/SD 2.71  configurations at floor 0.52  runs at floor 0.49  flags b
+   PPO|CartPole-v1                      gap/SD 0.73  configurations at floor 0.00  runs at floor 0.00  flags a
+   PPO|MountainCar-v0                   gap/SD 4.29  configurations at floor 0.88  runs at floor 0.87  flags b
+   PPO|Pong-v0                          gap/SD 8.86  configurations at floor 0.53  runs at floor 0.52  flags b
+   SAC|Pendulum-v0                      gap/SD 0.38  configurations at floor 0.00  runs at floor 0.00  flags a
+SL: 168 of 1159 flagged ((a) 160, (b) 10, both 2); gap / seed SD over all landscapes: median 4.63, quartiles 2.03 to 13.59, minimum 0.000; 95th percentile tied with the best configuration in 56; landscapes with zero seed variance (no noise, seed-SD units undefined): 33
+   by family: conv 43, rnn 43, losg 41, mlp 20, maf 8, char 5, quadratic 5, Copy 2, FixedNVP 1
+   (gap / seed SD; b = flag (b)) char_rnn_language_model_family_seed18 (0.00, b); char_rnn_language_model_family_seed99 (0.00, b); mlp_family_seed4 (0.00); mlp_family_seed80 (0.00); mlp_ae_family_seed1 (0.00); conv_fc_family_seed38 (0.00); mlp_family_seed78 (0.01); conv_fc_family_seed28 (0.01); mlp_ae_family_seed39 (0.01); conv_fc_family_seed69 (0.02); conv_fc_family_seed5 (0.02); conv_pooling_family_seed54 (0.02); conv_pooling_family_seed67 (0.04); mlp_family_seed19 (0.04); mlp_family_seed72 (0.04); conv_pooling_family_seed40 (0.04); conv_pooling_family_seed91 (0.05); conv_fc_family_seed91 (0.06); conv_fc_family_seed24 (0.06); conv_pooling_family_seed24 (0.07); losg_tasks_family_seed6 (0.08); conv_fc_family_seed40 (0.08); conv_pooling_family_seed47 (0.09); conv_fc_family_seed18 (0.09); mlp_family_seed84 (0.10); mlp_family_seed39 (0.10); conv_fc_family_seed54 (0.10); rnn_text_classification_family_seed94 (0.11); quadratic_family_seed63 (0.11); mlp_family_seed28 (0.12); mlp_family_seed7 (0.13); losg_tasks_family_seed96 (0.14); conv_pooling_family_seed95 (0.14); conv_pooling_family_seed28 (0.15); conv_pooling_family_seed5 (0.15); losg_tasks_family_seed0 (0.15); conv_fc_family_seed94 (0.15); conv_pooling_family_seed52 (0.16); losg_tasks_family_seed86 (0.17); rnn_text_classification_family_seed74 (0.18); rnn_text_classification_family_seed80 (0.18); mlp_family_seed41 (0.18); losg_tasks_family_seed80 (0.18); losg_tasks_family_seed4 (0.19); conv_pooling_family_seed85 (0.19); losg_tasks_family_seed33 (0.19); rnn_text_classification_family_seed34 (0.20); rnn_text_classification_family_seed52 (0.20); conv_pooling_family_seed36 (0.22); conv_pooling_family_seed44 (0.22); losg_tasks_family_seed38 (0.23); rnn_text_classification_family_seed5 (0.24); conv_fc_family_seed36 (0.25); rnn_text_classification_family_seed6 (0.25); losg_tasks_family_seed64 (0.26); rnn_text_classification_family_seed33 (0.26); losg_tasks_family_seed59 (0.27); mlp_ae_family_seed17 (0.27); losg_tasks_family_seed7 (0.28); losg_tasks_family_seed25 (0.28); losg_tasks_family_seed71 (0.28); losg_tasks_family_seed99 (0.28); rnn_text_classification_family_seed59 (0.28); rnn_text_classification_family_seed8 (0.29); conv_pooling_family_seed38 (0.29); mlp_ae_family_seed28 (0.29); rnn_text_classification_family_seed26 (0.30); mlp_family_seed69 (0.31); conv_fc_family_seed95 (0.31); conv_fc_family_seed99 (0.32); conv_fc_family_seed77 (0.32); maf_family_seed73 (0.32); rnn_text_classification_family_seed9 (0.33); losg_tasks_family_seed63 (0.33); losg_tasks_family_seed43 (0.33); rnn_text_classification_family_seed42 (0.33); losg_tasks_family_seed66 (0.33); conv_fc_family_seed47 (0.34); rnn_text_classification_family_seed55 (0.34); rnn_text_classification_family_seed40 (0.35); quadratic_family_seed81 (0.35); rnn_text_classification_family_seed84 (0.35); losg_tasks_family_seed44 (0.37); losg_tasks_family_seed17 (0.38); rnn_text_classification_family_seed90 (0.38); losg_tasks_family_seed73 (0.38); rnn_text_classification_family_seed19 (0.39); losg_tasks_family_seed76 (0.39); maf_family_seed90 (0.40); losg_tasks_family_seed94 (0.40); losg_tasks_family_seed87 (0.40); Copy_GRU256_BS128_Length40_Tokens50 (0.40); losg_tasks_family_seed57 (0.41); losg_tasks_family_seed50 (0.41); rnn_text_classification_family_seed82 (0.43); losg_tasks_family_seed37 (0.43); losg_tasks_family_seed41 (0.44); conv_fc_family_seed49 (0.45); conv_pooling_family_seed1 (0.46); rnn_text_classification_family_seed4 (0.48); rnn_text_classification_family_seed62 (0.50); losg_tasks_family_seed90 (0.50); losg_tasks_family_seed48 (0.51); rnn_text_classification_family_seed32 (0.52); rnn_text_classification_family_seed16 (0.53); conv_pooling_family_seed6 (0.54); char_rnn_language_model_family_seed27 (0.55); losg_tasks_family_seed70 (0.55); losg_tasks_family_seed34 (0.57); rnn_text_classification_family_seed3 (0.59); losg_tasks_family_seed40 (0.60); conv_pooling_family_seed49 (0.60); losg_tasks_family_seed12 (0.61); conv_fc_family_seed1 (0.63); losg_tasks_family_seed28 (0.64); char_rnn_language_model_family_seed20 (0.64); conv_pooling_family_seed37 (0.65); rnn_text_classification_family_seed0 (0.66); rnn_text_classification_family_seed12 (0.68); losg_tasks_family_seed69 (0.69); losg_tasks_family_seed84 (0.69); mlp_ae_family_seed49 (0.69); rnn_text_classification_family_seed27 (0.70); rnn_text_classification_family_seed66 (0.72); losg_tasks_family_seed9 (0.73); losg_tasks_family_seed77 (0.73); conv_fc_family_seed4 (0.74); rnn_text_classification_family_seed83 (0.75); mlp_ae_family_seed87 (0.76); rnn_text_classification_family_seed87 (0.76); quadratic_family_seed91 (0.78); conv_pooling_family_seed46 (0.78); conv_pooling_family_seed89 (0.79); rnn_text_classification_family_seed54 (0.79); Copy_VRNN256_BS128_Length40_Tokens50 (0.79); rnn_text_classification_family_seed17 (0.79); rnn_text_classification_family_seed39 (0.81); rnn_text_classification_family_seed7 (0.82); conv_pooling_family_seed48 (0.84); conv_pooling_family_seed98 (0.87); mlp_family_seed58 (0.88); mlp_family_seed48 (0.89); rnn_text_classification_family_seed89 (0.89); mlp_family_seed42 (0.89); rnn_text_classification_family_seed69 (0.89); rnn_text_classification_family_seed76 (0.90); losg_tasks_family_seed2 (0.91); rnn_text_classification_family_seed68 (0.93); losg_tasks_family_seed46 (0.93); rnn_text_classification_family_seed71 (0.93); rnn_text_classification_family_seed63 (0.93); conv_pooling_family_seed70 (0.94); conv_pooling_family_seed12 (0.94); rnn_text_classification_family_seed22 (0.95); quadratic_family_seed5 (0.95); quadratic_family_seed9 (0.96); rnn_text_classification_family_seed64 (0.96); conv_fc_family_seed70 (0.97); losg_tasks_family_seed32 (0.99); rnn_text_classification_family_seed65 (1.00); FixedNVP_mnist_5layer_bs64 (4.31, b); char_rnn_language_model_family_seed71 (5.90, b); maf_family_seed56 (7.75, b); maf_family_seed22 (8.06, b); maf_family_seed8 (8.34, b); maf_family_seed71 (8.57, b); maf_family_seed91 (9.10, b); maf_family_seed6 (10.18, b)
+
+Landscapes where the held-out gap is exactly zero (<= 1e-9) in some seed splits, so that the draft's '+ 1e-12' guard divides by 1e-12 (share of splits): RL-1: minigrid_unlock_dqn 1.000; RL-2: none; RL-3: none; SL: char_rnn_language_model_family_seed18 1.000, char_rnn_language_model_family_seed99 1.000
+
+## B4. Inflation of the selected score, the draft's unit (95th-percentile-to-median gap of the held-out truth, all configurations): median over landscapes or tasks [95% interval, clusters resampled]
+
+| Search | Seeds | RL-1 | RL-2 | RL-3 | SL |
+|---|---|---|---|---|---|
+| best of 4 | 1 | 0.13 [0.09, 0.21] | 0.29 [0.15, 0.44] | 0.10 [0.04, 0.23] | 0.03 [0.01, 0.05] |
+| best of 4 | 3 | 0.05 [0.03, 0.08] | 0.15 [0.06, 0.36] | 0.04 [0.02, 0.10] | 0.01 [0.00, 0.02] |
+| best of 4 | 5 | 0.03 [0.02, 0.05] | 0.09 [0.04, 0.24] | n/a | n/a |
+| best of 8 | 1 | 0.18 [0.14, 0.29] | 0.37 [0.21, 0.93] | 0.17 [0.08, 0.32] | 0.02 [0.02, 0.05] |
+| best of 8 | 3 | 0.07 [0.05, 0.13] | 0.17 [0.08, 0.55] | 0.07 [0.03, 0.15] | 0.01 [0.01, 0.02] |
+| best of 8 | 5 | 0.04 [0.03, 0.08] | 0.11 [0.05, 0.31] | n/a | n/a |
+| best of 16 | 1 | 0.24 [0.20, 0.38] | 0.58 [0.27, 1.04] | 0.26 [0.14, 0.36] | 0.03 [0.01, 0.05] |
+| best of 16 | 3 | 0.10 [0.07, 0.18] | 0.27 [0.11, 0.70] | 0.10 [0.06, 0.17] | 0.01 [0.00, 0.02] |
+| best of 16 | 5 | 0.06 [0.04, 0.11] | 0.18 [0.07, 0.39] | n/a | n/a |
+| best of 64 | 1 | 0.40 [0.31, 0.45] | 0.74 [0.23, 1.41] | 0.41 [0.30, 0.60] | 0.02 [0.01, 0.06] |
+| best of 64 | 3 | 0.17 [0.13, 0.21] | 0.41 [0.06, 0.86] | 0.21 [0.15, 0.28] | 0.01 [0.00, 0.02] |
+| best of 64 | 5 | 0.12 [0.07, 0.14] | 0.29 [0.04, 0.56] | n/a | n/a |
+
+## B4. Inflation of the selected score, the draft's unit (95th-percentile-to-median gap of the held-out truth, all configurations): mean over landscapes or tasks [95% interval, clusters resampled]
+
+| Search | Seeds | RL-1 | RL-2 | RL-3 | SL |
+|---|---|---|---|---|---|
+| best of 4 | 1 | 3.4e+06 [0.18, 1e+07] | 0.40 [0.22, 0.64] | 0.18 [0.12, 0.25] | 6.5e+18 [0.14, 2.2e+19] |
+| best of 4 | 3 | 3e+06 [0.08, 8.9e+06] | 0.19 [0.10, 0.30] | 0.08 [0.05, 0.11] | 5.5e+18 [0.07, 1.9e+19] |
+| best of 4 | 5 | 2.7e+06 [0.05, 8.1e+06] | 0.13 [0.06, 0.21] | n/a | n/a |
+| best of 8 | 1 | 7.8e+06 [0.24, 2.3e+07] | 0.62 [0.33, 1.02] | 0.26 [0.17, 0.34] | 1.5e+19 [0.11, 5.1e+19] |
+| best of 8 | 3 | 6.7e+06 [0.11, 2e+07] | 0.30 [0.15, 0.50] | 0.11 [0.07, 0.15] | 1.2e+19 [0.04, 4.2e+19] |
+| best of 8 | 5 | 6e+06 [0.07, 1.8e+07] | 0.21 [0.10, 0.35] | n/a | n/a |
+| best of 16 | 1 | 1.6e+07 [0.32, 4.9e+07] | 0.92 [0.44, 1.64] | 0.34 [0.24, 0.44] | 3.1e+19 [0.12, 1.1e+20] |
+| best of 16 | 3 | 1.4e+07 [0.14, 4.1e+07] | 0.46 [0.21, 0.82] | 0.16 [0.11, 0.21] | 2.5e+19 [0.04, 8.5e+19] |
+| best of 16 | 5 | 1.2e+07 [0.10, 3.5e+07] | 0.31 [0.14, 0.57] | n/a | n/a |
+| best of 64 | 1 | 5.9e+07 [0.50, 1.8e+08] | 1.84 [0.60, 3.83] | 0.56 [0.41, 0.70] | 1.1e+20 [0.17, 3.8e+20] |
+| best of 64 | 3 | 4.2e+07 [0.24, 1.3e+08] | 0.93 [0.29, 1.98] | 0.28 [0.20, 0.35] | 7.2e+19 [0.06, 2.5e+20] |
+| best of 64 | 5 | 3.2e+07 [0.16, 9.5e+07] | 0.64 [0.19, 1.41] | n/a | n/a |
+
+## B4. Inflation of the selected score, the draft's unit, degenerate-gap landscapes removed: median over landscapes or tasks [95% interval, clusters resampled]
+
+| Search | Seeds | RL-1 | RL-2 | RL-3 | SL |
+|---|---|---|---|---|---|
+| best of 4 | 1 | 0.12 [0.09, 0.17] (n=31) | 0.12 [0.03, 0.33] (n=7) | 0.07 [0.04, 0.16] (n=20) | 0.02 [0.01, 0.03] (n=991) |
+| best of 4 | 3 | 0.05 [0.03, 0.07] (n=31) | 0.04 [0.01, 0.15] (n=7) | 0.03 [0.02, 0.06] (n=20) | 0.01 [0.00, 0.01] (n=991) |
+| best of 4 | 5 | 0.03 [0.02, 0.04] (n=31) | 0.03 [0.01, 0.10] (n=7) | n/a | n/a |
+| best of 8 | 1 | 0.16 [0.12, 0.23] (n=31) | 0.21 [0.02, 0.47] (n=7) | 0.12 [0.07, 0.22] (n=20) | 0.02 [0.01, 0.03] (n=991) |
+| best of 8 | 3 | 0.06 [0.04, 0.10] (n=31) | 0.08 [0.01, 0.22] (n=7) | 0.05 [0.03, 0.09] (n=20) | 0.01 [0.00, 0.01] (n=991) |
+| best of 8 | 5 | 0.04 [0.03, 0.06] (n=31) | 0.05 [0.01, 0.15] (n=7) | n/a | n/a |
+| best of 16 | 1 | 0.20 [0.14, 0.30] (n=31) | 0.25 [0.02, 0.62] (n=7) | 0.19 [0.12, 0.32] (n=20) | 0.02 [0.01, 0.03] (n=991) |
+| best of 16 | 3 | 0.08 [0.05, 0.13] (n=31) | 0.09 [0.01, 0.33] (n=7) | 0.09 [0.05, 0.16] (n=20) | 0.01 [0.00, 0.01] (n=991) |
+| best of 16 | 5 | 0.05 [0.03, 0.08] (n=31) | 0.06 [0.00, 0.23] (n=7) | n/a | n/a |
+| best of 64 | 1 | 0.34 [0.23, 0.42] (n=31) | 0.37 [0.03, 0.74] (n=7) | 0.39 [0.26, 0.60] (n=20) | 0.02 [0.01, 0.03] (n=991) |
+| best of 64 | 3 | 0.16 [0.08, 0.21] (n=31) | 0.14 [0.01, 0.49] (n=7) | 0.19 [0.11, 0.28] (n=20) | 0.01 [0.00, 0.01] (n=991) |
+| best of 64 | 5 | 0.11 [0.05, 0.13] (n=31) | 0.08 [0.01, 0.36] (n=7) | n/a | n/a |
+
+## B4. Inflation of the selected score, the draft's unit, degenerate-gap landscapes removed: mean over landscapes or tasks [95% interval, clusters resampled]
+
+| Search | Seeds | RL-1 | RL-2 | RL-3 | SL |
+|---|---|---|---|---|---|
+| best of 4 | 1 | 0.17 [0.12, 0.22] (n=31) | 0.16 [0.09, 0.27] (n=7) | 0.14 [0.07, 0.22] (n=20) | 0.05 [0.03, 0.06] (n=991) |
+| best of 4 | 3 | 0.07 [0.05, 0.10] (n=31) | 0.07 [0.03, 0.12] (n=7) | 0.06 [0.03, 0.09] (n=20) | 0.02 [0.01, 0.03] (n=991) |
+| best of 4 | 5 | 0.05 [0.03, 0.06] (n=31) | 0.04 [0.02, 0.08] (n=7) | n/a | n/a |
+| best of 8 | 1 | 0.22 [0.16, 0.29] (n=31) | 0.23 [0.13, 0.39] (n=7) | 0.21 [0.11, 0.31] (n=20) | 0.05 [0.04, 0.07] (n=991) |
+| best of 8 | 3 | 0.10 [0.07, 0.14] (n=31) | 0.10 [0.06, 0.18] (n=7) | 0.09 [0.05, 0.14] (n=20) | 0.02 [0.01, 0.03] (n=991) |
+| best of 8 | 5 | 0.07 [0.04, 0.09] (n=31) | 0.07 [0.04, 0.12] (n=7) | n/a | n/a |
+| best of 16 | 1 | 0.28 [0.20, 0.35] (n=31) | 0.30 [0.17, 0.48] (n=7) | 0.29 [0.17, 0.42] (n=20) | 0.06 [0.04, 0.08] (n=991) |
+| best of 16 | 3 | 0.13 [0.09, 0.17] (n=31) | 0.14 [0.07, 0.25] (n=7) | 0.14 [0.08, 0.20] (n=20) | 0.02 [0.02, 0.03] (n=991) |
+| best of 16 | 5 | 0.09 [0.06, 0.12] (n=31) | 0.09 [0.04, 0.17] (n=7) | n/a | n/a |
+| best of 64 | 1 | 0.38 [0.30, 0.45] (n=31) | 0.39 [0.20, 0.55] (n=7) | 0.52 [0.33, 0.70] (n=20) | 0.08 [0.06, 0.12] (n=991) |
+| best of 64 | 3 | 0.19 [0.14, 0.24] (n=31) | 0.20 [0.09, 0.36] (n=7) | 0.25 [0.17, 0.34] (n=20) | 0.03 [0.02, 0.05] (n=991) |
+| best of 64 | 5 | 0.13 [0.09, 0.17] (n=31) | 0.14 [0.05, 0.27] (n=7) | n/a | n/a |
+
+## B4. Inflation of the selected score, units of the pooled within-configuration seed SD: median over landscapes or tasks [95% interval, clusters resampled]
+
+| Search | Seeds | RL-1 | RL-2 | RL-3 | SL |
+|---|---|---|---|---|---|
+| best of 4 | 1 | 0.37 [0.27, 0.46] | 0.51 [0.34, 0.62] | 0.34 [0.31, 0.51] | 0.12 [0.11, 0.14] |
+| best of 4 | 3 | 0.16 [0.13, 0.19] | 0.23 [0.18, 0.29] | 0.13 [0.12, 0.20] | 0.05 [0.04, 0.05] |
+| best of 4 | 5 | 0.09 [0.08, 0.13] | 0.16 [0.12, 0.19] | n/a | n/a |
+| best of 8 | 1 | 0.59 [0.42, 0.73] | 0.77 [0.60, 0.88] | 0.57 [0.48, 0.75] | 0.13 [0.10, 0.16] |
+| best of 8 | 3 | 0.23 [0.17, 0.32] | 0.39 [0.28, 0.48] | 0.22 [0.20, 0.31] | 0.05 [0.04, 0.06] |
+| best of 8 | 5 | 0.15 [0.10, 0.20] | 0.27 [0.17, 0.30] | n/a | n/a |
+| best of 16 | 1 | 0.86 [0.63, 1.03] | 1.04 [0.85, 1.47] | 0.95 [0.74, 1.09] | 0.13 [0.10, 0.17] |
+| best of 16 | 3 | 0.35 [0.28, 0.46] | 0.54 [0.39, 0.71] | 0.43 [0.29, 0.49] | 0.05 [0.04, 0.06] |
+| best of 16 | 5 | 0.23 [0.17, 0.29] | 0.34 [0.25, 0.44] | n/a | n/a |
+| best of 64 | 1 | 1.37 [0.79, 1.58] | 1.45 [0.71, 2.62] | 1.88 [1.48, 2.46] | 0.14 [0.09, 0.19] |
+| best of 64 | 3 | 0.61 [0.38, 0.90] | 0.84 [0.39, 1.20] | 0.99 [0.65, 1.19] | 0.05 [0.03, 0.07] |
+| best of 64 | 5 | 0.35 [0.25, 0.58] | 0.52 [0.29, 0.82] | n/a | n/a |
+
+## B4. Inflation of the selected score, units of the pooled within-configuration seed SD: mean over landscapes or tasks [95% interval, clusters resampled]
+
+| Search | Seeds | RL-1 | RL-2 | RL-3 | SL |
+|---|---|---|---|---|---|
+| best of 4 | 1 | 0.38 [0.31, 0.44] | 0.48 [0.40, 0.56] | 0.42 [0.34, 0.49] | 0.15 [0.13, 0.17] |
+| best of 4 | 3 | 0.16 [0.13, 0.19] | 0.22 [0.18, 0.27] | 0.17 [0.13, 0.20] | 0.06 [0.05, 0.07] |
+| best of 4 | 5 | 0.11 [0.09, 0.13] | 0.15 [0.11, 0.18] | n/a | n/a |
+| best of 8 | 1 | 0.58 [0.48, 0.69] | 0.74 [0.66, 0.83] | 0.66 [0.51, 0.79] | 0.18 [0.16, 0.20] |
+| best of 8 | 3 | 0.26 [0.21, 0.31] | 0.35 [0.30, 0.42] | 0.28 [0.22, 0.34] | 0.07 [0.06, 0.08] |
+| best of 8 | 5 | 0.17 [0.14, 0.21] | 0.23 [0.20, 0.27] | n/a | n/a |
+| best of 16 | 1 | 0.83 [0.68, 0.99] | 1.03 [0.88, 1.20] | 0.97 [0.75, 1.19] | 0.22 [0.20, 0.25] |
+| best of 16 | 3 | 0.38 [0.31, 0.46] | 0.51 [0.41, 0.60] | 0.45 [0.34, 0.55] | 0.08 [0.07, 0.10] |
+| best of 16 | 5 | 0.26 [0.21, 0.31] | 0.34 [0.27, 0.41] | n/a | n/a |
+| best of 64 | 1 | 1.49 [1.13, 1.87] | 1.70 [1.10, 2.32] | 1.88 [1.51, 2.26] | 0.34 [0.28, 0.43] |
+| best of 64 | 3 | 0.73 [0.55, 0.92] | 0.83 [0.54, 1.19] | 0.95 [0.75, 1.16] | 0.13 [0.11, 0.17] |
+| best of 64 | 5 | 0.51 [0.37, 0.65] | 0.57 [0.36, 0.83] | n/a | n/a |
+
+## B4. Inflation of the selected score, units of the standard error of an n-seed mean (seed SD / sqrt(n)): median over landscapes or tasks [95% interval, clusters resampled]
+
+| Search | Seeds | RL-1 | RL-2 | RL-3 | SL | ceiling: k equally good configurations |
+|---|---|---|---|---|---|---|
+| best of 4 | 1 | 0.37 [0.27, 0.46] | 0.51 [0.34, 0.62] | 0.34 [0.31, 0.51] | 0.12 [0.11, 0.14] | 1.03 |
+| best of 4 | 3 | 0.27 [0.22, 0.33] | 0.39 [0.30, 0.49] | 0.23 [0.20, 0.34] | 0.08 [0.07, 0.09] | 1.03 |
+| best of 4 | 5 | 0.21 [0.17, 0.29] | 0.36 [0.26, 0.43] | n/a | n/a | 1.03 |
+| best of 8 | 1 | 0.59 [0.42, 0.73] | 0.77 [0.60, 0.88] | 0.57 [0.48, 0.75] | 0.13 [0.10, 0.16] | 1.42 |
+| best of 8 | 3 | 0.40 [0.29, 0.56] | 0.68 [0.48, 0.83] | 0.38 [0.35, 0.54] | 0.08 [0.07, 0.10] | 1.42 |
+| best of 8 | 5 | 0.35 [0.23, 0.46] | 0.61 [0.38, 0.67] | n/a | n/a | 1.42 |
+| best of 16 | 1 | 0.86 [0.63, 1.03] | 1.04 [0.85, 1.47] | 0.95 [0.74, 1.09] | 0.13 [0.10, 0.17] | 1.77 |
+| best of 16 | 3 | 0.61 [0.48, 0.80] | 0.94 [0.68, 1.22] | 0.74 [0.51, 0.84] | 0.09 [0.06, 0.11] | 1.77 |
+| best of 16 | 5 | 0.51 [0.38, 0.64] | 0.76 [0.56, 0.97] | n/a | n/a | 1.77 |
+| best of 64 | 1 | 1.37 [0.79, 1.58] | 1.45 [0.71, 2.62] | 1.88 [1.48, 2.46] | 0.14 [0.09, 0.19] | 2.34 |
+| best of 64 | 3 | 1.06 [0.67, 1.56] | 1.46 [0.68, 2.07] | 1.72 [1.13, 2.07] | 0.08 [0.05, 0.12] | 2.34 |
+| best of 64 | 5 | 0.78 [0.57, 1.29] | 1.16 [0.65, 1.83] | n/a | n/a | 2.34 |
+
+## B4. Inflation of the selected score, units of the standard error of an n-seed mean (seed SD / sqrt(n)): mean over landscapes or tasks [95% interval, clusters resampled]
+
+| Search | Seeds | RL-1 | RL-2 | RL-3 | SL | ceiling: k equally good configurations |
+|---|---|---|---|---|---|---|
+| best of 4 | 1 | 0.38 [0.31, 0.44] | 0.48 [0.40, 0.56] | 0.42 [0.34, 0.49] | 0.15 [0.13, 0.17] | 1.03 |
+| best of 4 | 3 | 0.28 [0.23, 0.33] | 0.38 [0.30, 0.47] | 0.29 [0.23, 0.35] | 0.10 [0.09, 0.12] | 1.03 |
+| best of 4 | 5 | 0.24 [0.20, 0.28] | 0.33 [0.26, 0.41] | n/a | n/a | 1.03 |
+| best of 8 | 1 | 0.58 [0.48, 0.69] | 0.74 [0.66, 0.83] | 0.66 [0.51, 0.79] | 0.18 [0.16, 0.20] | 1.42 |
+| best of 8 | 3 | 0.45 [0.36, 0.53] | 0.61 [0.52, 0.72] | 0.49 [0.37, 0.59] | 0.12 [0.10, 0.13] | 1.42 |
+| best of 8 | 5 | 0.39 [0.31, 0.46] | 0.52 [0.44, 0.61] | n/a | n/a | 1.42 |
+| best of 16 | 1 | 0.83 [0.68, 0.99] | 1.03 [0.88, 1.20] | 0.97 [0.75, 1.19] | 0.22 [0.20, 0.25] | 1.77 |
+| best of 16 | 3 | 0.66 [0.53, 0.79] | 0.88 [0.71, 1.05] | 0.77 [0.60, 0.95] | 0.14 [0.13, 0.17] | 1.77 |
+| best of 16 | 5 | 0.59 [0.46, 0.70] | 0.75 [0.59, 0.92] | n/a | n/a | 1.77 |
+| best of 64 | 1 | 1.49 [1.13, 1.87] | 1.70 [1.10, 2.32] | 1.88 [1.51, 2.26] | 0.34 [0.28, 0.43] | 2.34 |
+| best of 64 | 3 | 1.27 [0.95, 1.59] | 1.45 [0.94, 2.05] | 1.65 [1.29, 2.01] | 0.23 [0.19, 0.29] | 2.34 |
+| best of 64 | 5 | 1.14 [0.83, 1.45] | 1.27 [0.80, 1.86] | n/a | n/a | 2.34 |
+
+Number of landscapes in the seed-SD and SE tables: RL-1 42 of 42, RL-2 19 of 19, RL-3 27 of 27, SL 1126 of 1159 (landscapes with zero seed variance are left out: their inflation is exactly zero and the unit is undefined).
+Positive in how many landscapes (seed-SD units), and range: RL-1 best of 16 on 3: 42 of 42, +0.02 to +0.87; RL-2 best of 16 on 3: 19 of 19, +0.03 to +0.88; RL-3 best of 16 on 3: 27 of 27, +0.07 to +1.06; SL best of 16 on 3: 1126 of 1126, +0.00 to +0.94
+
+Monte Carlo error. RL-1, RL-3 and SL: every seed split enumerated and the draw of k configurations integrated out, so the per-landscape values carry none. RL-2: 2,000 random seed splits; standard error of the collection median / mean from 10 batches, and the median standard error of one landscape:
+
+| Search | Seeds | RL-2 draft unit: median / mean / one landscape | RL-2 seed-SD units: median / mean / one landscape |
+|---|---|---|---|
+| best of 4 | 1 | 0.005 / 0.001 / 0.001 | 0.004 / 0.001 / 0.005 |
+| best of 4 | 3 | 0.002 / 0.001 / 0.001 | 0.001 / 0.001 / 0.002 |
+| best of 4 | 5 | 0.001 / 0.000 / 0.001 | 0.001 / 0.001 / 0.002 |
+| best of 8 | 1 | 0.001 / 0.002 / 0.001 | 0.005 / 0.002 / 0.005 |
+| best of 8 | 3 | 0.001 / 0.001 / 0.001 | 0.002 / 0.001 / 0.003 |
+| best of 8 | 5 | 0.001 / 0.001 / 0.001 | 0.002 / 0.001 / 0.002 |
+| best of 16 | 1 | 0.003 / 0.003 / 0.001 | 0.010 / 0.002 / 0.004 |
+| best of 16 | 3 | 0.001 / 0.002 / 0.001 | 0.003 / 0.001 / 0.003 |
+| best of 16 | 5 | 0.001 / 0.001 / 0.001 | 0.002 / 0.001 / 0.003 |
+| best of 64 | 1 | 0.001 / 0.008 / 0.002 | 0.026 / 0.004 / 0.005 |
+| best of 64 | 3 | 0.001 / 0.004 / 0.002 | 0.006 / 0.003 / 0.003 |
+| best of 64 | 5 | 0.001 / 0.002 / 0.001 | 0.006 / 0.002 / 0.004 |
+Exhaustive enumeration in every landscape: RL-1: k16_n1 yes, k16_n3 yes, k16_n5 yes; RL-2: k16_n1 no, k16_n3 no, k16_n5 no; RL-3: k16_n1 yes, k16_n3 yes; SL: k16_n1 yes, k16_n3 yes
+
+## B4b. Recomputed baselines against the files behind the draft
+
+'Draft-style' = this script's rerun of the draft's Monte Carlo procedure, cut into batches of the size shown; its column gives the mean and SD over batches of the collection statistic at that many repetitions. z = (draft file - that mean) / SD rescaled to the draft's repetition count: is the draft's number a typical draw of its own estimator? 'Exact' = this script's value (RL-2: 2,000 random splits).
+
+| Source | Collection | Cell | Unit | Statistic | Draft file | Exact (here) | Draft-style rerun: batch size, mean, SD | z of the draft's number | Exact minus draft | Exact beyond 2 SD of the draft's own Monte Carlo error |
+|---|---|---|---|---|---|---|---|---|---|---|
+| arl_v2.json (R=200) | RL-1 | k16_n1 | draft | median | 0.243 | 0.236 | R=200: 0.243, 0.014 | +0.0 | -0.007 | no |
+| arl_rep50.json (R=200) | RL-2 | k16_n1 | draft | median | 0.597 | 0.582 | R=200: 0.578, 0.040 | +0.5 | -0.015 | no |
+| taskset_full.json (R=40) | SL | k16_n1 | draft | median | 0.012 | 0.025 | R=40: 0.013, 0.001 | -2.0 | +0.013 | YES |
+| arl_v2.json (R=200) | RL-1 | k16_n3 | draft | median | 0.101 | 0.097 | R=200: 0.100, 0.008 | +0.1 | -0.005 | no |
+| arl_rep50.json (R=200) | RL-2 | k16_n3 | draft | median | 0.279 | 0.268 | R=200: 0.271, 0.019 | +0.4 | -0.011 | no |
+| taskset_full.json (R=40) | SL | k16_n3 | draft | median | 0.002 | 0.009 | R=40: 0.002, 0.000 | +0.1 | +0.007 | YES |
+| arl_v2.json (R=200) | RL-1 | k16_n5 | draft | median | 0.062 | 0.062 | R=200: 0.065, 0.006 | -0.5 | -0.000 | no |
+| arl_rep50.json (R=200) | RL-2 | k16_n5 | draft | median | 0.191 | 0.185 | R=200: 0.187, 0.009 | +0.4 | -0.006 | no |
+| arl_v2.json (R=200) | RL-1 | k64_n1 | draft | median | 0.392 | 0.403 | R=200: 0.391, 0.012 | +0.1 | +0.010 | no |
+| arl_rep50.json (R=200) | RL-2 | k64_n1 | draft | median | 0.746 | 0.735 | R=200: 0.740, 0.030 | +0.2 | -0.011 | no |
+| taskset_full.json (R=40) | SL | k64_n1 | draft | median | 0.013 | 0.021 | R=40: 0.014, 0.001 | -0.7 | +0.008 | YES |
+| arl_v2.json (R=200) | RL-1 | k64_n3 | draft | median | 0.171 | 0.174 | R=200: 0.174, 0.009 | -0.3 | +0.003 | no |
+| arl_rep50.json (R=200) | RL-2 | k64_n3 | draft | median | 0.364 | 0.411 | R=200: 0.405, 0.019 | -2.2 | +0.047 | YES |
+| taskset_full.json (R=40) | SL | k64_n3 | draft | median | 0.003 | 0.007 | R=40: 0.003, 0.000 | -0.6 | +0.004 | YES |
+| arl_v2.json (R=200) | RL-1 | k64_n5 | draft | median | 0.105 | 0.115 | R=200: 0.111, 0.008 | -0.8 | +0.010 | no |
+| arl_rep50.json (R=200) | RL-2 | k64_n5 | draft | median | 0.276 | 0.289 | R=200: 0.278, 0.020 | -0.1 | +0.012 | no |
+| hporl_v3.json, 27 landscapes (R=2000) | RL-3 | k8_n1 | draft | median | 0.176 | 0.172 | R=200: 0.181, 0.013 | -1.3 | -0.003 | no |
+| hporl_v3.json, 27 landscapes (R=2000) | RL-3 | k8_n1 | draft | mean | 0.252 | 0.256 | R=200: 0.255, 0.010 | -1.1 | +0.004 | no |
+| hporl_v3.json, 27 landscapes (R=2000) | RL-3 | k8_n3 | draft | median | 0.065 | 0.074 | R=200: 0.068, 0.007 | -1.2 | +0.008 | YES |
+| hporl_v3.json, 27 landscapes (R=2000) | RL-3 | k8_n3 | draft | mean | 0.112 | 0.113 | R=200: 0.114, 0.003 | -1.9 | +0.001 | no |
+| hporl_v3.json, 27 landscapes (R=2000) | RL-3 | k16_n1 | draft | median | 0.238 | 0.259 | R=200: 0.251, 0.014 | -2.8 | +0.021 | YES |
+| hporl_v3.json, 27 landscapes (R=2000) | RL-3 | k16_n1 | draft | mean | 0.337 | 0.342 | R=200: 0.338, 0.011 | -0.3 | +0.005 | no |
+| hporl_v3.json, 27 landscapes (R=2000) | RL-3 | k16_n3 | draft | median | 0.096 | 0.098 | R=200: 0.107, 0.016 | -2.2 | +0.003 | no |
+| hporl_v3.json, 27 landscapes (R=2000) | RL-3 | k16_n3 | draft | mean | 0.164 | 0.160 | R=200: 0.158, 0.007 | +2.7 | -0.004 | no |
+| hporl_v3.json, 27 landscapes (R=2000) | RL-3 | k64_n1 | draft | median | 0.407 | 0.411 | R=200: 0.406, 0.016 | +0.3 | +0.003 | no |
+| hporl_v3.json, 27 landscapes (R=2000) | RL-3 | k64_n1 | draft | mean | 0.558 | 0.563 | R=200: 0.559, 0.012 | -0.3 | +0.005 | no |
+| hporl_v3.json, 27 landscapes (R=2000) | RL-3 | k64_n3 | draft | median | 0.204 | 0.208 | R=200: 0.212, 0.016 | -1.6 | +0.004 | no |
+| hporl_v3.json, 27 landscapes (R=2000) | RL-3 | k64_n3 | draft | mean | 0.282 | 0.282 | R=200: 0.283, 0.010 | -0.6 | +0.000 | no |
+| small_search.json (R=300) | RL-1 | k4_n1 | draft | median | 0.135 | 0.134 | R=200: 0.131, 0.011 | +0.5 | -0.001 | no |
+| small_search.json (R=300), seed SD from the held-out half | RL-1 | k4_n1 | sd_heldout | median | 0.340 | 0.374 | R=200: 0.362, 0.029 | -1.0 | +0.034 | no |
+| small_search.json (R=300) | RL-1 | k4_n3 | draft | median | 0.048 | 0.054 | R=200: 0.051, 0.006 | -0.6 | +0.006 | no |
+| small_search.json (R=300), seed SD from the held-out half | RL-1 | k4_n3 | sd_heldout | median | 0.152 | 0.157 | R=200: 0.151, 0.009 | +0.0 | +0.005 | no |
+| small_search.json (R=300) | RL-1 | k4_n5 | draft | median | 0.029 | 0.034 | R=200: 0.031, 0.003 | -0.5 | +0.005 | no |
+| small_search.json (R=300), seed SD from the held-out half | RL-1 | k4_n5 | sd_heldout | median | 0.091 | 0.096 | R=200: 0.094, 0.011 | -0.3 | +0.005 | no |
+| small_search.json (R=300) | RL-1 | k8_n1 | draft | median | 0.211 | 0.180 | R=200: 0.186, 0.007 | +4.7 | -0.031 | YES |
+| small_search.json (R=300), seed SD from the held-out half | RL-1 | k8_n1 | sd_heldout | median | 0.601 | 0.592 | R=200: 0.580, 0.035 | +0.8 | -0.009 | no |
+| small_search.json (R=300) | RL-1 | k8_n3 | draft | median | 0.077 | 0.068 | R=200: 0.075, 0.005 | +0.7 | -0.010 | YES |
+| small_search.json (R=300), seed SD from the held-out half | RL-1 | k8_n3 | sd_heldout | median | 0.243 | 0.234 | R=200: 0.247, 0.031 | -0.1 | -0.009 | no |
+| small_search.json (R=300) | RL-1 | k8_n5 | draft | median | 0.049 | 0.043 | R=200: 0.047, 0.003 | +0.7 | -0.006 | YES |
+| small_search.json (R=300), seed SD from the held-out half | RL-1 | k8_n5 | sd_heldout | median | 0.170 | 0.154 | R=200: 0.156, 0.016 | +1.1 | -0.016 | no |
+| small_search.json (R=300) | RL-1 | k16_n1 | draft | median | 0.235 | 0.236 | R=200: 0.243, 0.014 | -0.6 | +0.000 | no |
+| small_search.json (R=300), seed SD from the held-out half | RL-1 | k16_n1 | sd_heldout | median | 0.907 | 0.875 | R=200: 0.856, 0.045 | +1.4 | -0.032 | no |
+| small_search.json (R=300) | RL-1 | k16_n3 | draft | median | 0.102 | 0.097 | R=200: 0.100, 0.008 | +0.3 | -0.006 | no |
+| small_search.json (R=300), seed SD from the held-out half | RL-1 | k16_n3 | sd_heldout | median | 0.338 | 0.356 | R=200: 0.365, 0.020 | -1.6 | +0.018 | no |
+| small_search.json (R=300) | RL-1 | k16_n5 | draft | median | 0.056 | 0.062 | R=200: 0.065, 0.006 | -1.7 | +0.005 | no |
+| small_search.json (R=300), seed SD from the held-out half | RL-1 | k16_n5 | sd_heldout | median | 0.188 | 0.232 | R=200: 0.228, 0.017 | -2.8 | +0.043 | YES |
+| small_search.json (R=300) | RL-2 | k4_n1 | draft | median | 0.298 | 0.286 | R=200: 0.263, 0.034 | +1.3 | -0.012 | no |
+| small_search.json (R=300), seed SD from the held-out half | RL-2 | k4_n1 | sd_heldout | median | 0.591 | 0.517 | R=200: 0.499, 0.048 | +2.4 | -0.073 | no |
+| small_search.json (R=300) | RL-2 | k4_n3 | draft | median | 0.134 | 0.146 | R=200: 0.119, 0.011 | +1.6 | +0.012 | no |
+| small_search.json (R=300), seed SD from the held-out half | RL-2 | k4_n3 | sd_heldout | median | 0.223 | 0.225 | R=200: 0.231, 0.016 | -0.6 | +0.002 | no |
+| small_search.json (R=300) | RL-2 | k4_n5 | draft | median | 0.097 | 0.094 | R=200: 0.076, 0.009 | +2.9 | -0.003 | no |
+| small_search.json (R=300), seed SD from the held-out half | RL-2 | k4_n5 | sd_heldout | median | 0.168 | 0.164 | R=200: 0.153, 0.007 | +2.7 | -0.005 | no |
+| small_search.json (R=300) | RL-2 | k8_n1 | draft | median | 0.391 | 0.365 | R=200: 0.383, 0.037 | +0.3 | -0.026 | no |
+| small_search.json (R=300), seed SD from the held-out half | RL-2 | k8_n1 | sd_heldout | median | 0.816 | 0.775 | R=200: 0.808, 0.039 | +0.2 | -0.041 | no |
+| small_search.json (R=300) | RL-2 | k8_n3 | draft | median | 0.173 | 0.169 | R=200: 0.175, 0.014 | -0.1 | -0.004 | no |
+| small_search.json (R=300), seed SD from the held-out half | RL-2 | k8_n3 | sd_heldout | median | 0.373 | 0.392 | R=200: 0.407, 0.033 | -1.3 | +0.019 | no |
+| small_search.json (R=300) | RL-2 | k8_n5 | draft | median | 0.136 | 0.115 | R=200: 0.114, 0.010 | +2.6 | -0.021 | YES |
+| small_search.json (R=300), seed SD from the held-out half | RL-2 | k8_n5 | sd_heldout | median | 0.232 | 0.271 | R=200: 0.260, 0.033 | -1.1 | +0.039 | no |
+| small_search.json (R=300) | RL-2 | k16_n1 | draft | median | 0.595 | 0.582 | R=200: 0.578, 0.040 | +0.5 | -0.014 | no |
+| small_search.json (R=300), seed SD from the held-out half | RL-2 | k16_n1 | sd_heldout | median | 1.063 | 1.036 | R=200: 1.007, 0.071 | +1.0 | -0.027 | no |
+| small_search.json (R=300) | RL-2 | k16_n3 | draft | median | 0.271 | 0.268 | R=200: 0.271, 0.019 | -0.1 | -0.003 | no |
+| small_search.json (R=300), seed SD from the held-out half | RL-2 | k16_n3 | sd_heldout | median | 0.559 | 0.544 | R=200: 0.562, 0.054 | -0.1 | -0.015 | no |
+| small_search.json (R=300) | RL-2 | k16_n5 | draft | median | 0.176 | 0.185 | R=200: 0.187, 0.009 | -1.5 | +0.009 | no |
+| small_search.json (R=300), seed SD from the held-out half | RL-2 | k16_n5 | sd_heldout | median | 0.338 | 0.341 | R=200: 0.359, 0.023 | -1.1 | +0.003 | no |
+
+10 of 64 draft numbers lie more than 2 SD from the mean of their own estimator (about 3 expected by chance; the SDs come from 5 or 10 batches and are rough; cells share repetitions). 12 of 64 exact values differ from the draft's number by more than 2 SD of the draft's Monte Carlo error.
+
+Median over landscapes of the draft-style Monte Carlo estimate as a function of repetitions per landscape (draft unit), against the exact value:
+
+| Collection | Cell | Draft-style median at R repetitions | Exact |
+|---|---|---|---|
+| RL-1 | k16_n1 | R=200: 0.2427; R=400: 0.2396; R=1000: 0.2283; R=2000: 0.2265 | 0.2356 |
+| RL-1 | k16_n3 | R=200: 0.1005; R=400: 0.1020; R=1000: 0.0949; R=2000: 0.0964 | 0.0966 |
+| RL-1 | k64_n1 | R=200: 0.3910; R=400: 0.3957; R=1000: 0.3986; R=2000: 0.4009 | 0.4029 |
+| RL-1 | k64_n3 | R=200: 0.1740; R=400: 0.1734; R=1000: 0.1720; R=2000: 0.1689 | 0.1737 |
+| RL-2 | k16_n1 | R=200: 0.5780; R=400: 0.5727; R=1000: 0.5704; R=2000: 0.5675 | 0.5817 |
+| RL-2 | k16_n3 | R=200: 0.2715; R=400: 0.2692; R=1000: 0.2692; R=2000: 0.2692 | 0.2680 |
+| RL-2 | k64_n1 | R=200: 0.7400; R=400: 0.7379; R=1000: 0.7335; R=2000: 0.7322 | 0.7354 |
+| RL-2 | k64_n3 | R=200: 0.4050; R=400: 0.4118; R=1000: 0.4134; R=2000: 0.4146 | 0.4112 |
+| RL-3 | k16_n1 | R=200: 0.2513; R=400: 0.2520; R=1000: 0.2692; R=2000: 0.2692 | 0.2591 |
+| RL-3 | k16_n3 | R=200: 0.1065; R=400: 0.1160; R=1000: 0.0990; R=2000: 0.0988 | 0.0983 |
+| RL-3 | k64_n1 | R=200: 0.4061; R=400: 0.4043; R=1000: 0.4060; R=2000: 0.4060 | 0.4108 |
+| RL-3 | k64_n3 | R=200: 0.2122; R=400: 0.2071; R=1000: 0.2074; R=2000: 0.2074 | 0.2077 |
+| SL | k16_n1 | R=40: 0.0133; R=80: 0.0193; R=200: 0.0227 | 0.0254 |
+| SL | k16_n3 | R=40: 0.0023; R=80: 0.0039; R=200: 0.0066 | 0.0089 |
+| SL | k64_n1 | R=40: 0.0139; R=80: 0.0182; R=200: 0.0205 | 0.0215 |
+| SL | k64_n3 | R=40: 0.0030; R=80: 0.0040; R=200: 0.0054 | 0.0073 |
+
+## B5. The 'Inflation of best-of-16 on one run' column of the Section 3.1 table, by pool and unit (median over landscapes or tasks)
+
+| Collection | Pool | n | Unit in the code: gap within the pool | gap of all configurations | seed SD, all configurations | seed SD of the pool | pool gap / all gap | pool seed SD / all seed SD | median MC SE of one landscape (pool-gap unit) |
+|---|---|---|---|---|---|---|---|---|---|
+| RL-1 | all | 42 | 0.23 [0.20, 0.37] | 0.23 [0.20, 0.37] | 0.86 [0.63, 1.03] | 0.86 [0.63, 1.03] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 0.000 |
+| RL-1 | topq_same | 42 | 0.80 [0.63, 0.93] | 0.34 [0.25, 0.42] | 1.29 [0.67, 1.59] | 0.98 [0.86, 1.24] | 0.51 [0.45, 0.69] | 1.33 [0.88, 1.68] | 0.000 |
+| RL-1 | topq_cross | 42 | 0.74 [0.56, 0.86] | 0.35 [0.27, 0.41] | 1.25 [0.59, 1.59] | 0.88 [0.67, 1.11] | 0.53 [0.45, 0.72] | 1.28 [0.98, 1.61] | 0.000 |
+| RL-2 | all | 19 | 0.57 [0.27, 1.04] | 0.57 [0.27, 1.04] | 1.03 [0.84, 1.46] | 1.03 [0.84, 1.46] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 0.003 |
+| RL-2 | topq_same | 19 | 1.06 [0.87, 1.52] | 0.52 [0.11, 1.33] | 0.97 [0.40, 2.29] | 0.93 [0.43, 1.49] | 0.43 [0.33, 0.81] | 1.40 [0.85, 1.74] | 0.010 |
+| RL-2 | topq_cross | 19 | 1.03 [0.85, 1.72] | 0.52 [0.11, 1.30] | 0.99 [0.41, 2.29] | 0.92 [0.43, 1.44] | 0.43 [0.36, 0.82] | 1.40 [0.89, 1.63] | 0.006 |
+| RL-3 | all | 27 | 0.27 [0.14, 0.38] | 0.27 [0.14, 0.38] | 0.95 [0.74, 1.09] | 0.95 [0.74, 1.09] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 0.000 |
+| RL-3 | topq_same | 27 | 0.97 [0.57, 1.52] | 0.37 [0.26, 0.56] | 1.91 [1.49, 2.42] | 1.57 [1.37, 1.66] | 0.41 [0.32, 0.61] | 1.32 [0.93, 1.58] | 0.000 |
+| RL-3 | topq_cross | 27 | 0.87 [0.57, 1.22] | 0.37 [0.28, 0.51] | 1.77 [1.36, 2.29] | 1.41 [1.27, 1.52] | 0.51 [0.38, 0.68] | 1.31 [1.00, 1.53] | 0.000 |
+| SL | all | 1159 | 0.03 [0.01, 0.05] | 0.03 [0.01, 0.05] | 0.13 [0.10, 0.17] | 0.13 [0.10, 0.17] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 0.000 |
+| SL | topq_same | 1159 | 0.05 [0.03, 0.09] | 0.01 [0.00, 0.02] | 0.06 [0.02, 0.12] | 0.22 [0.15, 0.37] | 0.24 [0.13, 0.40] | 0.26 [0.13, 0.52] | 0.000 |
+| SL | topq_cross | 1159 | 0.07 [0.04, 0.14] | 0.02 [0.01, 0.04] | 0.10 [0.06, 0.14] | 0.15 [0.09, 0.25] | 0.24 [0.13, 0.40] | 0.78 [0.59, 0.93] | 0.000 |
+
+Baseline for that column: draft's files (reliability_curve.csv, 40 repetitions; topq_crossfit.csv, 200 repetitions on RL and 40 on SL) / exact value here
+
+| Collection | all: draft / here | top quarter same seeds: draft / here | top quarter cross-fit: draft / here |
+|---|---|---|---|
+| RL-1 | 0.244 / 0.233 | 0.771 (reliability_curve.csv: 0.730) / 0.797 | 0.699 / 0.737 |
+| RL-2 | 0.504 / 0.573 | 1.017 (reliability_curve.csv: 1.065) / 1.064 | 1.040 / 1.031 |
+| SL | 0.012 / 0.025 | 0.043 (reliability_curve.csv: 0.039) / 0.047 | 0.043 / 0.072 |
+
+done in 58s

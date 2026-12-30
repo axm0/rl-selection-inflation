@@ -1,0 +1,356 @@
+# rev8 tables: does selection inflation change a conclusion?
+
+Margin for 'practically equal': |true difference| < 0.25 top-quarter seed SDs of the pair (root mean square of the two landscapes'). Significance: Welch, two-sided, 0.05.
+
+## Analysis 1, layout RL-2 (R = 100000; 20 non-truth seeds)
+
+### A1.1 RL-2: equal search sizes, share of comparisons in which the reported ranking is not the true ranking (9 environments)
+
+| Search (both) | Seeds | naive % | fresh % | pooled % | deflated % | naive - fresh, points | envs naive worse / better than fresh (2 MCSE) | naive - deflated, points | envs naive worse / better than deflated | means: naive / fresh / deflated % | truth-noise floor % |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 1 | 16.8 [3.5, 35.9] | 16.2 [3.7, 32.2] | 12.2 [2.4, 24.2] | 15.3 [3.4, 44.4] | 0.0 [-1.0, 9.3] | 4 / 3 of 9 | 0.1 [-9.3, 7.7] | 4 / 2 of 9 | 20.5 / 18.6 / 20.2 | 6.3 |
+| best of 8 | 1 | 20.7 [0.8, 48.1] | 18.5 [1.1, 30.5] | 15.2 [0.6, 29.2] | 19.6 [0.7, 40.2] | 2.2 [-0.5, 10.8] | 6 / 3 of 9 | 0.1 [-7.5, 10.9] | 5 / 3 of 9 | 22.3 / 18.6 / 20.1 | 8.3 |
+| best of 16 | 1 | 24.6 [0.1, 49.9] | 21.7 [0.6, 33.1] | 16.7 [0.2, 31.9] | 21.0 [0.1, 38.1] | 4.2 [-0.6, 12.8] | 6 / 3 of 9 | 0.1 [-5.1, 11.8] | 5 / 3 of 9 | 24.9 / 19.1 / 21.0 | 7.8 |
+| best of 4 | 3 | 10.6 [1.9, 23.1] | 10.3 [2.0, 21.1] | 7.8 [1.3, 18.1] | 10.4 [2.0, 41.2] | 0.3 [-0.2, 2.0] | 5 / 1 of 9 | -0.0 [-5.0, 1.7] | 2 / 4 of 9 | 13.7 / 12.4 / 16.2 | 6.5 |
+| best of 8 | 3 | 12.7 [0.4, 30.5] | 12.4 [0.4, 26.9] | 10.1 [0.3, 22.9] | 12.3 [0.4, 48.0] | 0.5 [-0.0, 3.6] | 5 / 2 of 9 | 0.0 [-2.7, 4.5] | 3 / 4 of 9 | 15.8 / 12.7 / 17.3 | 7.5 |
+| best of 16 | 3 | 14.4 [0.0, 36.7] | 13.4 [0.1, 29.1] | 10.1 [0.0, 27.2] | 13.2 [0.0, 46.1] | 1.0 [-0.0, 6.6] | 5 / 3 of 9 | 0.0 [-2.2, 8.9] | 3 / 3 of 9 | 18.2 / 13.7 / 17.7 | 8.0 |
+| best of 4 | 5 | 8.5 [1.4, 19.6] | 8.4 [1.6, 19.5] | 6.1 [1.1, 16.4] | 8.2 [1.5, 31.7] | -0.0 [-0.7, 0.2] | 2 / 3 of 9 | -0.0 [-3.5, 1.0] | 2 / 4 of 9 | 10.7 / 10.3 / 13.6 | 6.2 |
+| best of 8 | 5 | 10.0 [0.3, 25.9] | 10.5 [0.3, 26.1] | 7.5 [0.2, 21.4] | 9.8 [0.3, 35.6] | -0.0 [-0.7, 0.7] | 2 / 3 of 9 | 0.0 [-1.9, 4.1] | 2 / 3 of 9 | 12.3 / 10.7 / 14.5 | 7.5 |
+| best of 16 | 5 | 11.1 [0.0, 32.2] | 11.0 [0.0, 27.8] | 7.7 [0.0, 27.2] | 10.5 [0.0, 41.1] | -0.0 [-0.4, 1.9] | 3 / 2 of 9 | 0.0 [-2.1, 8.4] | 3 / 3 of 9 | 15.0 / 12.0 / 15.5 | 8.1 |
+
+### A1.2 RL-2: equal search sizes, Welch test at 0.05 on the reported seeds (share of all comparisons, %; median over environments unless said)
+
+| Search (both) | Seeds | naive: significant | naive: significant, wrong direction | naive: significant, wrong or true gap < 0.25 seed SD | naive: wrong-direction share of significant results (pooled) | naive: unsupported share of significant results (pooled) | fresh: significant | fresh: wrong-direction share | fresh: unsupported share | comparisons with true gap < 0.25 seed SD |
+|---|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | 21.7 [11.2, 82.2] | 0.23 (max 1.60) | 0.44 (max 8.62) | 1.3 [0.3, 4.0] | 4.0 [0.7, 14.2] | 32.3 [10.9, 83.2] | 1.0 [0.3, 3.0] | 3.6 [0.6, 12.6] | 8.3 |
+| best of 8 | 3 | 17.2 [6.2, 85.7] | 0.24 (max 1.72) | 0.45 (max 6.23) | 1.5 [0.4, 5.7] | 3.9 [0.6, 15.5] | 25.6 [8.5, 86.6] | 1.1 [0.3, 3.6] | 3.3 [0.5, 11.5] | 8.8 |
+| best of 16 | 3 | 17.9 [1.1, 85.8] | 0.21 (max 2.31) | 0.31 (max 8.01) | 1.9 [0.2, 7.8] | 4.8 [0.4, 20.5] | 21.8 [8.7, 89.7] | 1.4 [0.3, 5.0] | 3.8 [0.5, 13.9] | 9.0 |
+| best of 4 | 5 | 46.8 [21.1, 89.8] | 0.24 (max 2.04) | 0.57 (max 18.21) | 1.1 [0.3, 3.1] | 5.5 [0.7, 19.0] | 49.2 [21.0, 89.4] | 0.9 [0.3, 2.5] | 5.3 [0.6, 17.9] | 8.3 |
+| best of 8 | 5 | 36.9 [12.9, 96.9] | 0.25 (max 2.46) | 0.62 (max 12.39) | 1.4 [0.3, 4.5] | 5.5 [0.7, 17.5] | 41.2 [15.3, 96.9] | 1.2 [0.3, 3.5] | 5.0 [0.6, 16.6] | 8.8 |
+| best of 16 | 5 | 37.2 [3.8, 99.5] | 0.31 (max 3.02) | 0.41 (max 14.64) | 1.8 [0.3, 5.7] | 6.2 [0.6, 21.2] | 39.6 [11.9, 99.2] | 1.5 [0.3, 5.0] | 5.6 [0.5, 17.7] | 9.0 |
+
+### A1.3 RL-2: equal search sizes, bias of the reported GAP between the two algorithms (medians over environments)
+
+| Search (both) | Seeds | inflation of one score, pooled seed SDs (mean of the two algorithms) | abs. gap bias, pooled seed SDs | abs. gap bias, top-quarter seed SDs | abs. gap bias, standard errors of the reported gap | abs. gap bias / mean inflation of the two scores (1 = no cancellation) | envs where the bias favours / disfavours the truly better algorithm (2 MCSE) | abs. true gap, top-quarter seed SDs |
+|---|---|---|---|---|---|---|---|---|
+| best of 4 | 1 | 0.44 | 0.26 [0.15, 0.52] | 0.24 [0.10, 0.69] | n/a | 0.57 [0.23, 1.12] | 2 / 7 of 9 | 1.29 [0.46, 7.49] |
+| best of 8 | 1 | 0.72 | 0.66 [0.27, 0.90] | 0.57 [0.26, 1.19] | n/a | 0.90 [0.35, 1.40] | 1 / 8 of 9 | 1.20 [0.54, 7.36] |
+| best of 16 | 1 | 0.94 | 1.10 [0.36, 1.37] | 0.82 [0.30, 1.81] | n/a | 0.84 [0.39, 1.59] | 1 / 8 of 9 | 1.14 [0.68, 6.98] |
+| best of 4 | 3 | 0.20 | 0.11 [0.03, 0.18] | 0.10 [0.03, 0.20] | 0.16 [0.05, 0.44] | 0.82 [0.12, 1.22] | 2 / 7 of 9 | 1.26 [0.25, 7.47] |
+| best of 8 | 3 | 0.32 | 0.27 [0.10, 0.35] | 0.23 [0.06, 0.37] | 0.39 [0.15, 0.53] | 0.72 [0.35, 1.46] | 1 / 8 of 9 | 1.22 [0.22, 7.27] |
+| best of 16 | 3 | 0.44 | 0.40 [0.16, 0.57] | 0.45 [0.17, 0.61] | 0.51 [0.18, 1.06] | 0.79 [0.39, 1.67] | 1 / 8 of 9 | 1.08 [0.35, 6.89] |
+| best of 4 | 5 | 0.14 | 0.08 [0.03, 0.12] | 0.06 [0.03, 0.10] | 0.13 [0.05, 0.33] | 0.76 [0.17, 1.26] | 1 / 8 of 9 | 1.25 [0.21, 7.45] |
+| best of 8 | 5 | 0.21 | 0.18 [0.08, 0.24] | 0.14 [0.09, 0.25] | 0.30 [0.15, 0.43] | 0.60 [0.35, 1.50] | 1 / 8 of 9 | 1.21 [0.17, 7.23] |
+| best of 16 | 5 | 0.29 | 0.19 [0.10, 0.36] | 0.24 [0.10, 0.43] | 0.43 [0.13, 0.69] | 0.68 [0.39, 1.71] | 1 / 8 of 9 | 1.06 [0.24, 6.84] |
+
+### A1.4 RL-2: per environment, both best of 16 on 3 seeds
+
+| Environment | A v B | true gap A - B, top-quarter seed SDs | bias of the reported gap | wrong ranking: naive % | fresh % | pooled % | deflated % | floor % | naive significant % | significant and wrong % | true gap < 0.25 seed SD % |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| brax_fast | ppo v sac | +0.19 | -0.20 | 55.0 | 29.1 | 29.6 | 46.1 | 18.1 | 0.7 | 0.44 | 18.4 |
+| brax_halfcheetah | ppo v sac | +6.89 | -0.61 | 0.0 | 0.1 | 0.0 | 0.0 | 0.0 | 93.1 | 0.01 | 0.0 |
+| cc_acrobot | dqn v ppo | -0.74 | +0.17 | 20.2 | 16.9 | 15.4 | 22.4 | 12.6 | 11.8 | 2.31 | 46.2 |
+| cc_cartpole | dqn v ppo | -0.94 | +0.45 | 24.9 | 18.3 | 12.6 | 5.5 | 8.0 | 1.1 | 0.21 | 8.4 |
+| cc_continuous_mountain_car | ppo v sac | -0.35 | +0.52 | 36.7 | 32.1 | 27.2 | 58.0 | 23.4 | 5.6 | 2.30 | 69.7 |
+| cc_mountain_car | dqn v ppo | +1.41 | +0.18 | 12.2 | 13.1 | 9.4 | 13.2 | 8.0 | 21.3 | 0.19 | 9.8 |
+| cc_pendulum | ppo v sac | -9.56 | +0.75 | 0.0 | 0.1 | 0.0 | 0.0 | 0.0 | 85.8 | 0.00 | 0.0 |
+| xland_empty_random | dqn v ppo | -6.72 | +0.54 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 64.7 | 0.00 | 0.0 |
+| xland_four_rooms | dqn v ppo | -1.08 | +0.11 | 14.4 | 13.4 | 10.1 | 13.7 | 8.0 | 17.9 | 0.25 | 9.0 |
+
+### A1.5 RL-2: unequal search sizes; the favoured algorithm is tuned more than the baseline, same seeds per configuration (18 scenarios: each algorithm of each environment favoured in turn)
+
+| Favoured v baseline | Seeds | excess of the reported advantage (bias of the gap), top-quarter seed SDs, median | same, pooled seed SDs | same, standard errors of the reported gap | scenarios with positive / negative excess (2 MCSE) | favoured reported ahead %, mean | favoured truly ahead %, mean | favoured ahead on fresh seeds %, mean | reported ahead but truly behind %, mean (naive) | same (fresh) | scenarios with a positive mean reported advantage; median share of it that is inflation; scenarios with share > 0.5; scenarios where the true mean advantage is <= 0 | significant in favour of the favoured %, mean (naive) | of those, truly behind or within 0.25 seed SD %, pooled (naive) | same (fresh) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 16 v 4 | 1 | 0.26 [0.12, 0.56] | 0.36 [0.12, 0.73] | n/a | 11 / 6 of 18 | 64.9 [59.0, 70.6] | 57.2 [52.8, 61.6] | 56.8 [53.8, 60.0] | 15.0 [7.2, 23.4] | 9.0 [4.7, 13.6] | 13; 0.03 [-0.06, 0.39]; 4; 4 | n/a | n/a | n/a |
+| 16 v 4 | 3 | 0.18 [0.07, 0.34] | 0.21 [0.06, 0.36] | 0.23 [0.12, 0.78] | 14 / 4 of 18 | 66.2 [59.9, 72.1] | 59.7 [54.8, 64.6] | 59.5 [55.2, 63.8] | 11.1 [4.4, 19.3] | 6.1 [3.0, 9.5] | 12; 0.11 [-0.02, 0.72]; 4; 3 | 25.7 [14.9, 37.2] | 5.1 [1.0, 16.2] | 3.7 [0.5, 12.5] |
+| 16 v 4 | 5 | 0.13 [0.05, 0.19] | 0.13 [0.05, 0.24] | 0.25 [0.09, 0.32] | 14 / 4 of 18 | 66.0 [59.4, 72.2] | 61.5 [56.5, 66.2] | 60.9 [56.5, 65.2] | 8.3 [3.4, 14.3] | 4.9 [2.4, 7.6] | 12; 0.07 [-0.01, 0.33]; 3; 2 | 34.0 [23.4, 44.2] | 6.8 [1.0, 20.0] | 5.5 [0.6, 18.0] |
+| 8 v 4 | 1 | 0.17 [0.11, 0.23] | 0.19 [0.11, 0.34] | n/a | 10 / 8 of 18 | 58.6 [55.6, 61.3] | 54.4 [52.0, 56.6] | 54.3 [52.6, 55.9] | 12.8 [6.2, 19.7] | 9.2 [4.8, 13.7] | 10; -0.02 [-0.08, 0.35]; 2; 2 | n/a | n/a | n/a |
+| 8 v 4 | 3 | 0.12 [0.06, 0.21] | 0.12 [0.06, 0.15] | 0.17 [0.09, 0.42] | 12 / 6 of 18 | 59.0 [55.8, 62.0] | 55.9 [53.5, 58.2] | 55.8 [53.6, 57.9] | 8.8 [3.8, 15.2] | 6.1 [3.1, 9.3] | 11; 0.01 [-0.03, 0.67]; 3; 1 | 23.1 [12.5, 34.6] | 4.6 [0.8, 15.5] | 3.6 [0.5, 12.5] |
+| 8 v 4 | 5 | 0.05 [0.05, 0.11] | 0.05 [0.04, 0.10] | 0.09 [0.08, 0.16] | 12 / 6 of 18 | 58.9 [55.5, 62.1] | 56.7 [54.2, 59.0] | 56.5 [54.2, 58.7] | 6.7 [2.9, 11.4] | 5.0 [2.5, 7.7] | 11; 0.01 [-0.02, 0.07]; 2; 1 | 30.5 [19.6, 41.2] | 6.2 [0.8, 19.8] | 5.5 [0.6, 18.4] |
+| 16 v 8 | 1 | 0.15 [0.04, 0.34] | 0.12 [-0.02, 0.39] | n/a | 10 / 8 of 18 | 56.6 [53.2, 60.1] | 52.8 [50.6, 55.3] | 52.5 [50.9, 54.3] | 13.7 [6.2, 21.4] | 9.2 [4.6, 13.7] | 10; -0.10 [-0.41, 0.37]; 2; 2 | n/a | n/a | n/a |
+| 16 v 8 | 3 | 0.08 [0.03, 0.18] | 0.07 [0.02, 0.24] | 0.24 [0.11, 0.35] | 11 / 7 of 18 | 57.6 [54.0, 61.1] | 53.9 [51.2, 56.6] | 53.7 [51.5, 56.1] | 10.4 [4.2, 18.1] | 6.5 [3.0, 10.0] | 11; -0.05 [-0.18, 0.46]; 2; 2 | 20.3 [9.6, 32.5] | 4.9 [0.8, 17.4] | 3.5 [0.5, 11.9] |
+| 16 v 8 | 5 | 0.03 [0.02, 0.10] | 0.03 [0.02, 0.15] | 0.09 [0.08, 0.14] | 10 / 7 of 18 | 57.5 [53.7, 61.3] | 54.9 [52.1, 57.4] | 54.5 [52.1, 56.9] | 8.1 [2.9, 14.4] | 5.4 [2.5, 8.6] | 11; -0.03 [-0.09, 0.02]; 2; 2 | 27.4 [16.2, 38.9] | 6.5 [0.9, 19.2] | 5.4 [0.6, 16.9] |
+
+## Analysis 1, layout RL-1 (R = 100000; 5 non-truth seeds)
+
+### A1.1 RL-1: equal search sizes, share of comparisons in which the reported ranking is not the true ranking (21 environments)
+
+| Search (both) | Seeds | naive % | fresh % | pooled % | deflated % | naive - fresh, points | envs naive worse / better than fresh (2 MCSE) | naive - deflated, points | envs naive worse / better than deflated | means: naive / fresh / deflated % | truth-noise floor % |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 1 | 14.8 [12.8, 22.0] | 14.9 [12.2, 21.3] | 12.1 [9.6, 18.1] | 15.0 [13.0, 21.9] | -0.1 [-0.6, 0.4] | 7 / 10 of 21 | -0.2 [-0.5, 0.1] | 5 / 9 of 21 | 17.0 / 17.2 / 19.5 | 13.4 |
+| best of 8 | 1 | 15.3 [12.0, 20.3] | 16.4 [12.9, 20.8] | 13.0 [8.6, 16.8] | 17.3 [11.3, 20.3] | -0.6 [-1.2, 0.3] | 7 / 11 of 21 | -0.0 [-0.3, 0.5] | 7 / 5 of 21 | 17.6 / 17.5 / 18.1 | 13.7 |
+| best of 16 | 1 | 15.6 [10.2, 25.6] | 16.8 [12.2, 22.6] | 12.9 [6.8, 19.4] | 16.3 [11.2, 25.9] | -0.3 [-1.9, 0.5] | 7 / 11 of 21 | 0.0 [-0.2, 0.9] | 9 / 5 of 21 | 18.4 / 17.7 / 18.1 | 14.1 |
+| best of 4 | 3 | 10.6 [7.9, 17.0] | n/a | n/a | 11.0 [8.8, 17.0] | n/a | n/a | 0.0 [-0.1, 0.1] | 4 / 5 of 21 | 12.2 / nan / 14.0 | 13.0 |
+| best of 8 | 3 | 9.3 [7.5, 16.6] | n/a | n/a | 12.5 [6.8, 16.6] | n/a | n/a | -0.0 [-0.1, 0.1] | 5 / 4 of 21 | 12.3 / nan / 12.9 | 12.5 |
+| best of 16 | 3 | 8.5 [5.2, 17.7] | n/a | n/a | 11.5 [4.2, 17.6] | n/a | n/a | 0.0 [-0.0, 0.3] | 7 / 4 of 21 | 12.7 / nan / 11.8 | 13.6 |
+| best of 4 | 5 | 9.6 [6.8, 15.1] | n/a | n/a | 9.7 [7.9, 15.7] | n/a | n/a | -0.0 [-0.1, 0.0] | 4 / 5 of 21 | 10.8 / nan / 12.0 | 13.0 |
+| best of 8 | 5 | 8.3 [6.5, 15.2] | n/a | n/a | 10.7 [5.9, 15.3] | n/a | n/a | -0.0 [-0.1, 0.1] | 4 / 4 of 21 | 10.7 / nan / 11.2 | 12.3 |
+| best of 16 | 5 | 7.0 [4.7, 14.9] | n/a | n/a | 10.0 [3.3, 12.4] | n/a | n/a | 0.0 [-0.0, 0.2] | 6 / 3 of 21 | 10.7 / nan / 10.1 | 13.5 |
+
+### A1.2 RL-1: equal search sizes, Welch test at 0.05 on the reported seeds (share of all comparisons, %; median over environments unless said)
+
+| Search (both) | Seeds | naive: significant | naive: significant, wrong direction | naive: significant, wrong or true gap < 0.25 seed SD | naive: wrong-direction share of significant results (pooled) | naive: unsupported share of significant results (pooled) | fresh: significant | fresh: wrong-direction share | fresh: unsupported share | comparisons with true gap < 0.25 seed SD |
+|---|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | 39.4 [28.5, 50.9] | 0.65 (max 2.31) | 1.08 (max 3.66) | 1.8 [1.2, 2.6] | 2.9 [2.0, 4.1] | n/a | n/a | n/a | 9.3 |
+| best of 8 | 3 | 37.5 [24.9, 45.8] | 0.70 (max 2.15) | 1.13 (max 3.42) | 2.0 [1.3, 3.0] | 3.1 [2.0, 4.6] | n/a | n/a | n/a | 8.9 |
+| best of 16 | 3 | 36.8 [24.2, 46.0] | 0.71 (max 3.23) | 1.11 (max 5.22) | 2.3 [1.3, 3.7] | 3.5 [2.1, 5.7] | n/a | n/a | n/a | 7.9 |
+| best of 4 | 5 | 58.4 [46.7, 68.5] | 0.77 (max 2.63) | 1.61 (max 4.26) | 1.6 [1.1, 2.2] | 2.9 [2.1, 4.0] | n/a | n/a | n/a | 9.6 |
+| best of 8 | 5 | 64.2 [45.8, 68.6] | 0.84 (max 2.49) | 1.72 (max 4.19) | 1.8 [1.2, 2.6] | 3.0 [2.0, 4.3] | n/a | n/a | n/a | 8.5 |
+| best of 16 | 5 | 57.3 [39.0, 69.1] | 0.95 (max 2.76) | 1.67 (max 4.94) | 2.0 [1.2, 2.9] | 3.2 [2.1, 4.8] | n/a | n/a | n/a | 7.0 |
+
+### A1.3 RL-1: equal search sizes, bias of the reported GAP between the two algorithms (medians over environments)
+
+| Search (both) | Seeds | inflation of one score, pooled seed SDs (mean of the two algorithms) | abs. gap bias, pooled seed SDs | abs. gap bias, top-quarter seed SDs | abs. gap bias, standard errors of the reported gap | abs. gap bias / mean inflation of the two scores (1 = no cancellation) | envs where the bias favours / disfavours the truly better algorithm (2 MCSE) | abs. true gap, top-quarter seed SDs |
+|---|---|---|---|---|---|---|---|---|
+| best of 4 | 1 | 0.34 | 0.14 [0.08, 0.31] | 0.18 [0.08, 0.33] | n/a | 0.52 [0.35, 0.94] | 12 / 9 of 21 | 1.47 [0.71, 2.39] |
+| best of 8 | 1 | 0.54 | 0.25 [0.15, 0.53] | 0.36 [0.12, 0.56] | n/a | 0.73 [0.50, 0.97] | 8 / 12 of 21 | 1.29 [0.66, 2.32] |
+| best of 16 | 1 | 0.86 | 0.40 [0.16, 0.75] | 0.50 [0.23, 0.81] | n/a | 0.72 [0.65, 0.96] | 6 / 15 of 21 | 1.42 [0.60, 2.18] |
+| best of 4 | 3 | 0.15 | 0.06 [0.03, 0.12] | 0.07 [0.03, 0.14] | 0.11 [0.05, 0.20] | 0.59 [0.32, 0.94] | 9 / 11 of 21 | 1.58 [0.75, 2.37] |
+| best of 8 | 3 | 0.24 | 0.11 [0.07, 0.19] | 0.15 [0.07, 0.30] | 0.21 [0.13, 0.47] | 0.81 [0.59, 1.01] | 9 / 12 of 21 | 1.30 [0.53, 2.32] |
+| best of 16 | 3 | 0.41 | 0.16 [0.05, 0.36] | 0.21 [0.06, 0.35] | 0.29 [0.10, 0.45] | 0.93 [0.30, 1.03] | 7 / 14 of 21 | 1.33 [0.66, 2.25] |
+| best of 4 | 5 | 0.10 | 0.04 [0.02, 0.07] | 0.04 [0.02, 0.09] | 0.08 [0.04, 0.15] | 0.65 [0.37, 0.98] | 9 / 12 of 21 | 1.53 [0.76, 1.98] |
+| best of 8 | 5 | 0.18 | 0.07 [0.03, 0.11] | 0.09 [0.05, 0.15] | 0.16 [0.10, 0.25] | 0.84 [0.32, 1.05] | 9 / 12 of 21 | 1.29 [0.60, 2.29] |
+| best of 16 | 5 | 0.28 | 0.11 [0.03, 0.22] | 0.16 [0.03, 0.27] | 0.33 [0.06, 0.53] | 1.02 [0.54, 1.11] | 6 / 15 of 21 | 1.31 [0.71, 2.26] |
+
+### A1.4 RL-1: per environment, both best of 16 on 3 seeds
+
+| Environment | A v B | true gap A - B, top-quarter seed SDs | bias of the reported gap | wrong ranking: naive % | fresh % | pooled % | deflated % | floor % | naive significant % | significant and wrong % | true gap < 0.25 seed SD % |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| atari_battle_zone | dqn v ppo | -0.28 | -0.35 | 33.6 | nan | nan | 32.9 | 33.7 | 7.3 | 0.86 | 19.1 |
+| atari_double_dunk | dqn v ppo | -2.00 | +0.17 | 11.8 | nan | nan | 11.5 | 14.7 | 36.8 | 0.82 | 8.7 |
+| atari_phoenix | dqn v ppo | -0.59 | +0.21 | 17.7 | nan | nan | 17.6 | 20.8 | 14.4 | 0.71 | 9.4 |
+| atari_qbert | dqn v ppo | +0.35 | +0.03 | 11.8 | nan | nan | 11.8 | 14.8 | 36.8 | 0.53 | 6.2 |
+| atari_this_game | dqn v ppo | -0.04 | -0.01 | 25.5 | nan | nan | 25.5 | 29.2 | 12.1 | 0.70 | 14.0 |
+| box2d_bipedal_walker | ppo v sac | -0.66 | -0.03 | 21.4 | nan | nan | 21.6 | 28.4 | 32.0 | 3.23 | 13.5 |
+| box2d_continuous_lunar_lander | ppo v sac | -2.65 | +0.04 | 2.8 | nan | nan | 2.8 | 5.0 | 79.5 | 1.46 | 1.6 |
+| box2d_lunar_lander | dqn v ppo | -2.01 | +0.40 | 3.1 | nan | nan | 2.3 | 5.7 | 28.7 | 0.31 | 1.9 |
+| brax_ant | ppo v sac | +0.58 | -0.24 | 8.5 | nan | nan | 7.9 | 10.8 | 46.2 | 0.86 | 5.5 |
+| brax_halfcheetah | ppo v sac | -1.33 | +0.77 | 8.0 | nan | nan | 4.2 | 11.2 | 58.3 | 1.96 | 7.9 |
+| brax_hopper | ppo v sac | +0.58 | -0.47 | 31.2 | nan | nan | 19.4 | 30.5 | 7.8 | 2.19 | 16.7 |
+| brax_humanoid | ppo v sac | +0.90 | +1.00 | 7.3 | nan | nan | 17.8 | 13.6 | 44.5 | 1.58 | 3.7 |
+| cc_acrobot | dqn v ppo | -1.04 | +0.72 | 23.2 | nan | nan | 26.8 | 26.5 | 16.7 | 1.05 | 12.4 |
+| cc_cartpole | dqn v ppo | -0.89 | +0.55 | 29.1 | nan | nan | 13.6 | 28.4 | 0.5 | 0.14 | 15.1 |
+| cc_continuous_mountain_car | ppo v sac | +11.67 | -0.13 | 0.4 | nan | nan | 0.4 | 1.1 | 87.7 | 0.32 | 0.1 |
+| cc_mountain_car | dqn v ppo | +2.25 | +0.20 | 5.2 | nan | nan | 5.6 | 8.9 | 46.0 | 0.54 | 3.5 |
+| cc_pendulum | ppo v sac | -1.38 | +0.04 | 13.2 | nan | nan | 13.2 | 15.5 | 38.5 | 0.82 | 7.1 |
+| minigrid_door_key | dqn v ppo | -9.00 | +0.24 | 0.3 | nan | nan | 0.3 | 0.4 | 98.3 | 0.00 | 0.3 |
+| minigrid_empty_random | dqn v ppo | -2.65 | +0.34 | 1.3 | nan | nan | 1.3 | 2.5 | 24.2 | 0.04 | 9.5 |
+| minigrid_four_rooms | dqn v ppo | -2.51 | +0.02 | 7.1 | nan | nan | 7.1 | 10.2 | 40.9 | 0.37 | 3.9 |
+| minigrid_unlock | dqn v ppo | -7.43 | -0.06 | 3.6 | nan | nan | 4.0 | 7.1 | 52.0 | 0.03 | 16.0 |
+
+### A1.5 RL-1: unequal search sizes; the favoured algorithm is tuned more than the baseline, same seeds per configuration (42 scenarios: each algorithm of each environment favoured in turn)
+
+| Favoured v baseline | Seeds | excess of the reported advantage (bias of the gap), top-quarter seed SDs, median | same, pooled seed SDs | same, standard errors of the reported gap | scenarios with positive / negative excess (2 MCSE) | favoured reported ahead %, mean | favoured truly ahead %, mean | favoured ahead on fresh seeds %, mean | reported ahead but truly behind %, mean (naive) | same (fresh) | scenarios with a positive mean reported advantage; median share of it that is inflation; scenarios with share > 0.5; scenarios where the true mean advantage is <= 0 | significant in favour of the favoured %, mean (naive) | of those, truly behind or within 0.25 seed SD %, pooled (naive) | same (fresh) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 16 v 4 | 1 | 0.33 [0.19, 0.39] | 0.37 [0.06, 0.50] | n/a | 31 / 9 of 42 | 70.8 [67.1, 74.3] | 65.3 [62.1, 68.4] | 64.3 [61.7, 67.1] | 10.9 [8.5, 13.7] | 7.7 [6.4, 9.2] | 33; 0.12 [0.03, 0.26]; 8; 1 | n/a | n/a | n/a |
+| 16 v 4 | 3 | 0.13 [0.08, 0.17] | 0.15 [0.03, 0.18] | 0.18 [0.10, 0.24] | 30 / 10 of 42 | 70.2 [66.4, 73.9] | 66.7 [63.2, 70.1] | n/a | 7.5 [5.7, 9.5] | n/a | 32; 0.04 [0.01, 0.11]; 2; 0 | 35.2 [30.0, 40.0] | 2.7 [1.6, 4.1] | n/a |
+| 16 v 4 | 5 | 0.07 [0.05, 0.10] | 0.09 [0.02, 0.12] | 0.13 [0.08, 0.19] | 29 / 10 of 42 | 69.7 [65.7, 73.5] | 67.1 [63.5, 70.6] | n/a | 6.3 [4.8, 7.9] | n/a | 32; 0.03 [0.01, 0.06]; 1; 0 | 45.9 [40.9, 50.4] | 2.7 [1.7, 4.1] | n/a |
+| 8 v 4 | 1 | 0.17 [0.10, 0.20] | 0.15 [0.06, 0.28] | n/a | 27 / 15 of 42 | 61.7 [59.7, 63.5] | 58.8 [57.1, 60.4] | 58.2 [56.9, 59.7] | 9.9 [7.9, 12.2] | 8.2 [6.9, 9.7] | 30; 0.09 [0.01, 0.18]; 5; 3 | n/a | n/a | n/a |
+| 8 v 4 | 3 | 0.07 [0.03, 0.08] | 0.06 [0.03, 0.12] | 0.10 [0.05, 0.13] | 26 / 15 of 42 | 61.3 [59.3, 63.2] | 59.6 [57.7, 61.3] | n/a | 6.9 [5.3, 8.5] | n/a | 28; 0.03 [-0.01, 0.05]; 4; 0 | 28.3 [23.7, 32.9] | 2.8 [1.8, 4.0] | n/a |
+| 8 v 4 | 5 | 0.04 [0.02, 0.06] | 0.03 [0.02, 0.06] | 0.07 [0.03, 0.12] | 26 / 15 of 42 | 61.1 [59.0, 63.0] | 59.8 [57.9, 61.6] | n/a | 5.9 [4.5, 7.3] | n/a | 28; 0.02 [-0.00, 0.03]; 1; 0 | 37.5 [33.0, 41.6] | 2.8 [1.9, 3.9] | n/a |
+| 16 v 8 | 1 | 0.18 [0.07, 0.24] | 0.19 [0.03, 0.28] | n/a | 26 / 16 of 42 | 60.1 [57.7, 62.5] | 57.0 [55.1, 59.0] | 56.5 [54.9, 58.1] | 10.4 [7.7, 13.5] | 8.4 [6.8, 10.1] | 27; 0.05 [-0.01, 0.23]; 5; 3 | n/a | n/a | n/a |
+| 16 v 8 | 3 | 0.07 [0.03, 0.11] | 0.06 [0.02, 0.13] | 0.08 [0.06, 0.14] | 26 / 15 of 42 | 59.8 [57.2, 62.4] | 57.7 [55.6, 59.9] | n/a | 7.2 [5.0, 9.5] | n/a | 27; 0.01 [-0.01, 0.12]; 3; 2 | 26.2 [21.0, 31.5] | 3.1 [1.9, 4.7] | n/a |
+| 16 v 8 | 5 | 0.04 [0.02, 0.08] | 0.03 [0.01, 0.08] | 0.06 [0.04, 0.13] | 26 / 15 of 42 | 59.4 [56.8, 62.0] | 57.9 [55.7, 60.2] | n/a | 6.0 [4.2, 7.9] | n/a | 27; 0.01 [-0.01, 0.09]; 3; 2 | 35.7 [30.4, 40.4] | 3.0 [1.9, 4.4] | n/a |
+
+## Analysis 1, layout RL-1b (R = 100000; 6 non-truth seeds)
+
+### A1.1 RL-1b: equal search sizes, share of comparisons in which the reported ranking is not the true ranking (21 environments)
+
+| Search (both) | Seeds | naive % | fresh % | pooled % | deflated % | naive - fresh, points | envs naive worse / better than fresh (2 MCSE) | naive - deflated, points | envs naive worse / better than deflated | means: naive / fresh / deflated % | truth-noise floor % |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 1 | 15.1 [13.0, 22.5] | 15.2 [12.8, 21.7] | 12.7 [9.7, 18.8] | 15.8 [13.4, 22.5] | -0.4 [-0.7, 0.3] | 7 / 11 of 21 | -0.2 [-0.5, 0.1] | 5 / 9 of 21 | 17.4 / 17.6 / 19.9 | 14.2 |
+| best of 8 | 1 | 15.3 [12.3, 21.0] | 16.4 [13.3, 21.2] | 13.0 [9.0, 17.5] | 17.7 [11.9, 20.8] | -0.4 [-1.3, 0.3] | 6 / 12 of 21 | 0.0 [-0.3, 0.4] | 7 / 5 of 21 | 18.0 / 17.8 / 18.6 | 14.5 |
+| best of 16 | 1 | 15.8 [10.6, 26.7] | 17.2 [12.3, 22.8] | 13.3 [7.3, 20.1] | 16.6 [11.6, 26.8] | -0.3 [-1.6, 0.4] | 7 / 11 of 21 | 0.0 [-0.2, 0.8] | 9 / 5 of 21 | 18.8 / 18.0 / 18.7 | 15.4 |
+| best of 4 | 3 | 11.3 [8.5, 17.6] | 11.3 [8.6, 17.3] | 9.8 [7.1, 15.2] | 11.5 [9.9, 18.2] | -0.0 [-0.2, 0.0] | 3 / 7 of 21 | -0.0 [-0.1, 0.1] | 4 / 5 of 21 | 12.8 / 13.0 / 14.6 | 14.0 |
+| best of 8 | 3 | 9.3 [8.0, 17.1] | 10.7 [8.1, 17.3] | 8.9 [6.7, 15.1] | 13.3 [7.4, 17.1] | -0.2 [-0.4, 0.1] | 4 / 9 of 21 | -0.0 [-0.1, 0.1] | 4 / 4 of 21 | 12.9 / 13.0 / 13.6 | 13.4 |
+| best of 16 | 3 | 9.0 [5.7, 18.4] | 11.4 [6.7, 17.3] | 8.8 [5.1, 14.5] | 12.1 [5.3, 18.3] | -0.2 [-0.7, 0.1] | 5 / 9 of 21 | 0.0 [-0.1, 0.4] | 7 / 4 of 21 | 13.2 / 13.0 / 12.5 | 14.9 |
+| best of 4 | 5 | 10.1 [7.3, 15.8] | n/a | n/a | 10.2 [9.0, 16.8] | n/a | n/a | 0.0 [-0.1, 0.0] | 3 / 5 of 21 | 11.4 / nan / 12.6 | 14.2 |
+| best of 8 | 5 | 8.4 [7.0, 15.8] | n/a | n/a | 11.6 [6.8, 15.8] | n/a | n/a | 0.0 [-0.0, 0.1] | 4 / 4 of 21 | 11.3 / nan / 11.9 | 13.2 |
+| best of 16 | 5 | 7.5 [5.0, 15.8] | n/a | n/a | 10.6 [4.2, 14.0] | n/a | n/a | 0.0 [0.0, 0.2] | 6 / 2 of 21 | 11.3 / nan / 10.9 | 14.9 |
+
+### A1.2 RL-1b: equal search sizes, Welch test at 0.05 on the reported seeds (share of all comparisons, %; median over environments unless said)
+
+| Search (both) | Seeds | naive: significant | naive: significant, wrong direction | naive: significant, wrong or true gap < 0.25 seed SD | naive: wrong-direction share of significant results (pooled) | naive: unsupported share of significant results (pooled) | fresh: significant | fresh: wrong-direction share | fresh: unsupported share | comparisons with true gap < 0.25 seed SD |
+|---|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | 39.4 [28.7, 50.6] | 0.76 (max 2.13) | 1.17 (max 3.60) | 2.0 [1.3, 2.7] | 3.1 [2.2, 4.3] | 40.5 [29.9, 51.0] | 2.0 [1.3, 2.8] | 3.2 [2.2, 4.5] | 9.6 |
+| best of 8 | 3 | 37.1 [25.0, 45.8] | 0.79 (max 2.41) | 1.27 (max 3.61) | 2.2 [1.5, 3.2] | 3.4 [2.2, 4.9] | 37.4 [26.8, 44.2] | 2.1 [1.3, 3.2] | 3.2 [2.0, 4.8] | 8.9 |
+| best of 16 | 3 | 36.9 [24.2, 45.7] | 0.82 (max 3.75) | 1.22 (max 5.59) | 2.5 [1.5, 4.1] | 3.9 [2.3, 6.1] | 34.0 [19.3, 41.6] | 2.2 [1.3, 3.5] | 3.2 [1.9, 5.2] | 8.7 |
+| best of 4 | 5 | 58.6 [46.9, 68.3] | 0.97 (max 2.45) | 1.71 (max 4.22) | 1.8 [1.3, 2.4] | 3.2 [2.3, 4.3] | n/a | n/a | n/a | 9.7 |
+| best of 8 | 5 | 64.2 [45.5, 68.5] | 1.02 (max 2.54) | 1.97 (max 4.41) | 2.0 [1.4, 2.9] | 3.4 [2.3, 4.7] | n/a | n/a | n/a | 9.0 |
+| best of 16 | 5 | 57.4 [39.0, 68.8] | 1.07 (max 3.54) | 1.85 (max 5.55) | 2.3 [1.4, 3.4] | 3.6 [2.3, 5.4] | n/a | n/a | n/a | 7.9 |
+
+### A1.3 RL-1b: equal search sizes, bias of the reported GAP between the two algorithms (medians over environments)
+
+| Search (both) | Seeds | inflation of one score, pooled seed SDs (mean of the two algorithms) | abs. gap bias, pooled seed SDs | abs. gap bias, top-quarter seed SDs | abs. gap bias, standard errors of the reported gap | abs. gap bias / mean inflation of the two scores (1 = no cancellation) | envs where the bias favours / disfavours the truly better algorithm (2 MCSE) | abs. true gap, top-quarter seed SDs |
+|---|---|---|---|---|---|---|---|---|
+| best of 4 | 1 | 0.33 | 0.14 [0.09, 0.29] | 0.19 [0.08, 0.34] | n/a | 0.53 [0.37, 0.93] | 12 / 9 of 21 | 1.47 [0.72, 2.38] |
+| best of 8 | 1 | 0.53 | 0.25 [0.15, 0.54] | 0.36 [0.12, 0.56] | n/a | 0.72 [0.50, 0.96] | 9 / 12 of 21 | 1.30 [0.64, 2.31] |
+| best of 16 | 1 | 0.86 | 0.40 [0.18, 0.74] | 0.51 [0.23, 0.80] | n/a | 0.71 [0.65, 0.96] | 6 / 15 of 21 | 1.43 [0.58, 2.18] |
+| best of 4 | 3 | 0.15 | 0.06 [0.03, 0.12] | 0.07 [0.03, 0.13] | 0.11 [0.05, 0.19] | 0.58 [0.33, 0.95] | 10 / 11 of 21 | 1.58 [0.75, 2.41] |
+| best of 8 | 3 | 0.25 | 0.12 [0.07, 0.19] | 0.15 [0.08, 0.29] | 0.21 [0.13, 0.47] | 0.82 [0.59, 0.99] | 9 / 11 of 21 | 1.30 [0.53, 2.32] |
+| best of 16 | 3 | 0.41 | 0.16 [0.05, 0.37] | 0.21 [0.07, 0.36] | 0.28 [0.10, 0.45] | 0.93 [0.31, 1.02] | 7 / 14 of 21 | 1.34 [0.66, 2.25] |
+| best of 4 | 5 | 0.10 | 0.04 [0.02, 0.07] | 0.04 [0.02, 0.08] | 0.08 [0.04, 0.14] | 0.60 [0.35, 0.95] | 9 / 11 of 21 | 1.54 [0.76, 1.99] |
+| best of 8 | 5 | 0.18 | 0.07 [0.03, 0.11] | 0.08 [0.05, 0.16] | 0.16 [0.11, 0.25] | 0.77 [0.34, 1.06] | 9 / 11 of 21 | 1.29 [0.58, 2.28] |
+| best of 16 | 5 | 0.28 | 0.11 [0.04, 0.23] | 0.16 [0.03, 0.27] | 0.33 [0.06, 0.53] | 1.02 [0.54, 1.13] | 6 / 15 of 21 | 1.31 [0.70, 2.26] |
+
+### A1.4 RL-1b: per environment, both best of 16 on 3 seeds
+
+| Environment | A v B | true gap A - B, top-quarter seed SDs | bias of the reported gap | wrong ranking: naive % | fresh % | pooled % | deflated % | floor % | naive significant % | significant and wrong % | true gap < 0.25 seed SD % |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| atari_battle_zone | dqn v ppo | -0.28 | -0.36 | 34.5 | 30.7 | 29.4 | 33.6 | 35.8 | 7.4 | 1.03 | 18.6 |
+| atari_double_dunk | dqn v ppo | -1.99 | +0.17 | 12.5 | 12.3 | 10.4 | 12.1 | 16.2 | 36.7 | 0.87 | 8.7 |
+| atari_phoenix | dqn v ppo | -0.59 | +0.21 | 18.4 | 17.3 | 14.5 | 18.3 | 22.7 | 14.4 | 0.81 | 9.4 |
+| atari_qbert | dqn v ppo | +0.35 | +0.04 | 12.4 | 12.4 | 10.2 | 12.4 | 16.3 | 36.9 | 0.59 | 6.5 |
+| atari_this_game | dqn v ppo | -0.05 | -0.01 | 26.5 | 25.8 | 22.8 | 26.5 | 30.8 | 12.2 | 0.82 | 13.5 |
+| box2d_bipedal_walker | ppo v sac | -0.66 | -0.03 | 22.6 | 24.5 | 20.3 | 22.9 | 30.5 | 32.0 | 3.75 | 13.1 |
+| box2d_continuous_lunar_lander | ppo v sac | -2.66 | +0.04 | 3.1 | 4.2 | 3.0 | 3.1 | 5.5 | 79.6 | 1.64 | 1.7 |
+| box2d_lunar_lander | dqn v ppo | -2.01 | +0.40 | 3.5 | 4.2 | 2.8 | 2.7 | 7.0 | 28.5 | 0.41 | 2.3 |
+| brax_ant | ppo v sac | +0.57 | -0.25 | 9.0 | 8.8 | 7.3 | 8.3 | 12.2 | 46.3 | 1.01 | 5.7 |
+| brax_halfcheetah | ppo v sac | -1.34 | +0.77 | 7.9 | 10.4 | 8.8 | 5.3 | 11.6 | 58.3 | 2.02 | 8.9 |
+| brax_hopper | ppo v sac | +0.59 | -0.48 | 31.7 | 26.4 | 24.5 | 21.0 | 32.3 | 7.8 | 2.22 | 17.2 |
+| brax_humanoid | ppo v sac | +0.86 | +1.04 | 7.9 | 11.4 | 8.2 | 18.8 | 14.9 | 44.4 | 1.76 | 4.1 |
+| cc_acrobot | dqn v ppo | -1.04 | +0.71 | 23.5 | 23.7 | 20.9 | 27.1 | 28.1 | 16.8 | 1.10 | 12.3 |
+| cc_cartpole | dqn v ppo | -0.89 | +0.54 | 30.3 | 23.4 | 20.6 | 15.6 | 31.4 | 0.5 | 0.12 | 17.4 |
+| cc_continuous_mountain_car | ppo v sac | +11.67 | -0.13 | 0.6 | 0.9 | 0.6 | 0.6 | 1.2 | 87.5 | 0.46 | 0.2 |
+| cc_mountain_car | dqn v ppo | +2.25 | +0.20 | 5.7 | 6.7 | 5.1 | 6.0 | 10.0 | 45.7 | 0.59 | 3.6 |
+| cc_pendulum | ppo v sac | -1.36 | +0.04 | 13.6 | 13.9 | 12.2 | 13.7 | 16.3 | 38.7 | 0.89 | 6.7 |
+| minigrid_door_key | dqn v ppo | -8.99 | +0.23 | 0.3 | 0.3 | 0.3 | 0.3 | 0.4 | 98.3 | 0.01 | 0.3 |
+| minigrid_empty_random | dqn v ppo | -2.66 | +0.34 | 1.4 | 1.9 | 1.5 | 1.4 | 2.6 | 24.2 | 0.05 | 8.7 |
+| minigrid_four_rooms | dqn v ppo | -2.51 | +0.02 | 7.7 | 8.0 | 6.3 | 7.7 | 11.4 | 40.8 | 0.42 | 4.0 |
+| minigrid_unlock | dqn v ppo | -7.42 | -0.07 | 4.3 | 5.9 | 4.1 | 4.6 | 7.5 | 52.0 | 0.02 | 15.9 |
+
+### A1.5 RL-1b: unequal search sizes; the favoured algorithm is tuned more than the baseline, same seeds per configuration (42 scenarios: each algorithm of each environment favoured in turn)
+
+| Favoured v baseline | Seeds | excess of the reported advantage (bias of the gap), top-quarter seed SDs, median | same, pooled seed SDs | same, standard errors of the reported gap | scenarios with positive / negative excess (2 MCSE) | favoured reported ahead %, mean | favoured truly ahead %, mean | favoured ahead on fresh seeds %, mean | reported ahead but truly behind %, mean (naive) | same (fresh) | scenarios with a positive mean reported advantage; median share of it that is inflation; scenarios with share > 0.5; scenarios where the true mean advantage is <= 0 | significant in favour of the favoured %, mean (naive) | of those, truly behind or within 0.25 seed SD %, pooled (naive) | same (fresh) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 16 v 4 | 1 | 0.33 [0.18, 0.40] | 0.37 [0.07, 0.50] | n/a | 31 / 10 of 42 | 70.8 [67.1, 74.3] | 65.3 [62.1, 68.4] | 64.3 [61.7, 67.0] | 11.1 [8.6, 13.9] | 7.9 [6.5, 9.3] | 33; 0.13 [0.03, 0.26]; 8; 1 | n/a | n/a | n/a |
+| 16 v 4 | 3 | 0.13 [0.09, 0.18] | 0.16 [0.03, 0.18] | 0.18 [0.10, 0.25] | 29 / 10 of 42 | 70.2 [66.3, 73.9] | 66.7 [63.3, 69.9] | 66.6 [63.3, 69.8] | 7.8 [5.9, 9.8] | 6.0 [4.8, 7.2] | 32; 0.05 [0.01, 0.11]; 2; 0 | 35.2 [30.0, 40.0] | 2.9 [1.8, 4.3] | 2.2 [1.4, 3.3] |
+| 16 v 4 | 5 | 0.07 [0.05, 0.11] | 0.10 [0.02, 0.12] | 0.14 [0.08, 0.19] | 29 / 11 of 42 | 69.7 [65.8, 73.5] | 67.1 [63.6, 70.4] | n/a | 6.6 [5.0, 8.3] | n/a | 32; 0.03 [0.00, 0.06]; 1; 0 | 45.9 [41.0, 50.4] | 3.0 [2.0, 4.4] | n/a |
+| 8 v 4 | 1 | 0.16 [0.10, 0.20] | 0.15 [0.06, 0.27] | n/a | 27 / 15 of 42 | 61.7 [59.8, 63.5] | 58.8 [57.2, 60.4] | 58.2 [56.9, 59.6] | 10.1 [8.0, 12.4] | 8.4 [7.0, 9.9] | 30; 0.09 [0.00, 0.18]; 5; 3 | n/a | n/a | n/a |
+| 8 v 4 | 3 | 0.07 [0.04, 0.08] | 0.06 [0.03, 0.12] | 0.09 [0.06, 0.12] | 26 / 15 of 42 | 61.3 [59.3, 63.2] | 59.6 [57.8, 61.3] | 59.5 [57.8, 61.2] | 7.1 [5.5, 8.8] | 6.3 [5.1, 7.6] | 28; 0.03 [-0.01, 0.05]; 4; 0 | 28.3 [23.6, 32.9] | 2.9 [1.9, 4.2] | 2.6 [1.7, 3.7] |
+| 8 v 4 | 5 | 0.04 [0.02, 0.06] | 0.03 [0.02, 0.07] | 0.07 [0.04, 0.11] | 26 / 15 of 42 | 61.1 [59.0, 63.0] | 59.8 [58.0, 61.5] | n/a | 6.2 [4.8, 7.6] | n/a | 28; 0.02 [-0.00, 0.03]; 1; 0 | 37.4 [32.9, 41.6] | 3.0 [2.1, 4.2] | n/a |
+| 16 v 8 | 1 | 0.18 [0.07, 0.24] | 0.19 [0.04, 0.28] | n/a | 26 / 16 of 42 | 60.1 [57.7, 62.5] | 57.0 [55.1, 58.9] | 56.5 [54.9, 58.1] | 10.6 [7.9, 13.7] | 8.6 [6.9, 10.3] | 27; 0.06 [-0.01, 0.24]; 5; 4 | n/a | n/a | n/a |
+| 16 v 8 | 3 | 0.08 [0.04, 0.11] | 0.06 [0.02, 0.13] | 0.09 [0.06, 0.14] | 26 / 15 of 42 | 59.8 [57.2, 62.3] | 57.7 [55.6, 59.8] | 57.6 [55.6, 59.7] | 7.5 [5.3, 9.8] | 6.4 [4.8, 8.0] | 27; 0.01 [-0.01, 0.13]; 3; 2 | 26.2 [20.9, 31.4] | 3.3 [2.1, 5.0] | 2.7 [1.6, 4.1] |
+| 16 v 8 | 5 | 0.04 [0.03, 0.09] | 0.04 [0.01, 0.09] | 0.07 [0.04, 0.13] | 26 / 15 of 42 | 59.4 [56.8, 62.0] | 57.9 [55.7, 60.1] | n/a | 6.3 [4.4, 8.3] | n/a | 27; 0.01 [-0.01, 0.09]; 3; 2 | 35.7 [30.4, 40.4] | 3.3 [2.1, 4.8] | n/a |
+
+## Analysis 2, RL-2 (R = 100000)
+
+### A2.1 RL-2: the same algorithm against itself, EQUAL search sizes (19 landscapes; any 'significant difference' is between two runs of one procedure)
+
+| Searches | Seeds | naive: significant %, median | quartiles | max | landscapes above 5% (2 MCSE) | fresh: significant %, median | fresh: landscapes above 5% | landscapes naive above / below fresh (2 MCSE) | naive: significant and wrong direction % | wrong ranking, naive % | wrong ranking, fresh % | mean abs. true gap between the two winners, top-quarter seed SDs |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 4 v 4 | 3 | 12.9 [7.0, 20.5] | 6.5 to 20.5 | 71.9 | 16 of 19 | 13.3 [10.0, 23.7] | 17 of 19 | 1 / 12 of 19 | 0.41 | 22.1 [16.3, 29.3] | 21.8 [16.3, 24.7] | 0.95 [0.71, 1.28] |
+| 8 v 8 | 3 | 8.3 [4.3, 13.1] | 4.3 to 13.1 | 65.1 | 12 of 19 | 9.6 [7.9, 15.7] | 16 of 19 | 2 / 14 of 19 | 0.39 | 27.9 [20.6, 34.2] | 23.3 [19.5, 28.6] | 0.97 [0.72, 1.19] |
+| 16 v 16 | 3 | 5.3 [2.1, 8.0] | 3.0 to 9.1 | 55.5 | 10 of 19 | 7.7 [6.0, 13.9] | 14 of 19 | 2 / 17 of 19 | 0.51 | 29.3 [21.9, 41.2] | 26.0 [22.0, 31.9] | 0.78 [0.63, 1.06] |
+| 4 v 4 | 5 | 23.6 [12.2, 35.4] | 12.0 to 35.4 | 83.0 | 17 of 19 | 22.6 [15.7, 37.9] | 18 of 19 | 3 / 12 of 19 | 0.44 | 19.2 [13.7, 24.8] | 18.8 [13.6, 21.2] | 0.95 [0.72, 1.27] |
+| 8 v 8 | 5 | 14.5 [8.6, 26.6] | 8.4 to 27.1 | 78.7 | 18 of 19 | 16.4 [11.6, 28.9] | 19 of 19 | 3 / 13 of 19 | 0.45 | 23.5 [16.9, 32.5] | 20.6 [16.1, 26.3] | 0.94 [0.61, 1.09] |
+| 16 v 16 | 5 | 10.2 [5.6, 17.2] | 5.5 to 18.6 | 71.7 | 14 of 19 | 11.8 [8.2, 24.5] | 16 of 19 | 2 / 13 of 19 | 0.54 | 25.6 [18.8, 38.8] | 20.5 [19.6, 30.4] | 0.75 [0.45, 1.05] |
+
+### A2.2 RL-2: the same algorithm against itself, the first search LARGER (19 landscapes; medians over landscapes)
+
+| Searches | Seeds | reported gap, pooled seed SDs | true gap (gain from searching more) | excess = inflation left in the gap | excess, standard errors of the reported gap | share of the reported gap that is inflation | quartiles | landscapes with share > 0.5 | landscapes with positive / negative excess (2 MCSE) | larger search reported ahead % (k1 / (k1 + k2)) | larger search truly ahead % | reported gap above true gap % | above by more than one standard error % | reported ahead, truly behind % (naive) | same (fresh) | significant for the larger search % (naive) | same (fresh) | of those, truly behind or within 0.25 seed SD %, pooled (naive) | same (fresh) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 16 v 4 | 1 | 1.26 [0.70, 1.93] | 0.79 [0.09, 1.27] | 0.55 [0.20, 0.89] | n/a | 0.51 [0.17, 0.76] | 0.15 to 0.66 | 10 of 19 | 16 / 3 of 19 | 79.2 (80.0) | 65.0 [55.6, 73.1] | 60.5 [57.5, 66.4] | n/a | 20.7 [13.3, 27.7] | 12.5 [8.4, 15.0] | n/a | n/a | n/a | n/a |
+| 16 v 4 | 3 | 1.28 [0.35, 1.68] | 0.87 [0.17, 1.41] | 0.32 [0.13, 0.46] | 0.32 [0.17, 0.59] | 0.28 [0.07, 0.52] | 0.05 to 0.47 | 5 of 19 | 16 / 3 of 19 | 79.7 (80.0) | 71.8 [64.5, 76.4] | 59.8 [54.7, 62.1] | 30.5 [26.1, 37.1] | 15.1 [8.4, 23.4] | 9.0 [6.2, 12.5] | 12.3 [6.7, 21.8] | 9.5 [6.2, 22.2] | 9.4 [3.6, 22.1] | 6.4 [2.1, 17.1] |
+| 16 v 4 | 5 | 1.28 [0.38, 1.58] | 0.91 [0.22, 1.45] | 0.18 [0.07, 0.27] | 0.25 [0.13, 0.50] | 0.20 [0.05, 0.39] | 0.03 to 0.37 | 2 of 19 | 16 / 3 of 19 | 79.8 (80.0) | 73.9 [67.2, 77.5] | 58.0 [53.9, 60.5] | 27.7 [24.0, 33.1] | 12.0 [6.8, 19.5] | 7.6 [5.1, 11.4] | 19.4 [13.3, 38.3] | 18.5 [11.7, 36.5] | 9.5 [3.4, 22.5] | 7.3 [2.0, 19.9] |
+| 8 v 4 | 1 | 0.74 [0.28, 1.02] | 0.30 [0.08, 0.72] | 0.28 [0.16, 0.42] | n/a | 0.48 [0.29, 0.74] | 0.19 to 0.66 | 9 of 19 | 16 / 2 of 19 | 65.4 (66.7) | 59.0 [55.6, 63.0] | 55.8 [54.7, 56.5] | n/a | 17.3 [13.2, 24.6] | 13.4 [10.1, 15.8] | n/a | n/a | n/a | n/a |
+| 8 v 4 | 3 | 0.66 [0.26, 0.92] | 0.44 [0.14, 0.80] | 0.15 [0.10, 0.22] | 0.16 [0.09, 0.31] | 0.30 [0.11, 0.50] | 0.08 to 0.44 | 4 of 19 | 16 / 2 of 19 | 66.3 (66.7) | 62.1 [59.6, 64.6] | 54.2 [53.7, 57.2] | 26.4 [22.0, 30.3] | 13.1 [8.6, 17.3] | 10.6 [7.4, 12.5] | 9.1 [5.7, 14.9] | 9.0 [5.5, 17.1] | 9.9 [3.6, 23.9] | 7.7 [2.7, 19.8] |
+| 8 v 4 | 5 | 0.63 [0.26, 0.90] | 0.47 [0.16, 0.82] | 0.08 [0.05, 0.13] | 0.14 [0.07, 0.23] | 0.21 [0.06, 0.33] | 0.05 to 0.30 | 2 of 19 | 16 / 2 of 19 | 66.4 (66.7) | 62.9 [61.1, 65.1] | 53.5 [51.9, 55.9] | 24.4 [20.9, 27.3] | 11.4 [7.2, 15.8] | 9.3 [6.0, 11.6] | 15.4 [10.3, 27.5] | 16.4 [10.0, 28.7] | 10.2 [3.3, 25.3] | 8.7 [2.5, 23.1] |
+| 16 v 8 | 1 | 0.67 [0.24, 1.21] | 0.27 [0.02, 0.52] | 0.28 [0.03, 0.53] | n/a | 0.51 [0.14, 0.82] | 0.08 to 0.75 | 10 of 19 | 15 / 4 of 19 | 66.0 (66.7) | 57.3 [50.7, 61.3] | 55.7 [51.4, 57.5] | n/a | 22.9 [14.1, 27.1] | 14.0 [11.7, 16.9] | n/a | n/a | n/a | n/a |
+| 16 v 8 | 3 | 0.50 [0.17, 1.02] | 0.32 [0.08, 0.66] | 0.16 [0.04, 0.25] | 0.16 [0.08, 0.30] | 0.27 [0.08, 0.61] | 0.05 to 0.55 | 5 of 19 | 15 / 4 of 19 | 66.4 (66.7) | 60.3 [56.5, 63.9] | 55.2 [52.4, 55.6] | 25.7 [21.9, 31.5] | 17.6 [10.5, 22.9] | 10.6 [9.0, 14.5] | 6.0 [3.2, 10.1] | 5.6 [3.8, 11.2] | 12.6 [5.4, 28.8] | 9.2 [4.1, 20.8] |
+| 16 v 8 | 5 | 0.47 [0.14, 0.95] | 0.35 [0.11, 0.71] | 0.10 [0.03, 0.14] | 0.13 [0.07, 0.26] | 0.19 [0.06, 0.42] | 0.03 to 0.40 | 4 of 19 | 15 / 4 of 19 | 66.5 (66.7) | 62.1 [57.9, 64.8] | 54.1 [52.6, 54.8] | 24.4 [20.5, 28.7] | 14.5 [9.3, 21.5] | 9.0 [7.6, 13.6] | 10.7 [7.2, 20.0] | 10.7 [7.0, 20.8] | 11.8 [5.2, 25.8] | 9.7 [3.8, 22.9] |
+
+## Analysis 2, RL-1 (R = 100000)
+
+### A2.1 RL-1: the same algorithm against itself, EQUAL search sizes (42 landscapes; any 'significant difference' is between two runs of one procedure)
+
+| Searches | Seeds | naive: significant %, median | quartiles | max | landscapes above 5% (2 MCSE) | fresh: significant %, median | fresh: landscapes above 5% | landscapes naive above / below fresh (2 MCSE) | naive: significant and wrong direction % | wrong ranking, naive % | wrong ranking, fresh % | mean abs. true gap between the two winners, top-quarter seed SDs |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 4 v 4 | 3 | 26.7 [19.9, 33.8] | 15.3 to 34.8 | 79.7 | 38 of 42 | n/a | n/a | n/a | 0.71 | 17.3 [14.8, 20.1] | n/a | 1.56 [1.34, 2.08] |
+| 8 v 8 | 3 | 22.1 [14.5, 23.8] | 11.8 to 24.6 | 71.6 | 36 of 42 | n/a | n/a | n/a | 0.73 | 21.5 [18.4, 25.0] | n/a | 1.39 [1.13, 1.65] |
+| 16 v 16 | 3 | 12.1 [9.9, 15.5] | 6.4 to 22.8 | 58.2 | 33 of 42 | n/a | n/a | n/a | 0.78 | 27.0 [21.6, 29.5] | n/a | 1.11 [0.82, 1.44] |
+| 4 v 4 | 5 | 39.5 [32.3, 50.1] | 29.1 to 54.6 | 85.1 | 40 of 42 | n/a | n/a | n/a | 0.88 | 15.2 [12.8, 18.1] | n/a | 1.54 [1.28, 2.07] |
+| 8 v 8 | 5 | 35.0 [29.3, 38.6] | 19.8 to 42.0 | 80.7 | 39 of 42 | n/a | n/a | n/a | 1.13 | 19.2 [16.2, 23.7] | n/a | 1.36 [1.10, 1.61] |
+| 16 v 16 | 5 | 24.5 [15.8, 29.1] | 9.1 to 39.6 | 74.8 | 37 of 42 | n/a | n/a | n/a | 1.03 | 24.2 [19.6, 28.7] | n/a | 1.05 [0.77, 1.40] |
+
+### A2.2 RL-1: the same algorithm against itself, the first search LARGER (42 landscapes; medians over landscapes)
+
+| Searches | Seeds | reported gap, pooled seed SDs | true gap (gain from searching more) | excess = inflation left in the gap | excess, standard errors of the reported gap | share of the reported gap that is inflation | quartiles | landscapes with share > 0.5 | landscapes with positive / negative excess (2 MCSE) | larger search reported ahead % (k1 / (k1 + k2)) | larger search truly ahead % | reported gap above true gap % | above by more than one standard error % | reported ahead, truly behind % (naive) | same (fresh) | significant for the larger search % (naive) | same (fresh) | of those, truly behind or within 0.25 seed SD %, pooled (naive) | same (fresh) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 16 v 4 | 1 | 1.87 [0.86, 2.08] | 0.90 [0.48, 1.59] | 0.46 [0.25, 0.66] | n/a | 0.22 [0.16, 0.32] | 0.08 to 0.35 | 7 of 42 | 36 / 6 of 42 | 79.8 (80.0) | 71.5 [70.3, 73.4] | 59.3 [55.3, 61.3] | n/a | 15.5 [12.8, 16.9] | 9.6 [8.2, 10.8] | n/a | n/a | n/a | n/a |
+| 16 v 4 | 3 | 1.57 [0.80, 1.91] | 1.08 [0.47, 1.75] | 0.20 [0.10, 0.27] | 0.22 [0.16, 0.26] | 0.10 [0.07, 0.15] | 0.02 to 0.21 | 4 of 42 | 35 / 6 of 42 | 79.9 (80.0) | 74.8 [72.9, 76.4] | 56.2 [54.7, 56.7] | 29.7 [28.6, 32.9] | 10.7 [8.8, 13.2] | n/a | 29.7 [24.1, 33.3] | n/a | 5.2 [3.4, 7.7] | n/a |
+| 16 v 4 | 5 | 1.48 [0.73, 1.87] | 1.14 [0.47, 1.78] | 0.13 [0.07, 0.17] | 0.17 [0.12, 0.20] | 0.06 [0.04, 0.10] | 0.01 to 0.15 | 2 of 42 | 35 / 7 of 42 | 80.0 (80.0) | 75.8 [74.3, 77.1] | 54.6 [53.4, 55.6] | 29.3 [28.3, 31.5] | 9.3 [7.4, 11.8] | n/a | 43.0 [37.1, 46.7] | n/a | 5.0 [3.5, 7.0] | n/a |
+| 8 v 4 | 1 | 0.87 [0.56, 1.12] | 0.56 [0.31, 0.89] | 0.22 [0.11, 0.27] | n/a | 0.20 [0.12, 0.28] | 0.06 to 0.38 | 7 of 42 | 35 / 7 of 42 | 66.5 (66.7) | 62.4 [61.2, 63.2] | 54.1 [53.3, 55.2] | n/a | 13.7 [12.1, 15.3] | 10.6 [9.7, 11.6] | n/a | n/a | n/a | n/a |
+| 8 v 4 | 3 | 0.74 [0.43, 1.03] | 0.61 [0.33, 0.94] | 0.09 [0.05, 0.11] | 0.10 [0.07, 0.14] | 0.08 [0.05, 0.13] | 0.02 to 0.22 | 3 of 42 | 34 / 5 of 42 | 66.6 (66.7) | 64.0 [63.1, 64.7] | 52.5 [52.1, 53.5] | 27.9 [26.1, 28.7] | 10.1 [8.2, 12.3] | n/a | 21.5 [16.8, 25.4] | n/a | 5.5 [3.7, 8.2] | n/a |
+| 8 v 4 | 5 | 0.70 [0.40, 1.00] | 0.62 [0.34, 0.96] | 0.05 [0.03, 0.07] | 0.07 [0.05, 0.10] | 0.05 [0.03, 0.08] | 0.01 to 0.15 | 2 of 42 | 33 / 5 of 42 | 66.7 (66.7) | 64.5 [63.7, 65.1] | 51.9 [51.4, 52.4] | 27.5 [26.6, 28.7] | 8.8 [7.2, 11.3] | n/a | 31.1 [25.9, 36.6] | n/a | 5.3 [3.9, 7.2] | n/a |
+| 16 v 8 | 1 | 0.83 [0.40, 1.23] | 0.46 [0.17, 0.75] | 0.22 [0.11, 0.32] | n/a | 0.27 [0.19, 0.35] | 0.09 to 0.39 | 8 of 42 | 34 / 7 of 42 | 66.6 (66.7) | 60.2 [59.4, 61.7] | 54.7 [52.6, 55.9] | n/a | 17.3 [15.5, 19.1] | 12.8 [10.6, 14.3] | n/a | n/a | n/a | n/a |
+| 16 v 8 | 3 | 0.70 [0.36, 1.00] | 0.52 [0.18, 0.83] | 0.11 [0.05, 0.17] | 0.11 [0.08, 0.15] | 0.12 [0.08, 0.17] | 0.03 to 0.24 | 5 of 42 | 33 / 9 of 42 | 66.6 (66.7) | 62.7 [61.1, 63.7] | 53.1 [52.6, 54.1] | 27.7 [26.3, 30.5] | 13.3 [11.0, 15.5] | n/a | 16.0 [11.3, 17.9] | n/a | 8.1 [5.1, 12.1] | n/a |
+| 16 v 8 | 5 | 0.67 [0.34, 0.96] | 0.56 [0.19, 0.85] | 0.07 [0.04, 0.11] | 0.09 [0.06, 0.12] | 0.08 [0.05, 0.11] | 0.02 to 0.18 | 4 of 42 | 33 / 8 of 42 | 66.7 (66.7) | 63.4 [61.9, 64.4] | 52.6 [52.0, 53.3] | 27.8 [26.9, 29.8] | 11.9 [9.9, 14.6] | n/a | 27.4 [19.3, 29.0] | n/a | 7.4 [5.0, 10.7] | n/a |
+
+## Analysis 3, RL-2 (R = 100000)
+
+### A3 RL-2: tuned against a default (19 landscapes). Percentile rank of the nearest-to-defaults configuration: median 0.62, quartiles 0.27 to 0.92; below the median configuration in 8 of 19 landscapes, in the top tenth in 6; its scaled distance to the defaults is 0.64 (median configuration: 1.57)
+
+| Default | Search | Seeds | reported improvement, pooled seed SDs | true improvement | inflation in the improvement | inflation, standard errors of the reported improvement | landscapes with a positive mean reported improvement | share of the reported improvement that is inflation (median of those) | quartiles | landscapes with share > 0.5 | landscapes where the true mean improvement is <= 0 | tuned reported ahead % | tuned truly ahead % | reported ahead, truly behind % (naive) | same (fresh) | significant improvement % (naive) | of those, truly behind or within 0.25 seed SD %, pooled (naive) | same (fresh) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 45th-55th percentile | best of 4 | 3 | 1.20 [0.77, 2.42] | 0.97 [0.45, 2.23] | 0.23 [0.18, 0.28] | 0.35 [0.24, 0.51] | 19 of 19 | 0.20 [0.08, 0.42] | 0.08 to 0.38 | 3 | 0 | 88.7 [83.4, 91.5] | 86.4 [79.5, 90.8] | 8.0 [4.5, 13.2] | 5.4 [2.5, 9.6] | 16.5 [12.4, 39.0] | 7.1 [2.1, 16.8] | 5.4 [1.3, 14.1] |
+| 45th-55th percentile | best of 8 | 3 | 1.98 [1.02, 3.29] | 1.48 [0.58, 2.92] | 0.39 [0.28, 0.48] | 0.45 [0.38, 0.74] | 19 of 19 | 0.17 [0.09, 0.46] | 0.08 to 0.38 | 4 | 0 | 96.8 [93.7, 98.9] | 92.5 [89.6, 98.6] | 4.7 [1.1, 9.8] | 3.6 [0.5, 4.6] | 22.7 [16.4, 54.2] | 5.7 [1.1, 14.8] | 3.9 [0.5, 11.9] |
+| 45th-55th percentile | best of 16 | 3 | 2.59 [1.12, 4.00] | 1.76 [0.63, 3.48] | 0.55 [0.39, 0.70] | 0.66 [0.55, 0.88] | 19 of 19 | 0.22 [0.11, 0.47] | 0.09 to 0.37 | 4 | 0 | 99.4 [97.5, 99.9] | 98.5 [86.8, 99.9] | 1.3 [0.1, 13.1] | 0.8 [0.1, 5.8] | 38.8 [17.2, 66.8] | 4.9 [0.6, 13.2] | 3.0 [0.2, 10.1] |
+| 45th-55th percentile | best of 4 | 5 | 1.15 [0.73, 2.38] | 1.01 [0.50, 2.26] | 0.16 [0.11, 0.20] | 0.28 [0.19, 0.43] | 19 of 19 | 0.14 [0.05, 0.30] | 0.05 to 0.27 | 1 | 0 | 89.7 [86.6, 92.4] | 88.6 [82.5, 91.8] | 6.5 [3.4, 11.7] | 4.4 [2.1, 7.9] | 28.5 [22.0, 62.1] | 6.9 [1.8, 16.8] | 5.9 [1.1, 15.4] |
+| 45th-55th percentile | best of 8 | 5 | 1.88 [0.95, 3.21] | 1.55 [0.72, 2.97] | 0.27 [0.17, 0.30] | 0.37 [0.29, 0.59] | 19 of 19 | 0.12 [0.06, 0.29] | 0.05 to 0.27 | 1 | 0 | 97.1 [95.7, 99.2] | 94.8 [92.1, 98.9] | 3.7 [0.8, 7.3] | 2.7 [0.4, 3.7] | 40.4 [30.1, 81.1] | 5.3 [0.9, 14.6] | 4.2 [0.4, 13.1] |
+| 45th-55th percentile | best of 16 | 5 | 2.42 [1.06, 3.89] | 1.84 [0.76, 3.57] | 0.34 [0.25, 0.44] | 0.49 [0.43, 0.79] | 19 of 19 | 0.16 [0.07, 0.30] | 0.05 to 0.27 | 2 | 0 | 99.7 [98.5, 100.0] | 99.1 [91.1, 99.9] | 0.8 [0.1, 8.6] | 0.5 [0.0, 4.6] | 57.0 [34.3, 93.8] | 4.3 [0.5, 12.2] | 3.2 [0.1, 11.1] |
+| 70th-80th | best of 4 | 3 | 0.43 [0.30, 0.77] | 0.14 [-0.02, 0.59] | 0.22 [0.18, 0.28] | 0.34 [0.20, 0.57] | 17 of 19 | 0.60 [0.19, 0.92] | 0.19 to 0.92 | 9 | 4 | 68.1 [67.3, 70.3] | 60.6 [55.1, 64.2] | 16.1 [10.0, 23.0] | 12.1 [7.9, 13.9] | 8.7 [6.7, 12.4] | 13.9 [5.2, 30.3] | 10.3 [3.4, 26.0] |
+| 70th-80th | best of 8 | 3 | 1.01 [0.57, 1.65] | 0.47 [0.11, 1.42] | 0.39 [0.28, 0.48] | 0.44 [0.35, 0.86] | 19 of 19 | 0.40 [0.20, 0.81] | 0.20 to 0.79 | 8 | 2 | 86.9 [83.1, 88.3] | 78.1 [70.6, 83.7] | 15.0 [8.3, 20.3] | 8.4 [5.4, 11.5] | 12.8 [10.5, 20.5] | 12.3 [4.2, 28.0] | 7.9 [2.1, 22.0] |
+| 70th-80th | best of 16 | 3 | 1.45 [0.72, 2.44] | 0.81 [0.18, 2.01] | 0.55 [0.39, 0.70] | 0.59 [0.47, 0.91] | 19 of 19 | 0.31 [0.16, 0.81] | 0.15 to 0.69 | 6 | 2 | 96.0 [92.6, 96.9] | 87.4 [77.8, 95.0] | 9.0 [3.9, 21.6] | 5.6 [2.1, 9.5] | 18.6 [12.5, 30.3] | 10.6 [3.2, 25.0] | 6.0 [1.2, 18.3] |
+| 70th-80th | best of 4 | 5 | 0.37 [0.29, 0.76] | 0.18 [0.02, 0.64] | 0.16 [0.11, 0.20] | 0.28 [0.16, 0.46] | 17 of 19 | 0.44 [0.13, 0.72] | 0.13 to 0.72 | 7 | 3 | 68.4 [66.9, 69.9] | 63.0 [58.1, 65.6] | 13.2 [8.4, 19.9] | 10.1 [6.9, 11.2] | 14.9 [10.3, 24.5] | 13.4 [4.0, 32.2] | 11.3 [2.7, 30.4] |
+| 70th-80th | best of 8 | 5 | 0.89 [0.52, 1.60] | 0.55 [0.15, 1.46] | 0.27 [0.18, 0.30] | 0.35 [0.27, 0.72] | 19 of 19 | 0.27 [0.13, 0.69] | 0.13 to 0.60 | 6 | 1 | 87.7 [84.0, 88.6] | 81.0 [74.3, 85.8] | 12.2 [6.7, 17.7] | 6.7 [4.4, 8.0] | 24.1 [16.4, 40.0] | 12.1 [3.2, 29.7] | 9.3 [1.7, 27.3] |
+| 70th-80th | best of 16 | 5 | 1.32 [0.66, 2.33] | 0.91 [0.26, 2.07] | 0.34 [0.25, 0.43] | 0.43 [0.36, 0.82] | 19 of 19 | 0.22 [0.10, 0.62] | 0.10 to 0.54 | 5 | 1 | 96.7 [94.2, 97.7] | 92.2 [81.4, 96.4] | 6.6 [2.7, 17.9] | 3.8 [1.5, 6.5] | 31.7 [24.9, 55.1] | 10.4 [2.5, 26.0] | 7.3 [0.9, 23.4] |
+| 85th-95th | best of 4 | 3 | -0.24 [-0.58, 0.04] | -0.49 [-0.80, -0.25] | 0.23 [0.17, 0.28] | 0.30 [0.18, 0.70] | 6 of 19 | 2.39 [0.62, 9.54] | 1.25 to 3.90 | 6 | 4 | 40.7 [36.7, 49.6] | 30.0 [28.3, 32.6] | 18.9 [12.7, 27.4] | 15.1 [10.1, 18.1] | 2.8 [1.8, 3.2] | 28.3 [13.9, 54.7] | 23.4 [11.1, 49.4] |
+| 85th-95th | best of 8 | 3 | 0.31 [0.18, 0.52] | -0.10 [-0.25, 0.12] | 0.39 [0.28, 0.48] | 0.55 [0.30, 1.23] | 15 of 19 | 1.17 [0.62, 1.77] | 0.67 to 1.69 | 12 | 8 | 60.7 [56.9, 66.9] | 43.1 [39.1, 51.5] | 27.2 [15.6, 33.6] | 15.8 [11.3, 19.3] | 4.4 [3.0, 5.7] | 25.5 [12.8, 50.7] | 18.6 [8.6, 42.1] |
+| 85th-95th | best of 16 | 3 | 0.89 [0.39, 1.30] | 0.13 [-0.07, 0.96] | 0.54 [0.40, 0.70] | 0.71 [0.42, 1.28] | 19 of 19 | 0.87 [0.37, 1.48] | 0.37 to 1.52 | 11 | 9 | 78.2 [76.9, 78.9] | 58.9 [48.2, 71.1] | 26.9 [14.5, 38.7] | 13.4 [9.0, 17.9] | 5.8 [4.9, 9.7] | 22.7 [11.5, 45.9] | 14.3 [6.3, 34.7] |
+| 85th-95th | best of 4 | 5 | -0.28 [-0.62, -0.03] | -0.44 [-0.76, -0.22] | 0.16 [0.11, 0.20] | 0.25 [0.14, 0.54] | 5 of 19 | 2.28 [0.43, 2.50] | 0.78 to 2.50 | 4 | 3 | 39.2 [35.4, 45.6] | 30.9 [30.1, 33.2] | 16.1 [10.0, 22.4] | 13.4 [8.1, 15.4] | 5.2 [3.4, 6.1] | 25.1 [11.8, 47.9] | 21.9 [9.7, 44.3] |
+| 85th-95th | best of 8 | 5 | 0.20 [0.12, 0.46] | -0.05 [-0.19, 0.17] | 0.27 [0.17, 0.29] | 0.44 [0.24, 0.91] | 15 of 19 | 0.93 [0.45, 1.97] | 0.48 to 1.81 | 11 | 7 | 59.5 [56.4, 64.4] | 46.4 [43.3, 53.1] | 22.7 [12.2, 30.1] | 13.6 [9.6, 17.8] | 8.3 [6.1, 10.1] | 22.6 [11.2, 43.1] | 17.7 [7.9, 37.3] |
+| 85th-95th | best of 16 | 5 | 0.81 [0.33, 1.24] | 0.21 [-0.01, 1.02] | 0.34 [0.25, 0.42] | 0.60 [0.33, 1.10] | 19 of 19 | 0.73 [0.25, 1.31] | 0.25 to 1.32 | 10 | 8 | 78.6 [77.3, 79.2] | 64.4 [52.8, 73.7] | 21.5 [11.4, 34.9] | 11.7 [7.7, 16.3] | 11.4 [8.1, 17.6] | 20.1 [10.3, 38.2] | 13.8 [6.1, 30.1] |
+| nearest to defaults* | best of 4 | 3 | 0.43 [0.21, 0.86] | 0.15 [-0.16, 0.59] | 0.22 [0.18, 0.28] | 0.33 [0.18, 0.46] | 13 of 19 | 0.19 [0.09, 0.26] | 0.11 to 0.66 | 4 | 2 | 73.6 [54.5, 80.4] | 71.2 [38.5, 79.8] | 8.4 [4.7, 10.7] | 6.1 [4.5, 7.6] | 4.6 [1.3, 11.7] | 2.3 [0.8, 5.5] | 1.4 [0.6, 3.5] |
+| nearest to defaults* | best of 8 | 3 | 0.68 [0.47, 1.37] | 0.29 [0.07, 1.05] | 0.39 [0.28, 0.48] | 0.46 [0.31, 0.64] | 14 of 19 | 0.21 [0.11, 0.32] | 0.12 to 0.53 | 4 | 1 | 90.9 [73.6, 94.3] | 81.1 [50.0, 87.8] | 8.6 [7.6, 9.2] | 6.7 [4.9, 7.6] | 8.1 [1.9, 19.7] | 2.7 [1.1, 6.1] | 1.5 [0.7, 3.3] |
+| nearest to defaults* | best of 16 | 3 | 1.49 [0.59, 2.13] | 0.95 [0.19, 1.66] | 0.55 [0.40, 0.70] | 0.63 [0.44, 0.79] | 15 of 19 | 0.25 [0.12, 0.41] | 0.15 to 0.48 | 4 | 2 | 97.7 [88.1, 99.1] | 91.7 [70.4, 95.1] | 7.7 [4.6, 15.6] | 3.6 [2.2, 9.0] | 13.9 [2.4, 24.6] | 3.0 [1.3, 6.5] | 1.4 [0.7, 3.1] |
+| nearest to defaults* | best of 4 | 5 | 0.38 [0.16, 0.81] | 0.19 [-0.12, 0.63] | 0.16 [0.11, 0.19] | 0.26 [0.13, 0.38] | 13 of 19 | 0.14 [0.06, 0.17] | 0.07 to 0.49 | 3 | 1 | 72.4 [54.4, 82.7] | 74.3 [42.3, 82.3] | 4.8 [3.6, 9.6] | 3.8 [3.1, 6.9] | 10.2 [1.7, 20.1] | 1.7 [0.6, 3.7] | 1.2 [0.5, 2.6] |
+| nearest to defaults* | best of 8 | 5 | 0.63 [0.39, 1.31] | 0.36 [0.13, 1.10] | 0.28 [0.18, 0.30] | 0.36 [0.22, 0.48] | 14 of 19 | 0.15 [0.07, 0.18] | 0.08 to 0.39 | 3 | 0 | 90.3 [74.1, 94.2] | 84.4 [54.6, 90.1] | 6.0 [4.8, 6.8] | 5.0 [3.5, 5.3] | 17.4 [2.6, 29.3] | 2.1 [0.8, 4.3] | 1.3 [0.5, 2.5] |
+| nearest to defaults* | best of 16 | 5 | 1.37 [0.55, 2.03] | 1.04 [0.26, 1.76] | 0.34 [0.25, 0.44] | 0.50 [0.32, 0.58] | 14 of 19 | 0.16 [0.08, 0.20] | 0.09 to 0.24 | 2 | 0 | 98.6 [88.7, 99.2] | 94.9 [73.2, 97.0] | 4.4 [2.6, 11.1] | 2.0 [1.3, 7.2] | 24.8 [3.3, 40.1] | 2.3 [0.9, 4.8] | 1.2 [0.5, 2.4] |
+
+\* defaults written from memory, not checked against any documentation (see rev8_default.py).
+
+## Analysis 3, RL-1 (R = 100000)
+
+### A3 RL-1: tuned against a default (42 landscapes). Percentile rank of the nearest-to-defaults configuration: median 0.58, quartiles 0.39 to 0.81; below the median configuration in 16 of 42 landscapes, in the top tenth in 5; its scaled distance to the defaults is 1.19 (median configuration: 1.84)
+
+| Default | Search | Seeds | reported improvement, pooled seed SDs | true improvement | inflation in the improvement | inflation, standard errors of the reported improvement | landscapes with a positive mean reported improvement | share of the reported improvement that is inflation (median of those) | quartiles | landscapes with share > 0.5 | landscapes where the true mean improvement is <= 0 | tuned reported ahead % | tuned truly ahead % | reported ahead, truly behind % (naive) | same (fresh) | significant improvement % (naive) | of those, truly behind or within 0.25 seed SD %, pooled (naive) | same (fresh) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 45th-55th percentile | best of 4 | 3 | 2.02 [1.26, 2.51] | 1.80 [1.11, 2.35] | 0.15 [0.13, 0.19] | 0.27 [0.21, 0.32] | 42 of 42 | 0.08 [0.06, 0.12] | 0.04 to 0.24 | 4 | 0 | 92.5 [90.9, 93.3] | 89.8 [84.7, 90.8] | 6.4 [4.0, 10.8] | n/a | 37.5 [20.4, 50.8] | 3.9 [2.4, 5.7] | n/a |
+| 45th-55th percentile | best of 8 | 3 | 2.88 [1.69, 3.56] | 2.57 [1.45, 3.18] | 0.24 [0.17, 0.32] | 0.40 [0.31, 0.49] | 42 of 42 | 0.08 [0.06, 0.14] | 0.04 to 0.21 | 2 | 0 | 99.1 [98.3, 99.3] | 97.4 [94.0, 98.1] | 2.3 [1.6, 5.4] | n/a | 54.9 [33.3, 67.9] | 2.1 [1.3, 3.3] | n/a |
+| 45th-55th percentile | best of 16 | 3 | 3.48 [2.05, 4.59] | 3.07 [1.69, 4.24] | 0.35 [0.26, 0.46] | 0.52 [0.43, 0.58] | 42 of 42 | 0.09 [0.07, 0.15] | 0.03 to 0.19 | 2 | 0 | 100.0 [99.8, 100.0] | 99.3 [97.8, 99.8] | 0.7 [0.2, 2.2] | n/a | 69.1 [48.8, 79.2] | 1.3 [0.6, 2.3] | n/a |
+| 45th-55th percentile | best of 4 | 5 | 1.98 [1.24, 2.47] | 1.84 [1.15, 2.37] | 0.09 [0.08, 0.13] | 0.21 [0.16, 0.25] | 42 of 42 | 0.05 [0.03, 0.07] | 0.03 to 0.16 | 2 | 0 | 93.1 [92.5, 93.5] | 90.6 [86.0, 91.4] | 5.7 [3.6, 10.0] | n/a | 56.7 [32.5, 70.1] | 4.2 [2.7, 6.0] | n/a |
+| 45th-55th percentile | best of 8 | 5 | 2.82 [1.65, 3.48] | 2.60 [1.48, 3.25] | 0.16 [0.10, 0.21] | 0.29 [0.23, 0.37] | 42 of 42 | 0.05 [0.03, 0.09] | 0.02 to 0.13 | 2 | 0 | 99.4 [99.0, 99.5] | 98.0 [95.0, 98.5] | 1.7 [1.3, 4.7] | n/a | 78.3 [52.2, 88.8] | 2.4 [1.5, 3.5] | n/a |
+| 45th-55th percentile | best of 16 | 5 | 3.39 [1.90, 4.52] | 3.14 [1.72, 4.30] | 0.22 [0.17, 0.30] | 0.40 [0.33, 0.48] | 42 of 42 | 0.06 [0.04, 0.10] | 0.02 to 0.15 | 2 | 0 | 100.0 [100.0, 100.0] | 99.7 [98.4, 99.9] | 0.3 [0.1, 1.5] | n/a | 92.6 [70.6, 96.2] | 1.4 [0.7, 2.4] | n/a |
+| 70th-80th | best of 4 | 3 | 0.68 [0.36, 0.97] | 0.55 [0.07, 0.79] | 0.16 [0.13, 0.19] | 0.23 [0.20, 0.37] | 37 of 42 | 0.24 [0.14, 0.47] | 0.13 to 0.64 | 11 | 4 | 67.5 [67.2, 68.8] | 63.8 [61.5, 65.4] | 12.6 [10.3, 17.5] | n/a | 16.4 [13.2, 21.9] | 8.0 [5.6, 11.2] | n/a |
+| 70th-80th | best of 8 | 3 | 1.42 [0.85, 2.05] | 1.07 [0.33, 1.78] | 0.23 [0.17, 0.32] | 0.37 [0.27, 0.48] | 42 of 42 | 0.20 [0.12, 0.33] | 0.10 to 0.45 | 9 | 2 | 88.0 [87.0, 88.8] | 82.6 [78.7, 85.0] | 10.4 [7.8, 14.6] | n/a | 28.1 [22.2, 33.9] | 6.6 [4.5, 9.5] | n/a |
+| 70th-80th | best of 16 | 3 | 2.29 [1.19, 2.95] | 1.62 [0.52, 2.59] | 0.36 [0.26, 0.46] | 0.49 [0.40, 0.63] | 42 of 42 | 0.18 [0.12, 0.26] | 0.11 to 0.36 | 7 | 0 | 97.8 [97.2, 98.3] | 92.9 [91.0, 95.3] | 6.0 [4.0, 8.1] | n/a | 41.4 [34.2, 48.1] | 5.1 [3.2, 7.8] | n/a |
+| 70th-80th | best of 4 | 5 | 0.65 [0.29, 0.92] | 0.57 [0.11, 0.82] | 0.10 [0.08, 0.13] | 0.19 [0.15, 0.29] | 36 of 42 | 0.15 [0.09, 0.33] | 0.08 to 0.47 | 9 | 3 | 67.9 [67.5, 68.5] | 64.5 [62.9, 66.0] | 11.2 [8.8, 15.6] | n/a | 26.8 [23.3, 33.5] | 6.7 [5.0, 8.9] | n/a |
+| 70th-80th | best of 8 | 5 | 1.38 [0.72, 1.99] | 1.13 [0.39, 1.81] | 0.16 [0.11, 0.20] | 0.28 [0.21, 0.37] | 42 of 42 | 0.13 [0.08, 0.23] | 0.06 to 0.29 | 7 | 1 | 88.9 [88.2, 89.5] | 83.8 [80.8, 85.7] | 9.5 [6.9, 13.2] | n/a | 45.0 [38.2, 52.2] | 5.7 [4.1, 7.9] | n/a |
+| 70th-80th | best of 16 | 5 | 2.18 [1.05, 2.87] | 1.75 [0.57, 2.65] | 0.23 [0.17, 0.30] | 0.37 [0.30, 0.47] | 42 of 42 | 0.11 [0.07, 0.17] | 0.07 to 0.23 | 5 | 1 | 98.5 [98.1, 98.6] | 94.4 [92.8, 96.2] | 5.0 [3.2, 6.6] | n/a | 65.5 [58.7, 71.0] | 4.5 [3.0, 6.6] | n/a |
+| 85th-95th | best of 4 | 3 | -0.37 [-0.61, -0.20] | -0.50 [-0.76, -0.42] | 0.16 [0.13, 0.19] | 0.23 [0.19, 0.37] | 8 of 42 | 0.79 [0.09, 1.31] | 0.34 to 1.14 | 5 | 3 | 36.7 [35.8, 38.8] | 33.1 [32.5, 33.3] | 13.2 [10.8, 15.4] | n/a | 3.7 [2.3, 5.3] | 16.0 [10.6, 24.2] | n/a |
+| 85th-95th | best of 8 | 3 | 0.22 [0.14, 0.44] | -0.05 [-0.14, 0.17] | 0.23 [0.17, 0.32] | 0.36 [0.28, 0.49] | 33 of 42 | 0.99 [0.48, 1.87] | 0.38 to 2.05 | 21 | 16 | 57.4 [57.0, 58.9] | 51.1 [47.7, 51.6] | 17.2 [14.9, 21.2] | n/a | 6.8 [4.3, 9.7] | 14.6 [9.5, 22.4] | n/a |
+| 85th-95th | best of 16 | 3 | 0.91 [0.47, 1.50] | 0.27 [0.08, 1.07] | 0.35 [0.26, 0.46] | 0.50 [0.38, 0.68] | 41 of 42 | 0.50 [0.31, 0.70] | 0.25 to 0.88 | 20 | 9 | 78.8 [78.1, 79.5] | 68.8 [62.5, 70.8] | 18.3 [16.0, 24.2] | n/a | 12.0 [7.7, 16.6] | 13.0 [8.2, 20.1] | n/a |
+| 85th-95th | best of 4 | 5 | -0.38 [-0.62, -0.27] | -0.47 [-0.73, -0.40] | 0.10 [0.07, 0.13] | 0.18 [0.15, 0.27] | 8 of 42 | 0.72 [0.06, 1.00] | 0.23 to 0.98 | 5 | 1 | 35.3 [34.8, 36.4] | 33.5 [32.9, 33.9] | 10.3 [9.5, 12.9] | n/a | 7.7 [3.7, 9.2] | 12.8 [8.9, 18.6] | n/a |
+| 85th-95th | best of 8 | 5 | 0.15 [0.09, 0.41] | -0.02 [-0.10, 0.21] | 0.15 [0.10, 0.20] | 0.27 [0.22, 0.38] | 31 of 42 | 0.56 [0.30, 1.48] | 0.22 to 1.90 | 16 | 13 | 56.8 [56.6, 57.7] | 52.1 [50.2, 52.8] | 14.8 [13.3, 18.5] | n/a | 14.2 [6.9, 17.1] | 12.2 [8.3, 17.7] | n/a |
+| 85th-95th | best of 16 | 5 | 0.81 [0.41, 1.45] | 0.34 [0.11, 1.13] | 0.23 [0.17, 0.29] | 0.39 [0.30, 0.49] | 40 of 42 | 0.34 [0.21, 0.48] | 0.16 to 0.71 | 14 | 7 | 79.1 [78.7, 79.6] | 71.0 [65.1, 72.5] | 15.8 [13.8, 22.0] | n/a | 24.6 [12.4, 28.8] | 11.3 [7.5, 16.5] | n/a |
+| nearest to defaults* | best of 4 | 3 | 1.67 [0.58, 2.09] | 1.46 [0.34, 1.93] | 0.16 [0.13, 0.19] | 0.26 [0.22, 0.34] | 34 of 42 | 0.08 [0.05, 0.20] | 0.04 to 0.25 | 7 | 2 | 83.0 [74.4, 87.0] | 75.3 [64.1, 81.1] | 7.6 [5.3, 12.4] | n/a | 16.2 [13.9, 32.6] | 4.1 [2.6, 6.5] | n/a |
+| nearest to defaults* | best of 8 | 3 | 1.87 [1.07, 2.94] | 1.76 [0.66, 2.58] | 0.24 [0.17, 0.33] | 0.44 [0.32, 0.51] | 38 of 42 | 0.10 [0.06, 0.20] | 0.04 to 0.31 | 8 | 4 | 95.7 [92.2, 97.7] | 88.9 [78.4, 94.6] | 5.1 [1.8, 12.2] | n/a | 26.6 [20.9, 46.6] | 3.3 [1.8, 6.0] | n/a |
+| nearest to defaults* | best of 16 | 3 | 2.64 [1.55, 3.82] | 2.18 [0.92, 3.34] | 0.35 [0.26, 0.46] | 0.58 [0.47, 0.75] | 41 of 42 | 0.14 [0.07, 0.23] | 0.04 to 0.37 | 10 | 3 | 99.7 [99.1, 99.9] | 97.0 [83.3, 99.0] | 1.9 [0.9, 10.2] | n/a | 40.0 [29.3, 58.7] | 3.1 [1.4, 5.9] | n/a |
+| nearest to defaults* | best of 4 | 5 | 1.63 [0.54, 2.07] | 1.50 [0.39, 1.97] | 0.10 [0.08, 0.13] | 0.19 [0.16, 0.27] | 32 of 42 | 0.04 [0.03, 0.07] | 0.02 to 0.17 | 4 | 0 | 86.1 [74.7, 89.3] | 75.4 [66.0, 82.5] | 6.9 [5.0, 11.6] | n/a | 31.9 [23.7, 49.2] | 4.4 [2.6, 7.1] | n/a |
+| nearest to defaults* | best of 8 | 5 | 1.85 [0.98, 2.87] | 1.78 [0.70, 2.65] | 0.16 [0.10, 0.21] | 0.34 [0.24, 0.41] | 38 of 42 | 0.06 [0.04, 0.13] | 0.02 to 0.22 | 7 | 2 | 96.6 [92.1, 98.4] | 89.9 [79.3, 95.5] | 4.4 [1.5, 10.7] | n/a | 49.7 [39.0, 73.4] | 3.6 [1.8, 6.5] | n/a |
+| nearest to defaults* | best of 16 | 5 | 2.54 [1.39, 3.74] | 2.23 [0.97, 3.44] | 0.23 [0.17, 0.30] | 0.47 [0.37, 0.64] | 41 of 42 | 0.09 [0.05, 0.16] | 0.02 to 0.27 | 8 | 2 | 99.8 [99.3, 100.0] | 97.4 [86.4, 99.4] | 1.6 [0.5, 8.6] | n/a | 72.4 [53.0, 91.7] | 3.3 [1.4, 6.4] | n/a |
+
+\* defaults written from memory, not checked against any documentation (see rev8_default.py).
+
+wrote pilots/out/rev8_tables.json

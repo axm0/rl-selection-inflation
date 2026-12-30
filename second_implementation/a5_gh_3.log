@@ -1,0 +1,5 @@
+ 3 dqn_xland_empty_random             cov k8n5 with 0.948 without 0.772 | normal 0.918 0.938 | pooled rmse (16,2,11) 0.764 (8,4,11) 0.635  t=13s
+ 7 ppo_cc_acrobot                     cov k8n5 with 0.600 without 0.734 | normal 0.921 0.938 | pooled rmse (16,2,11) 0.188 (8,4,11) 0.199  t=20s
+11 ppo_cc_pendulum                    cov k8n5 with 0.894 without 0.927 | normal 0.912 0.938 | pooled rmse (16,2,11) 0.497 (8,4,11) 0.402  t=29s
+15 sac_brax_fast                      cov k8n5 with 0.547 without 0.765 | normal 0.899 0.938 | pooled rmse (16,2,11) 0.396 (8,4,11) 0.287  t=37s
+done 37 s

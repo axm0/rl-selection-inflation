@@ -1,0 +1,108 @@
+== RL-1 (seed column), first checkpoint and final checkpoint
+atari_battle_zone_dqn                    first[all] same 14098/326400=0.04319 cross 122001/2937600=0.04153 ratio 1.0 | first[no mode/extremes] same 5266/226469=0.02325 cross 41690/2039093=0.02045 ratio 1.1
+                                         final[all] same 16687/326400=0.05112 cross 149278/2937600=0.05082 ratio 1.0 | final[no mode/extremes] same 4436/211505=0.02097 cross 38989/1903579=0.02048 ratio 1.0
+atari_battle_zone_ppo                    first[all] same 19955/326400=0.06114 cross 174892/2937600=0.05954 ratio 1.0 | first[no mode/extremes] same 5617/203660=0.02758 cross 46607/1832133=0.02544 ratio 1.1
+                                         final[all] same 12514/326400=0.03834 cross 113224/2937600=0.03854 ratio 1.0 | final[no mode/extremes] same 5035/233987=0.02152 cross 45406/2106491=0.02156 ratio 1.0
+atari_double_dunk_dqn                    first[all] same 2252/326400=0.00690 cross 20720/2937600=0.00705 ratio 1.0 | first[no mode/extremes] same 2007/306049=0.00656 cross 18402/2754615=0.00668 ratio 1.0
+                                         final[all] same 2611/326400=0.00800 cross 22462/2937600=0.00765 ratio 1.0 | final[no mode/extremes] same 2352/305334=0.00770 cross 20129/2747926=0.00733 ratio 1.1
+atari_double_dunk_ppo                    first[all] same 4259/326400=0.01305 cross 37346/2937600=0.01271 ratio 1.0 | first[no mode/extremes] same 4129/312260=0.01322 cross 36048/2810477=0.01283 ratio 1.0
+                                         final[all] same 3084/326400=0.00945 cross 27220/2937600=0.00927 ratio 1.0 | final[no mode/extremes] same 2943/312272=0.00942 cross 25935/2810463=0.00923 ratio 1.0
+atari_phoenix_dqn                        first[all] same 13108/326400=0.04016 cross 10735/2937600=0.00365 ratio 11.0 | first[no mode/extremes] same 8575/281463=0.03047 cross 6067/2506431=0.00242 ratio 12.6
+                                         final[all] same 9417/326400=0.02885 cross 14373/2937600=0.00489 ratio 5.9 | final[no mode/extremes] same 6711/293963=0.02283 cross 7975/2627514=0.00304 ratio 7.5
+atari_phoenix_ppo                        first[all] same 29123/326400=0.08922 cross 23324/2937600=0.00794 ratio 11.2 | first[no mode/extremes] same 17932/260326=0.06888 cross 11952/2276491=0.00525 ratio 13.1
+                                         final[all] same 12445/326400=0.03813 cross 15422/2937600=0.00525 ratio 7.3 | final[no mode/extremes] same 9111/290772=0.03133 cross 7517/2594620=0.00290 ratio 10.8
+atari_qbert_dqn                          first[all] same 26862/326400=0.08230 cross 241537/2937600=0.08222 ratio 1.0 | first[no mode/extremes] same 4419/176846=0.02499 cross 39500/1591730=0.02482 ratio 1.0
+                                         final[all] same 24907/326400=0.07631 cross 223991/2937600=0.07625 ratio 1.0 | final[no mode/extremes] same 5515/186036=0.02964 cross 49914/1673832=0.02982 ratio 1.0
+atari_qbert_ppo                          first[all] same 28038/326400=0.08590 cross 252681/2937600=0.08602 ratio 1.0 | first[no mode/extremes] same 12579/164299=0.07656 cross 113279/1478877=0.07660 ratio 1.0
+                                         final[all] same 9537/326400=0.02922 cross 82752/2937600=0.02817 ratio 1.0 | final[no mode/extremes] same 3406/212725=0.01601 cross 29341/1914089=0.01533 ratio 1.0
+atari_this_game_dqn                      first[all] same 17986/326400=0.05510 cross 160888/2937600=0.05477 ratio 1.0 | first[no mode/extremes] same 5484/210741=0.02602 cross 49020/1895979=0.02585 ratio 1.0
+                                         final[all] same 19970/326400=0.06118 cross 178849/2937600=0.06088 ratio 1.0 | final[no mode/extremes] same 8684/215386=0.04032 cross 76943/1938762=0.03969 ratio 1.0
+atari_this_game_ppo                      first[all] same 29746/326400=0.09113 cross 265233/2937600=0.09029 ratio 1.0 | first[no mode/extremes] same 7996/137556=0.05813 cross 69656/1238643=0.05624 ratio 1.0
+                                         final[all] same 13165/326400=0.04033 cross 118132/2937600=0.04021 ratio 1.0 | final[no mode/extremes] same 8499/252332=0.03368 cross 76275/2270855=0.03359 ratio 1.0
+box2d_bipedal_walker_ppo                 first[all] same 106/258338=0.00041 cross 1/2325059=0.00000 ratio 954.0 | first[no mode/extremes] same 91/256531=0.00035 cross 1/2308750=0.00000 ratio 819.0
+                                         final[all] same 607/214691=0.00283 cross 131/1932162=0.00007 ratio 41.7 | final[no mode/extremes] same 528/211011=0.00250 cross 92/1898784=0.00005 ratio 51.6
+box2d_bipedal_walker_sac                 first[all] same 0/326400=0.00000 cross 0/2937600=0.00000 ratio 0.0 | first[no mode/extremes] same 0/325635=0.00000 cross 0/2930718=0.00000 ratio 0.0
+                                         final[all] same 0/326400=0.00000 cross 0/2937600=0.00000 ratio 0.0 | final[no mode/extremes] same 0/325635=0.00000 cross 0/2930718=0.00000 ratio 0.0
+box2d_continuous_lunar_lander_ppo        first[all] same 1123/326400=0.00344 cross 0/2937600=0.00000 ratio 3440563725.5 | first[no mode/extremes] same 952/321216=0.00296 cross 0/2889444=0.00000 ratio 2963737796.4
+                                         final[all] same 1069/326400=0.00328 cross 0/2937600=0.00000 ratio 3275122549.0 | final[no mode/extremes] same 898/321235=0.00280 cross 0/2889425=0.00000 ratio 2795461266.7
+box2d_continuous_lunar_lander_sac        first[all] same 1/326400=0.00000 cross 0/2937600=0.00000 ratio 3063725.5 | first[no mode/extremes] same 0/325383=0.00000 cross 0/2928423=0.00000 ratio 0.0
+                                         final[all] same 0/326400=0.00000 cross 0/2937600=0.00000 ratio 0.0 | final[no mode/extremes] same 0/325636=0.00000 cross 0/2930716=0.00000 ratio 0.0
+box2d_lunar_lander_dqn                   first[all] same 131/326400=0.00040 cross 0/2937600=0.00000 ratio 401348039.2 | first[no mode/extremes] same 95/323632=0.00029 cross 0/2912373=0.00000 ratio 293543283.7
+                                         final[all] same 0/326400=0.00000 cross 1/2937600=0.00000 ratio 0.0 | final[no mode/extremes] same 0/325381=0.00000 cross 0/2928425=0.00000 ratio 0.0
+box2d_lunar_lander_ppo                   first[all] same 694/326400=0.00213 cross 0/2937600=0.00000 ratio 2126225490.2 | first[no mode/extremes] same 574/321946=0.00178 cross 0/2896307=0.00000 ratio 1782907692.6
+                                         final[all] same 343/326400=0.00105 cross 0/2937600=0.00000 ratio 1050857843.1 | final[no mode/extremes] same 265/322653=0.00082 cross 0/2903202=0.00000 ratio 821315778.9
+brax_ant_ppo                             first[all] same 0/326145=0.00000 cross 0/2935305=0.00000 ratio 0.0 | first[no mode/extremes] same 0/325381=0.00000 cross 0/2928425=0.00000 ratio 0.0
+                                         final[all] same 0/325890=0.00000 cross 0/2933011=0.00000 ratio 0.0 | final[no mode/extremes] same 0/325125=0.00000 cross 0/2926135=0.00000 ratio 0.0
+brax_ant_sac                             first[all] same 0/326400=0.00000 cross 0/2937600=0.00000 ratio 0.0 | first[no mode/extremes] same 0/325635=0.00000 cross 0/2930718=0.00000 ratio 0.0
+                                         final[all] same 0/326400=0.00000 cross 0/2937600=0.00000 ratio 0.0 | final[no mode/extremes] same 0/325635=0.00000 cross 0/2930718=0.00000 ratio 0.0
+brax_halfcheetah_ppo                     first[all] same 0/308038=0.00000 cross 0/2772417=0.00000 ratio 0.0 | first[no mode/extremes] same 0/307293=0.00000 cross 0/2765733=0.00000 ratio 0.0
+                                         final[all] same 0/160128=0.00000 cross 0/1433204=0.00000 ratio 0.0 | final[no mode/extremes] same 0/159595=0.00000 cross 0/1428393=0.00000 ratio 0.0
+brax_halfcheetah_sac                     first[all] same 0/325636=0.00000 cross 0/2930717=0.00000 ratio 0.0 | first[no mode/extremes] same 0/324873=0.00000 cross 0/2923841=0.00000 ratio 0.0
+                                         final[all] same 0/321823=0.00000 cross 0/2896428=0.00000 ratio 0.0 | final[no mode/extremes] same 0/321064=0.00000 cross 0/2889594=0.00000 ratio 0.0
+brax_hopper_ppo                          first[all] same 0/326400=0.00000 cross 0/2937600=0.00000 ratio 0.0 | first[no mode/extremes] same 0/325635=0.00000 cross 0/2930718=0.00000 ratio 0.0
+                                         final[all] same 0/326400=0.00000 cross 1/2937600=0.00000 ratio 0.0 | final[no mode/extremes] same 0/325380=0.00000 cross 0/2928426=0.00000 ratio 0.0
+brax_hopper_sac                          first[all] same 0/326400=0.00000 cross 0/2937600=0.00000 ratio 0.0 | first[no mode/extremes] same 0/325635=0.00000 cross 0/2930717=0.00000 ratio 0.0
+                                         final[all] same 0/326400=0.00000 cross 0/2937600=0.00000 ratio 0.0 | final[no mode/extremes] same 0/325635=0.00000 cross 0/2930718=0.00000 ratio 0.0
+brax_humanoid_ppo                        first[all] same 0/326400=0.00000 cross 0/2937600=0.00000 ratio 0.0 | first[no mode/extremes] same 0/325635=0.00000 cross 0/2930718=0.00000 ratio 0.0
+                                         final[all] same 0/326400=0.00000 cross 0/2937600=0.00000 ratio 0.0 | final[no mode/extremes] same 0/325636=0.00000 cross 0/2930717=0.00000 ratio 0.0
+brax_humanoid_sac                        first[all] same 0/311522=0.00000 cross 0/2803667=0.00000 ratio 0.0 | first[no mode/extremes] same 0/310771=0.00000 cross 0/2796948=0.00000 ratio 0.0
+                                         final[all] same 0/302114=0.00000 cross 1/2719037=0.00000 ratio 0.0 | final[no mode/extremes] same 0/301125=0.00000 cross 0/2710215=0.00000 ratio 0.0
+cc_acrobot_dqn                           first[all] same 155656/326400=0.47689 cross 1399603/2937600=0.47644 ratio 1.0 | first[no mode/extremes] same 4/31047=0.00013 cross 20/278215=0.00007 ratio 1.8
+                                         final[all] same 56954/326400=0.17449 cross 509369/2937600=0.17340 ratio 1.0 | final[no mode/extremes] same 22/110722=0.00020 cross 173/993037=0.00017 ratio 1.1
+cc_acrobot_ppo                           first[all] same 36761/326400=0.11263 cross 309677/2937600=0.10542 ratio 1.1 | first[no mode/extremes] same 33/149820=0.00022 cross 221/1327675=0.00017 ratio 1.3
+                                         final[all] same 8876/326400=0.02719 cross 79057/2937600=0.02691 ratio 1.0 | final[no mode/extremes] same 100/227396=0.00044 cross 727/2045900=0.00036 ratio 1.2
+cc_cartpole_dqn                          first[all] same 601/326400=0.00184 cross 1454/2937600=0.00049 ratio 3.7 | first[no mode/extremes] same 561/319563=0.00176 cross 1196/2875936=0.00042 ratio 4.2
+                                         final[all] same 8414/326400=0.02578 cross 73559/2937600=0.02504 ratio 1.0 | final[no mode/extremes] same 272/230580=0.00118 cross 247/2075284=0.00012 ratio 9.9
+cc_cartpole_ppo                          first[all] same 824/326400=0.00252 cross 7124/2937600=0.00243 ratio 1.0 | first[no mode/extremes] same 48/294089=0.00016 cross 92/2646725=0.00003 ratio 4.7
+                                         final[all] same 26440/326400=0.08100 cross 227972/2937600=0.07760 ratio 1.0 | final[no mode/extremes] same 1179/167756=0.00703 cross 729/1509698=0.00048 ratio 14.6
+cc_continuous_mountain_car_ppo           first[all] same 2449/326400=0.00750 cross 22040/2937600=0.00750 ratio 1.0 | first[no mode/extremes] same 1/271514=0.00000 cross 0/2443669=0.00000 ratio 3683051.3
+                                         final[all] same 1825/297200=0.00614 cross 16435/2674829=0.00614 ratio 1.0 | final[no mode/extremes] same 0/251621=0.00000 cross 0/2264510=0.00000 ratio 0.0
+cc_continuous_mountain_car_sac           first[all] same 46628/323850=0.14398 cross 646/2914650=0.00022 ratio 649.6 | first[no mode/extremes] same 41904/293858=0.14260 cross 5/2601101=0.00000 ratio 74183.1
+                                         final[all] same 0/215091=0.00000 cross 1/1935898=0.00000 ratio 0.0 | final[no mode/extremes] same 0/214268=0.00000 cross 0/1928442=0.00000 ratio 0.0
+cc_mountain_car_dqn                      first[all] same 300649/326400=0.92111 cross 2705842/2937600=0.92111 ratio 1.0 | first[no mode/extremes] same 0/498=0.00000 cross 0/4444=0.00000 ratio 0.0
+                                         final[all] same 163031/326400=0.49948 cross 1466891/2937600=0.49935 ratio 1.0 | final[no mode/extremes] same 4/27735=0.00014 cross 18/249177=0.00007 ratio 2.0
+cc_mountain_car_ppo                      first[all] same 324361/326400=0.99375 cross 2919267/2937600=0.99376 ratio 1.0 | first[no mode/extremes] same 0/0=0.00000 cross 0/15=0.00000 ratio 0.0
+                                         final[all] same 304337/326400=0.93241 cross 2738935/2937600=0.93237 ratio 1.0 | final[no mode/extremes] same 0/356=0.00000 cross 0/3153=0.00000 ratio 0.0
+cc_pendulum_ppo                          first[all] same 11/326400=0.00003 cross 0/2937600=0.00000 ratio 33700980.4 | first[no mode/extremes] same 8/325128=0.00002 cross 0/2926132=0.00000 ratio 24605693.8
+                                         final[all] same 7/326400=0.00002 cross 0/2937600=0.00000 ratio 21446078.4 | final[no mode/extremes] same 4/325128=0.00001 cross 0/2926132=0.00000 ratio 12302846.9
+cc_pendulum_sac                          first[all] same 205030/326400=0.62816 cross 0/2937600=0.00000 ratio 628155637254.9 | first[no mode/extremes] same 184527/294831=0.62587 cross 0/2467329=0.00000 ratio 625873805671.7
+                                         final[all] same 0/254513=0.00000 cross 0/2290446=0.00000 ratio 0.0 | final[no mode/extremes] same 0/253829=0.00000 cross 0/2284376=0.00000 ratio 0.0
+minigrid_door_key_dqn                    first[all] same 326400/326400=1.00000 cross 2937600/2937600=1.00000 ratio 1.0 | first[no mode/extremes] same 0/0=0.00000 cross 0/0=0.00000 ratio 0.0
+                                         final[all] same 298682/326400=0.91508 cross 2688183/2937600=0.91509 ratio 1.0 | final[no mode/extremes] same 3/564=0.00532 cross 6/5133=0.00117 ratio 4.6
+minigrid_door_key_ppo                    first[all] same 263985/326400=0.80878 cross 2374507/2937600=0.80832 ratio 1.0 | first[no mode/extremes] same 128/3191=0.04011 cross 32/28537=0.00112 ratio 35.8
+                                         final[all] same 168184/326400=0.51527 cross 1469583/2937600=0.50027 ratio 1.0 | final[no mode/extremes] same 5057/27573=0.18340 cross 1473/248131=0.00594 ratio 30.9
+minigrid_empty_random_dqn                first[all] same 300427/326400=0.92043 cross 2694063/2937600=0.91710 ratio 1.0 | first[no mode/extremes] same 106/1396=0.07593 cross 101/3873=0.02608 ratio 2.9
+                                         final[all] same 234014/326400=0.71695 cross 2105922/2937600=0.71689 ratio 1.0 | final[no mode/extremes] same 6/7468=0.00080 cross 18/66890=0.00027 ratio 3.0
+minigrid_empty_random_ppo                first[all] same 23847/326400=0.07306 cross 77188/2937600=0.02628 ratio 2.8 | first[no mode/extremes] same 14808/228284=0.06487 cross 536/2049520=0.00026 ratio 248.0
+                                         final[all] same 12945/326400=0.03966 cross 64764/2937600=0.02205 ratio 1.8 | final[no mode/extremes] same 6067/236819=0.02562 cross 3019/2131227=0.00142 ratio 18.1
+minigrid_four_rooms_dqn                  first[all] same 268723/326400=0.82329 cross 2418182/2937600=0.82318 ratio 1.0 | first[no mode/extremes] same 190/2781=0.06832 cross 1551/24811=0.06251 ratio 1.1
+                                         final[all] same 154852/326400=0.47442 cross 1391615/2937600=0.47373 ratio 1.0 | final[no mode/extremes] same 854/31952=0.02673 cross 7602/285570=0.02662 ratio 1.0
+minigrid_four_rooms_ppo                  first[all] same 123872/326400=0.37951 cross 1006276/2937600=0.34255 ratio 1.1 | first[no mode/extremes] same 7369/61979=0.11890 cross 13595/501933=0.02709 ratio 4.4
+                                         final[all] same 50177/326400=0.15373 cross 423197/2937600=0.14406 ratio 1.1 | final[no mode/extremes] same 3068/126100=0.02433 cross 4701/1129394=0.00416 ratio 5.8
+minigrid_unlock_dqn                      first[all] same 326145/326400=0.99922 cross 2935305/2937600=0.99922 ratio 1.0 | first[no mode/extremes] same 0/0=0.00000 cross 0/0=0.00000 ratio 0.0
+                                         final[all] same 322590/326400=0.98833 cross 2903274/2937600=0.98831 ratio 1.0 | final[no mode/extremes] same 2/8=0.25000 cross 9/57=0.15789 ratio 1.6
+minigrid_unlock_ppo                      first[all] same 322587/326400=0.98832 cross 2903283/2937600=0.98832 ratio 1.0 | first[no mode/extremes] same 1/8=0.12500 cross 18/68=0.26471 ratio 0.5
+                                         final[all] same 236113/326400=0.72339 cross 2119634/2937600=0.72155 ratio 1.0 | final[no mode/extremes] same 193/7612=0.02535 cross 606/64331=0.00942 ratio 2.7
+== RL-2 (list position), final returns
+dqn_cc_acrobot                       shape (512, 50) [all] same 3325212/6540800=0.508380 cross 162311193/320499200=0.506432 ratio 1.00 | [no mode/extremes] same 30/554579=0.000054 cross 1437/26551760=0.000054 ratio 1.00
+dqn_cc_cartpole                      shape (512, 50) [all] same 112038/6540800=0.017129 cross 5233703/320499200=0.016330 ratio 1.05 | [no mode/extremes] same 7597/4989744=0.001523 cross 129510/244483366=0.000530 ratio 2.87
+dqn_cc_mountain_car                  shape (512, 50) [all] same 4518931/6540800=0.690884 cross 221094530/320499200=0.689844 ratio 1.00 | [no mode/extremes] same 18/192650=0.000093 cross 830/9109035=0.000091 ratio 1.03
+dqn_minigrid_door_key                shape (512, 50) [all] same 6540800/6540800=1.000000 cross 320499200/320499200=1.000000 ratio 1.00 | [no mode/extremes] same 0/0=0.000000 cross 0/0=0.000000 ratio 0.00
+dqn_xland_door_key                   shape (448, 50) [all] same 5006400/5006400=1.000000 cross 245313600/245313600=1.000000 ratio 1.00 | [no mode/extremes] same 0/0=0.000000 cross 0/0=0.000000 ratio 0.00
+dqn_xland_empty_random               shape (512, 50) [all] same 4420791/6540800=0.675879 cross 214402111/320499200=0.668963 ratio 1.01 | [no mode/extremes] same 4713/257286=0.018318 cross 76643/10549116=0.007265 ratio 2.52
+dqn_xland_four_rooms                 shape (512, 50) [all] same 1369292/6540800=0.209346 cross 66922264/320499200=0.208806 ratio 1.00 | [no mode/extremes] same 16361/1946125=0.008407 cross 770849/95219457=0.008095 ratio 1.04
+ppo_brax_fast                        shape (512, 50) [all] same 1962307/6540800=0.300010 cross 88687998/320499200=0.276718 ratio 1.08 | [no mode/extremes] same 2082/560386=0.003715 cross 66095/23340622=0.002832 ratio 1.31
+ppo_brax_halfcheetah                 shape (318, 50) [all] same 0/2520150=0.000000 cross 1/123487350=0.000000 ratio 0.00 | [no mode/extremes] same 0/2518882=0.000000 cross 0/123425224=0.000000 ratio 0.00
+ppo_cc_acrobot                       shape (512, 50) [all] same 829840/6540800=0.126871 cross 39679502/320499200=0.123805 ratio 1.02 | [no mode/extremes] same 425/2763415=0.000154 cross 19695/134425002=0.000147 ratio 1.05
+ppo_cc_cartpole                      shape (512, 50) [all] same 295903/6540800=0.045240 cross 14227154/320499200=0.044391 ratio 1.02 | [no mode/extremes] same 5672/4068620=0.001394 cross 19351/199348824=0.000097 ratio 14.36
+ppo_cc_continuous_mountain_car       shape (464, 50) [all] same 234658/5370800=0.043691 cross 11479782/263169200=0.043621 ratio 1.00 | [no mode/extremes] same 48/3029679=0.000016 cross 2735/148433278=0.000018 ratio 0.86
+ppo_cc_mountain_car                  shape (512, 50) [all] same 6021521/6540800=0.920609 cross 295001347/320499200=0.920443 ratio 1.00 | [no mode/extremes] same 1/11537=0.000087 cross 66/513612=0.000129 ratio 0.67
+ppo_cc_pendulum                      shape (494, 50) [all] same 80/6088550=0.000013 cross 115/298338950=0.000000 ratio 34.09 | [no mode/extremes] same 59/6084134=0.000010 cross 115/298121551=0.000000 ratio 25.14
+ppo_minigrid_door_key                shape (512, 50) [all] same 4318604/6540800=0.660256 cross 211100273/320499200=0.658661 ratio 1.00 | [no mode/extremes] same 9590/229655=0.041758 cross 6734/11202711=0.000601 ratio 69.47
+ppo_xland_door_key                   shape (512, 50) [all] same 4318604/6540800=0.660256 cross 211100273/320499200=0.658661 ratio 1.00 | [no mode/extremes] same 9590/229655=0.041758 cross 6734/11202711=0.000601 ratio 69.47
+ppo_xland_empty_random               shape (512, 50) [all] same 257241/6540800=0.039329 cross 6000621/320499200=0.018723 ratio 2.10 | [no mode/extremes] same 143352/4919204=0.029141 cross 424899/241037392=0.001763 ratio 16.53
+ppo_xland_four_rooms                 shape (512, 50) [all] same 732136/6540800=0.111934 cross 34152064/320499200=0.106559 ratio 1.05 | [no mode/extremes] same 35833/2978010=0.012033 cross 289686/145660826=0.001989 ratio 6.05
+sac_brax_fast                        shape (512, 50) [all] same 900531/6540800=0.137679 cross 43763907/320499200=0.136549 ratio 1.01 | [no mode/extremes] same 271/1533128=0.000177 cross 13356/74930396=0.000178 ratio 0.99
+sac_brax_halfcheetah                 shape (510, 50) [all] same 0/6489750=0.000000 cross 3/317997750=0.000000 ratio 0.00 | [no mode/extremes] same 0/6487714=0.000000 cross 2/317897992=0.000000 ratio 0.00
+sac_cc_continuous_mountain_car       shape (512, 50) [all] same 47/6540800=0.000007 cross 2399/320499200=0.000007 ratio 0.96 | [no mode/extremes] same 28/6514250=0.000004 cross 1258/319198459=0.000004 ratio 1.09
+sac_cc_pendulum                      shape (512, 50) [all] same 1/6540800=0.000000 cross 52/320499200=0.000000 ratio 0.94 | [no mode/extremes] same 1/6538756=0.000000 cross 51/320399050=0.000000 ratio 0.96

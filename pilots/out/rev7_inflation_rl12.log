@@ -1,0 +1,105 @@
+rev7_inflation.py rl12 ['RL-1', 'RL-2']; numpy 2.5.5; workers 2; ties uniformly random, seeded, scores rounded to 1e-09 of the range
+e_k: k=4: 1.0294, k=8: 1.4236, k=16: 1.7660, k=64: 2.3437. R_MEAS 30000 (S = 50), N_BATCH 6, N_SPLIT 300, R_IN 150, N_SUB 6
+computed at 337s
+
+## RL-1: 42 landscapes in 21 environments; seeds per configuration [10]; configurations 256 to 256; reliability of one run, median 0.736
+
+Measured inflation (pooled seed SDs): median over landscapes [95% interval, environments resampled] (Monte Carlo s.e. of the median); formula: median over landscapes; ratio of medians; median over landscapes of formula / measured; median relative error |formula - measured| / measured; landscapes within 20%; nominal-s.e. units: measured median and the ceiling e_k.
+
+| Search | Seeds | measured median [95%] (MC s.e.) | formula median | ratio of medians | median of ratios | median relative error | within 20% | measured, nominal s.e. units | ceiling e_k |
+|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 1 | 0.371 [0.274, 0.464] (0.0016) | 0.530 | 1.43 | 1.34 | 33.9% | 16 of 42 | 0.371 | 1.029 |
+| best of 4 | 2 | 0.215 [0.181, 0.258] (0.0003) | 0.285 | 1.33 | 1.39 | 39.0% | 16 of 42 | 0.304 | 1.029 |
+| best of 4 | 3 | 0.155 [0.126, 0.190] (0.0000) | 0.195 | 1.26 | 1.42 | 41.9% | 16 of 42 | 0.269 | 1.029 |
+| best of 4 | 4 | 0.118 [0.096, 0.155] (0.0000) | 0.148 | 1.26 | 1.42 | 42.3% | 15 of 42 | 0.235 | 1.029 |
+| best of 4 | 5 | 0.095 [0.077, 0.129] (0.0000) | 0.120 | 1.26 | 1.41 | 41.2% | 14 of 42 | 0.212 | 1.029 |
+| best of 8 | 1 | 0.592 [0.422, 0.720] (0.0003) | 0.733 | 1.24 | 1.31 | 37.4% | 16 of 42 | 0.592 | 1.424 |
+| best of 8 | 2 | 0.333 [0.242, 0.431] (0.0000) | 0.394 | 1.18 | 1.16 | 31.3% | 14 of 42 | 0.472 | 1.424 |
+| best of 8 | 3 | 0.233 [0.171, 0.322] (0.0000) | 0.270 | 1.16 | 1.13 | 28.9% | 13 of 42 | 0.404 | 1.424 |
+| best of 8 | 4 | 0.185 [0.129, 0.250] (0.0000) | 0.205 | 1.11 | 1.12 | 28.5% | 13 of 42 | 0.370 | 1.424 |
+| best of 8 | 5 | 0.154 [0.104, 0.205] (0.0000) | 0.165 | 1.07 | 1.12 | 29.7% | 13 of 42 | 0.345 | 1.424 |
+| best of 16 | 1 | 0.855 [0.625, 1.025] (0.0000) | 0.910 | 1.06 | 1.06 | 39.4% | 10 of 42 | 0.855 | 1.766 |
+| best of 16 | 2 | 0.498 [0.373, 0.637] (0.0000) | 0.489 | 0.98 | 1.07 | 39.2% | 7 of 42 | 0.705 | 1.766 |
+| best of 16 | 3 | 0.354 [0.273, 0.460] (0.0000) | 0.334 | 0.95 | 1.04 | 38.0% | 10 of 42 | 0.613 | 1.766 |
+| best of 16 | 4 | 0.277 [0.211, 0.370] (0.0000) | 0.254 | 0.92 | 0.96 | 38.4% | 10 of 42 | 0.553 | 1.766 |
+| best of 16 | 5 | 0.229 [0.170, 0.297] (0.0000) | 0.205 | 0.89 | 0.91 | 40.0% | 8 of 42 | 0.513 | 1.766 |
+| best of 64 | 1 | 1.374 [0.796, 1.585] (0.0082) | 1.208 | 0.88 | 0.95 | 58.0% | 7 of 42 | 1.374 | 2.344 |
+| best of 64 | 2 | 0.846 [0.535, 1.164] (0.0000) | 0.649 | 0.77 | 0.74 | 59.2% | 2 of 42 | 1.197 | 2.344 |
+| best of 64 | 3 | 0.612 [0.384, 0.899] (0.0002) | 0.444 | 0.73 | 0.66 | 57.9% | 2 of 42 | 1.060 | 2.344 |
+| best of 64 | 4 | 0.452 [0.316, 0.709] (0.0000) | 0.337 | 0.75 | 0.61 | 57.3% | 2 of 42 | 0.903 | 2.344 |
+| best of 64 | 5 | 0.349 [0.254, 0.577] (0.0000) | 0.272 | 0.78 | 0.58 | 58.4% | 4 of 42 | 0.780 | 2.344 |
+
+Monte Carlo s.e. of one landscape's measured value (pooled seed SDs), median / max over landscapes and cells: 0.0000 / 0.0282
+
+RL-1: inflation in the winner's own units. Own standard error: E[d] / E[se] per landscape (ratio of means), median (quartiles) over landscapes and [95% interval of the median, environments resampled]; flagged = se exactly zero in more than 5% of searches; without flagged = median over the other landscapes; own seed SD: E[d] / E[held-out SD]; shares of searches (median landscape) with the report more than one own s.e. above the truth, and with the truth below the winner's own 95% t-interval.
+
+| Search | Seeds | own standard error: median (quartiles) [95%] | flagged (> 25%, > 50% of searches) | median without flagged | own seed SD | report > truth + 1 own s.e. | truth below own 95% t-interval |
+|---|---|---|---|---|---|---|---|
+| best of 4 | 2 | 0.489 (0.36 to 0.86) [0.44, 0.66] | 10 of 42 (6, 4) | 0.537 | 0.286 | 39% | 7% |
+| best of 4 | 3 | 0.378 (0.28 to 0.65) [0.33, 0.55] | 9 of 42 (6, 3) | 0.390 | 0.200 | 34% | 9% |
+| best of 4 | 4 | 0.332 (0.24 to 0.55) [0.28, 0.46] | 9 of 42 (6, 3) | 0.337 | 0.158 | 33% | 10% |
+| best of 4 | 5 | 0.303 (0.21 to 0.48) [0.24, 0.40] | 8 of 42 (6, 3) | 0.312 | 0.133 | 32% | 10% |
+| best of 8 | 2 | 0.798 (0.49 to 1.26) [0.53, 1.00] | 8 of 42 (5, 4) | 0.816 | 0.403 | 46% | 8% |
+| best of 8 | 3 | 0.603 (0.38 to 0.97) [0.42, 0.79] | 7 of 42 (4, 3) | 0.604 | 0.295 | 39% | 11% |
+| best of 8 | 4 | 0.509 (0.32 to 0.83) [0.37, 0.69] | 7 of 42 (4, 2) | 0.511 | 0.237 | 37% | 13% |
+| best of 8 | 5 | 0.450 (0.28 to 0.72) [0.33, 0.62] | 7 of 42 (4, 2) | 0.454 | 0.197 | 36% | 13% |
+| best of 16 | 2 | 1.059 (0.68 to 1.79) [0.73, 1.59] | 5 of 42 (5, 3) | 1.089 | 0.518 | 50% | 10% |
+| best of 16 | 3 | 0.884 (0.53 to 1.26) [0.57, 1.16] | 5 of 42 (4, 2) | 0.907 | 0.396 | 43% | 12% |
+| best of 16 | 4 | 0.775 (0.45 to 1.05) [0.49, 0.96] | 5 of 42 (3, 2) | 0.757 | 0.323 | 40% | 15% |
+| best of 16 | 5 | 0.684 (0.40 to 0.98) [0.43, 0.82] | 5 of 42 (2, 2) | 0.610 | 0.278 | 38% | 16% |
+| best of 64 | 2 | 1.788 (0.97 to 5.18) [1.03, 3.20] | 3 of 42 (3, 2) | 1.475 | 0.677 | 67% | 13% |
+| best of 64 | 3 | 1.423 (0.78 to 3.05) [0.93, 2.21] | 3 of 42 (3, 2) | 1.236 | 0.574 | 58% | 18% |
+| best of 64 | 4 | 1.213 (0.69 to 2.48) [0.83, 1.74] | 3 of 42 (2, 2) | 1.089 | 0.489 | 51% | 21% |
+| best of 64 | 5 | 1.063 (0.60 to 2.17) [0.79, 1.50] | 3 of 42 (2, 1) | 1.019 | 0.421 | 47% | 20% |
+
+## RL-2: 19 landscapes in 10 environments; seeds per configuration [50]; configurations 318 to 512; reliability of one run, median 0.537
+
+Measured inflation (pooled seed SDs): median over landscapes [95% interval, environments resampled] (Monte Carlo s.e. of the median); formula: median over landscapes; ratio of medians; median over landscapes of formula / measured; median relative error |formula - measured| / measured; landscapes within 20%; nominal-s.e. units: measured median and the ceiling e_k.
+
+| Search | Seeds | measured median [95%] (MC s.e.) | formula median | ratio of medians | median of ratios | median relative error | within 20% | measured, nominal s.e. units | ceiling e_k |
+|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 1 | 0.512 [0.348, 0.625] (0.0005) | 0.702 | 1.37 | 1.27 | 26.8% | 7 of 19 | 0.512 | 1.029 |
+| best of 4 | 2 | 0.309 [0.219, 0.406] (0.0003) | 0.401 | 1.30 | 1.26 | 25.7% | 8 of 19 | 0.437 | 1.029 |
+| best of 4 | 3 | 0.225 [0.177, 0.300] (0.0003) | 0.282 | 1.25 | 1.23 | 24.5% | 8 of 19 | 0.390 | 1.029 |
+| best of 4 | 4 | 0.192 [0.132, 0.238] (0.0005) | 0.217 | 1.13 | 1.20 | 21.5% | 7 of 19 | 0.385 | 1.029 |
+| best of 4 | 5 | 0.161 [0.111, 0.197] (0.0003) | 0.177 | 1.10 | 1.18 | 23.7% | 8 of 19 | 0.361 | 1.029 |
+| best of 8 | 1 | 0.779 [0.612, 0.882] (0.0000) | 0.971 | 1.25 | 1.07 | 21.3% | 9 of 19 | 0.779 | 1.424 |
+| best of 8 | 2 | 0.511 [0.337, 0.660] (0.0011) | 0.554 | 1.08 | 0.99 | 22.1% | 9 of 19 | 0.722 | 1.424 |
+| best of 8 | 3 | 0.390 [0.278, 0.478] (0.0008) | 0.389 | 1.00 | 0.95 | 22.3% | 9 of 19 | 0.676 | 1.424 |
+| best of 8 | 4 | 0.320 [0.196, 0.395] (0.0002) | 0.301 | 0.94 | 0.94 | 23.7% | 8 of 19 | 0.640 | 1.424 |
+| best of 8 | 5 | 0.271 [0.173, 0.296] (0.0003) | 0.245 | 0.90 | 0.95 | 22.9% | 8 of 19 | 0.605 | 1.424 |
+| best of 16 | 1 | 1.036 [0.849, 1.470] (0.0038) | 1.205 | 1.16 | 0.95 | 34.9% | 4 of 19 | 1.036 | 1.766 |
+| best of 16 | 2 | 0.723 [0.518, 0.976] (0.0008) | 0.687 | 0.95 | 0.94 | 28.3% | 7 of 19 | 1.023 | 1.766 |
+| best of 16 | 3 | 0.548 [0.372, 0.700] (0.0010) | 0.483 | 0.88 | 0.84 | 30.0% | 6 of 19 | 0.949 | 1.766 |
+| best of 16 | 4 | 0.418 [0.291, 0.535] (0.0009) | 0.373 | 0.89 | 0.84 | 30.2% | 6 of 19 | 0.836 | 1.766 |
+| best of 16 | 5 | 0.340 [0.240, 0.433] (0.0006) | 0.304 | 0.89 | 0.81 | 32.2% | 4 of 19 | 0.760 | 1.766 |
+| best of 64 | 1 | 1.457 [0.645, 2.600] (0.0003) | 1.599 | 1.10 | 1.01 | 54.6% | 2 of 19 | 1.457 | 2.344 |
+| best of 64 | 2 | 1.011 [0.466, 1.518] (0.0007) | 0.912 | 0.90 | 0.77 | 48.5% | 1 of 19 | 1.430 | 2.344 |
+| best of 64 | 3 | 0.839 [0.338, 1.192] (0.0024) | 0.641 | 0.76 | 0.66 | 46.1% | 3 of 19 | 1.454 | 2.344 |
+| best of 64 | 4 | 0.633 [0.262, 1.000] (0.0017) | 0.495 | 0.78 | 0.65 | 50.7% | 4 of 19 | 1.266 | 2.344 |
+| best of 64 | 5 | 0.511 [0.222, 0.813] (0.0011) | 0.403 | 0.79 | 0.65 | 48.5% | 4 of 19 | 1.143 | 2.344 |
+
+Monte Carlo s.e. of one landscape's measured value (pooled seed SDs), median / max over landscapes and cells: 0.0005 / 0.0093
+
+RL-2: inflation in the winner's own units. Own standard error: E[d] / E[se] per landscape (ratio of means), median (quartiles) over landscapes and [95% interval of the median, environments resampled]; flagged = se exactly zero in more than 5% of searches; without flagged = median over the other landscapes; own seed SD: E[d] / E[held-out SD]; shares of searches (median landscape) with the report more than one own s.e. above the truth, and with the truth below the winner's own 95% t-interval.
+
+| Search | Seeds | own standard error: median (quartiles) [95%] | flagged (> 25%, > 50% of searches) | median without flagged | own seed SD | report > truth + 1 own s.e. | truth below own 95% t-interval |
+|---|---|---|---|---|---|---|---|
+| best of 4 | 2 | 0.628 (0.42 to 1.28) [0.41, 1.17] | 9 of 19 (7, 2) | 0.651 | 0.338 | 38% | 9% |
+| best of 4 | 3 | 0.491 (0.33 to 0.90) [0.33, 0.88] | 9 of 19 (5, 1) | 0.560 | 0.247 | 33% | 11% |
+| best of 4 | 4 | 0.423 (0.28 to 0.77) [0.27, 0.75] | 7 of 19 (3, 1) | 0.454 | 0.195 | 30% | 11% |
+| best of 4 | 5 | 0.382 (0.25 to 0.70) [0.24, 0.72] | 7 of 19 (3, 1) | 0.416 | 0.161 | 29% | 10% |
+| best of 8 | 2 | 0.901 (0.54 to 3.83) [0.53, 3.08] | 8 of 19 (5, 4) | 0.901 | 0.470 | 49% | 16% |
+| best of 8 | 3 | 0.753 (0.45 to 2.03) [0.43, 1.86] | 7 of 19 (4, 2) | 0.734 | 0.376 | 43% | 19% |
+| best of 8 | 4 | 0.638 (0.39 to 1.66) [0.38, 1.40] | 7 of 19 (4, 1) | 0.627 | 0.317 | 39% | 18% |
+| best of 8 | 5 | 0.586 (0.36 to 1.35) [0.35, 1.16] | 5 of 19 (2, 0) | 0.574 | 0.275 | 38% | 13% |
+| best of 16 | 2 | 1.346 (0.79 to 7.96) [0.82, 7.96] | 5 of 19 (5, 4) | 1.055 | 0.549 | 62% | 23% |
+| best of 16 | 3 | 1.017 (0.61 to 4.98) [0.64, 4.98] | 5 of 19 (5, 3) | 0.900 | 0.455 | 57% | 29% |
+| best of 16 | 4 | 0.867 (0.53 to 3.63) [0.55, 3.63] | 5 of 19 (3, 2) | 0.828 | 0.364 | 52% | 29% |
+| best of 16 | 5 | 0.823 (0.48 to 2.82) [0.49, 2.82] | 5 of 19 (3, 1) | 0.750 | 0.313 | 48% | 24% |
+| best of 64 | 2 | 2.255 (1.03 to 17.27) [1.11, 94.25] | 4 of 19 (4, 4) | 1.985 | 0.741 | 76% | 25% |
+| best of 64 | 3 | 1.646 (0.88 to 10.86) [0.91, 16.37] | 4 of 19 (4, 4) | 1.398 | 0.530 | 64% | 21% |
+| best of 64 | 4 | 1.429 (0.76 to 7.52) [0.79, 7.60] | 4 of 19 (4, 4) | 1.119 | 0.399 | 61% | 21% |
+| best of 64 | 5 | 1.271 (0.68 to 5.46) [0.70, 5.15] | 4 of 19 (4, 3) | 0.956 | 0.340 | 56% | 20% |
+
+done in 346s

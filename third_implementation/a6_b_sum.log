@@ -1,0 +1,28 @@
+
+== RL-3: 38 landscapes, 22 environments
+best of 4 on 3: here 0.447 (mc 0.002) [0.37, 0.52]; main 0.453; flagged here 17 main 17; unflagged median here 0.346 main 0.342 | zero-s.e. share above 25% in 8, above 50% in 2 | alt (mean of d/se over searches with se > 0), median 0.895
+best of 4 on 5: here 0.362 (mc 0.002) [0.30, 0.40]; main 0.346; flagged here 14 main 14; unflagged median here 0.321 main 0.310 | zero-s.e. share above 25% in 4, above 50% in 1 | alt (mean of d/se over searches with se > 0), median 0.611
+best of 8 on 3: here 0.637 (mc 0.002) [0.52, 0.76]; main 0.639; flagged here 13 main 13; unflagged median here 0.521 main 0.520 | zero-s.e. share above 25% in 4, above 50% in 3 | alt (mean of d/se over searches with se > 0), median 1.267
+best of 8 on 5: here 0.521 (mc 0.004) [0.40, 0.60]; main 0.517; flagged here 8 main 8; unflagged median here 0.506 main 0.505 | zero-s.e. share above 25% in 3, above 50% in 1 | alt (mean of d/se over searches with se > 0), median 0.679
+best of 16 on 3: here 0.870 (mc 0.006) [0.75, 1.09]; main 0.865; flagged here 9 main 9; unflagged median here 0.793 main 0.782 | zero-s.e. share above 25% in 3, above 50% in 3 | alt (mean of d/se over searches with se > 0), median 1.768
+best of 16 on 5: here 0.723 (mc 0.003) [0.60, 0.84]; main 0.724; flagged here 3 main 3; unflagged median here 0.716 main 0.714 | zero-s.e. share above 25% in 3, above 50% in 2 | alt (mean of d/se over searches with se > 0), median 0.950
+   DQN: 12 landscapes; with 106-108 configurations 9; best of 16 on 3: median 1.05, flagged 6
+   PPO: 22 landscapes; with 106-108 configurations 15; best of 16 on 3: median 0.75, flagged 3
+   SAC: 4 landscapes; with 106-108 configurations 0; best of 16 on 3: median 1.10, flagged 0
+   Atari (C < 200): 24 landscapes median 0.80; non-Atari 14 median 1.09
+
+== RL-1: 42 landscapes, 21 environments
+best of 4 on 3: here 0.381 (mc 0.002) [0.33, 0.52]; main 0.378; flagged here 9 main 9; unflagged median here 0.392 main 0.390 | zero-s.e. share above 25% in 6, above 50% in 3 | alt (mean of d/se over searches with se > 0), median 0.878
+best of 4 on 5: here 0.300 (mc 0.003) [0.24, 0.39]; main 0.303; flagged here 8 main 8; unflagged median here 0.307 main 0.312 | zero-s.e. share above 25% in 6, above 50% in 3 | alt (mean of d/se over searches with se > 0), median 0.536
+best of 8 on 3: here 0.610 (mc 0.002) [0.42, 0.78]; main 0.603; flagged here 7 main 7; unflagged median here 0.610 main 0.604 | zero-s.e. share above 25% in 4, above 50% in 3 | alt (mean of d/se over searches with se > 0), median 1.489
+best of 8 on 5: here 0.447 (mc 0.002) [0.33, 0.63]; main 0.450; flagged here 7 main 7; unflagged median here 0.450 main 0.454 | zero-s.e. share above 25% in 4, above 50% in 2 | alt (mean of d/se over searches with se > 0), median 0.873
+best of 16 on 3: here 0.893 (mc 0.003) [0.57, 1.17]; main 0.884; flagged here 5 main 5; unflagged median here 0.917 main 0.907 | zero-s.e. share above 25% in 4, above 50% in 2 | alt (mean of d/se over searches with se > 0), median 1.884
+best of 16 on 5: here 0.679 (mc 0.003) [0.44, 0.84]; main 0.684; flagged here 5 main 5; unflagged median here 0.604 main 0.610 | zero-s.e. share above 25% in 2, above 50% in 2 | alt (mean of d/se over searches with se > 0), median 1.011
+
+== RL-2: 19 landscapes, 10 environments
+best of 4 on 3: here 0.487 (mc 0.006) [0.32, 0.88]; main 0.491; flagged here 9 main 9; unflagged median here 0.556 main 0.560 | zero-s.e. share above 25% in 5, above 50% in 1 | alt (mean of d/se over searches with se > 0), median 1.345
+best of 4 on 5: here 0.388 (mc 0.003) [0.24, 0.72]; main 0.382; flagged here 7 main 7; unflagged median here 0.419 main 0.416 | zero-s.e. share above 25% in 3, above 50% in 1 | alt (mean of d/se over searches with se > 0), median 0.742
+best of 8 on 3: here 0.748 (mc 0.021) [0.45, 1.85]; main 0.753; flagged here 7 main 7; unflagged median here 0.732 main 0.734 | zero-s.e. share above 25% in 4, above 50% in 2 | alt (mean of d/se over searches with se > 0), median 2.187
+best of 8 on 5: here 0.592 (mc 0.005) [0.35, 1.15]; main 0.586; flagged here 5 main 5; unflagged median here 0.574 main 0.574 | zero-s.e. share above 25% in 2, above 50% in 0 | alt (mean of d/se over searches with se > 0), median 1.071
+best of 16 on 3: here 1.019 (mc 0.012) [0.65, 4.94]; main 1.017; flagged here 5 main 5; unflagged median here 0.902 main 0.900 | zero-s.e. share above 25% in 5, above 50% in 3 | alt (mean of d/se over searches with se > 0), median 6.551
+best of 16 on 5: here 0.822 (mc 0.002) [0.49, 2.83]; main 0.823; flagged here 5 main 5; unflagged median here 0.754 main 0.750 | zero-s.e. share above 25% in 3, above 50% in 1 | alt (mean of d/se over searches with se > 0), median 1.152

@@ -1,0 +1,12 @@
+cc_pendulum_sac: first checkpoint at 2000 steps, 256 configurations, seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+   seed 0: 203 of 256 configurations share the return -1222.19174196; next largest group 1; configurations with hp_config.learning_starts above 2000: 203, the same set: True
+   seed 1: 203 of 256 configurations share the return -1164.23532901; next largest group 1; configurations with hp_config.learning_starts above 2000: 203, the same set: True
+   seed 2: 203 of 256 configurations share the return -1268.05212076; next largest group 1; configurations with hp_config.learning_starts above 2000: 203, the same set: True
+   seed 3: 203 of 256 configurations share the return -1251.53986125; next largest group 1; configurations with hp_config.learning_starts above 2000: 203, the same set: True
+   seed 4: 203 of 256 configurations share the return -1212.67943240; next largest group 1; configurations with hp_config.learning_starts above 2000: 203, the same set: True
+   seed 5: 203 of 256 configurations share the return -1231.10171158; next largest group 1; configurations with hp_config.learning_starts above 2000: 203, the same set: True
+   seed 6: 203 of 256 configurations share the return -1225.55870786; next largest group 1; configurations with hp_config.learning_starts above 2000: 203, the same set: True
+   seed 7: 203 of 256 configurations share the return -1230.99647715; next largest group 1; configurations with hp_config.learning_starts above 2000: 203, the same set: True
+   seed 8: 203 of 256 configurations share the return -1164.09010852; next largest group 1; configurations with hp_config.learning_starts above 2000: 203, the same set: True
+   seed 9: 203 of 256 configurations share the return -1169.09292432; next largest group 1; configurations with hp_config.learning_starts above 2000: 203, the same set: True
+   count over seeds: [203]; distinct shared returns over the 10 seeds: 10

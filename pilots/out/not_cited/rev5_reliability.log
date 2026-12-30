@@ -1,0 +1,309 @@
+rev5_reliability.py  numpy 2.5.5  kappa (variance kept by the top quarter of a normal) = 0.2416
+selfcheck C=256 S=10 nP=4 r=0.7: skewed means, same 0.7473 vs brute force 0.7484 (se 0.0006); cross 0.7766 vs 0.7775 (se 0.0007) | Gaussian means, pool of 4000: same 0.3270 vs analytic 0.3279; cross 0.4220 vs analytic 0.4237
+selfcheck C=144 S=5 nP=2 r=0.8: skewed means, same 0.8655 vs brute force 0.8660 (se 0.0006); cross 0.8862 vs 0.8858 (se 0.0008) | Gaussian means, pool of 4000: same 0.4480 vs analytic 0.4490; cross 0.5654 vs analytic 0.5659
+selfcheck C=400 S=50 nP=20 r=0.5: skewed means, same 0.5709 vs brute force 0.5710 (se 0.0003); cross 0.5979 vs 0.5972 (se 0.0004) | Gaussian means, pool of 4000: same 0.1845 vs analytic 0.1847; cross 0.2169 vs analytic 0.2174
+selfcheck exact best-of-4 expectation with tied scores: +0.7083 vs +0.7056 (se 0.0059) from 40,000 random draws
+selfcheck exact best-of-16 expectation with tied scores: +1.4520 vs +1.4573 (se 0.0052) from 40,000 random draws
+loaded RL-1 (42) and RL-2 (19) at 2s
+loaded RL-3 (27 of 27 landscapes in hporl_v3.json) at 272s
+A1/A3 RL-1 done at 351s
+A1/A3 RL-2 done at 367s
+A1/A3 RL-3 done at 377s
+A2 RL-2 subsampling done at 418s
+   SL 200 tasks at 452s
+   SL 400 tasks at 483s
+   SL 600 tasks at 510s
+   SL 800 tasks at 538s
+   SL 1000 tasks at 565s
+A1/A2/A3 SL done (1159 tasks; all tasks used, no subsampling) at 588s
+
+## A1. Top-quarter reliability: observed against homoscedastic range restriction (medians over landscapes or tasks)
+
+| Collection | n (clusters) | All configs | Gaussian oracle (i) | Observed, same seeds | Expected same: Gaussian analytic / Gaussian sim / own means (ii) | Observed, cross-fit | Expected cross: Gaussian analytic / Gaussian sim / own means (ii) |
+|---|---|---|---|---|---|---|---|
+| RL-1 | 42 (21) | 0.74 | 0.40 | 0.33 | 0.37 / 0.37 / 0.42 | 0.37 | 0.46 / 0.45 / 0.51 |
+| RL-2 | 19 (10) | 0.54 | 0.22 | 0.21 | 0.21 / 0.21 / 0.22 | 0.22 | 0.24 / 0.24 / 0.23 |
+| RL-3 | 27 (21) | 0.80 | 0.49 | 0.27 | 0.44 / 0.44 / 0.38 | 0.39 | 0.56 / 0.56 / 0.49 |
+| SL | 1159 (24) | 0.95 | 0.81 | 0.91 | 0.81 / 0.81 / 0.34 | 0.74 | 0.83 / 0.83 / 0.46 |
+
+Same table, means over landscapes or tasks
+
+| Collection | All configs | Gaussian oracle (i) | Observed same | Expected same (ii) | Observed cross | Expected cross (ii) |
+|---|---|---|---|---|---|---|
+| RL-1 | 0.68 | 0.41 | 0.36 | 0.40 | 0.40 | 0.45 |
+| RL-2 | 0.58 | 0.32 | 0.25 | 0.32 | 0.27 | 0.34 |
+| RL-3 | 0.75 | 0.50 | 0.34 | 0.44 | 0.45 | 0.53 |
+| SL | 0.90 | 0.75 | 0.81 | 0.44 | 0.66 | 0.51 |
+
+Per-landscape difference, observed minus expected under (ii), with cluster-bootstrap 95% intervals; count below / above the simulation's central 95% range
+
+| Collection | same: median | same: mean | same: n<0 / n | same: below / above sim 95% | cross: median | cross: mean | cross: n<0 / n | cross: below / above sim 95% |
+|---|---|---|---|---|---|---|---|---|
+| RL-1 | -0.084 [-0.158, +0.004] | -0.040 [-0.116, +0.039] | 26 / 42 | 25 / 13 | -0.098 [-0.151, +0.022] | -0.051 [-0.117, +0.017] | 29 / 42 | 25 / 9 |
+| RL-2 | -0.060 [-0.197, +0.008] | -0.071 [-0.153, +0.000] | 12 / 19 | 10 / 6 | -0.060 [-0.198, +0.013] | -0.068 [-0.147, +0.001] | 12 / 19 | 11 / 6 |
+| RL-3 | -0.126 [-0.177, -0.003] | -0.093 [-0.149, -0.032] | 21 / 27 | 16 / 4 | -0.113 [-0.176, -0.005] | -0.085 [-0.138, -0.031] | 20 / 27 | 13 / 3 |
+| SL | +0.276 [+0.116, +0.491] | +0.366 [+0.295, +0.442] | 290 / 1159 | 267 / 821 | +0.064 [+0.015, +0.115] | +0.149 [+0.113, +0.186] | 396 / 1159 | 319 / 647 |
+
+Per-landscape difference, observed minus the Gaussian oracle (i) (alternative formula)
+
+| Collection | same: median | same: mean | cross: median | cross: mean |
+|---|---|---|---|---|
+| RL-1 | -0.037 [-0.100, +0.033] | -0.051 [-0.109, +0.008] | +0.022 [-0.059, +0.063] | -0.006 [-0.058, +0.050] |
+| RL-2 | +0.017 [-0.162, +0.110] | -0.075 [-0.146, +0.009] | +0.034 [-0.135, +0.114] | -0.052 [-0.123, +0.034] |
+| RL-3 | -0.101 [-0.267, -0.033] | -0.154 [-0.258, -0.056] | +0.033 [-0.124, +0.091] | -0.049 [-0.146, +0.039] |
+| SL | +0.054 [+0.006, +0.106] | +0.061 [-0.000, +0.126] | -0.012 [-0.139, +0.018] | -0.088 [-0.167, -0.014] |
+
+Share of the drop (all configurations -> top quarter) that homoscedastic range restriction (ii) produces
+
+| Collection | same: ratio of median drops | same: ratio of mean drops | cross: ratio of median drops | cross: ratio of mean drops |
+|---|---|---|---|---|
+| RL-1 | 0.77 [0.37, 1.59] | 0.88 [0.61, 1.12] | 0.63 [0.25, 1.34] | 0.82 [0.53, 1.06] |
+| RL-2 | 0.99 [-0.36, 1.35] | 0.79 [0.47, 1.00] | 0.96 [-0.47, 1.29] | 0.78 [0.43, 1.00] |
+| RL-3 | 0.79 [0.30, 1.22] | 0.77 [0.59, 0.92] | 0.76 [0.27, 1.02] | 0.72 [0.44, 0.91] |
+| SL | 17.40 [6.94, 42.16] | 5.18 [3.73, 8.46] | 2.38 [1.48, 3.42] | 1.63 [1.43, 1.90] |
+
+Heteroscedasticity: within-configuration variance of the cross-fit top quarter over that of all configurations (both on the seeds not used to choose); 1 = homoscedastic
+
+| Collection | variance ratio: median | variance ratio: mean | quartiles | n > 1 / n | SD ratio: median | same-seeds pool variance ratio: median | cross-fit reliability with pooled noise minus expected (ii): median | mean |
+|---|---|---|---|---|---|---|---|---|
+| RL-1 | 1.65 [0.97, 2.59] | 1.72 [1.27, 2.20] | 0.66, 2.75 | 28 / 42 | 1.28 [0.98, 1.61] | 1.76 [0.77, 2.82] | -0.008 [-0.012, -0.002] | -0.012 [-0.019, -0.006] |
+| RL-2 | 1.94 [0.82, 2.67] | 1.67 [1.13, 2.32] | 0.39, 2.55 | 11 / 19 | 1.39 [0.89, 1.63] | 1.96 [0.75, 3.03] | -0.002 [-0.005, +0.001] | -0.003 [-0.005, -0.000] |
+| RL-3 | 1.76 [1.01, 2.37] | 1.69 [1.30, 2.06] | 0.91, 2.49 | 19 / 27 | 1.33 [1.00, 1.54] | 1.74 [0.87, 2.48] | -0.014 [-0.025, -0.003] | -0.021 [-0.037, -0.005] |
+| SL | 0.65 [0.38, 0.91] | 1.05 [0.81, 1.27] | 0.14, 1.47 | 444 / 1159 | 0.81 [0.61, 0.96] | 0.07 [0.02, 0.26] | -0.000 [-0.001, +0.000] | +0.006 [-0.006, +0.019] |
+
+Monte Carlo: simulated expectations use R = {'RL-1': 2000, 'RL-2': 2000, 'RL-3': 2000, 'SL': 300} landscapes each; median Monte Carlo standard error of one landscape's expectation: RL-1 same 0.0004 cross 0.0007; RL-2 same 0.0001 cross 0.0002; RL-3 same 0.0004 cross 0.0007; SL same 0.0001 cross 0.0017
+Observed cross-fit: every selection subset enumerated (RL-1 210, RL-3 10 or 210, SL 10); RL-2 200 random subsets, median Monte Carlo SE 0.0012
+
+Baseline check: medians recomputed here against the files behind the draft (reliability_curve.csv, topq_crossfit.csv, hporl_v3.json)
+
+| Collection | n draft file / here | all: draft / here | same: draft / here | cross: draft / here | largest per-landscape |difference| same | cross |
+|---|---|---|---|---|---|---|
+| RL-1 | 42 / 42 | 0.736 / 0.736 | 0.329 / 0.329 | 0.375 / 0.373 | 0.0000 | 0.0358 |
+| RL-2 | 19 / 19 | 0.537 / 0.537 | 0.213 / 0.213 | 0.238 / 0.220 | 0.0000 | 0.0177 |
+| SL | 1159 / 1159 | 0.948 / 0.948 | 0.913 / 0.913 | 0.746 / 0.741 | 0.0000 | 0.2202 |
+| RL-3 | 27 / 27 | 0.798 / 0.798 | 0.268 / 0.268 | 0.391 / 0.395 | 0.0000 | 0.0210 |
+
+RL-2 cross-fit median: the draft's estimator (20 random 20/30 splits) rerun with 30 other random seeds gives mean 0.224, SD 0.007, range 0.209 to 0.242; the draft's file has 0.238; here (200 splits) 0.220.
+
+## A2. Direction of the two top-quarter estimators, RL-2 (19 landscapes, 10 environments; 500 random seed subsets per landscape and size)
+
+Reference (top quarter by all 50 seeds, reliability on those seeds): median 0.213, mean 0.250. 25/25 cross-fit on all 50 seeds: median 0.224, mean 0.269; per-landscape difference from the reference median +0.020 [+0.013, +0.035], mean +0.020 [+0.011, +0.028]. Draft's 20/30 cross-fit: median 0.224; difference median +0.025 [+0.014, +0.041].
+
+| Seeds | Estimator | Median value | Bias vs 50-seed reference: median | mean | n<0 / n>0 of 19 | Bias vs 25/25 cross-fit: median | Median |bias| | Median RMSE of one draw | Median MC SE |
+|---|---|---|---|---|---|---|---|---|---|
+| 5 | same seeds | 0.216 | -0.040 [-0.052, -0.003] | -0.018 [-0.050, +0.020] | 15 / 4 | -0.067 [-0.088, -0.021] | 0.047 | 0.073 | 0.0017 |
+| 5 | cross-fit (2 choose, 3 measure) | 0.290 | +0.087 [+0.069, +0.140] | +0.101 [+0.069, +0.129] | 1 / 18 | +0.068 [+0.056, +0.103] | 0.087 | 0.112 | 0.0020 |
+| 5 | midpoint of the two | 0.293 | +0.030 [+0.009, +0.039] | +0.041 [+0.018, +0.066] | 3 / 16 | +0.002 [-0.006, +0.017] | 0.030 | 0.052 | 0.0017 |
+| 10 | same seeds | 0.242 | -0.030 [-0.036, -0.001] | -0.018 [-0.034, -0.003] | 15 / 4 | -0.048 [-0.069, -0.025] | 0.031 | 0.036 | 0.0011 |
+| 10 | cross-fit (4 choose, 6 measure) | 0.248 | +0.066 [+0.038, +0.092] | +0.067 [+0.043, +0.091] | 1 / 18 | +0.042 [+0.023, +0.071] | 0.066 | 0.074 | 0.0014 |
+| 10 | midpoint of the two | 0.268 | +0.025 [+0.010, +0.032] | +0.024 [+0.014, +0.033] | 3 / 16 | +0.000 [-0.005, +0.004] | 0.025 | 0.038 | 0.0010 |
+
+5 seeds: landscapes where same <= reference <= cross (means over subsets): 14 of 19 (against the 25/25 reference: 15); cross above same in 16 of 19; single draws that bracket the reference: median share 0.84. Share of the chosen pool inside the reference top quarter: same 0.83, cross 0.75. Pool's within-configuration variance over the reference pool's: same 1.00, cross 1.03; untruncated between-configuration variance over the reference's: same 0.65, cross 1.48.
+
+10 seeds: landscapes where same <= reference <= cross (means over subsets): 14 of 19 (against the 25/25 reference: 16); cross above same in 17 of 19; single draws that bracket the reference: median share 0.78. Share of the chosen pool inside the reference top quarter: same 0.88, cross 0.81. Pool's within-configuration variance over the reference pool's: same 1.01, cross 1.02; untruncated between-configuration variance over the reference's: same 0.84, cross 1.32.
+
+RL-2 per landscape: reference | 5 seeds same, cross | 10 seeds same, cross
+   dqn_cc_acrobot                     0.406 (25/25 0.440) | 0.278 0.566 | 0.353 0.523
+   dqn_cc_cartpole                    0.040 (25/25 0.062) | 0.000 0.159 | 0.007 0.124
+   dqn_cc_mountain_car                0.371 (25/25 0.391) | 0.285 0.465 | 0.333 0.433
+   dqn_xland_empty_random             0.379 (25/25 0.411) | 0.338 0.478 | 0.363 0.454
+   dqn_xland_four_rooms               0.412 (25/25 0.425) | 0.361 0.481 | 0.387 0.453
+   ppo_brax_fast                      0.033 (25/25 0.069) | 0.000 0.103 | 0.000 0.098
+   ppo_brax_halfcheetah               0.911 (25/25 0.884) | 0.907 0.864 | 0.907 0.873
+   ppo_cc_acrobot                     0.090 (25/25 0.135) | 0.043 0.290 | 0.030 0.248
+   ppo_cc_cartpole                    0.034 (25/25 0.071) | 0.004 0.185 | 0.001 0.141
+   ppo_cc_continuous_mountain_car     0.000 (25/25 0.006) | 0.033 0.211 | 0.019 0.092
+   ppo_cc_mountain_car                0.297 (25/25 0.308) | 0.292 0.384 | 0.296 0.363
+   ppo_cc_pendulum                    0.309 (25/25 0.324) | 0.216 0.369 | 0.266 0.348
+   ppo_xland_door_key                 0.708 (25/25 0.712) | 0.705 0.742 | 0.709 0.724
+   ppo_xland_empty_random             0.053 (25/25 0.082) | 0.339 0.248 | 0.065 0.159
+   ppo_xland_four_rooms               0.272 (25/25 0.277) | 0.209 0.322 | 0.242 0.295
+   sac_brax_fast                      0.086 (25/25 0.123) | 0.008 0.226 | 0.015 0.233
+   sac_brax_halfcheetah               0.090 (25/25 0.109) | 0.021 0.175 | 0.058 0.148
+   sac_cc_continuous_mountain_car     0.038 (25/25 0.062) | 0.041 0.107 | 0.037 0.066
+   sac_cc_pendulum                    0.213 (25/25 0.224) | 0.320 0.281 | 0.304 0.236
+
+## A2b. Why 'same' exceeds 'cross' on SL (1159 tasks, 5 seeds: 2 choose, 3 measure; all 10 choices enumerated)
+
+same > cross in 58.6% of tasks (medians 0.913 against 0.741); under homoscedastic normal noise (ii) the simulated expectations have same > cross in 0.6% of tasks.
+Within-configuration variance of the chosen quarter over that of all configurations: same-seeds pool median 0.065 [0.016, 0.261], cross-fit pool (held-out seeds) median 0.649 [0.376, 0.913].
+Cross-fit pool's within variance over the same-seeds pool's: median 1.80 [1.08, 5.50]; between variance, cross over same: median 1.15 [1.05, 1.74].
+Same-seeds between variance combined with the cross-fit pool's within variance: median reliability 0.680; still above cross in 3.5% of tasks.
+Rank correlation over tasks of (same - cross) with log(within variance cross / same): +0.80; with the skew of seed deviations in the top quarter: -0.25.
+
+Cross-fit with 3 seeds to choose and 2 to measure: median 0.780; same > that in 57.1% of tasks; held-out within-variance ratio median 0.53. Share of the cross-fit pool that is also in the same-seeds pool: 2 seeds 0.97, 3 seeds 0.98.
+
+| Tasks | n | median same / cross (2+3) / cross (3+2) | median reliability, all | within-variance ratio, same pool | within-variance ratio, cross pool (held-out seeds) | skew of top-quarter seed deviations | share of runs at the floor | configs with any of 5 runs at the floor: median; mean | same-pool configs with any run at the floor: median; mean | cross-fit pool configs with a held-out run at the floor: median; mean | top-quarter means tied (median share; tasks with any) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| all | 1159 | 0.913 / 0.741 / 0.780 | 0.948 | 0.065 | 0.649 | -0.05 | 0.086 | 0.111; 0.162 | 0.0000; 0.0109 | 0.0040; 0.0185 | 0.000; 22.9% |
+| same > cross | 679 | 0.918 / 0.522 / 0.582 | 0.941 | 0.010 | 0.447 | -0.08 | 0.102 | 0.139; 0.179 | 0.0000; 0.0013 | 0.0052; 0.0147 | 0.000; 20.3% |
+| same <= cross | 480 | 0.905 / 0.916 / 0.914 | 0.968 | 1.368 | 1.476 | -0.01 | 0.080 | 0.101; 0.139 | 0.0000; 0.0245 | 0.0024; 0.0237 | 0.000; 26.5% |
+
+| Treatment of the loss | n | median all | median same | median cross | share of tasks with same > cross |
+|---|---|---|---|---|---|
+| draft (floor Q1 - 3 IQR) | 1159 | 0.948 | 0.913 | 0.741 | 58.6% |
+| no clipping (non-finite -> worst finite value) | 1159 | 0.901 | 0.928 | 0.468 | 76.6% |
+| floor Q1 - 1.5 IQR | 1159 | 0.951 | 0.901 | 0.788 | 54.3% |
+| pooled ranks of all runs | 1159 | 0.914 | 0.758 | 0.700 | 49.5% |
+| log of the gap to the best run (in MADs) | 1159 | 0.957 | 0.895 | 0.826 | 48.2% |
+
+Same comparison of pool variances in the RL collections (median within-variance ratio, same-seeds pool / cross-fit pool; share of landscapes with same > cross): RL-1 1.76 / 1.65; 14%; RL-2 1.96 / 1.94; 5%; RL-3 1.74 / 1.76; 7%
+
+## A3. RL against SL at matched reliability; RL = RL-1 + RL-2 as in the draft, RL-3 shown separately
+
+One-run outcomes: the draw of 16 configurations is integrated out exactly and the seed cases are enumerated for S <= 10 (RL-1, RL-3, SL: no Monte Carlo error); RL-2 uses 300 random seed permutations (100 per cross-fit split, 20 splits).
+Rank-based reliability of one run: (p) mean Spearman between two single runs; (s2) split-half Spearman of 2-seed means stepped down to one run with Spearman-Brown (same halves in every collection); (sS) the same from halves of S // 2 seeds (2 for SL and most of RL-3, 5 for RL-1, 25 for RL-2: not the same step in every collection).
+
+| Collection | Pool | n | ICC | rank-based (p) | rank-based (s2) | rank-based (sS) | one-run rank vs truth | same, truth = 2 seeds | best-of-16 inflation, pool gap units | pool seed-SD units | percentile-rank units |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| RL-1 | all | 42 | 0.74 | 0.72 | 0.65 | 0.59 | 0.77 | 0.73 | 0.23 | 0.86 | 0.05 |
+| RL-1 | topq_same | 42 | 0.33 | 0.43 | 0.38 | 0.31 | 0.54 | 0.48 | 0.80 | 0.98 | 0.15 |
+| RL-1 | topq_cross | 42 | 0.37 | 0.47 | 0.43 | 0.41 | 0.55 | 0.52 | 0.74 | 0.88 | 0.16 |
+| RL-2 | all | 19 | 0.54 | 0.60 | 0.57 | 0.30 | 0.74 | 0.67 | 0.57 | 0.99 | 0.09 |
+| RL-2 | topq_same | 19 | 0.21 | 0.35 | 0.28 | 0.09 | 0.41 | 0.40 | 1.08 | 0.93 | 0.16 |
+| RL-2 | topq_cross | 19 | 0.23 | 0.36 | 0.30 | 0.17 | 0.44 | 0.39 | 1.04 | 0.95 | 0.17 |
+| RL-3 | all | 27 | 0.80 | 0.75 | 0.69 | 0.69 | 0.80 | 0.79 | 0.27 | 0.95 | 0.06 |
+| RL-3 | topq_same | 27 | 0.27 | 0.34 | 0.29 | 0.26 | 0.40 | 0.39 | 0.97 | 1.57 | 0.21 |
+| RL-3 | topq_cross | 27 | 0.39 | 0.45 | 0.42 | 0.41 | 0.49 | 0.49 | 0.87 | 1.41 | 0.22 |
+| SL | all | 1159 | 0.95 | 0.91 | 0.88 | 0.88 | 0.93 | 0.92 | 0.03 | 0.13 | 0.01 |
+| SL | topq_same | 1159 | 0.91 | 0.92 | 0.89 | 0.89 | 0.93 | 0.93 | 0.05 | 0.22 | 0.01 |
+| SL | topq_cross | 1159 | 0.74 | 0.92 | 0.92 | 0.92 | 0.92 | 0.92 | 0.07 | 0.15 | 0.02 |
+
+Matched on ICC (the draft's matching variable); pools: all + top quarter (same seeds), the draft's rows. Median (n) per bin.
+
+| Bin | RL: one-run rank vs truth (draft split) | RL-3: one-run rank vs truth (draft split) | SL: one-run rank vs truth (draft split) | RL: one-run rank vs 2-seed truth | RL-3: one-run rank vs 2-seed truth | SL: one-run rank vs 2-seed truth | RL: inflation, pool-gap units | RL-3: inflation, pool-gap units | SL: inflation, pool-gap units | RL: inflation, seed-SD units | RL-3: inflation, seed-SD units | SL: inflation, seed-SD units | RL: inflation, percentile-rank units | RL-3: inflation, percentile-rank units | SL: inflation, percentile-rank units |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [0,0.2) | 0.28 (24) | 0.01 (12) | 0.39 (42) | 0.26 (24) | 0.01 (12) | 0.40 (42) | 1.94 (23) | 1.85 (11) | 1.73 (38) | 0.89 (24) | 1.69 (12) | 0.60 (41) | 0.27 (24) | 0.38 (12) | 0.24 (42) |
+| [0.2,0.4) | 0.50 (24) | 0.48 (7) | 0.77 (70) | 0.43 (24) | 0.45 (7) | 0.78 (70) | 1.02 (24) | 0.79 (7) | 0.32 (70) | 1.19 (24) | 1.45 (7) | 0.14 (70) | 0.16 (24) | 0.18 (7) | 0.08 (70) |
+| [0.4,0.6) | 0.61 (25) | 0.67 (5) | 0.85 (140) | 0.55 (25) | 0.65 (5) | 0.86 (140) | 0.57 (25) | 0.74 (5) | 0.28 (138) | 1.36 (25) | 1.66 (5) | 0.18 (139) | 0.11 (25) | 0.15 (5) | 0.06 (140) |
+| [0.6,0.8) | 0.78 (26) | 0.76 (15) | 0.87 (277) | 0.73 (26) | 0.75 (15) | 0.86 (277) | 0.25 (26) | 0.37 (15) | 0.21 (276) | 0.85 (26) | 1.24 (15) | 0.22 (276) | 0.06 (26) | 0.08 (15) | 0.04 (277) |
+| [0.8,0.9) | 0.89 (14) | 0.85 (7) | 0.90 (351) | 0.87 (14) | 0.82 (7) | 0.89 (351) | 0.12 (14) | 0.17 (7) | 0.10 (350) | 0.68 (14) | 0.94 (7) | 0.28 (350) | 0.03 (14) | 0.03 (7) | 0.03 (351) |
+| [0.9,0.97) | 0.91 (9) | 0.91 (7) | 0.94 (743) | 0.90 (9) | 0.91 (7) | 0.94 (743) | 0.08 (9) | 0.12 (7) | 0.03 (743) | 0.64 (9) | 0.95 (7) | 0.20 (743) | 0.02 (9) | 0.03 (7) | 0.01 (743) |
+| [0.97,1] | - | 0.88 (1) | 0.98 (695) | - | 0.88 (1) | 0.98 (695) | - | 0.03 (1) | 0.01 (695) | - | 0.53 (1) | 0.12 (633) | - | 0.01 (1) | 0.00 (695) |
+
+Matched on rank-based reliability (p), two single runs; pools: all + top quarter (same seeds), the draft's rows. Median (n) per bin.
+
+| Bin | RL: one-run rank vs truth (draft split) | RL-3: one-run rank vs truth (draft split) | SL: one-run rank vs truth (draft split) | RL: one-run rank vs 2-seed truth | RL-3: one-run rank vs 2-seed truth | SL: one-run rank vs 2-seed truth | RL: inflation, pool-gap units | RL-3: inflation, pool-gap units | SL: inflation, pool-gap units | RL: inflation, seed-SD units | RL-3: inflation, seed-SD units | SL: inflation, seed-SD units | RL: inflation, percentile-rank units | RL-3: inflation, percentile-rank units | SL: inflation, percentile-rank units |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [0,0.2) | 0.10 (11) | -0.02 (10) | 0.03 (31) | 0.07 (11) | -0.01 (10) | 0.04 (31) | 1.76 (10) | 1.85 (9) | 1.98 (29) | 1.08 (11) | 1.75 (10) | 1.36 (31) | 0.28 (11) | 0.39 (10) | 0.38 (31) |
+| [0.2,0.4) | 0.42 (26) | 0.40 (10) | 0.37 (43) | 0.40 (26) | 0.38 (10) | 0.36 (43) | 0.99 (26) | 0.85 (10) | 0.29 (43) | 1.32 (26) | 1.54 (10) | 0.99 (43) | 0.15 (26) | 0.18 (10) | 0.09 (43) |
+| [0.4,0.6) | 0.59 (36) | 0.61 (5) | 0.56 (91) | 0.53 (36) | 0.59 (5) | 0.55 (91) | 0.74 (36) | 0.52 (5) | 0.27 (91) | 1.01 (36) | 1.34 (5) | 0.81 (91) | 0.13 (36) | 0.13 (5) | 0.08 (91) |
+| [0.6,0.8) | 0.77 (28) | 0.76 (15) | 0.75 (295) | 0.73 (28) | 0.74 (15) | 0.75 (295) | 0.25 (28) | 0.35 (15) | 0.12 (295) | 0.88 (28) | 1.09 (15) | 0.40 (295) | 0.06 (28) | 0.07 (15) | 0.04 (295) |
+| [0.8,0.9) | 0.90 (16) | 0.87 (10) | 0.88 (534) | 0.88 (16) | 0.86 (10) | 0.88 (534) | 0.11 (16) | 0.17 (10) | 0.08 (534) | 0.60 (16) | 0.85 (10) | 0.22 (534) | 0.04 (16) | 0.04 (10) | 0.03 (534) |
+| [0.9,0.97) | 0.94 (5) | 0.93 (3) | 0.95 (838) | 0.93 (5) | 0.92 (3) | 0.95 (838) | 0.09 (5) | 0.15 (3) | 0.03 (836) | 0.27 (5) | 0.95 (3) | 0.13 (838) | 0.02 (5) | 0.04 (3) | 0.01 (838) |
+| [0.97,1] | - | 0.97 (1) | 0.99 (486) | - | 0.97 (1) | 0.99 (486) | - | 0.12 (1) | 0.01 (482) | - | 1.07 (1) | 0.08 (420) | - | 0.03 (1) | 0.00 (486) |
+
+Matched on rank-based reliability (s2), Spearman-Brown from 2-seed halves; pools: all + top quarter (same seeds), the draft's rows. Median (n) per bin.
+
+| Bin | RL: one-run rank vs truth (draft split) | RL-3: one-run rank vs truth (draft split) | SL: one-run rank vs truth (draft split) | RL: one-run rank vs 2-seed truth | RL-3: one-run rank vs 2-seed truth | SL: one-run rank vs 2-seed truth | RL: inflation, pool-gap units | RL-3: inflation, pool-gap units | SL: inflation, pool-gap units | RL: inflation, seed-SD units | RL-3: inflation, seed-SD units | SL: inflation, seed-SD units | RL: inflation, percentile-rank units | RL-3: inflation, percentile-rank units | SL: inflation, percentile-rank units |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [0,0.2) | 0.11 (13) | 0.01 (12) | 0.13 (43) | 0.08 (13) | 0.01 (12) | 0.11 (43) | 1.49 (12) | 1.85 (11) | 1.51 (41) | 1.08 (13) | 1.70 (12) | 1.18 (43) | 0.24 (13) | 0.38 (12) | 0.30 (43) |
+| [0.2,0.4) | 0.47 (37) | 0.46 (9) | 0.42 (63) | 0.42 (37) | 0.44 (9) | 0.42 (63) | 0.93 (37) | 0.79 (9) | 0.22 (63) | 1.10 (37) | 1.46 (9) | 0.90 (63) | 0.15 (37) | 0.18 (9) | 0.08 (63) |
+| [0.4,0.6) | 0.63 (29) | 0.67 (6) | 0.67 (162) | 0.57 (29) | 0.66 (6) | 0.66 (162) | 0.51 (29) | 0.36 (6) | 0.18 (162) | 1.24 (29) | 1.35 (6) | 0.56 (162) | 0.10 (29) | 0.07 (6) | 0.06 (162) |
+| [0.6,0.8) | 0.80 (24) | 0.79 (18) | 0.83 (397) | 0.77 (24) | 0.78 (18) | 0.82 (397) | 0.23 (24) | 0.35 (18) | 0.10 (397) | 0.83 (24) | 0.97 (18) | 0.30 (397) | 0.06 (24) | 0.09 (18) | 0.03 (397) |
+| [0.8,0.9) | 0.91 (17) | 0.91 (7) | 0.91 (614) | 0.90 (17) | 0.90 (7) | 0.91 (614) | 0.10 (17) | 0.15 (7) | 0.05 (614) | 0.35 (17) | 1.05 (7) | 0.16 (614) | 0.04 (17) | 0.03 (7) | 0.02 (614) |
+| [0.9,0.97) | 0.94 (2) | 0.96 (2) | 0.96 (657) | 0.93 (2) | 0.96 (2) | 0.96 (657) | 0.09 (2) | 0.13 (2) | 0.03 (655) | 0.55 (2) | 0.83 (2) | 0.13 (657) | 0.02 (2) | 0.03 (2) | 0.01 (657) |
+| [0.97,1] | - | - | 0.99 (382) | - | - | 0.99 (382) | - | - | 0.00 (378) | - | - | 0.08 (316) | - | - | 0.00 (382) |
+
+Matched on rank-based reliability (p), two single runs; pools: all + top quarter (cross-fit). Median (n) per bin.
+
+| Bin | RL: one-run rank vs truth (draft split) | RL-3: one-run rank vs truth (draft split) | SL: one-run rank vs truth (draft split) | RL: one-run rank vs 2-seed truth | RL-3: one-run rank vs 2-seed truth | SL: one-run rank vs 2-seed truth | RL: inflation, pool-gap units | RL-3: inflation, pool-gap units | SL: inflation, pool-gap units | RL: inflation, seed-SD units | RL-3: inflation, seed-SD units | SL: inflation, seed-SD units | RL: inflation, percentile-rank units | RL-3: inflation, percentile-rank units | SL: inflation, percentile-rank units |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [0,0.2) | 0.20 (10) | 0.20 (5) | 0.15 (21) | 0.15 (10) | 0.20 (5) | 0.15 (21) | 1.51 (9) | 1.57 (5) | 1.71 (17) | 1.00 (10) | 1.52 (5) | 0.91 (21) | 0.30 (10) | 0.34 (5) | 0.34 (21) |
+| [0.2,0.4) | 0.44 (21) | 0.40 (10) | 0.38 (41) | 0.39 (21) | 0.37 (10) | 0.38 (41) | 1.05 (21) | 0.89 (9) | 0.68 (41) | 1.31 (21) | 1.49 (10) | 0.77 (41) | 0.16 (21) | 0.20 (10) | 0.12 (41) |
+| [0.4,0.6) | 0.60 (42) | 0.56 (9) | 0.56 (95) | 0.56 (42) | 0.55 (9) | 0.56 (95) | 0.67 (42) | 0.71 (9) | 0.35 (95) | 0.98 (42) | 1.34 (9) | 0.62 (95) | 0.14 (42) | 0.16 (9) | 0.10 (95) |
+| [0.6,0.8) | 0.77 (26) | 0.75 (16) | 0.75 (308) | 0.73 (26) | 0.74 (16) | 0.75 (308) | 0.29 (26) | 0.35 (16) | 0.17 (308) | 0.89 (26) | 1.17 (16) | 0.34 (308) | 0.07 (26) | 0.07 (16) | 0.05 (308) |
+| [0.8,0.9) | 0.90 (18) | 0.87 (10) | 0.88 (553) | 0.88 (18) | 0.86 (10) | 0.88 (553) | 0.11 (18) | 0.17 (10) | 0.09 (553) | 0.62 (18) | 0.85 (10) | 0.19 (553) | 0.03 (18) | 0.04 (10) | 0.03 (553) |
+| [0.9,0.97) | 0.93 (5) | 0.93 (3) | 0.95 (877) | 0.92 (5) | 0.93 (3) | 0.95 (877) | 0.09 (5) | 0.15 (3) | 0.04 (875) | 0.27 (5) | 0.95 (3) | 0.10 (877) | 0.02 (5) | 0.04 (3) | 0.01 (877) |
+| [0.97,1] | - | 0.97 (1) | 0.99 (423) | - | 0.97 (1) | 0.99 (423) | - | 0.12 (1) | 0.01 (419) | - | 1.07 (1) | 0.05 (357) | - | 0.03 (1) | 0.00 (423) |
+
+Matched on rank-based reliability (p), two single runs; pools: all configurations only. Median (n) per bin.
+
+| Bin | RL: one-run rank vs truth (draft split) | RL-3: one-run rank vs truth (draft split) | SL: one-run rank vs truth (draft split) | RL: one-run rank vs 2-seed truth | RL-3: one-run rank vs 2-seed truth | SL: one-run rank vs 2-seed truth | RL: inflation, pool-gap units | RL-3: inflation, pool-gap units | SL: inflation, pool-gap units | RL: inflation, seed-SD units | RL-3: inflation, seed-SD units | SL: inflation, seed-SD units | RL: inflation, percentile-rank units | RL-3: inflation, percentile-rank units | SL: inflation, percentile-rank units |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [0,0.2) | 0.21 (2) | - | 0.08 (2) | 0.16 (2) | - | 0.07 (2) | 1.08 (1) | - | - | 1.00 (2) | - | 1.04 (2) | 0.19 (2) | - | 0.03 (2) |
+| [0.2,0.4) | 0.49 (5) | 0.45 (4) | 0.37 (4) | 0.42 (5) | 0.42 (4) | 0.37 (4) | 1.14 (5) | 0.85 (4) | 0.31 (4) | 1.56 (5) | 1.67 (4) | 0.58 (4) | 0.09 (5) | 0.18 (4) | 0.11 (4) |
+| [0.4,0.6) | 0.61 (14) | 0.67 (1) | 0.56 (25) | 0.58 (14) | 0.65 (1) | 0.55 (25) | 0.57 (14) | 0.30 (1) | 0.18 (25) | 1.01 (14) | 0.83 (1) | 0.60 (25) | 0.11 (14) | 0.06 (1) | 0.08 (25) |
+| [0.6,0.8) | 0.77 (21) | 0.76 (11) | 0.76 (136) | 0.73 (21) | 0.75 (11) | 0.75 (136) | 0.31 (21) | 0.28 (11) | 0.08 (136) | 1.04 (21) | 0.91 (11) | 0.36 (136) | 0.06 (21) | 0.07 (11) | 0.04 (136) |
+| [0.8,0.9) | 0.90 (15) | 0.88 (8) | 0.89 (330) | 0.88 (15) | 0.87 (8) | 0.88 (330) | 0.11 (15) | 0.15 (8) | 0.06 (330) | 0.55 (15) | 0.85 (8) | 0.16 (330) | 0.04 (15) | 0.03 (8) | 0.02 (330) |
+| [0.9,0.97) | 0.93 (4) | 0.93 (2) | 0.95 (489) | 0.92 (4) | 0.93 (2) | 0.94 (489) | 0.09 (4) | 0.13 (2) | 0.02 (489) | 0.22 (4) | 0.77 (2) | 0.10 (489) | 0.02 (4) | 0.03 (2) | 0.01 (489) |
+| [0.97,1] | - | 0.97 (1) | 0.99 (173) | - | 0.97 (1) | 0.99 (173) | - | 0.12 (1) | 0.00 (173) | - | 1.07 (1) | 0.05 (140) | - | 0.03 (1) | 0.00 (173) |
+
+Median over RL rows of (RL outcome minus the SL median at the same reliability, 20 bins), with cluster-bootstrap 95% intervals (RL environments and SL families resampled); rows used of rows available
+
+| Pools | Matched on | Outcome | RL-1 + RL-2 minus SL | RL-3 minus SL |
+|---|---|---|---|---|
+| all+topq_same | icc | rank | -0.16 [-0.21, -0.07] (122 of 122) | -0.13 [-0.18, -0.08] (54 of 54) |
+| all+topq_same | icc | rank2 | -0.20 [-0.27, -0.08] (122 of 122) | -0.13 [-0.18, -0.08] (54 of 54) |
+| all+topq_same | icc | infl | +0.16 [+0.03, +0.28] (121 of 121) | +0.19 [+0.07, +0.30] (53 of 53) |
+| all+topq_same | icc | infl_sd | +0.67 [+0.34, +0.84] (122 of 122) | +0.82 [+0.50, +1.02] (54 of 54) |
+| all+topq_same | icc | infl_rank | +0.02 [+0.01, +0.05] (122 of 122) | +0.04 [+0.01, +0.08] (54 of 54) |
+| all+topq_same | rank_pair | rank | +0.05 [+0.03, +0.06] (122 of 122) | +0.02 [+0.00, +0.03] (54 of 54) |
+| all+topq_same | rank_pair | rank2 | +0.02 [+0.01, +0.03] (122 of 122) | +0.01 [+0.00, +0.02] (54 of 54) |
+| all+topq_same | rank_pair | infl | +0.18 [-0.02, +0.42] (121 of 121) | +0.17 [+0.05, +0.29] (53 of 53) |
+| all+topq_same | rank_pair | infl_sd | +0.30 [+0.01, +0.51] (122 of 122) | +0.50 [+0.28, +0.78] (54 of 54) |
+| all+topq_same | rank_pair | infl_rank | +0.02 [-0.02, +0.05] (122 of 122) | +0.03 [-0.01, +0.07] (54 of 54) |
+| all+topq_same | rank_sb2 | rank | +0.01 [-0.00, +0.02] (122 of 122) | -0.01 [-0.02, -0.00] (54 of 54) |
+| all+topq_same | rank_sb2 | rank2 | -0.02 [-0.03, -0.01] (122 of 122) | -0.02 [-0.03, -0.01] (54 of 54) |
+| all+topq_same | rank_sb2 | infl | +0.29 [+0.02, +0.49] (121 of 121) | +0.20 [+0.09, +0.35] (53 of 53) |
+| all+topq_same | rank_sb2 | infl_sd | +0.35 [+0.07, +0.59] (122 of 122) | +0.57 [+0.38, +0.83] (54 of 54) |
+| all+topq_same | rank_sb2 | infl_rank | +0.02 [-0.01, +0.06] (122 of 122) | +0.04 [-0.00, +0.09] (54 of 54) |
+| all+topq_same | rank_sb | rank | +0.08 [+0.06, +0.09] (122 of 122) | -0.01 [-0.02, -0.00] (54 of 54) |
+| all+topq_same | rank_sb | rank2 | +0.04 [+0.02, +0.06] (122 of 122) | -0.02 [-0.03, -0.01] (54 of 54) |
+| all+topq_same | rank_sb | infl | +0.16 [-0.02, +0.36] (121 of 121) | +0.20 [+0.08, +0.33] (53 of 53) |
+| all+topq_same | rank_sb | infl_sd | +0.23 [-0.03, +0.49] (122 of 122) | +0.57 [+0.38, +0.83] (54 of 54) |
+| all+topq_same | rank_sb | infl_rank | +0.01 [-0.04, +0.05] (122 of 122) | +0.04 [-0.00, +0.09] (54 of 54) |
+| all+topq_cross | icc | rank | -0.26 [-0.31, -0.17] (122 of 122) | -0.17 [-0.27, -0.11] (54 of 54) |
+| all+topq_cross | icc | rank2 | -0.28 [-0.35, -0.21] (122 of 122) | -0.18 [-0.28, -0.11] (54 of 54) |
+| all+topq_cross | icc | infl | +0.15 [+0.04, +0.30] (121 of 121) | +0.23 [+0.10, +0.34] (53 of 53) |
+| all+topq_cross | icc | infl_sd | +0.75 [+0.56, +0.93] (122 of 122) | +0.98 [+0.68, +1.29] (54 of 54) |
+| all+topq_cross | icc | infl_rank | +0.06 [+0.04, +0.09] (122 of 122) | +0.08 [+0.05, +0.13] (54 of 54) |
+| all+topq_cross | rank_pair | rank | +0.04 [+0.03, +0.05] (122 of 122) | +0.01 [+0.00, +0.03] (54 of 54) |
+| all+topq_cross | rank_pair | rank2 | +0.01 [+0.00, +0.02] (122 of 122) | +0.01 [+0.00, +0.02] (54 of 54) |
+| all+topq_cross | rank_pair | infl | +0.07 [-0.08, +0.29] (121 of 121) | +0.14 [-0.02, +0.29] (53 of 53) |
+| all+topq_cross | rank_pair | infl_sd | +0.33 [+0.10, +0.65] (122 of 122) | +0.77 [+0.43, +0.90] (54 of 54) |
+| all+topq_cross | rank_pair | infl_rank | +0.01 [-0.03, +0.05] (122 of 122) | +0.03 [-0.00, +0.07] (54 of 54) |
+| all+topq_cross | rank_sb2 | rank | +0.05 [+0.02, +0.07] (122 of 122) | +0.01 [-0.01, +0.02] (54 of 54) |
+| all+topq_cross | rank_sb2 | rank2 | +0.02 [-0.00, +0.03] (122 of 122) | +0.00 [-0.01, +0.02] (54 of 54) |
+| all+topq_cross | rank_sb2 | infl | +0.16 [-0.06, +0.34] (121 of 121) | +0.19 [+0.01, +0.34] (53 of 53) |
+| all+topq_cross | rank_sb2 | infl_sd | +0.36 [+0.07, +0.65] (122 of 122) | +0.80 [+0.45, +0.96] (54 of 54) |
+| all+topq_cross | rank_sb2 | infl_rank | +0.01 [-0.02, +0.04] (122 of 122) | +0.03 [-0.00, +0.08] (54 of 54) |
+| all+topq_cross | rank_sb | rank | +0.10 [+0.07, +0.12] (122 of 122) | +0.01 [-0.01, +0.02] (54 of 54) |
+| all+topq_cross | rank_sb | rank2 | +0.06 [+0.03, +0.08] (122 of 122) | +0.01 [-0.01, +0.02] (54 of 54) |
+| all+topq_cross | rank_sb | infl | +0.05 [-0.14, +0.21] (120 of 121) | +0.19 [+0.01, +0.34] (53 of 53) |
+| all+topq_cross | rank_sb | infl_sd | +0.28 [+0.04, +0.55] (122 of 122) | +0.80 [+0.45, +0.97] (54 of 54) |
+| all+topq_cross | rank_sb | infl_rank | -0.00 [-0.04, +0.03] (122 of 122) | +0.03 [-0.00, +0.08] (54 of 54) |
+| all | icc | rank | -0.08 [-0.11, -0.01] (61 of 61) | -0.09 [-0.13, -0.03] (27 of 27) |
+| all | icc | rank2 | -0.11 [-0.15, -0.02] (61 of 61) | -0.09 [-0.14, -0.04] (27 of 27) |
+| all | icc | infl | +0.08 [-0.03, +0.24] (58 of 60) | +0.08 [+0.03, +0.25] (27 of 27) |
+| all | icc | infl_sd | +0.74 [+0.23, +0.90] (61 of 61) | +0.76 [+0.44, +1.01] (27 of 27) |
+| all | icc | infl_rank | +0.01 [-0.01, +0.03] (61 of 61) | +0.01 [-0.00, +0.04] (27 of 27) |
+| all | rank_pair | rank | +0.03 [+0.01, +0.05] (60 of 61) | +0.01 [-0.01, +0.03] (27 of 27) |
+| all | rank_pair | rank2 | +0.02 [-0.01, +0.02] (60 of 61) | +0.01 [-0.01, +0.02] (27 of 27) |
+| all | rank_pair | infl | +0.14 [+0.04, +0.30] (59 of 60) | +0.14 [+0.07, +0.27] (27 of 27) |
+| all | rank_pair | infl_sd | +0.48 [+0.18, +0.75] (60 of 61) | +0.74 [+0.37, +0.90] (27 of 27) |
+| all | rank_pair | infl_rank | +0.01 [-0.01, +0.03] (60 of 61) | +0.01 [-0.00, +0.05] (27 of 27) |
+| all | rank_sb2 | rank | +0.00 [-0.01, +0.01] (61 of 61) | -0.01 [-0.02, -0.00] (27 of 27) |
+| all | rank_sb2 | rank2 | -0.02 [-0.03, -0.01] (61 of 61) | -0.01 [-0.03, -0.00] (27 of 27) |
+| all | rank_sb2 | infl | +0.21 [+0.07, +0.35] (60 of 60) | +0.19 [+0.06, +0.33] (27 of 27) |
+| all | rank_sb2 | infl_sd | +0.59 [+0.16, +0.77] (61 of 61) | +0.74 [+0.39, +0.91] (27 of 27) |
+| all | rank_sb2 | infl_rank | +0.02 [-0.00, +0.04] (61 of 61) | +0.03 [-0.00, +0.05] (27 of 27) |
+| all | rank_sb | rank | +0.06 [+0.02, +0.08] (59 of 61) | -0.01 [-0.02, +0.00] (27 of 27) |
+| all | rank_sb | rank2 | +0.03 [+0.01, +0.06] (59 of 61) | -0.01 [-0.03, -0.00] (27 of 27) |
+| all | rank_sb | infl | +0.12 [+0.02, +0.32] (58 of 60) | +0.19 [+0.06, +0.32] (27 of 27) |
+| all | rank_sb | infl_sd | +0.46 [+0.08, +0.72] (59 of 61) | +0.74 [+0.39, +0.91] (27 of 27) |
+| all | rank_sb | infl_rank | +0.02 [-0.01, +0.04] (59 of 61) | +0.03 [-0.00, +0.05] (27 of 27) |
+
+Rank-based reliability inside the draft's ICC bins (pools all + top quarter same seeds): median (p) / (s2) (n)
+
+| ICC bin | RL | RL-3 | SL |
+|---|---|---|---|
+| [0,0.2) | 0.24 / 0.19 (24) | 0.02 / 0.01 (12) | 0.42 / 0.25 (42) |
+| [0.2,0.4) | 0.38 / 0.33 (24) | 0.38 / 0.37 (7) | 0.77 / 0.64 (70) |
+| [0.4,0.6) | 0.49 / 0.46 (25) | 0.57 / 0.56 (5) | 0.85 / 0.75 (140) |
+| [0.6,0.8) | 0.69 / 0.65 (26) | 0.72 / 0.66 (15) | 0.85 / 0.80 (277) |
+| [0.8,0.9) | 0.85 / 0.83 (14) | 0.78 / 0.76 (7) | 0.88 / 0.84 (351) |
+| [0.9,0.97) | 0.88 / 0.85 (9) | 0.89 / 0.87 (7) | 0.93 / 0.91 (743) |
+| [0.97,1] | - | 0.85 / 0.82 (1) | 0.97 / 0.96 (695) |
+
+done in 631s

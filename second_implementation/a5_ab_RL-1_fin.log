@@ -1,0 +1,45 @@
+e_k {4: 1.029375373003964, 8: 1.4236003060452773, 16: 1.7659913930547881, 64: 2.3437334650794392}
+identity check atari_battle_zone_dqn k16 n3: protocol (A/B halves, all 252 x 10) 0.45972  vs  all-remaining-seeds truth 0.45972
+ 0 atari_battle_zone_dqn                meas16_3 exact 0.4597 expl 0.4577 (0.0022)  a 0.2907  vr 2.34  ii 0.582 zero 0.000  within2 0.650  t=2s
+ 1 atari_battle_zone_ppo                meas16_3 exact 0.7615 expl 0.7599 (0.0013)  a 0.3333  vr 1.93  ii 0.907 zero 0.000  within2 0.339  t=5s
+ 2 atari_double_dunk_dqn                meas16_3 exact 0.4265 expl 0.4299 (0.0018)  a 0.1918  vr 2.49  ii 0.457 zero 0.000  within2 0.303  t=7s
+ 3 atari_double_dunk_ppo                meas16_3 exact 0.1503 expl 0.1503 (0.0040)  a 0.2412  vr 3.67  ii 0.143 zero 0.000  within2 0.510  t=10s
+ 4 atari_phoenix_dqn                    meas16_3 exact 0.5412 expl 0.5407 (0.0020)  a 0.3193  vr 3.07  ii 0.567 zero 0.000  within2 0.536  t=13s
+ 5 atari_phoenix_ppo                    meas16_3 exact 0.3330 expl 0.3386 (0.0042)  a 0.1863  vr 2.79  ii 0.271 zero 0.000  within2 0.366  t=15s
+ 6 atari_qbert_dqn                      meas16_3 exact 0.3028 expl 0.3030 (0.0021)  a 0.1953  vr 3.23  ii 0.285 zero 0.000  within2 0.475  t=16s
+ 7 atari_qbert_ppo                      meas16_3 exact 0.2826 expl 0.2820 (0.0038)  a 0.1921  vr 3.88  ii 0.250 zero 0.000  within2 0.435  t=18s
+ 8 atari_this_game_dqn                  meas16_3 exact 0.3349 expl 0.3372 (0.0014)  a 0.3230  vr 1.39  ii 0.528 zero 0.000  within2 0.962  t=20s
+ 9 atari_this_game_ppo                  meas16_3 exact 0.3729 expl 0.3732 (0.0012)  a 0.3081  vr 1.37  ii 0.549 zero 0.000  within2 0.937  t=22s
+10 box2d_bipedal_walker_ppo             meas16_3 exact 0.4768 expl 0.4764 (0.0014)  a 0.2356  vr 0.82  ii 1.643 zero 0.000  within2 0.458  t=24s
+11 box2d_bipedal_walker_sac             meas16_3 exact 0.6759 expl 0.6764 (0.0017)  a 0.4267  vr 2.75  ii 1.225 zero 0.000  within2 0.664  t=25s
+12 box2d_continuous_lunar_lander_ppo    meas16_3 exact 0.0896 expl 0.0895 (0.0005)  a 0.2448  vr 0.16  ii 0.798 zero 0.000  within2 0.313  t=27s
+13 box2d_continuous_lunar_lander_sac    meas16_3 exact 0.0509 expl 0.0509 (0.0002)  a 0.2857  vr 0.09  ii 2.276 zero 0.000  within2 0.043  t=29s
+14 box2d_lunar_lander_dqn               meas16_3 exact 0.4002 expl 0.3999 (0.0011)  a 0.6100  vr 0.90  ii 0.973 zero 0.000  within2 0.767  t=30s
+15 box2d_lunar_lander_ppo               meas16_3 exact 0.0556 expl 0.0556 (0.0003)  a 0.2433  vr 0.05  ii 1.129 zero 0.000  within2 0.163  t=32s
+16 brax_ant_ppo                         meas16_3 exact 0.1029 expl 0.1034 (0.0013)  a 0.2071  vr 0.76  ii 0.573 zero 0.000  within2 0.322  t=34s
+17 brax_ant_sac                         meas16_3 exact 0.4121 expl 0.4149 (0.0025)  a 0.2686  vr 1.57  ii 0.861 zero 0.000  within2 0.577  t=35s
+18 brax_halfcheetah_ppo                 meas16_3 exact 0.5042 expl 0.5051 (0.0007)  a 0.5285  vr 1.06  ii 6.310 zero 0.000  within2 0.906  t=37s
+19 brax_halfcheetah_sac                 meas16_3 exact 0.2544 expl 0.2534 (0.0008)  a 0.3967  vr 1.12  ii 1.185 zero 0.000  within2 0.532  t=39s
+20 brax_hopper_ppo                      meas16_3 exact 0.2095 expl 0.2091 (0.0009)  a 0.3340  vr 0.72  ii 1.205 zero 0.000  within2 0.626  t=40s
+21 brax_hopper_sac                      meas16_3 exact 0.7956 expl 0.7979 (0.0007)  a 0.4636  vr 1.48  ii 2.328 zero 0.000  within2 0.626  t=42s
+22 brax_humanoid_ppo                    meas16_3 exact 0.0243 expl 0.0242 (0.0002)  a 0.3138  vr 0.08  ii 4.108 zero 0.000  within2 0.015  t=44s
+23 brax_humanoid_sac                    meas16_3 exact 0.2167 expl 0.2160 (0.0007)  a 0.4672  vr 0.26  ii 1.152 zero 0.000  within2 0.400  t=45s
+24 cc_acrobot_dqn                       meas16_3 exact 0.0465 expl 0.0469 (0.0003)  a 0.3683  vr 0.09  ii 2.268 zero 0.000  within2 0.024  t=47s
+25 cc_acrobot_ppo                       meas16_3 exact 0.0265 expl 0.0262 (0.0003)  a 0.3658  vr 0.01  ii 0.944 zero 0.000  within2 0.018  t=49s
+26 cc_cartpole_dqn                      meas16_3 exact 0.7927 expl 0.7936 (0.0008)  a 0.5200  vr 1.66  ii 2.625 zero 0.418  within2 0.735  t=50s
+27 cc_cartpole_ppo                      meas16_3 exact 0.2899 expl 0.2889 (0.0008)  a 0.3981  vr 0.62  ii 43.003 zero 0.904  within2 0.770  t=52s
+28 cc_continuous_mountain_car_ppo       meas16_3 exact 0.0602 expl 0.0596 (0.0004)  a 0.3571  vr 0.11  ii 3.908 zero 0.000  within2 0.053  t=54s
+29 cc_continuous_mountain_car_sac       meas16_3 exact 0.8392 expl 0.8366 (0.0021)  a 0.9886  vr 0.02  ii 0.996 zero 0.000  within2 0.034  t=55s
+30 cc_mountain_car_dqn                  meas16_3 exact 0.6082 expl 0.6076 (0.0024)  a 0.3976  vr 2.63  ii 1.139 zero 0.000  within2 0.684  t=57s
+31 cc_mountain_car_ppo                  meas16_3 exact 0.7923 expl 0.7857 (0.0021)  a 0.5923  vr 3.18  ii 0.562 zero 0.299  within2 0.401  t=58s
+32 cc_pendulum_ppo                      meas16_3 exact 0.5057 expl 0.5067 (0.0021)  a 0.4542  vr 1.72  ii 0.658 zero 0.000  within2 0.764  t=60s
+33 cc_pendulum_sac                      meas16_3 exact 0.4031 expl 0.4059 (0.0012)  a 0.3315  vr 2.66  ii 0.617 zero 0.000  within2 0.572  t=62s
+34 minigrid_door_key_dqn                meas16_3 exact 0.8717 expl 0.8696 (0.0029)  a 0.6950  vr 3.48  ii 0.576 zero 0.224  within2 0.529  t=63s
+35 minigrid_door_key_ppo                meas16_3 exact 0.0969 expl 0.0979 (0.0009)  a 0.1109  vr 2.80  ii 1.272 zero 0.001  within2 0.393  t=65s
+36 minigrid_empty_random_dqn            meas16_3 exact 0.5376 expl 0.5356 (0.0027)  a 0.3575  vr 3.85  ii 0.503 zero 0.010  within2 0.591  t=66s
+37 minigrid_empty_random_ppo            meas16_3 exact 0.0428 expl 0.0427 (0.0003)  a 0.2439  vr 0.09  ii 7.939 zero 0.000  within2 0.088  t=68s
+38 minigrid_four_rooms_dqn              meas16_3 exact 0.5394 expl 0.5368 (0.0028)  a 0.4430  vr 2.65  ii 0.458 zero 0.000  within2 0.826  t=70s
+39 minigrid_four_rooms_ppo              meas16_3 exact 0.2839 expl 0.2811 (0.0012)  a 0.3361  vr 2.08  ii 0.339 zero 0.000  within2 0.869  t=71s
+40 minigrid_unlock_dqn                  meas16_3 exact 0.8183 expl 0.8234 (0.0031)  a 0.9245  vr 2.30  ii 0.823 zero 0.762  within2 0.196  t=73s
+41 minigrid_unlock_ppo                  meas16_3 exact 0.1075 expl 0.1118 (0.0028)  a 0.1539  vr 3.98  ii 0.078 zero 0.019  within2 0.478  t=75s
+done 75 s

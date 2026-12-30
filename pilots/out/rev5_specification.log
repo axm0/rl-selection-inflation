@@ -1,0 +1,120 @@
+default floor reproduces arl_v2.load and load_rl2 exactly on 42 + 19 landscapes; 1000 repetitions per landscape and specification, 100 splits for the cross-fitted quarter, 2000 bootstrap resamples
+ Landscapes where the scale unit (95th percentile - median of the truth) is zero in some repetitions: 1: minigrid_unlock_dqn (100% of repetitions)
+
+================ RL-1: 42 landscapes, 21 environments
+ Default, recomputed here, against the draft:
+  rel_all         median +0.736 [+0.689, +0.794]  MC se 0.0000 | draft +0.740 (its MC se about 0.0000) | agrees | reading 'above 0.5': True
+  rel_topq_same   median +0.329 [+0.249, +0.432]  MC se 0.0000 | draft +0.330 (its MC se about 0.0000) | agrees | reading 'below 0.5': True
+  rel_topq_cross  median +0.367 [+0.296, +0.467]  MC se 0.0048 | draft +0.380 (its MC se about 0.0107) | agrees | reading 'below 0.5': True
+  rank1           median +0.766 [+0.707, +0.830]  MC se 0.0005 | draft +0.770 (its MC se about 0.0025) | agrees | reading 'above 0.5': True
+  infl64_n1       median +0.393 [+0.313, +0.462]  MC se 0.0069 | draft +0.390 (its MC se about 0.0154) | agrees | reading 'interval above zero': True
+  infl64_n3       median +0.175 [+0.127, +0.221]  MC se 0.0057 | draft +0.170 (its MC se about 0.0128) | agrees | reading 'interval above zero': True
+  sh_15           mean   +0.005 [-0.016, +0.024]  MC se 0.0009 | draft +0.006 (its MC se about 0.0020) | agrees | reading 'interval includes zero': True
+  n2_15           mean   -0.043 [-0.050, -0.033]  MC se 0.0009 | draft -0.040 (its MC se about 0.0019) | agrees | reading 'interval below zero': True
+ Heavy clipping (more than 10% of all values clipped or missing): 6: box2d_bipedal_walker_ppo (16%: clipped 0%, missing 16%; final checkpoint 19%), brax_ant_ppo (22%: clipped 22%, missing 0%; final checkpoint 23%), brax_halfcheetah_ppo (36%: clipped 18%, missing 18%; final checkpoint 45%), brax_humanoid_ppo (23%: clipped 23%, missing 0%; final checkpoint 24%), cc_continuous_mountain_car_sac (23%: clipped 10%, missing 13%; final checkpoint 29%), cc_pendulum_sac (10%: clipped 4%, missing 6%; final checkpoint 16%)
+ Degenerate scale ((95th percentile - median of configuration means) below one seed standard deviation, or more than half the configurations at the lowest mean): 10: brax_humanoid_ppo (ratio 0.13, at lowest 12%), cc_acrobot_ppo (ratio 0.12, at lowest 5%), cc_continuous_mountain_car_sac (ratio 0.01, at lowest 14%), cc_mountain_car_dqn (ratio 4.17, at lowest 50%), cc_mountain_car_ppo (ratio 0.97, at lowest 86%), minigrid_door_key_dqn (ratio 1.76, at lowest 85%), minigrid_door_key_ppo (ratio 13.41, at lowest 59%), minigrid_empty_random_dqn (ratio 5.01, at lowest 65%), minigrid_unlock_dqn (ratio 0.27, at lowest 95%), minigrid_unlock_ppo (ratio 5.50, at lowest 66%)
+
+ Table: one alternative at a time. '=' not affected by the choice; '*' the draft's reading changes; '!' outside the default's 95% interval; 'u' the unit of the quantity changed
+  choice                             | alternative                                                    |      rel_all | rel_topq_same | rel_topq_cross |        rank1 |    infl64_n1 |    infl64_n3 |        sh_15 |        n2_15
+  DEFAULT                            |                                                                |       +0.736 |       +0.329 |       +0.367 |       +0.766 |       +0.393 |       +0.175 |       +0.005 |       -0.043
+    95% interval, lower              |                                                                |       +0.689 |       +0.249 |       +0.296 |       +0.707 |       +0.313 |       +0.127 |       -0.016 |       -0.050
+    95% interval, upper              |                                                                |       +0.794 |       +0.432 |       +0.467 |       +0.830 |       +0.462 |       +0.221 |       +0.024 |       -0.033
+  floor for failed runs              | Q1 - 1.5 IQR, clip and fill                                    |       +0.747 |       +0.329 |       +0.367 |       +0.766 |       +0.382 |       +0.175 |       +0.005 |       -0.043
+  floor for failed runs              | none: no clipping; missing runs at Q1 - 3 IQR                  |       +0.698 |       +0.329 |       +0.364 |       +0.766 |       +0.413 |       +0.186 |       +0.005 |       -0.042
+  floor for failed runs              | minimum finite value: no clipping; missing runs at the minimum |       +0.736 |       +0.329 |       +0.364 |       +0.766 |       +0.413 |       +0.186 |       +0.005 |       -0.042
+  scale unit                         | 90th percentile - median                                       |        =        |        =        |        =        |        =        |      +0.509u |      +0.225u |        =        |        =       
+  scale unit                         | interquartile range of truth                                   |        =        |        =        |        =        |        =        |      +0.658u |      +0.338u |        =        |        =       
+  scale unit                         | one seed's standard deviation (pooled within configuration, tr |        =        |        =        |        =        |        =        |      +1.434u |      +0.593u |        =        |        =       
+  where the scale is computed        | means over all seeds, once                                     |        =        |        =        |        =        |        =        |       +0.395 |       +0.172 |        =        |        =       
+  repetitions where the scale is zer | dropped (scale below 1e-9), as reliability_curve.py does       |        =        |        =        |        =        |        =        |       +0.382 |       +0.165 |        =        |        =       
+  ties among candidates              | first (lowest configuration index)                             |        =        |        =        |       +0.367 |        =        |       +0.381 |       +0.175 |       +0.007 |       -0.043
+  ties in the truth ranking          | strict (share of configurations strictly worse)                |        =        |        =        |        =        |        =        |        =        |        =        |       +0.000 |       -0.048
+  top quarter                        | best third by mean                                             |        =        |       +0.404 |       +0.431 |        =        |        =        |        =        |        =        |        =       
+  top quarter                        | best fifth by mean                                             |        =        |       +0.265 |       +0.338 |        =        |        =        |        =        |        =        |        =       
+  top quarter                        | best quarter by median over seeds                              |        =        |       +0.305 |       +0.373 |        =        |        =        |        =        |        =        |        =       
+  seeds used to choose the cross-fit | half as many: 2 and 10                                         |        =        |        =        |       +0.397 |        =        |        =        |        =        |        =        |        =       
+  truth seeds                        | 2                                                              |        =        |        =        |        =        |       +0.735 |       +0.395 |       +0.162 |       +0.007 |       -0.042
+  truth seeds                        | 3 (RL-1), 5 (RL-2)                                             |        =        |        =        |        =        |       +0.751 |       +0.390 |       +0.169 |       +0.006 |       -0.042
+  truth seeds                        | every seed not used for selection in that comparison (RL-1: 9, |        =        |        =        |        =        |       +0.778 |       +0.384 |       +0.172 |       +0.005 |       -0.043
+  final score                        | mean of the last two checkpoints                               |       +0.788 |      +0.444! |       +0.457 |       +0.815 |      +0.273! |      +0.107! |       +0.001 |       -0.046
+  score of the chosen configuration  | truth scaled by (95th percentile - median), clipped to [-1, 1. |        =        |        =        |        =        |        =        |        =        |        =        |      +0.043u |      -0.123u
+  score of the chosen configuration  | 1 if among the best tenth                                      |        =        |        =        |        =        |        =        |        =        |        =        |      +0.045u |      -0.134u
+  budget actually spent              | one-seed random search limited to 14 runs                      |        =        |        =        |        =        |        =        |        =        |        =        |       +0.009 |       -0.038
+  successive-halving design          | reduction factor 2, rungs 10%, 20%, 40%, 80%                   |        =        |        =        |        =        |        =        |        =        |        =        |      +0.019* |        =       
+  successive-halving design          | reduction factor 3, one rung at 30%                            |        =        |        =        |        =        |        =        |        =        |        =        |      +0.017* |        =       
+  landscapes included                | without the 6 with heavy clipping                              |       +0.734 |       +0.341 |       +0.391 |       +0.766 |       +0.378 |       +0.175 |       +0.007 |       -0.044
+  landscapes included                | without the 10 with a degenerate scale                         |       +0.743 |       +0.329 |       +0.391 |       +0.803 |       +0.367 |       +0.159 |       +0.015 |       -0.041
+  summary over landscapes            | mean where the default is the median, and the reverse          |      +0.685! |       +0.357 |       +0.401 |       +0.742 | +61877564.531! | +41232800.964! |     +0.027*! |       -0.046
+ Intervals of the cells whose reading changes or that left the default interval:
+   final score -> mean of the last two checkpoints: rel_topq_same +0.329 -> +0.444 [+0.290, +0.537]
+   final score -> mean of the last two checkpoints: infl64_n1 +0.393 -> +0.273 [+0.236, +0.379]
+   final score -> mean of the last two checkpoints: infl64_n3 +0.175 -> +0.107 [+0.090, +0.145]
+   successive-halving design -> reduction factor 2, rungs 10%, 20%, 40%, 80%: sh_15 +0.005 -> +0.019 [+0.000, +0.035]  READING CHANGES ('interval includes zero' now False)
+   successive-halving design -> reduction factor 3, one rung at 30%: sh_15 +0.005 -> +0.017 [+0.008, +0.025]  READING CHANGES ('interval includes zero' now False)
+   summary over landscapes -> the other one: rel_all +0.736 -> +0.685 [+0.625, +0.741]
+   summary over landscapes -> the other one: infl64_n1 +0.393 -> +61877564.531 [+0.485, +185632682.842]
+   summary over landscapes -> the other one: infl64_n3 +0.175 -> +41232800.964 [+0.235, +123698394.607]
+   summary over landscapes -> the other one: sh_15 +0.005 -> +0.027 [+0.001, +0.037]  READING CHANGES ('interval includes zero' now False)
+  [RL-1 done, 45 s]
+ Landscapes where the scale unit (95th percentile - median of the truth) is zero in some repetitions: 0: 
+
+================ RL-2: 19 landscapes, 10 environments
+ Default, recomputed here, against the draft:
+  rel_all         median +0.537 [+0.455, +0.727]  MC se 0.0000 | draft +0.540 (its MC se about 0.0000) | agrees | reading 'above 0.5': True
+  rel_topq_same   median +0.213 [+0.040, +0.334]  MC se 0.0000 | draft +0.210 (its MC se about 0.0000) | agrees | reading 'below 0.5': True
+  rel_topq_cross  median +0.224 [+0.078, +0.354]  MC se 0.0035 | draft +0.240 (its MC se about 0.0078) | agrees | reading 'below 0.5': True
+  rank1           median +0.750 [+0.588, +0.793]  MC se 0.0037 | draft +0.760 (its MC se about 0.0187) | agrees | reading 'above 0.5': True
+  infl64_n1       median +0.752 [+0.228, +1.421]  MC se 0.0106 | draft +0.750 (its MC se about 0.0238) | agrees | reading 'interval above zero': True
+  infl64_n3       median +0.409 [+0.072, +0.786]  MC se 0.0120 | draft +0.360 (its MC se about 0.0268) | agrees | reading 'interval above zero': True
+  n2_15           mean   -0.011 [-0.041, +0.021]  MC se 0.0016 | draft -0.007 (its MC se about 0.0036) | agrees | reading 'interval includes zero': True
+ Heavy clipping (more than 10% of all values clipped or missing): 1: sac_cc_continuous_mountain_car (19%: clipped 19%, missing 0%; final checkpoint 19%)
+ Degenerate scale ((95th percentile - median of configuration means) below one seed standard deviation, or more than half the configurations at the lowest mean): 9: ppo_brax_fast (ratio 0.83, at lowest 17%), ppo_cc_cartpole (ratio 0.98, at lowest 0%), ppo_cc_continuous_mountain_car (ratio 0.22, at lowest 2%), ppo_cc_mountain_car (ratio 1.11, at lowest 76%), ppo_cc_pendulum (ratio 0.93, at lowest 0%), ppo_xland_door_key (ratio 8.12, at lowest 65%), ppo_xland_empty_random (ratio 0.78, at lowest 0%), sac_brax_fast (ratio 0.96, at lowest 1%), sac_cc_continuous_mountain_car (ratio 0.52, at lowest 0%)
+
+ Table: one alternative at a time. '=' not affected by the choice; '*' the draft's reading changes; '!' outside the default's 95% interval; 'u' the unit of the quantity changed
+  choice                             | alternative                                                    |      rel_all | rel_topq_same | rel_topq_cross |        rank1 |    infl64_n1 |    infl64_n3 |        n2_15
+  DEFAULT                            |                                                                |       +0.537 |       +0.213 |       +0.224 |       +0.750 |       +0.752 |       +0.409 |       -0.011
+    95% interval, lower              |                                                                |       +0.455 |       +0.040 |       +0.078 |       +0.588 |       +0.228 |       +0.072 |       -0.041
+    95% interval, upper              |                                                                |       +0.727 |       +0.334 |       +0.354 |       +0.793 |       +1.421 |       +0.786 |       +0.021
+  floor for failed runs              | Q1 - 1.5 IQR, clip and fill                                    |       +0.537 |       +0.213 |       +0.224 |       +0.750 |       +0.752 |       +0.409 |       -0.011
+  floor for failed runs              | none: no clipping; missing runs at Q1 - 3 IQR                  |       +0.517 |       +0.213 |       +0.224 |       +0.750 |       +0.752 |       +0.409 |       -0.011
+  floor for failed runs              | minimum finite value: no clipping; missing runs at the minimum |       +0.517 |       +0.213 |       +0.224 |       +0.750 |       +0.752 |       +0.409 |       -0.011
+  scale unit                         | 90th percentile - median                                       |        =        |        =        |        =        |        =        |      +0.858u |      +0.486u |        =       
+  scale unit                         | interquartile range of truth                                   |        =        |        =        |        =        |        =        |      +1.142u |      +0.599u |        =       
+  scale unit                         | one seed's standard deviation (pooled within configuration, tr |        =        |        =        |        =        |        =        |      +1.567u |      +0.782u |        =       
+  where the scale is computed        | means over all seeds, once                                     |        =        |        =        |        =        |        =        |       +0.774 |       +0.436 |        =       
+  repetitions where the scale is zer | dropped (scale below 1e-9), as reliability_curve.py does       |        =        |        =        |        =        |        =        |       +0.752 |       +0.409 |        =       
+  ties among candidates              | first (lowest configuration index)                             |        =        |        =        |       +0.224 |        =        |       +0.735 |       +0.416 |       -0.011
+  ties in the truth ranking          | strict (share of configurations strictly worse)                |        =        |        =        |        =        |        =        |        =        |        =        |       -0.016
+  top quarter                        | best third by mean                                             |        =        |       +0.300 |       +0.324 |        =        |        =        |        =        |        =       
+  top quarter                        | best fifth by mean                                             |        =        |       +0.204 |       +0.170 |        =        |        =        |        =        |        =       
+  top quarter                        | best quarter by median over seeds                              |        =        |       +0.191 |       +0.208 |        =        |        =        |        =        |        =       
+  seeds used to choose the cross-fit | half as many: 2 and 10                                         |        =        |        =        |       +0.215 |        =        |        =        |        =        |        =       
+  truth seeds                        | 2                                                              |        =        |        =        |        =        |       +0.661 |       +0.525 |       +0.325 |       -0.015
+  truth seeds                        | 3 (RL-1), 5 (RL-2)                                             |        =        |        =        |        =        |       +0.718 |       +0.658 |       +0.354 |       -0.013
+  truth seeds                        | every seed not used for selection in that comparison (RL-1: 9, |        =        |        =        |        =        |       +0.754 |       +0.772 |       +0.431 |       -0.009
+  score of the chosen configuration  | truth scaled by (95th percentile - median), clipped to [-1, 1. |        =        |        =        |        =        |        =        |        =        |        =        |      -0.035u
+  score of the chosen configuration  | 1 if among the best tenth                                      |        =        |        =        |        =        |        =        |        =        |        =        |     -0.079u*
+  budget actually spent              | one-seed random search limited to 14 runs                      |        =        |        =        |        =        |        =        |        =        |        =        |       -0.008
+  landscapes included                | without the 1 with heavy clipping                              |       +0.590 |       +0.242 |       +0.254 |       +0.757 |       +0.706 |       +0.385 |       -0.017
+  landscapes included                | without the 9 with a degenerate scale                          |       +0.590 |       +0.321 |       +0.339 |       +0.767 |       +0.468 |       +0.158 |     -0.044*!
+  summary over landscapes            | mean where the default is the median, and the reverse          |       +0.584 |       +0.250 |       +0.273 |       +0.696 |      +1.867! |      +0.928! |       -0.025
+ Intervals of the cells whose reading changes or that left the default interval:
+   score of the chosen configuration -> 1 if among the best tenth: n2_15 -0.011 -> -0.079 [-0.127, -0.027]  READING CHANGES ('interval includes zero' now False)  (unit changed)
+   landscapes included -> without the 9 with a degenerate scale: n2_15 -0.011 -> -0.044 [-0.054, -0.034]  READING CHANGES ('interval includes zero' now False)
+   summary over landscapes -> the other one: infl64_n1 +0.752 -> +1.867 [+0.595, +3.927]
+   summary over landscapes -> the other one: infl64_n3 +0.409 -> +0.928 [+0.297, +1.966]
+  [RL-2 done, 196 s]
+
+Choices not varied here, and why:
+  - missing runs dropped instead of set to the floor: a search has to give a failed run some value, and dropping needs unbalanced estimators through the whole pipeline; six RL-1 landscapes have 2% to 18% missing runs, RL-2 has none; the 'minimum finite value' row is the harshest fill and 'none' the mildest
+  - RL-2 de-duplication (19 files, not 20): not discretionary: the dropped file is byte-identical to one that is kept
+  - selection/truth split other than the number of truth seeds: covered by the truth-seed rows; RL-1 has 10 seeds, so more selection seeds means fewer truth seeds
+  - every RL-3 choice (static configurations, alignment at the shortest common length, 20-evaluation minimum, 95% then 70% shared-seed rule, 4 seeds and 100 configurations, file layout, ragged-length skip, completed downloads only): RL-3 is still downloading and each alternative needs the raw run files re-read (minutes per environment); the task was limited to RL-1 and RL-2
+  - final score as the mean of the last 10% of evaluations: only RL-3 has 100 evaluations; on RL-1 the nearest alternative (mean of the last two of ten checkpoints) is in the table; RL-2 has final returns only
+  - the supervised collection's choices: 5.8 million runs, the slow step of the pipeline; outside this task
+  - budgets other than 15: in rev5_budgets.py
+  - cluster unit of the bootstrap: in rev5_dependence.py
+  - which search sizes are displayed, shrink_top and leave-one-seed-out, the predictor and its thirds, pilot thresholds, ICC bin edges: these belong to Sections 3.2, 3.4, 3.5 and 3.7 and do not enter the headlines above
+  - 'clearly better' at 1.96 Monte Carlo standard errors: a wording choice; see rev5_dependence.py part (c)
+
+done in 196 s

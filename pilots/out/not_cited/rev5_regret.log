@@ -1,0 +1,523 @@
+rev5_regret.py  seed 5052  repetitions per landscape: RL-1 20000, RL-2 20000  bootstrap resamples 4000
+  rl1 atari_battle_zone_dqn done
+  rl1 atari_battle_zone_ppo done
+  rl1 atari_double_dunk_dqn done
+  rl1 atari_double_dunk_ppo done
+  rl1 atari_phoenix_dqn done
+  rl1 atari_phoenix_ppo done
+  rl1 atari_qbert_dqn done
+  rl1 atari_qbert_ppo done
+  rl1 atari_this_game_dqn done
+  rl1 atari_this_game_ppo done
+  rl1 box2d_bipedal_walker_ppo done
+  rl1 box2d_bipedal_walker_sac done
+  rl1 box2d_continuous_lunar_lander_ppo done
+  rl1 box2d_continuous_lunar_lander_sac done
+  rl1 box2d_lunar_lander_dqn done
+  rl1 box2d_lunar_lander_ppo done
+  rl1 brax_ant_ppo done
+  rl1 brax_ant_sac done
+  rl1 brax_halfcheetah_ppo done
+  rl1 brax_halfcheetah_sac done
+  rl1 brax_hopper_ppo done
+  rl1 brax_hopper_sac done
+  rl1 brax_humanoid_ppo done
+  rl1 brax_humanoid_sac done
+  rl1 cc_acrobot_dqn done
+  rl1 cc_acrobot_ppo done
+  rl1 cc_cartpole_dqn done
+  rl1 cc_cartpole_ppo done   flags: zero_var_top
+  rl1 cc_continuous_mountain_car_ppo done
+  rl1 cc_continuous_mountain_car_sac done   flags: small_headroom
+  rl1 cc_mountain_car_dqn done   flags: median_at_floor
+  rl1 cc_mountain_car_ppo done   flags: zero_var_top, median_at_floor
+  rl1 cc_pendulum_ppo done
+  rl1 cc_pendulum_sac done
+  rl1 minigrid_door_key_dqn done   flags: zero_var_top, median_at_floor
+  rl1 minigrid_door_key_ppo done   flags: median_at_floor
+  rl1 minigrid_empty_random_dqn done   flags: median_at_floor
+  rl1 minigrid_empty_random_ppo done
+  rl1 minigrid_four_rooms_dqn done
+  rl1 minigrid_four_rooms_ppo done
+  rl1 minigrid_unlock_dqn done   flags: zero_var_top, median_at_floor
+  rl1 minigrid_unlock_ppo done   flags: median_at_floor
+RL-1 finished at 172 s
+  rl2 dqn_cc_acrobot done
+  rl2 dqn_cc_cartpole done
+  rl2 dqn_cc_mountain_car done
+  rl2 dqn_xland_empty_random done
+  rl2 dqn_xland_four_rooms done
+  rl2 ppo_brax_fast done
+  rl2 ppo_brax_halfcheetah done
+  rl2 ppo_cc_acrobot done
+  rl2 ppo_cc_cartpole done
+  rl2 ppo_cc_continuous_mountain_car done
+  rl2 ppo_cc_mountain_car done   flags: median_at_floor
+  rl2 ppo_cc_pendulum done
+  rl2 ppo_xland_door_key done   flags: median_at_floor
+  rl2 ppo_xland_empty_random done
+  rl2 ppo_xland_four_rooms done
+  rl2 sac_brax_fast done
+  rl2 sac_brax_halfcheetah done
+  rl2 sac_cc_continuous_mountain_car done
+  rl2 sac_cc_pendulum done
+RL-2 finished at 232 s
+
+Denominators per landscape (computed from all seeds; flags decided from these columns only)
+  RL-1 atari_battle_zone_dqn                sd_top       4503  best-median   2.09e+04 =   4.64 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  clipped 0.000  smallest per-repetition headroom 4.22 sd_top
+  RL-1 atari_battle_zone_ppo                sd_top       5907  best-median   2.47e+04 =   4.18 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  clipped 0.000  smallest per-repetition headroom 3.38 sd_top
+  RL-1 atari_double_dunk_dqn                sd_top      1.639  best-median      11.42 =   6.97 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  clipped 0.000  smallest per-repetition headroom 6.58 sd_top
+  RL-1 atari_double_dunk_ppo                sd_top      1.843  best-median       16.5 =   8.95 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  clipped 0.000  smallest per-repetition headroom 8.92 sd_top
+  RL-1 atari_phoenix_dqn                    sd_top       2120  best-median       8889 =   4.19 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  clipped 0.000  smallest per-repetition headroom 3.78 sd_top
+  RL-1 atari_phoenix_ppo                    sd_top       1368  best-median  1.166e+04 =   8.52 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  clipped 0.000  smallest per-repetition headroom 7.66 sd_top
+  RL-1 atari_qbert_dqn                      sd_top       1877  best-median  1.522e+04 =   8.11 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  clipped 0.000  smallest per-repetition headroom 7.86 sd_top
+  RL-1 atari_qbert_ppo                      sd_top       1843  best-median  1.484e+04 =   8.05 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  clipped 0.000  smallest per-repetition headroom 7.78 sd_top
+  RL-1 atari_this_game_dqn                  sd_top       1469  best-median       8600 =   5.86 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  clipped 0.000  smallest per-repetition headroom 5.22 sd_top
+  RL-1 atari_this_game_ppo                  sd_top       1376  best-median       7265 =   5.28 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  clipped 0.000  smallest per-repetition headroom 4.84 sd_top
+  RL-1 box2d_bipedal_walker_ppo             sd_top      96.37  best-median        295 =   3.06 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.14  clipped 0.000  smallest per-repetition headroom 2.68 sd_top
+  RL-1 box2d_bipedal_walker_sac             sd_top      139.7  best-median      364.1 =   2.61 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  clipped 0.000  smallest per-repetition headroom 2.53 sd_top
+  RL-1 box2d_continuous_lunar_lander_ppo    sd_top      33.49  best-median      368.1 =  10.99 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.02  clipped 0.068  smallest per-repetition headroom 10.72 sd_top
+  RL-1 box2d_continuous_lunar_lander_sac    sd_top       35.7  best-median      358.9 =  10.05 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  clipped 0.001  smallest per-repetition headroom 9.55 sd_top
+  RL-1 box2d_lunar_lander_dqn               sd_top      118.7  best-median      294.8 =   2.48 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  clipped 0.031  smallest per-repetition headroom 2.13 sd_top
+  RL-1 box2d_lunar_lander_ppo               sd_top      61.11  best-median      473.2 =   7.74 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  clipped 0.009  smallest per-repetition headroom 6.66 sd_top
+  RL-1 brax_ant_ppo                         sd_top        624  best-median       5953 =   9.54 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.17  clipped 0.218  smallest per-repetition headroom 9.22 sd_top
+  RL-1 brax_ant_sac                         sd_top      665.8  best-median       3105 =   4.66 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  clipped 0.000  smallest per-repetition headroom 4.33 sd_top
+  RL-1 brax_halfcheetah_ppo                 sd_top       8666  best-median  1.628e+04 =   1.88 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.15  clipped 0.182  smallest per-repetition headroom 1.91 sd_top
+  RL-1 brax_halfcheetah_sac                 sd_top       1938  best-median       8081 =   4.17 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  clipped 0.000  smallest per-repetition headroom 3.93 sd_top
+  RL-1 brax_hopper_ppo                      sd_top      740.3  best-median       2732 =   3.69 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  clipped 0.058  smallest per-repetition headroom 3.57 sd_top
+  RL-1 brax_hopper_sac                      sd_top      874.6  best-median       1576 =   1.80 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  clipped 0.000  smallest per-repetition headroom 1.74 sd_top
+  RL-1 brax_humanoid_ppo                    sd_top       1298  best-median       8692 =   6.70 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.12  clipped 0.234  smallest per-repetition headroom 6.57 sd_top
+  RL-1 brax_humanoid_sac                    sd_top       1046  best-median       4462 =   4.27 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  clipped 0.000  smallest per-repetition headroom 3.76 sd_top
+  RL-1 cc_acrobot_dqn                       sd_top      5.345  best-median        208 =  38.92 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.16  clipped 0.000  smallest per-repetition headroom 34.40 sd_top
+  RL-1 cc_acrobot_ppo                       sd_top      3.648  best-median      19.39 =   5.31 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.05  clipped 0.000  smallest per-repetition headroom 4.18 sd_top
+  RL-1 cc_cartpole_dqn                      sd_top      159.5  best-median      278.4 =   1.75 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  clipped 0.000  smallest per-repetition headroom 1.75 sd_top
+  RL-1 cc_cartpole_ppo                      sd_top      56.69  best-median      134.2 =   2.37 sd_top  zero-variance share of top quarter 0.22  configurations at the minimum on every seed 0.00  clipped 0.000  smallest per-repetition headroom 2.05 sd_top   FLAGS: zero_var_top
+  RL-1 cc_continuous_mountain_car_ppo       sd_top      6.077  best-median      88.62 =  14.58 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.02  clipped 0.000  smallest per-repetition headroom 13.09 sd_top
+  RL-1 cc_continuous_mountain_car_sac       sd_top      9.436  best-median      9.331 =   0.99 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.14  clipped 0.103  smallest per-repetition headroom 0.56 sd_top   FLAGS: small_headroom
+  RL-1 cc_mountain_car_dqn                  sd_top      29.34  best-median      93.31 =   3.18 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.50  clipped 0.000  smallest per-repetition headroom 3.08 sd_top   FLAGS: median_at_floor
+  RL-1 cc_mountain_car_ppo                  sd_top      15.17  best-median      69.41 =   4.58 sd_top  zero-variance share of top quarter 0.45  configurations at the minimum on every seed 0.86  clipped 0.000  smallest per-repetition headroom 3.74 sd_top   FLAGS: zero_var_top, median_at_floor
+  RL-1 cc_pendulum_ppo                      sd_top      187.1  best-median      900.1 =   4.81 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  clipped 0.005  smallest per-repetition headroom 4.57 sd_top
+  RL-1 cc_pendulum_sac                      sd_top      264.1  best-median       1084 =   4.10 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.07  clipped 0.039  smallest per-repetition headroom 4.08 sd_top
+  RL-1 minigrid_door_key_dqn                sd_top    0.06967  best-median     0.1706 =   2.45 sd_top  zero-variance share of top quarter 0.39  configurations at the minimum on every seed 0.85  clipped 0.000  smallest per-repetition headroom 1.82 sd_top   FLAGS: zero_var_top, median_at_floor
+  RL-1 minigrid_door_key_ppo                sd_top     0.1208  best-median     0.9644 =   7.98 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.59  clipped 0.000  smallest per-repetition headroom 7.98 sd_top   FLAGS: median_at_floor
+  RL-1 minigrid_empty_random_dqn            sd_top     0.2304  best-median      0.946 =   4.11 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.65  clipped 0.000  smallest per-repetition headroom 4.03 sd_top   FLAGS: median_at_floor
+  RL-1 minigrid_empty_random_ppo            sd_top    0.01423  best-median     0.1965 =  13.81 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.02  clipped 0.000  smallest per-repetition headroom 11.34 sd_top
+  RL-1 minigrid_four_rooms_dqn              sd_top    0.01756  best-median    0.07457 =   4.25 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.17  clipped 0.000  smallest per-repetition headroom 3.58 sd_top
+  RL-1 minigrid_four_rooms_ppo              sd_top    0.02622  best-median     0.1259 =   4.80 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.07  clipped 0.000  smallest per-repetition headroom 4.29 sd_top
+  RL-1 minigrid_unlock_dqn                  sd_top   0.001402  best-median   0.003826 =   2.73 sd_top  zero-variance share of top quarter 0.80  configurations at the minimum on every seed 0.95  clipped 0.000  smallest per-repetition headroom 1.10 sd_top   FLAGS: zero_var_top, median_at_floor
+  RL-1 minigrid_unlock_ppo                  sd_top    0.05039  best-median     0.7148 =  14.18 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.66  clipped 0.000  smallest per-repetition headroom 13.40 sd_top   FLAGS: median_at_floor
+  RL-2 dqn_cc_acrobot                       sd_top      144.2  best-median      386.3 =   2.68 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.05  values at minimum 0.712  smallest per-repetition headroom 2.61 sd_top
+  RL-2 dqn_cc_cartpole                      sd_top      160.2  best-median      328.9 =   2.05 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  values at minimum 0.000  smallest per-repetition headroom 1.83 sd_top
+  RL-2 dqn_cc_mountain_car                  sd_top      24.11  best-median      81.22 =   3.37 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.41  values at minimum 0.831  smallest per-repetition headroom 2.96 sd_top
+  RL-2 dqn_xland_empty_random               sd_top     0.1601  best-median     0.7735 =   4.83 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.30  values at minimum 0.818  smallest per-repetition headroom 4.23 sd_top
+  RL-2 dqn_xland_four_rooms                 sd_top    0.03393  best-median     0.1736 =   5.12 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  values at minimum 0.455  smallest per-repetition headroom 4.71 sd_top
+  RL-2 ppo_brax_fast                        sd_top  2.047e+04  best-median  2.578e+04 =   1.26 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.17  values at minimum 0.289  smallest per-repetition headroom 0.86 sd_top
+  RL-2 ppo_brax_halfcheetah                 sd_top      206.5  best-median       4742 =  22.96 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.02  values at minimum 0.035  smallest per-repetition headroom 22.52 sd_top
+  RL-2 ppo_cc_acrobot                       sd_top      70.15  best-median      209.7 =   2.99 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.03  values at minimum 0.352  smallest per-repetition headroom 2.65 sd_top
+  RL-2 ppo_cc_cartpole                      sd_top       60.3  best-median      111.3 =   1.85 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  values at minimum 0.000  smallest per-repetition headroom 1.71 sd_top
+  RL-2 ppo_cc_continuous_mountain_car       sd_top       17.7  best-median      22.27 =   1.26 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.02  values at minimum 0.205  smallest per-repetition headroom 0.67 sd_top
+  RL-2 ppo_cc_mountain_car                  sd_top      14.56  best-median      50.29 =   3.45 sd_top  zero-variance share of top quarter 0.02  configurations at the minimum on every seed 0.76  values at minimum 0.959  smallest per-repetition headroom 2.85 sd_top   FLAGS: median_at_floor
+  RL-2 ppo_cc_pendulum                      sd_top      133.7  best-median      711.7 =   5.32 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  values at minimum 0.003  smallest per-repetition headroom 4.57 sd_top
+  RL-2 ppo_xland_door_key                   sd_top     0.2149  best-median      0.963 =   4.48 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.65  values at minimum 0.812  smallest per-repetition headroom 4.47 sd_top   FLAGS: median_at_floor
+  RL-2 ppo_xland_empty_random               sd_top    0.01012  best-median     0.1068 =  10.56 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  values at minimum 0.132  smallest per-repetition headroom 8.87 sd_top
+  RL-2 ppo_xland_four_rooms                 sd_top    0.03219  best-median      0.133 =   4.13 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  values at minimum 0.326  smallest per-repetition headroom 3.85 sd_top
+  RL-2 sac_brax_fast                        sd_top  1.183e+04  best-median  2.699e+04 =   2.28 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.01  values at minimum 0.213  smallest per-repetition headroom 2.06 sd_top
+  RL-2 sac_brax_halfcheetah                 sd_top      466.1  best-median       1229 =   2.64 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  values at minimum 0.000  smallest per-repetition headroom 2.45 sd_top
+  RL-2 sac_cc_continuous_mountain_car       sd_top       12.5  best-median      20.13 =   1.61 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  values at minimum 0.192  smallest per-repetition headroom 0.88 sd_top
+  RL-2 sac_cc_pendulum                      sd_top      39.93  best-median       1055 =  26.41 sd_top  zero-variance share of top quarter 0.00  configurations at the minimum on every seed 0.00  values at minimum 0.000  smallest per-repetition headroom 26.30 sd_top
+  RL-1: 9 of 42 landscapes flagged: cc_cartpole_ppo (zero_var_top); cc_continuous_mountain_car_sac (small_headroom); cc_mountain_car_dqn (median_at_floor); cc_mountain_car_ppo (zero_var_top, median_at_floor); minigrid_door_key_dqn (zero_var_top, median_at_floor); minigrid_door_key_ppo (median_at_floor); minigrid_empty_random_dqn (median_at_floor); minigrid_unlock_dqn (zero_var_top, median_at_floor); minigrid_unlock_ppo (median_at_floor)
+  RL-1 clean landscapes with 10% or more of values clipped (dropped in 'clean_lowclip'): brax_ant_ppo, brax_halfcheetah_ppo, brax_humanoid_ppo
+  RL-2: 2 of 19 landscapes flagged: ppo_cc_mountain_car (median_at_floor); ppo_xland_door_key (median_at_floor)
+
+Levels for one-seed random search (mean over landscapes [interval]; median): regret in seed-SD units, share of headroom, percentile rank
+  RL-1, truth 5 budget  15 all   : regret 2.385 [1.921, 2.905] (median 1.998)   headroom share 0.550 [0.493, 0.604] (median 0.556)   rank 0.848 (median 0.878)
+  RL-1, truth 5 budget  15 clean : regret 2.269 [1.817, 2.734] (median 1.956)   headroom share 0.600 [0.553, 0.652] (median 0.585)   rank 0.874 (median 0.889)
+  RL-1, truth 5 budget  30 all   : regret 1.888 [1.554, 2.281] (median 1.676)   headroom share 0.626 [0.571, 0.678] (median 0.656)   rank 0.881 (median 0.914)
+  RL-1, truth 5 budget  30 clean : regret 1.767 [1.470, 2.067] (median 1.674)   headroom share 0.678 [0.639, 0.721] (median 0.677)   rank 0.905 (median 0.919)
+  RL-1, truth 5 budget  60 all   : regret 1.496 [1.273, 1.766] (median 1.476)   headroom share 0.685 [0.627, 0.739] (median 0.719)   rank 0.901 (median 0.927)
+  RL-1, truth 5 budget  60 clean : regret 1.386 [1.203, 1.580] (median 1.468)   headroom share 0.737 [0.694, 0.779] (median 0.734)   rank 0.922 (median 0.938)
+  RL-1, truth 9 budget  15 all   : regret 2.262 [1.804, 2.780] (median 1.890)   headroom share 0.561 [0.502, 0.617] (median 0.565)   rank 0.854 (median 0.884)
+  RL-1, truth 9 budget  15 clean : regret 2.163 [1.713, 2.623] (median 1.853)   headroom share 0.613 [0.566, 0.664] (median 0.609)   rank 0.879 (median 0.895)
+  RL-1, truth 9 budget  30 all   : regret 1.765 [1.441, 2.147] (median 1.582)   headroom share 0.639 [0.580, 0.691] (median 0.679)   rank 0.887 (median 0.919)
+  RL-1, truth 9 budget  30 clean : regret 1.660 [1.371, 1.951] (median 1.587)   headroom share 0.692 [0.653, 0.734] (median 0.693)   rank 0.910 (median 0.922)
+  RL-1, truth 9 budget  60 all   : regret 1.372 [1.161, 1.626] (median 1.185)   headroom share 0.698 [0.639, 0.753] (median 0.737)   rank 0.907 (median 0.933)
+  RL-1, truth 9 budget  60 clean : regret 1.278 [1.109, 1.452] (median 1.181)   headroom share 0.752 [0.710, 0.793] (median 0.749)   rank 0.927 (median 0.941)
+  RL-2, truth 25 budget  15 all   : regret 2.124 [1.542, 2.774] (median 1.662)   headroom share 0.438 [0.278, 0.580] (median 0.475)   rank 0.794 (median 0.826)
+  RL-2, truth 25 budget  15 clean : regret 2.141 [1.510, 2.901] (median 1.662)   headroom share 0.434 [0.258, 0.576] (median 0.475)   rank 0.794 (median 0.826)
+  RL-2, truth 25 budget  30 all   : regret 1.870 [1.373, 2.348] (median 1.633)   headroom share 0.474 [0.284, 0.642] (median 0.549)   rank 0.815 (median 0.841)
+  RL-2, truth 25 budget  30 clean : regret 1.902 [1.376, 2.449] (median 1.633)   headroom share 0.463 [0.248, 0.634] (median 0.549)   rank 0.809 (median 0.841)
+  RL-2, truth 25 budget  60 all   : regret 1.679 [1.240, 2.066] (median 1.356)   headroom share 0.501 [0.282, 0.687] (median 0.601)   rank 0.825 (median 0.893)
+  RL-2, truth 25 budget  60 clean : regret 1.719 [1.260, 2.148] (median 1.356)   headroom share 0.485 [0.239, 0.677] (median 0.601)   rank 0.813 (median 0.847)
+  RL-2, truth 25 budget 120 all   : regret 1.508 [1.128, 1.860] (median 1.126)   headroom share 0.530 [0.299, 0.721] (median 0.669)   rank 0.832 (median 0.920)
+  RL-2, truth 25 budget 120 clean : regret 1.547 [1.146, 1.918] (median 1.126)   headroom share 0.512 [0.254, 0.718] (median 0.669)   rank 0.818 (median 0.848)
+  RL-2, truth 25 budget 240 all   : regret 1.317 [0.951, 1.694] (median 1.025)   headroom share 0.565 [0.342, 0.756] (median 0.709)   rank 0.843 (median 0.935)
+  RL-2, truth 25 budget 240 clean : regret 1.347 [0.957, 1.756] (median 1.025)   headroom share 0.548 [0.298, 0.756] (median 0.709)   rank 0.829 (median 0.890)
+
+RL-1 seeds per configuration (truth = 5 held-out seeds); difference from one-seed random search at the same budget, positive = better than one seed; mean [95% interval, environments resampled], median [interval], landscapes positive
+  budget 15: 2 seeds x 7 configurations minus 1 seed x 15
+      seed-SD units    all            n=42  mean -0.518 [-0.670, -0.367]  median -0.434 [-0.568, -0.278]  positive  3/42  MC se 0.0041
+      seed-SD units    clean          n=33  mean -0.532 [-0.697, -0.372]  median -0.465 [-0.570, -0.307]  positive  2/33  MC se 0.0052
+      seed-SD units    clean_lowclip  n=30  mean -0.524 [-0.681, -0.369]  median -0.469 [-0.570, -0.309]  positive  2/30  MC se 0.0045
+      share of headroom all            n=42  mean -0.076 [-0.096, -0.055]  median -0.091 [-0.097, -0.056]  positive  3/42  MC se 0.0006
+      share of headroom clean          n=33  mean -0.081 [-0.101, -0.061]  median -0.091 [-0.098, -0.064]  positive  2/33  MC se 0.0007
+      share of headroom clean_lowclip  n=30  mean -0.082 [-0.101, -0.061]  median -0.092 [-0.100, -0.071]  positive  2/30  MC se 0.0006
+      percentile rank  all            n=42  mean -0.042 [-0.049, -0.033]  median -0.046 [-0.053, -0.038]  positive  4/42  MC se 0.0002
+      percentile rank  clean          n=33  mean -0.043 [-0.049, -0.035]  median -0.046 [-0.053, -0.037]  positive  2/33  MC se 0.0002
+      percentile rank  clean_lowclip  n=30  mean -0.043 [-0.050, -0.035]  median -0.047 [-0.053, -0.040]  positive  2/30  MC se 0.0002
+  budget 15: 3 seeds x 5 configurations minus 1 seed x 15
+      seed-SD units    all            n=42  mean -0.907 [-1.126, -0.686]  median -0.771 [-0.976, -0.551]  positive  1/42  MC se 0.0049
+      seed-SD units    clean          n=33  mean -0.961 [-1.214, -0.715]  median -0.807 [-1.108, -0.631]  positive  0/33  MC se 0.0061
+      seed-SD units    clean_lowclip  n=30  mean -0.939 [-1.188, -0.694]  median -0.798 [-1.108, -0.631]  positive  0/30  MC se 0.0055
+      share of headroom all            n=42  mean -0.130 [-0.154, -0.104]  median -0.144 [-0.159, -0.115]  positive  1/42  MC se 0.0006
+      share of headroom clean          n=33  mean -0.139 [-0.161, -0.116]  median -0.146 [-0.167, -0.120]  positive  0/33  MC se 0.0008
+      share of headroom clean_lowclip  n=30  mean -0.138 [-0.159, -0.114]  median -0.147 [-0.167, -0.120]  positive  0/30  MC se 0.0007
+      percentile rank  all            n=42  mean -0.073 [-0.084, -0.061]  median -0.077 [-0.090, -0.065]  positive  2/42  MC se 0.0002
+      percentile rank  clean          n=33  mean -0.076 [-0.085, -0.066]  median -0.078 [-0.092, -0.068]  positive  0/33  MC se 0.0003
+      percentile rank  clean_lowclip  n=30  mean -0.077 [-0.086, -0.066]  median -0.078 [-0.093, -0.075]  positive  0/30  MC se 0.0003
+  budget 15: 5 seeds x 3 configurations minus 1 seed x 15
+      seed-SD units    all            n=42  mean -1.877 [-2.508, -1.381]  median -1.265 [-2.074, -0.966]  positive  0/42  MC se 0.0076
+      seed-SD units    clean          n=33  mean -2.090 [-2.851, -1.474]  median -1.526 [-2.408, -1.160]  positive  0/33  MC se 0.0096
+      seed-SD units    clean_lowclip  n=30  mean -1.967 [-2.773, -1.318]  median -1.449 [-2.408, -1.160]  positive  0/30  MC se 0.0078
+      share of headroom all            n=42  mean -0.257 [-0.300, -0.218]  median -0.261 [-0.281, -0.242]  positive  0/42  MC se 0.0010
+      share of headroom clean          n=33  mean -0.283 [-0.323, -0.249]  median -0.271 [-0.286, -0.252]  positive  0/33  MC se 0.0012
+      share of headroom clean_lowclip  n=30  mean -0.264 [-0.288, -0.240]  median -0.268 [-0.285, -0.252]  positive  0/30  MC se 0.0009
+      percentile rank  all            n=42  mean -0.143 [-0.158, -0.127]  median -0.153 [-0.172, -0.140]  positive  0/42  MC se 0.0003
+      percentile rank  clean          n=33  mean -0.150 [-0.163, -0.136]  median -0.154 [-0.173, -0.141]  positive  0/33  MC se 0.0003
+      percentile rank  clean_lowclip  n=30  mean -0.151 [-0.164, -0.136]  median -0.155 [-0.173, -0.143]  positive  0/30  MC se 0.0003
+  budget 30: 2 seeds x 15 configurations minus 1 seed x 30
+      seed-SD units    all            n=42  mean -0.263 [-0.451, -0.091]  median -0.125 [-0.295, -0.050]  positive  9/42  MC se 0.0033
+      seed-SD units    clean          n=33  mean -0.237 [-0.424, -0.048]  median -0.133 [-0.343, -0.044]  positive  8/33  MC se 0.0040
+      seed-SD units    clean_lowclip  n=30  mean -0.244 [-0.431, -0.049]  median -0.171 [-0.347, -0.050]  positive  6/30  MC se 0.0032
+      share of headroom all            n=42  mean -0.037 [-0.062, -0.012]  median -0.032 [-0.053, -0.012]  positive  9/42  MC se 0.0005
+      share of headroom clean          n=33  mean -0.039 [-0.065, -0.013]  median -0.032 [-0.056, -0.009]  positive  8/33  MC se 0.0006
+      share of headroom clean_lowclip  n=30  mean -0.042 [-0.068, -0.016]  median -0.032 [-0.057, -0.012]  positive  6/30  MC se 0.0005
+      percentile rank  all            n=42  mean -0.012 [-0.020, -0.003]  median -0.015 [-0.020, -0.006]  positive  8/42  MC se 0.0002
+      percentile rank  clean          n=33  mean -0.012 [-0.018, -0.004]  median -0.016 [-0.020, -0.006]  positive  6/33  MC se 0.0002
+      percentile rank  clean_lowclip  n=30  mean -0.012 [-0.019, -0.004]  median -0.017 [-0.020, -0.007]  positive  5/30  MC se 0.0002
+  budget 30: 3 seeds x 10 configurations minus 1 seed x 30
+      seed-SD units    all            n=42  mean -0.543 [-0.812, -0.297]  median -0.340 [-0.575, -0.209]  positive  5/42  MC se 0.0035
+      seed-SD units    clean          n=33  mean -0.522 [-0.801, -0.251]  median -0.346 [-0.598, -0.197]  positive  4/33  MC se 0.0042
+      seed-SD units    clean_lowclip  n=30  mean -0.522 [-0.799, -0.252]  median -0.400 [-0.599, -0.197]  positive  3/30  MC se 0.0034
+      share of headroom all            n=42  mean -0.080 [-0.115, -0.045]  median -0.074 [-0.104, -0.045]  positive  5/42  MC se 0.0005
+      share of headroom clean          n=33  mean -0.084 [-0.121, -0.048]  median -0.073 [-0.107, -0.041]  positive  4/33  MC se 0.0006
+      share of headroom clean_lowclip  n=30  mean -0.087 [-0.123, -0.051]  median -0.074 [-0.108, -0.041]  positive  3/30  MC se 0.0005
+      percentile rank  all            n=42  mean -0.033 [-0.043, -0.020]  median -0.037 [-0.044, -0.023]  positive  5/42  MC se 0.0002
+      percentile rank  clean          n=33  mean -0.033 [-0.042, -0.022]  median -0.037 [-0.042, -0.022]  positive  3/33  MC se 0.0002
+      percentile rank  clean_lowclip  n=30  mean -0.033 [-0.042, -0.022]  median -0.038 [-0.043, -0.023]  positive  3/30  MC se 0.0002
+  budget 30: 5 seeds x 6 configurations minus 1 seed x 30
+      seed-SD units    all            n=42  mean -1.071 [-1.410, -0.745]  median -0.858 [-1.065, -0.550]  positive  2/42  MC se 0.0041
+      seed-SD units    clean          n=33  mean -1.088 [-1.452, -0.735]  median -0.894 [-1.148, -0.552]  positive  1/33  MC se 0.0050
+      seed-SD units    clean_lowclip  n=30  mean -1.080 [-1.432, -0.730]  median -0.929 [-1.156, -0.584]  positive  1/30  MC se 0.0044
+      share of headroom all            n=42  mean -0.157 [-0.199, -0.116]  median -0.160 [-0.197, -0.127]  positive  2/42  MC se 0.0005
+      share of headroom clean          n=33  mean -0.166 [-0.208, -0.123]  median -0.160 [-0.197, -0.126]  positive  1/33  MC se 0.0007
+      share of headroom clean_lowclip  n=30  mean -0.168 [-0.210, -0.125]  median -0.167 [-0.198, -0.138]  positive  1/30  MC se 0.0005
+      percentile rank  all            n=42  mean -0.076 [-0.090, -0.061]  median -0.084 [-0.094, -0.067]  positive  4/42  MC se 0.0002
+      percentile rank  clean          n=33  mean -0.077 [-0.089, -0.063]  median -0.083 [-0.094, -0.064]  positive  2/33  MC se 0.0002
+      percentile rank  clean_lowclip  n=30  mean -0.078 [-0.091, -0.063]  median -0.083 [-0.094, -0.068]  positive  2/30  MC se 0.0002
+  budget 60: 2 seeds x 30 configurations minus 1 seed x 60
+      seed-SD units    all            n=42  mean -0.150 [-0.336, +0.020]  median -0.010 [-0.169, +0.042]  positive 19/42  MC se 0.0027   <-- vs rank: mean changes sign
+      seed-SD units    clean          n=33  mean -0.112 [-0.285, +0.072]  median -0.003 [-0.257, +0.046]  positive 16/33  MC se 0.0033   <-- vs rank: mean changes sign
+      seed-SD units    clean_lowclip  n=30  mean -0.116 [-0.296, +0.080]  median -0.032 [-0.257, +0.043]  positive 14/30  MC se 0.0024   <-- vs rank: mean changes sign
+      share of headroom all            n=42  mean -0.016 [-0.040, +0.009]  median -0.005 [-0.036, +0.009]  positive 19/42  MC se 0.0004   <-- vs rank: mean changes sign
+      share of headroom clean          n=33  mean -0.017 [-0.042, +0.009]  median -0.001 [-0.036, +0.012]  positive 16/33  MC se 0.0005   <-- vs rank: mean changes sign
+      share of headroom clean_lowclip  n=30  mean -0.019 [-0.045, +0.008]  median -0.004 [-0.036, +0.010]  positive 14/30  MC se 0.0004   <-- vs rank: mean changes sign
+      percentile rank  all            n=42  mean +0.001 [-0.006, +0.010]  median -0.000 [-0.009, +0.005]  positive 21/42  MC se 0.0001
+      percentile rank  clean          n=33  mean +0.002 [-0.005, +0.010]  median +0.001 [-0.009, +0.005]  positive 17/33  MC se 0.0002
+      percentile rank  clean_lowclip  n=30  mean +0.002 [-0.005, +0.010]  median -0.000 [-0.009, +0.005]  positive 15/30  MC se 0.0002
+  budget 60: 3 seeds x 20 configurations minus 1 seed x 60
+      seed-SD units    all            n=42  mean -0.350 [-0.641, -0.091]  median -0.077 [-0.434, -0.012]  positive 13/42  MC se 0.0028   <-- vs rank: becomes clearly non-zero (negative)
+      seed-SD units    clean          n=33  mean -0.303 [-0.575, -0.024]  median -0.111 [-0.492, +0.004]  positive 11/33  MC se 0.0034   <-- vs rank: becomes clearly non-zero (negative)
+      seed-SD units    clean_lowclip  n=30  mean -0.309 [-0.590, -0.017]  median -0.116 [-0.492, -0.002]  positive  9/30  MC se 0.0026   <-- vs rank: becomes clearly non-zero (negative)
+      share of headroom all            n=42  mean -0.045 [-0.083, -0.007]  median -0.011 [-0.071, -0.005]  positive 13/42  MC se 0.0004   <-- vs rank: becomes clearly non-zero (negative)
+      share of headroom clean          n=33  mean -0.047 [-0.087, -0.008]  median -0.012 [-0.075, +0.001]  positive 11/33  MC se 0.0005   <-- vs rank: becomes clearly non-zero (negative)
+      share of headroom clean_lowclip  n=30  mean -0.051 [-0.091, -0.009]  median -0.018 [-0.076, -0.001]  positive  9/30  MC se 0.0004   <-- vs rank: becomes clearly non-zero (negative)
+      percentile rank  all            n=42  mean -0.007 [-0.018, +0.005]  median -0.006 [-0.020, -0.001]  positive 13/42  MC se 0.0002
+      percentile rank  clean          n=33  mean -0.007 [-0.016, +0.004]  median -0.006 [-0.021, -0.000]  positive 10/33  MC se 0.0002
+      percentile rank  clean_lowclip  n=30  mean -0.007 [-0.017, +0.005]  median -0.009 [-0.021, +0.001]  positive  9/30  MC se 0.0002
+  budget 60: 5 seeds x 12 configurations minus 1 seed x 60
+      seed-SD units    all            n=42  mean -0.697 [-1.096, -0.336]  median -0.305 [-0.797, -0.109]  positive  7/42  MC se 0.0029
+      seed-SD units    clean          n=33  mean -0.649 [-1.042, -0.260]  median -0.322 [-0.866, -0.109]  positive  6/33  MC se 0.0035
+      seed-SD units    clean_lowclip  n=30  mean -0.649 [-1.056, -0.246]  median -0.373 [-0.873, -0.130]  positive  5/30  MC se 0.0028
+      share of headroom all            n=42  mean -0.099 [-0.150, -0.049]  median -0.065 [-0.133, -0.027]  positive  7/42  MC se 0.0004
+      share of headroom clean          n=33  mean -0.103 [-0.157, -0.049]  median -0.068 [-0.138, -0.022]  positive  6/33  MC se 0.0005
+      share of headroom clean_lowclip  n=30  mean -0.107 [-0.163, -0.050]  median -0.077 [-0.140, -0.027]  positive  5/30  MC se 0.0004
+      percentile rank  all            n=42  mean -0.030 [-0.044, -0.013]  median -0.028 [-0.047, -0.016]  positive  7/42  MC se 0.0002
+      percentile rank  clean          n=33  mean -0.029 [-0.041, -0.015]  median -0.030 [-0.047, -0.016]  positive  5/33  MC se 0.0002
+      percentile rank  clean_lowclip  n=30  mean -0.029 [-0.043, -0.014]  median -0.033 [-0.047, -0.016]  positive  4/30  MC se 0.0002
+
+RL-1 successive halving (truth = 5 held-out seeds); difference from one-seed random search at the same budget, positive = better than one seed; mean [95% interval, environments resampled], median [interval], landscapes positive
+  budget 15: successive halving minus one-seed random search, truth 5
+      seed-SD units    all            n=42  mean +0.247 [-0.205, +0.641]  median +0.194 [+0.075, +0.442]  positive 30/42  MC se 0.0041
+      seed-SD units    clean          n=33  mean +0.380 [-0.194, +0.824]  median +0.345 [+0.207, +0.628]  positive 26/33  MC se 0.0051
+      seed-SD units    clean_lowclip  n=30  mean +0.322 [-0.306, +0.814]  median +0.310 [+0.182, +0.617]  positive 23/30  MC se 0.0045
+      share of headroom all            n=42  mean +0.038 [-0.005, +0.080]  median +0.056 [+0.012, +0.090]  positive 30/42  MC se 0.0006
+      share of headroom clean          n=33  mean +0.060 [+0.008, +0.106]  median +0.082 [+0.055, +0.103]  positive 26/33  MC se 0.0007   <-- vs rank: becomes clearly non-zero (positive)
+      share of headroom clean_lowclip  n=30  mean +0.053 [-0.006, +0.103]  median +0.077 [+0.033, +0.102]  positive 23/30  MC se 0.0006
+      percentile rank  all            n=42  mean +0.004 [-0.018, +0.023]  median +0.028 [+0.003, +0.037]  positive 28/42  MC se 0.0002
+      percentile rank  clean          n=33  mean +0.017 [-0.006, +0.034]  median +0.032 [+0.025, +0.044]  positive 26/33  MC se 0.0002
+      percentile rank  clean_lowclip  n=30  mean +0.015 [-0.011, +0.034]  median +0.032 [+0.012, +0.046]  positive 23/30  MC se 0.0002
+  budget 30: successive halving minus one-seed random search, truth 5
+      seed-SD units    all            n=42  mean +0.142 [-0.265, +0.484]  median +0.178 [+0.019, +0.301]  positive 30/42  MC se 0.0034   <-- vs rank: mean changes sign
+      seed-SD units    clean          n=33  mean +0.265 [-0.247, +0.643]  median +0.242 [+0.175, +0.621]  positive 27/33  MC se 0.0042
+      seed-SD units    clean_lowclip  n=30  mean +0.194 [-0.383, +0.608]  median +0.221 [+0.108, +0.478]  positive 24/30  MC se 0.0036
+      share of headroom all            n=42  mean +0.025 [-0.015, +0.063]  median +0.037 [+0.005, +0.071]  positive 30/42  MC se 0.0005   <-- vs rank: mean changes sign
+      share of headroom clean          n=33  mean +0.046 [+0.001, +0.086]  median +0.066 [+0.024, +0.093]  positive 27/33  MC se 0.0006   <-- vs rank: becomes clearly non-zero (positive)
+      share of headroom clean_lowclip  n=30  mean +0.036 [-0.016, +0.080]  median +0.055 [+0.015, +0.093]  positive 24/30  MC se 0.0005
+      percentile rank  all            n=42  mean -0.002 [-0.022, +0.014]  median +0.018 [+0.006, +0.025]  positive 30/42  MC se 0.0002
+      percentile rank  clean          n=33  mean +0.008 [-0.012, +0.022]  median +0.024 [+0.018, +0.026]  positive 28/33  MC se 0.0002
+      percentile rank  clean_lowclip  n=30  mean +0.005 [-0.017, +0.021]  median +0.022 [+0.014, +0.026]  positive 25/30  MC se 0.0002
+  budget 60: successive halving minus one-seed random search, truth 5
+      seed-SD units    all            n=42  mean +0.131 [-0.162, +0.381]  median +0.148 [+0.042, +0.274]  positive 31/42  MC se 0.0026
+      seed-SD units    clean          n=33  mean +0.250 [-0.108, +0.522]  median +0.235 [+0.139, +0.586]  positive 28/33  MC se 0.0031
+      seed-SD units    clean_lowclip  n=30  mean +0.192 [-0.206, +0.485]  median +0.195 [+0.094, +0.586]  positive 25/30  MC se 0.0027
+      share of headroom all            n=42  mean +0.024 [-0.007, +0.054]  median +0.033 [+0.009, +0.056]  positive 31/42  MC se 0.0004
+      share of headroom clean          n=33  mean +0.043 [+0.008, +0.072]  median +0.046 [+0.030, +0.080]  positive 28/33  MC se 0.0005   <-- vs rank: becomes clearly non-zero (positive)
+      share of headroom clean_lowclip  n=30  mean +0.032 [-0.007, +0.062]  median +0.040 [+0.024, +0.068]  positive 25/30  MC se 0.0004
+      percentile rank  all            n=42  mean +0.001 [-0.016, +0.014]  median +0.013 [+0.007, +0.017]  positive 30/42  MC se 0.0002
+      percentile rank  clean          n=33  mean +0.008 [-0.008, +0.021]  median +0.016 [+0.013, +0.021]  positive 28/33  MC se 0.0002
+      percentile rank  clean_lowclip  n=30  mean +0.005 [-0.013, +0.017]  median +0.015 [+0.011, +0.021]  positive 25/30  MC se 0.0002
+
+RL-1 successive halving (truth = all 9 seeds not used for selection); difference from one-seed random search at the same budget, positive = better than one seed; mean [95% interval, environments resampled], median [interval], landscapes positive
+  budget 15: successive halving minus one-seed random search, truth 9
+      seed-SD units    all            n=42  mean +0.249 [-0.203, +0.645]  median +0.191 [+0.076, +0.441]  positive 30/42  MC se 0.0038
+      seed-SD units    clean          n=33  mean +0.382 [-0.192, +0.828]  median +0.346 [+0.202, +0.622]  positive 26/33  MC se 0.0047
+      seed-SD units    clean_lowclip  n=30  mean +0.322 [-0.307, +0.817]  median +0.310 [+0.179, +0.615]  positive 23/30  MC se 0.0043
+      share of headroom all            n=42  mean +0.040 [-0.004, +0.082]  median +0.056 [+0.014, +0.094]  positive 30/42  MC se 0.0006
+      share of headroom clean          n=33  mean +0.062 [+0.010, +0.108]  median +0.086 [+0.056, +0.107]  positive 26/33  MC se 0.0007   <-- vs rank: becomes clearly non-zero (positive)
+      share of headroom clean_lowclip  n=30  mean +0.054 [-0.005, +0.105]  median +0.079 [+0.032, +0.105]  positive 23/30  MC se 0.0006
+      percentile rank  all            n=42  mean +0.005 [-0.017, +0.024]  median +0.029 [+0.005, +0.038]  positive 28/42  MC se 0.0002
+      percentile rank  clean          n=33  mean +0.018 [-0.005, +0.035]  median +0.036 [+0.026, +0.045]  positive 26/33  MC se 0.0002
+      percentile rank  clean_lowclip  n=30  mean +0.016 [-0.009, +0.035]  median +0.034 [+0.013, +0.046]  positive 23/30  MC se 0.0002
+  budget 30: successive halving minus one-seed random search, truth 9
+      seed-SD units    all            n=42  mean +0.143 [-0.264, +0.484]  median +0.177 [+0.021, +0.302]  positive 30/42  MC se 0.0032   <-- vs rank: mean changes sign
+      seed-SD units    clean          n=33  mean +0.265 [-0.247, +0.642]  median +0.240 [+0.173, +0.619]  positive 27/33  MC se 0.0039
+      seed-SD units    clean_lowclip  n=30  mean +0.193 [-0.385, +0.606]  median +0.220 [+0.112, +0.475]  positive 24/30  MC se 0.0035
+      share of headroom all            n=42  mean +0.027 [-0.013, +0.065]  median +0.038 [+0.008, +0.074]  positive 30/42  MC se 0.0005   <-- vs rank: mean changes sign
+      share of headroom clean          n=33  mean +0.048 [+0.003, +0.088]  median +0.067 [+0.024, +0.101]  positive 27/33  MC se 0.0005   <-- vs rank: becomes clearly non-zero (positive)
+      share of headroom clean_lowclip  n=30  mean +0.038 [-0.014, +0.081]  median +0.058 [+0.016, +0.097]  positive 24/30  MC se 0.0005
+      percentile rank  all            n=42  mean -0.001 [-0.021, +0.015]  median +0.019 [+0.010, +0.025]  positive 30/42  MC se 0.0002
+      percentile rank  clean          n=33  mean +0.009 [-0.010, +0.023]  median +0.024 [+0.019, +0.027]  positive 28/33  MC se 0.0002
+      percentile rank  clean_lowclip  n=30  mean +0.006 [-0.015, +0.022]  median +0.022 [+0.014, +0.025]  positive 25/30  MC se 0.0002
+  budget 60: successive halving minus one-seed random search, truth 9
+      seed-SD units    all            n=42  mean +0.131 [-0.162, +0.380]  median +0.147 [+0.038, +0.273]  positive 31/42  MC se 0.0023
+      seed-SD units    clean          n=33  mean +0.249 [-0.108, +0.520]  median +0.237 [+0.140, +0.583]  positive 28/33  MC se 0.0028
+      seed-SD units    clean_lowclip  n=30  mean +0.192 [-0.207, +0.484]  median +0.196 [+0.088, +0.583]  positive 25/30  MC se 0.0025
+      share of headroom all            n=42  mean +0.025 [-0.007, +0.057]  median +0.032 [+0.009, +0.059]  positive 30/42  MC se 0.0004
+      share of headroom clean          n=33  mean +0.045 [+0.010, +0.076]  median +0.047 [+0.030, +0.082]  positive 28/33  MC se 0.0004   <-- vs rank: becomes clearly non-zero (positive)
+      share of headroom clean_lowclip  n=30  mean +0.032 [-0.006, +0.064]  median +0.042 [+0.024, +0.070]  positive 25/30  MC se 0.0004
+      percentile rank  all            n=42  mean +0.002 [-0.015, +0.016]  median +0.013 [+0.010, +0.020]  positive 29/42  MC se 0.0002
+      percentile rank  clean          n=33  mean +0.010 [-0.006, +0.023]  median +0.017 [+0.011, +0.023]  positive 27/33  MC se 0.0002
+      percentile rank  clean_lowclip  n=30  mean +0.006 [-0.011, +0.017]  median +0.015 [+0.010, +0.023]  positive 24/30  MC se 0.0002
+
+RL-2 seeds per configuration (truth = 25 held-out seeds); difference from one-seed random search at the same budget, positive = better than one seed; mean [95% interval, environments resampled], median [interval], landscapes positive
+  budget 15: 2 seeds x 7 configurations minus 1 seed x 15
+      seed-SD units    all            n=19  mean -0.281 [-0.597, -0.025]  median -0.139 [-0.331, +0.003]  positive  6/19  MC se 0.0033   <-- vs rank: becomes clearly non-zero (negative)
+      seed-SD units    clean          n=17  mean -0.254 [-0.604, +0.030]  median -0.104 [-0.331, +0.102]  positive  6/17  MC se 0.0036
+      share of headroom all            n=19  mean -0.015 [-0.070, +0.043]  median -0.043 [-0.079, +0.002]  positive  6/19  MC se 0.0006
+      share of headroom clean          n=17  mean -0.003 [-0.059, +0.058]  median -0.020 [-0.079, +0.041]  positive  6/17  MC se 0.0007
+      percentile rank  all            n=19  mean -0.010 [-0.041, +0.022]  median -0.029 [-0.049, +0.037]  positive  7/19  MC se 0.0004
+      percentile rank  clean          n=17  mean -0.003 [-0.033, +0.030]  median -0.012 [-0.044, +0.046]  positive  7/17  MC se 0.0004
+  budget 15: 3 seeds x 5 configurations minus 1 seed x 15
+      seed-SD units    all            n=19  mean -0.552 [-1.050, -0.132]  median -0.278 [-0.587, +0.005]  positive  5/19  MC se 0.0043   <-- vs rank: becomes clearly non-zero (negative)
+      seed-SD units    clean          n=17  mean -0.527 [-1.087, -0.045]  median -0.278 [-0.587, +0.063]  positive  5/17  MC se 0.0048   <-- vs rank: becomes clearly non-zero (negative)
+      share of headroom all            n=19  mean -0.044 [-0.122, +0.040]  median -0.067 [-0.133, +0.003]  positive  5/19  MC se 0.0007
+      share of headroom clean          n=17  mean -0.028 [-0.108, +0.061]  median -0.059 [-0.133, +0.050]  positive  5/17  MC se 0.0007
+      percentile rank  all            n=19  mean -0.029 [-0.072, +0.017]  median -0.059 [-0.079, +0.036]  positive  6/19  MC se 0.0004
+      percentile rank  clean          n=17  mean -0.020 [-0.063, +0.029]  median -0.032 [-0.079, +0.051]  positive  6/17  MC se 0.0004
+  budget 15: 5 seeds x 3 configurations minus 1 seed x 15
+      seed-SD units    all            n=19  mean -1.296 [-2.207, -0.470]  median -0.572 [-1.098, -0.055]  positive  4/19  MC se 0.0072
+      seed-SD units    clean          n=17  mean -1.315 [-2.292, -0.375]  median -0.572 [-1.098, +0.005]  positive  4/17  MC se 0.0080
+      share of headroom all            n=19  mean -0.143 [-0.241, -0.036]  median -0.204 [-0.231, -0.026]  positive  4/19  MC se 0.0009
+      share of headroom clean          n=17  mean -0.129 [-0.228, -0.012]  median -0.204 [-0.220, +0.003]  positive  4/17  MC se 0.0010
+      percentile rank  all            n=19  mean -0.090 [-0.142, -0.032]  median -0.105 [-0.161, -0.008]  positive  3/19  MC se 0.0004
+      percentile rank  clean          n=17  mean -0.080 [-0.134, -0.017]  median -0.097 [-0.161, -0.008]  positive  3/17  MC se 0.0005
+  budget 15: 10 seeds x 1 configurations minus 1 seed x 15   (one configuration: a random pick)
+      seed-SD units    all            n=19  mean -4.192 [-7.549, -1.467]  median -1.295 [-1.984, -0.822]  positive  0/19  MC se 0.0147
+      seed-SD units    clean          n=17  mean -4.488 [-8.015, -1.446]  median -1.295 [-1.927, -0.822]  positive  0/17  MC se 0.0164
+      share of headroom all            n=19  mean -0.561 [-0.817, -0.376]  median -0.464 [-0.592, -0.333]  positive  0/19  MC se 0.0016
+      share of headroom clean          n=17  mean -0.582 [-0.855, -0.383]  median -0.464 [-0.551, -0.373]  positive  0/17  MC se 0.0018
+      percentile rank  all            n=19  mean -0.294 [-0.351, -0.231]  median -0.324 [-0.385, -0.230]  positive  0/19  MC se 0.0005
+      percentile rank  clean          n=17  mean -0.293 [-0.356, -0.220]  median -0.324 [-0.381, -0.230]  positive  0/17  MC se 0.0006
+  budget 30: 2 seeds x 15 configurations minus 1 seed x 30
+      seed-SD units    all            n=19  mean -0.060 [-0.306, +0.139]  median -0.035 [-0.204, +0.134]  positive  8/19  MC se 0.0025   <-- vs rank: mean changes sign
+      seed-SD units    clean          n=17  mean -0.036 [-0.320, +0.177]  median -0.018 [-0.172, +0.134]  positive  8/17  MC se 0.0028   <-- vs rank: mean changes sign
+      share of headroom all            n=19  mean +0.023 [-0.028, +0.082]  median -0.006 [-0.056, +0.069]  positive  8/19  MC se 0.0006
+      share of headroom clean          n=17  mean +0.033 [-0.019, +0.097]  median -0.001 [-0.040, +0.069]  positive  8/17  MC se 0.0007
+      percentile rank  all            n=19  mean +0.020 [-0.009, +0.055]  median -0.003 [-0.024, +0.041]  positive  9/19  MC se 0.0003
+      percentile rank  clean          n=17  mean +0.026 [-0.002, +0.063]  median +0.019 [-0.013, +0.048]  positive  9/17  MC se 0.0004
+  budget 30: 3 seeds x 10 configurations minus 1 seed x 30
+      seed-SD units    all            n=19  mean -0.196 [-0.605, +0.124]  median -0.186 [-0.371, +0.208]  positive  8/19  MC se 0.0029   <-- vs rank: mean changes sign
+      seed-SD units    clean          n=17  mean -0.155 [-0.617, +0.189]  median -0.080 [-0.371, +0.208]  positive  8/17  MC se 0.0031   <-- vs rank: mean changes sign
+      share of headroom all            n=19  mean +0.015 [-0.065, +0.101]  median -0.028 [-0.094, +0.070]  positive  8/19  MC se 0.0007
+      share of headroom clean          n=17  mean +0.032 [-0.051, +0.125]  median -0.014 [-0.085, +0.117]  positive  8/17  MC se 0.0007
+      percentile rank  all            n=19  mean +0.017 [-0.028, +0.065]  median -0.014 [-0.055, +0.073]  positive  9/19  MC se 0.0004
+      percentile rank  clean          n=17  mean +0.027 [-0.017, +0.077]  median +0.014 [-0.034, +0.093]  positive  9/17  MC se 0.0004
+  budget 30: 5 seeds x 6 configurations minus 1 seed x 30
+      seed-SD units    all            n=19  mean -0.545 [-1.174, -0.032]  median -0.328 [-0.708, +0.004]  positive  6/19  MC se 0.0038   <-- vs rank: becomes clearly non-zero (negative)
+      seed-SD units    clean          n=17  mean -0.495 [-1.199, +0.077]  median -0.258 [-0.700, +0.211]  positive  6/17  MC se 0.0042   <-- vs rank: mean changes sign
+      share of headroom all            n=19  mean -0.029 [-0.141, +0.093]  median -0.070 [-0.157, +0.002]  positive  6/19  MC se 0.0007
+      share of headroom clean          n=17  mean -0.005 [-0.121, +0.122]  median -0.062 [-0.157, +0.084]  positive  6/17  MC se 0.0008   <-- vs rank: mean changes sign
+      percentile rank  all            n=19  mean -0.013 [-0.073, +0.052]  median -0.050 [-0.104, +0.067]  positive  7/19  MC se 0.0004
+      percentile rank  clean          n=17  mean +0.002 [-0.058, +0.069]  median -0.013 [-0.082, +0.096]  positive  7/17  MC se 0.0004
+  budget 30: 10 seeds x 3 configurations minus 1 seed x 30
+      seed-SD units    all            n=19  mean -1.517 [-2.585, -0.542]  median -0.666 [-1.344, -0.009]  positive  3/19  MC se 0.0072
+      seed-SD units    clean          n=17  mean -1.517 [-2.686, -0.413]  median -0.661 [-1.344, -0.004]  positive  3/17  MC se 0.0080
+      share of headroom all            n=19  mean -0.168 [-0.300, -0.026]  median -0.215 [-0.305, -0.005]  positive  3/19  MC se 0.0009
+      share of headroom clean          n=17  mean -0.146 [-0.281, +0.009]  median -0.215 [-0.305, -0.002]  positive  3/17  MC se 0.0010   <-- vs rank: interval now includes zero
+      percentile rank  all            n=19  mean -0.100 [-0.170, -0.026]  median -0.144 [-0.193, +0.010]  positive  5/19  MC se 0.0004
+      percentile rank  clean          n=17  mean -0.085 [-0.155, -0.005]  median -0.102 [-0.186, +0.047]  positive  5/17  MC se 0.0005
+  budget 60: 2 seeds x 30 configurations minus 1 seed x 60
+      seed-SD units    all            n=19  mean +0.041 [-0.180, +0.229]  median +0.001 [-0.081, +0.109]  positive 10/19  MC se 0.0026   <-- vs rank: interval now includes zero
+      seed-SD units    clean          n=17  mean +0.058 [-0.193, +0.263]  median +0.015 [-0.065, +0.109]  positive 10/17  MC se 0.0028   <-- vs rank: interval now includes zero
+      share of headroom all            n=19  mean +0.045 [-0.007, +0.111]  median +0.000 [-0.024, +0.053]  positive 10/19  MC se 0.0007   <-- vs rank: interval now includes zero
+      share of headroom clean          n=17  mean +0.053 [-0.001, +0.123]  median +0.003 [-0.024, +0.053]  positive 10/17  MC se 0.0008   <-- vs rank: interval now includes zero
+      percentile rank  all            n=19  mean +0.035 [+0.005, +0.079]  median +0.007 [-0.002, +0.050]  positive 12/19  MC se 0.0003
+      percentile rank  clean          n=17  mean +0.041 [+0.010, +0.088]  median +0.011 [-0.000, +0.056]  positive 12/17  MC se 0.0004
+  budget 60: 3 seeds x 20 configurations minus 1 seed x 60
+      seed-SD units    all            n=19  mean -0.025 [-0.378, +0.253]  median -0.013 [-0.236, +0.248]  positive  9/19  MC se 0.0027   <-- vs rank: mean changes sign
+      seed-SD units    clean          n=17  mean +0.005 [-0.398, +0.307]  median +0.012 [-0.236, +0.248]  positive  9/17  MC se 0.0030   <-- vs rank: interval now includes zero
+      share of headroom all            n=19  mean +0.049 [-0.028, +0.134]  median -0.005 [-0.062, +0.127]  positive  9/19  MC se 0.0007
+      share of headroom clean          n=17  mean +0.063 [-0.015, +0.154]  median +0.003 [-0.050, +0.158]  positive  9/17  MC se 0.0008   <-- vs rank: interval now includes zero
+      percentile rank  all            n=19  mean +0.043 [-0.000, +0.094]  median +0.003 [-0.014, +0.095]  positive 10/19  MC se 0.0004
+      percentile rank  clean          n=17  mean +0.052 [+0.009, +0.107]  median +0.040 [-0.010, +0.104]  positive 10/17  MC se 0.0004
+  budget 60: 5 seeds x 12 configurations minus 1 seed x 60
+      seed-SD units    all            n=19  mean -0.185 [-0.733, +0.250]  median -0.148 [-0.536, +0.327]  positive  8/19  MC se 0.0029   <-- vs rank: mean changes sign
+      seed-SD units    clean          n=17  mean -0.135 [-0.755, +0.338]  median -0.086 [-0.442, +0.332]  positive  8/17  MC se 0.0032   <-- vs rank: mean changes sign
+      share of headroom all            n=19  mean +0.041 [-0.078, +0.170]  median -0.031 [-0.147, +0.109]  positive  8/19  MC se 0.0007
+      share of headroom clean          n=17  mean +0.064 [-0.058, +0.203]  median -0.006 [-0.107, +0.185]  positive  8/17  MC se 0.0008
+      percentile rank  all            n=19  mean +0.042 [-0.021, +0.113]  median -0.013 [-0.047, +0.119]  positive  9/19  MC se 0.0004
+      percentile rank  clean          n=17  mean +0.056 [-0.008, +0.131]  median +0.034 [-0.033, +0.148]  positive  9/17  MC se 0.0004
+  budget 60: 10 seeds x 6 configurations minus 1 seed x 60
+      seed-SD units    all            n=19  mean -0.685 [-1.503, -0.027]  median -0.689 [-0.962, +0.005]  positive  6/19  MC se 0.0039   <-- vs rank: becomes clearly non-zero (negative)
+      seed-SD units    clean          n=17  mean -0.623 [-1.542, +0.108]  median -0.331 [-0.945, +0.288]  positive  6/17  MC se 0.0043   <-- vs rank: mean changes sign
+      share of headroom all            n=19  mean -0.037 [-0.182, +0.120]  median -0.118 [-0.235, +0.002]  positive  6/19  MC se 0.0008
+      share of headroom clean          n=17  mean -0.007 [-0.157, +0.161]  median -0.071 [-0.217, +0.114]  positive  6/17  MC se 0.0008   <-- vs rank: mean changes sign
+      percentile rank  all            n=19  mean -0.007 [-0.083, +0.078]  median -0.061 [-0.119, +0.090]  positive  7/19  MC se 0.0004
+      percentile rank  clean          n=17  mean +0.012 [-0.064, +0.100]  median -0.005 [-0.095, +0.131]  positive  7/17  MC se 0.0004
+  budget 120: 2 seeds x 60 configurations minus 1 seed x 120
+      seed-SD units    all            n=19  mean +0.104 [-0.112, +0.301]  median +0.040 [+0.016, +0.130]  positive 14/19  MC se 0.0027   <-- vs rank: interval now includes zero
+      seed-SD units    clean          n=17  mean +0.114 [-0.129, +0.334]  median +0.040 [+0.016, +0.130]  positive 13/17  MC se 0.0030   <-- vs rank: interval now includes zero
+      share of headroom all            n=19  mean +0.054 [+0.008, +0.112]  median +0.009 [+0.003, +0.063]  positive 14/19  MC se 0.0007
+      share of headroom clean          n=17  mean +0.061 [+0.011, +0.122]  median +0.009 [+0.003, +0.063]  positive 13/17  MC se 0.0008
+      percentile rank  all            n=19  mean +0.040 [+0.012, +0.083]  median +0.008 [+0.004, +0.057]  positive 16/19  MC se 0.0003
+      percentile rank  clean          n=17  mean +0.045 [+0.015, +0.090]  median +0.011 [+0.004, +0.059]  positive 15/17  MC se 0.0004
+  budget 120: 3 seeds x 40 configurations minus 1 seed x 120
+      seed-SD units    all            n=19  mean +0.076 [-0.243, +0.343]  median +0.011 [-0.064, +0.238]  positive 11/19  MC se 0.0028   <-- vs rank: interval now includes zero
+      seed-SD units    clean          n=17  mean +0.093 [-0.269, +0.385]  median +0.011 [-0.029, +0.238]  positive 10/17  MC se 0.0031   <-- vs rank: interval now includes zero
+      share of headroom all            n=19  mean +0.066 [-0.002, +0.140]  median +0.005 [-0.019, +0.106]  positive 11/19  MC se 0.0008   <-- vs rank: interval now includes zero
+      share of headroom clean          n=17  mean +0.076 [+0.004, +0.155]  median +0.005 [-0.008, +0.106]  positive 10/17  MC se 0.0008
+      percentile rank  all            n=19  mean +0.053 [+0.014, +0.102]  median +0.013 [+0.000, +0.077]  positive 15/19  MC se 0.0003
+      percentile rank  clean          n=17  mean +0.060 [+0.021, +0.112]  median +0.051 [+0.003, +0.092]  positive 14/17  MC se 0.0004
+  budget 120: 5 seeds x 24 configurations minus 1 seed x 120
+      seed-SD units    all            n=19  mean +0.001 [-0.489, +0.388]  median -0.018 [-0.276, +0.404]  positive  9/19  MC se 0.0029   <-- vs rank: interval now includes zero
+      seed-SD units    clean          n=17  mean +0.033 [-0.522, +0.456]  median +0.001 [-0.200, +0.404]  positive  9/17  MC se 0.0032   <-- vs rank: interval now includes zero
+      share of headroom all            n=19  mean +0.081 [-0.032, +0.204]  median -0.007 [-0.082, +0.161]  positive  8/19  MC se 0.0008   <-- vs rank: interval now includes zero
+      share of headroom clean          n=17  mean +0.099 [-0.022, +0.231]  median -0.000 [-0.075, +0.231]  positive  8/17  MC se 0.0008   <-- vs rank: interval now includes zero
+      percentile rank  all            n=19  mean +0.069 [+0.008, +0.136]  median +0.008 [-0.010, +0.150]  positive 10/19  MC se 0.0003
+      percentile rank  clean          n=17  mean +0.080 [+0.018, +0.154]  median +0.057 [-0.008, +0.177]  positive 10/17  MC se 0.0004
+  budget 120: 10 seeds x 12 configurations minus 1 seed x 120
+      seed-SD units    all            n=19  mean -0.286 [-1.008, +0.274]  median -0.149 [-0.695, +0.384]  positive  7/19  MC se 0.0031   <-- vs rank: mean changes sign
+      seed-SD units    clean          n=17  mean -0.233 [-1.052, +0.392]  median -0.138 [-0.637, +0.439]  positive  7/17  MC se 0.0034   <-- vs rank: mean changes sign
+      share of headroom all            n=19  mean +0.040 [-0.108, +0.200]  median -0.049 [-0.181, +0.128]  positive  7/19  MC se 0.0007
+      share of headroom clean          n=17  mean +0.067 [-0.086, +0.239]  median -0.016 [-0.175, +0.228]  positive  7/17  MC se 0.0008
+      percentile rank  all            n=19  mean +0.054 [-0.024, +0.138]  median -0.020 [-0.045, +0.157]  positive  9/19  MC se 0.0003
+      percentile rank  clean          n=17  mean +0.070 [-0.008, +0.161]  median +0.040 [-0.040, +0.195]  positive  9/17  MC se 0.0004
+  budget 240: 2 seeds x 120 configurations minus 1 seed x 240
+      seed-SD units    all            n=19  mean +0.130 [-0.162, +0.411]  median +0.085 [+0.040, +0.134]  positive 17/19  MC se 0.0029   <-- vs rank: interval now includes zero
+      seed-SD units    clean          n=17  mean +0.132 [-0.195, +0.448]  median +0.085 [+0.032, +0.134]  positive 15/17  MC se 0.0032   <-- vs rank: interval now includes zero
+      share of headroom all            n=19  mean +0.056 [+0.019, +0.092]  median +0.021 [+0.009, +0.065]  positive 17/19  MC se 0.0008
+      share of headroom clean          n=17  mean +0.059 [+0.018, +0.098]  median +0.021 [+0.005, +0.065]  positive 15/17  MC se 0.0008
+      percentile rank  all            n=19  mean +0.036 [+0.015, +0.064]  median +0.012 [+0.006, +0.057]  positive 18/19  MC se 0.0003
+      percentile rank  clean          n=17  mean +0.039 [+0.017, +0.068]  median +0.015 [+0.006, +0.060]  positive 16/17  MC se 0.0003
+  budget 240: 3 seeds x 80 configurations minus 1 seed x 240
+      seed-SD units    all            n=19  mean +0.122 [-0.257, +0.452]  median +0.061 [+0.039, +0.206]  positive 14/19  MC se 0.0030   <-- vs rank: interval now includes zero
+      seed-SD units    clean          n=17  mean +0.125 [-0.304, +0.492]  median +0.061 [+0.039, +0.206]  positive 12/17  MC se 0.0033   <-- vs rank: interval now includes zero
+      share of headroom all            n=19  mean +0.071 [+0.016, +0.127]  median +0.014 [+0.005, +0.100]  positive 14/19  MC se 0.0008
+      share of headroom clean          n=17  mean +0.077 [+0.017, +0.138]  median +0.014 [+0.005, +0.100]  positive 12/17  MC se 0.0009
+      percentile rank  all            n=19  mean +0.050 [+0.021, +0.084]  median +0.018 [+0.006, +0.087]  positive 18/19  MC se 0.0003
+      percentile rank  clean          n=17  mean +0.055 [+0.024, +0.090]  median +0.036 [+0.006, +0.092]  positive 16/17  MC se 0.0004
+  budget 240: 5 seeds x 48 configurations minus 1 seed x 240
+      seed-SD units    all            n=19  mean +0.086 [-0.419, +0.488]  median +0.025 [-0.073, +0.434]  positive 11/19  MC se 0.0030   <-- vs rank: interval now includes zero
+      seed-SD units    clean          n=17  mean +0.099 [-0.474, +0.553]  median +0.025 [-0.068, +0.434]  positive 10/17  MC se 0.0033   <-- vs rank: interval now includes zero
+      share of headroom all            n=19  mean +0.095 [-0.002, +0.198]  median +0.006 [-0.022, +0.178]  positive 11/19  MC se 0.0008   <-- vs rank: interval now includes zero
+      share of headroom clean          n=17  mean +0.107 [+0.003, +0.222]  median +0.006 [-0.016, +0.270]  positive 10/17  MC se 0.0008
+      percentile rank  all            n=19  mean +0.072 [+0.023, +0.125]  median +0.020 [+0.002, +0.165]  positive 14/19  MC se 0.0003
+      percentile rank  clean          n=17  mean +0.080 [+0.029, +0.136]  median +0.038 [+0.004, +0.188]  positive 13/17  MC se 0.0004
+  budget 240: 10 seeds x 24 configurations minus 1 seed x 240
+      seed-SD units    all            n=19  mean -0.093 [-0.800, +0.466]  median -0.043 [-0.398, +0.536]  positive  8/19  MC se 0.0031   <-- vs rank: mean changes sign; interval now includes zero
+      seed-SD units    clean          n=17  mean -0.066 [-0.880, +0.545]  median -0.035 [-0.316, +0.551]  positive  8/17  MC se 0.0034   <-- vs rank: mean changes sign; interval now includes zero
+      share of headroom all            n=19  mean +0.084 [-0.057, +0.240]  median -0.013 [-0.118, +0.179]  positive  8/19  MC se 0.0007   <-- vs rank: interval now includes zero
+      share of headroom clean          n=17  mean +0.105 [-0.047, +0.282]  median -0.013 [-0.087, +0.281]  positive  8/17  MC se 0.0008   <-- vs rank: interval now includes zero
+      percentile rank  all            n=19  mean +0.080 [+0.011, +0.157]  median +0.010 [-0.017, +0.182]  positive 10/19  MC se 0.0003
+      percentile rank  clean          n=17  mean +0.092 [+0.020, +0.177]  median +0.031 [-0.012, +0.207]  positive 10/17  MC se 0.0004
+
+Cells where a unit reads differently from percentile rank (same landscape set):
+  RL-1 t5|B60|RS2     all            seed-SD units   : mean changes sign   rank +0.001 [-0.006, +0.010]   this unit -0.150 [-0.336, +0.020]
+  RL-1 t5|B60|RS2     all            share of headroom: mean changes sign   rank +0.001 [-0.006, +0.010]   this unit -0.016 [-0.040, +0.009]
+  RL-1 t5|B60|RS2     clean          seed-SD units   : mean changes sign   rank +0.002 [-0.005, +0.010]   this unit -0.112 [-0.285, +0.072]
+  RL-1 t5|B60|RS2     clean          share of headroom: mean changes sign   rank +0.002 [-0.005, +0.010]   this unit -0.017 [-0.042, +0.009]
+  RL-1 t5|B60|RS2     clean_lowclip  seed-SD units   : mean changes sign   rank +0.002 [-0.005, +0.010]   this unit -0.116 [-0.296, +0.080]
+  RL-1 t5|B60|RS2     clean_lowclip  share of headroom: mean changes sign   rank +0.002 [-0.005, +0.010]   this unit -0.019 [-0.045, +0.008]
+  RL-1 t5|B60|RS3     all            seed-SD units   : becomes clearly non-zero (negative)   rank -0.007 [-0.018, +0.005]   this unit -0.350 [-0.641, -0.091]
+  RL-1 t5|B60|RS3     all            share of headroom: becomes clearly non-zero (negative)   rank -0.007 [-0.018, +0.005]   this unit -0.045 [-0.083, -0.007]
+  RL-1 t5|B60|RS3     clean          seed-SD units   : becomes clearly non-zero (negative)   rank -0.007 [-0.016, +0.004]   this unit -0.303 [-0.575, -0.024]
+  RL-1 t5|B60|RS3     clean          share of headroom: becomes clearly non-zero (negative)   rank -0.007 [-0.016, +0.004]   this unit -0.047 [-0.087, -0.008]
+  RL-1 t5|B60|RS3     clean_lowclip  seed-SD units   : becomes clearly non-zero (negative)   rank -0.007 [-0.017, +0.005]   this unit -0.309 [-0.590, -0.017]
+  RL-1 t5|B60|RS3     clean_lowclip  share of headroom: becomes clearly non-zero (negative)   rank -0.007 [-0.017, +0.005]   this unit -0.051 [-0.091, -0.009]
+  RL-1 t5|B15|SH3     clean          share of headroom: becomes clearly non-zero (positive)   rank +0.017 [-0.006, +0.034]   this unit +0.060 [+0.008, +0.106]
+  RL-1 t5|B30|SH3     all            seed-SD units   : mean changes sign   rank -0.002 [-0.022, +0.014]   this unit +0.142 [-0.265, +0.484]
+  RL-1 t5|B30|SH3     all            share of headroom: mean changes sign   rank -0.002 [-0.022, +0.014]   this unit +0.025 [-0.015, +0.063]
+  RL-1 t5|B30|SH3     clean          share of headroom: becomes clearly non-zero (positive)   rank +0.008 [-0.012, +0.022]   this unit +0.046 [+0.001, +0.086]
+  RL-1 t5|B60|SH3     clean          share of headroom: becomes clearly non-zero (positive)   rank +0.008 [-0.008, +0.021]   this unit +0.043 [+0.008, +0.072]
+  RL-1 t9|B15|SH3     clean          share of headroom: becomes clearly non-zero (positive)   rank +0.018 [-0.005, +0.035]   this unit +0.062 [+0.010, +0.108]
+  RL-1 t9|B30|SH3     all            seed-SD units   : mean changes sign   rank -0.001 [-0.021, +0.015]   this unit +0.143 [-0.264, +0.484]
+  RL-1 t9|B30|SH3     all            share of headroom: mean changes sign   rank -0.001 [-0.021, +0.015]   this unit +0.027 [-0.013, +0.065]
+  RL-1 t9|B30|SH3     clean          share of headroom: becomes clearly non-zero (positive)   rank +0.009 [-0.010, +0.023]   this unit +0.048 [+0.003, +0.088]
+  RL-1 t9|B60|SH3     clean          share of headroom: becomes clearly non-zero (positive)   rank +0.010 [-0.006, +0.023]   this unit +0.045 [+0.010, +0.076]
+  RL-2 t25|B15|n2     all            seed-SD units   : becomes clearly non-zero (negative)   rank -0.010 [-0.041, +0.022]   this unit -0.281 [-0.597, -0.025]
+  RL-2 t25|B15|n3     all            seed-SD units   : becomes clearly non-zero (negative)   rank -0.029 [-0.072, +0.017]   this unit -0.552 [-1.050, -0.132]
+  RL-2 t25|B15|n3     clean          seed-SD units   : becomes clearly non-zero (negative)   rank -0.020 [-0.063, +0.029]   this unit -0.527 [-1.087, -0.045]
+  RL-2 t25|B30|n2     all            seed-SD units   : mean changes sign   rank +0.020 [-0.009, +0.055]   this unit -0.060 [-0.306, +0.139]
+  RL-2 t25|B30|n2     clean          seed-SD units   : mean changes sign   rank +0.026 [-0.002, +0.063]   this unit -0.036 [-0.320, +0.177]
+  RL-2 t25|B30|n3     all            seed-SD units   : mean changes sign   rank +0.017 [-0.028, +0.065]   this unit -0.196 [-0.605, +0.124]
+  RL-2 t25|B30|n3     clean          seed-SD units   : mean changes sign   rank +0.027 [-0.017, +0.077]   this unit -0.155 [-0.617, +0.189]
+  RL-2 t25|B30|n5     all            seed-SD units   : becomes clearly non-zero (negative)   rank -0.013 [-0.073, +0.052]   this unit -0.545 [-1.174, -0.032]
+  RL-2 t25|B30|n5     clean          seed-SD units   : mean changes sign   rank +0.002 [-0.058, +0.069]   this unit -0.495 [-1.199, +0.077]
+  RL-2 t25|B30|n5     clean          share of headroom: mean changes sign   rank +0.002 [-0.058, +0.069]   this unit -0.005 [-0.121, +0.122]
+  RL-2 t25|B30|n10    clean          share of headroom: interval now includes zero   rank -0.085 [-0.155, -0.005]   this unit -0.146 [-0.281, +0.009]
+  RL-2 t25|B60|n2     all            seed-SD units   : interval now includes zero   rank +0.035 [+0.005, +0.079]   this unit +0.041 [-0.180, +0.229]
+  RL-2 t25|B60|n2     all            share of headroom: interval now includes zero   rank +0.035 [+0.005, +0.079]   this unit +0.045 [-0.007, +0.111]
+  RL-2 t25|B60|n2     clean          seed-SD units   : interval now includes zero   rank +0.041 [+0.010, +0.088]   this unit +0.058 [-0.193, +0.263]
+  RL-2 t25|B60|n2     clean          share of headroom: interval now includes zero   rank +0.041 [+0.010, +0.088]   this unit +0.053 [-0.001, +0.123]
+  RL-2 t25|B60|n3     all            seed-SD units   : mean changes sign   rank +0.043 [-0.000, +0.094]   this unit -0.025 [-0.378, +0.253]
+  RL-2 t25|B60|n3     clean          seed-SD units   : interval now includes zero   rank +0.052 [+0.009, +0.107]   this unit +0.005 [-0.398, +0.307]
+  RL-2 t25|B60|n3     clean          share of headroom: interval now includes zero   rank +0.052 [+0.009, +0.107]   this unit +0.063 [-0.015, +0.154]
+  RL-2 t25|B60|n5     all            seed-SD units   : mean changes sign   rank +0.042 [-0.021, +0.113]   this unit -0.185 [-0.733, +0.250]
+  RL-2 t25|B60|n5     clean          seed-SD units   : mean changes sign   rank +0.056 [-0.008, +0.131]   this unit -0.135 [-0.755, +0.338]
+  RL-2 t25|B60|n10    all            seed-SD units   : becomes clearly non-zero (negative)   rank -0.007 [-0.083, +0.078]   this unit -0.685 [-1.503, -0.027]
+  RL-2 t25|B60|n10    clean          seed-SD units   : mean changes sign   rank +0.012 [-0.064, +0.100]   this unit -0.623 [-1.542, +0.108]
+  RL-2 t25|B60|n10    clean          share of headroom: mean changes sign   rank +0.012 [-0.064, +0.100]   this unit -0.007 [-0.157, +0.161]
+  RL-2 t25|B120|n2    all            seed-SD units   : interval now includes zero   rank +0.040 [+0.012, +0.083]   this unit +0.104 [-0.112, +0.301]
+  RL-2 t25|B120|n2    clean          seed-SD units   : interval now includes zero   rank +0.045 [+0.015, +0.090]   this unit +0.114 [-0.129, +0.334]
+  RL-2 t25|B120|n3    all            seed-SD units   : interval now includes zero   rank +0.053 [+0.014, +0.102]   this unit +0.076 [-0.243, +0.343]
+  RL-2 t25|B120|n3    all            share of headroom: interval now includes zero   rank +0.053 [+0.014, +0.102]   this unit +0.066 [-0.002, +0.140]
+  RL-2 t25|B120|n3    clean          seed-SD units   : interval now includes zero   rank +0.060 [+0.021, +0.112]   this unit +0.093 [-0.269, +0.385]
+  RL-2 t25|B120|n5    all            seed-SD units   : interval now includes zero   rank +0.069 [+0.008, +0.136]   this unit +0.001 [-0.489, +0.388]
+  RL-2 t25|B120|n5    all            share of headroom: interval now includes zero   rank +0.069 [+0.008, +0.136]   this unit +0.081 [-0.032, +0.204]
+  RL-2 t25|B120|n5    clean          seed-SD units   : interval now includes zero   rank +0.080 [+0.018, +0.154]   this unit +0.033 [-0.522, +0.456]
+  RL-2 t25|B120|n5    clean          share of headroom: interval now includes zero   rank +0.080 [+0.018, +0.154]   this unit +0.099 [-0.022, +0.231]
+  RL-2 t25|B120|n10   all            seed-SD units   : mean changes sign   rank +0.054 [-0.024, +0.138]   this unit -0.286 [-1.008, +0.274]
+  RL-2 t25|B120|n10   clean          seed-SD units   : mean changes sign   rank +0.070 [-0.008, +0.161]   this unit -0.233 [-1.052, +0.392]
+  RL-2 t25|B240|n2    all            seed-SD units   : interval now includes zero   rank +0.036 [+0.015, +0.064]   this unit +0.130 [-0.162, +0.411]
+  RL-2 t25|B240|n2    clean          seed-SD units   : interval now includes zero   rank +0.039 [+0.017, +0.068]   this unit +0.132 [-0.195, +0.448]
+  RL-2 t25|B240|n3    all            seed-SD units   : interval now includes zero   rank +0.050 [+0.021, +0.084]   this unit +0.122 [-0.257, +0.452]
+  RL-2 t25|B240|n3    clean          seed-SD units   : interval now includes zero   rank +0.055 [+0.024, +0.090]   this unit +0.125 [-0.304, +0.492]
+  RL-2 t25|B240|n5    all            seed-SD units   : interval now includes zero   rank +0.072 [+0.023, +0.125]   this unit +0.086 [-0.419, +0.488]
+  RL-2 t25|B240|n5    all            share of headroom: interval now includes zero   rank +0.072 [+0.023, +0.125]   this unit +0.095 [-0.002, +0.198]
+  RL-2 t25|B240|n5    clean          seed-SD units   : interval now includes zero   rank +0.080 [+0.029, +0.136]   this unit +0.099 [-0.474, +0.553]
+  RL-2 t25|B240|n10   all            seed-SD units   : mean changes sign; interval now includes zero   rank +0.080 [+0.011, +0.157]   this unit -0.093 [-0.800, +0.466]
+  RL-2 t25|B240|n10   all            share of headroom: interval now includes zero   rank +0.080 [+0.011, +0.157]   this unit +0.084 [-0.057, +0.240]
+  RL-2 t25|B240|n10   clean          seed-SD units   : mean changes sign; interval now includes zero   rank +0.092 [+0.020, +0.177]   this unit -0.066 [-0.880, +0.545]
+  RL-2 t25|B240|n10   clean          share of headroom: interval now includes zero   rank +0.092 [+0.020, +0.177]   this unit +0.105 [-0.047, +0.282]
+
+done in 234 s

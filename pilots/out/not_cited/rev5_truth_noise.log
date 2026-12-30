@@ -1,0 +1,295 @@
+rev5_truth_noise.py  seed 5051  repetitions per landscape: RL-2 20000, RL-1 20000  bootstrap resamples 4000
+self-test passed: vectorised picks equal the loop implementation on atari_battle_zone_dqn and dqn_cc_acrobot (40 repetitions each)
+  RL-2 dqn_cc_acrobot done
+  RL-2 dqn_cc_cartpole done
+  RL-2 dqn_cc_mountain_car done
+  RL-2 dqn_xland_empty_random done
+  RL-2 dqn_xland_four_rooms done
+  RL-2 ppo_brax_fast done
+  RL-2 ppo_brax_halfcheetah done
+  RL-2 ppo_cc_acrobot done
+  RL-2 ppo_cc_cartpole done
+  RL-2 ppo_cc_continuous_mountain_car done
+  RL-2 ppo_cc_mountain_car done
+  RL-2 ppo_cc_pendulum done
+  RL-2 ppo_xland_door_key done
+  RL-2 ppo_xland_empty_random done
+  RL-2 ppo_xland_four_rooms done
+  RL-2 sac_brax_fast done
+  RL-2 sac_brax_halfcheetah done
+  RL-2 sac_cc_continuous_mountain_car done
+  RL-2 sac_cc_pendulum done
+RL-2 finished at 85 s
+  RL-1 atari_battle_zone_dqn done
+  RL-1 atari_battle_zone_ppo done
+  RL-1 atari_double_dunk_dqn done
+  RL-1 atari_double_dunk_ppo done
+  RL-1 atari_phoenix_dqn done
+  RL-1 atari_phoenix_ppo done
+  RL-1 atari_qbert_dqn done
+  RL-1 atari_qbert_ppo done
+  RL-1 atari_this_game_dqn done
+  RL-1 atari_this_game_ppo done
+  RL-1 box2d_bipedal_walker_ppo done
+  RL-1 box2d_bipedal_walker_sac done
+  RL-1 box2d_continuous_lunar_lander_ppo done
+  RL-1 box2d_continuous_lunar_lander_sac done
+  RL-1 box2d_lunar_lander_dqn done
+  RL-1 box2d_lunar_lander_ppo done
+  RL-1 brax_ant_ppo done
+  RL-1 brax_ant_sac done
+  RL-1 brax_halfcheetah_ppo done
+  RL-1 brax_halfcheetah_sac done
+  RL-1 brax_hopper_ppo done
+  RL-1 brax_hopper_sac done
+  RL-1 brax_humanoid_ppo done
+  RL-1 brax_humanoid_sac done
+  RL-1 cc_acrobot_dqn done
+  RL-1 cc_acrobot_ppo done
+  RL-1 cc_cartpole_dqn done
+  RL-1 cc_cartpole_ppo done
+  RL-1 cc_continuous_mountain_car_ppo done
+  RL-1 cc_continuous_mountain_car_sac done
+  RL-1 cc_mountain_car_dqn done
+  RL-1 cc_mountain_car_ppo done
+  RL-1 cc_pendulum_ppo done
+  RL-1 cc_pendulum_sac done
+  RL-1 minigrid_door_key_dqn done
+  RL-1 minigrid_door_key_ppo done
+  RL-1 minigrid_empty_random_dqn done
+  RL-1 minigrid_empty_random_ppo done
+  RL-1 minigrid_four_rooms_dqn done
+  RL-1 minigrid_four_rooms_ppo done
+  RL-1 minigrid_unlock_dqn done
+  RL-1 minigrid_unlock_ppo done
+RL-1 finished at 274 s
+
+(a) RL-2: 19 landscapes, 10 environments, 20000 repetitions each.
+    Difference from one seed per configuration in percentile rank of the chosen configuration, by the number of
+    held-out seeds that define truth. Mean over landscapes [95% interval, environments resampled].
+    One-seed level (mean percentile rank) by truth size:
+      budget  15: truth 25: 0.794  truth 10: 0.789  truth  5: 0.783  truth  2: 0.767
+      budget  30: truth 25: 0.815  truth 10: 0.810  truth  5: 0.802  truth  2: 0.785
+      budget  60: truth 25: 0.825  truth 10: 0.819  truth  5: 0.811  truth  2: 0.793
+      budget 120: truth 25: 0.833  truth 10: 0.825  truth  5: 0.816  truth  2: 0.797
+      budget 240: truth 25: 0.843  truth 10: 0.834  truth  5: 0.825  truth  2: 0.805
+    budget  15,  2 seeds x   7 configurations
+        truth 25: -0.010 [-0.040, +0.023]  median -0.027  positive  7/19  MC se 0.0004
+        truth 10: -0.011 [-0.040, +0.022]  median -0.027  positive  7/19  MC se 0.0004   change from truth 25: -0.001 [-0.002, +0.001]
+        truth  5: -0.012 [-0.041, +0.021]  median -0.025  positive  7/19  MC se 0.0004   change from truth 25: -0.002 [-0.005, +0.001]
+        truth  2: -0.014 [-0.042, +0.016]  median -0.022  positive  7/19  MC se 0.0004   change from truth 25: -0.004 [-0.012, +0.001]
+    budget  15,  3 seeds x   5 configurations
+        truth 25: -0.030 [-0.071, +0.017]  median -0.056  positive  6/19  MC se 0.0004
+        truth 10: -0.031 [-0.072, +0.014]  median -0.055  positive  6/19  MC se 0.0004   change from truth 25: -0.001 [-0.004, +0.000]
+        truth  5: -0.033 [-0.072, +0.011]  median -0.052  positive  6/19  MC se 0.0004   change from truth 25: -0.003 [-0.008, +0.000]
+        truth  2: -0.036 [-0.072, +0.002]  median -0.049  positive  6/19  MC se 0.0004   change from truth 25: -0.007 [-0.019, +0.001]
+    budget  15,  5 seeds x   3 configurations
+        truth 25: -0.090 [-0.142, -0.031]  median -0.102  positive  3/19  MC se 0.0004
+        truth 10: -0.091 [-0.142, -0.034]  median -0.098  positive  3/19  MC se 0.0004   change from truth 25: -0.001 [-0.004, +0.000]
+        truth  5: -0.092 [-0.141, -0.038]  median -0.099  positive  3/19  MC se 0.0005   change from truth 25: -0.002 [-0.008, +0.002]
+        truth  2: -0.093 [-0.138, -0.044]  median -0.100  positive  3/19  MC se 0.0005   change from truth 25: -0.003 [-0.015, +0.006]
+    budget  15, 10 seeds x   1 configurations  (one configuration: a random pick)
+        truth 25: -0.294 [-0.350, -0.229]  median -0.326  positive  0/19  MC se 0.0005
+        truth 10: -0.290 [-0.346, -0.226]  median -0.319  positive  0/19  MC se 0.0005   change from truth 25: +0.004 [+0.001, +0.007]
+        truth  5: -0.283 [-0.339, -0.220]  median -0.313  positive  0/19  MC se 0.0005   change from truth 25: +0.011 [+0.005, +0.017]
+        truth  2: -0.267 [-0.323, -0.205]  median -0.300  positive  0/19  MC se 0.0005   change from truth 25: +0.027 [+0.016, +0.040]
+    budget  30,  2 seeds x  15 configurations
+        truth 25: +0.020 [-0.007, +0.057]  median -0.003  positive  9/19  MC se 0.0003
+        truth 10: +0.020 [-0.008, +0.058]  median -0.002  positive  9/19  MC se 0.0003   change from truth 25: -0.000 [-0.002, +0.002]
+        truth  5: +0.019 [-0.009, +0.057]  median -0.002  positive  9/19  MC se 0.0004   change from truth 25: -0.002 [-0.004, +0.001]
+        truth  2: +0.016 [-0.011, +0.054]  median +0.000  positive 10/19  MC se 0.0004   change from truth 25: -0.004 [-0.009, +0.000]
+    budget  30,  3 seeds x  10 configurations
+        truth 25: +0.016 [-0.026, +0.066]  median -0.013  positive  9/19  MC se 0.0004
+        truth 10: +0.015 [-0.028, +0.063]  median -0.012  positive  9/19  MC se 0.0004   change from truth 25: -0.002 [-0.004, +0.001]
+        truth  5: +0.012 [-0.029, +0.061]  median -0.012  positive  9/19  MC se 0.0004   change from truth 25: -0.004 [-0.010, +0.001]
+        truth  2: +0.006 [-0.032, +0.053]  median -0.009  positive  9/19  MC se 0.0004   change from truth 25: -0.010 [-0.022, -0.001]
+    budget  30,  5 seeds x   6 configurations
+        truth 25: -0.012 [-0.071, +0.054]  median -0.048  positive  7/19  MC se 0.0004
+        truth 10: -0.015 [-0.073, +0.052]  median -0.046  positive  7/19  MC se 0.0004   change from truth 25: -0.002 [-0.006, +0.001]
+        truth  5: -0.018 [-0.075, +0.046]  median -0.044  positive  7/19  MC se 0.0004   change from truth 25: -0.006 [-0.014, -0.000]
+        truth  2: -0.026 [-0.078, +0.033]  median -0.040  positive  7/19  MC se 0.0004   change from truth 25: -0.013 [-0.031, -0.001]
+    budget  30, 10 seeds x   3 configurations
+        truth 25: -0.101 [-0.168, -0.024]  median -0.145  positive  5/19  MC se 0.0004
+        truth 10: -0.103 [-0.169, -0.026]  median -0.141  positive  4/19  MC se 0.0005   change from truth 25: -0.002 [-0.005, +0.000]
+        truth  5: -0.104 [-0.169, -0.031]  median -0.138  positive  4/19  MC se 0.0005   change from truth 25: -0.003 [-0.010, +0.001]
+        truth  2: -0.106 [-0.168, -0.038]  median -0.129  positive  4/19  MC se 0.0005   change from truth 25: -0.005 [-0.019, +0.006]
+    budget  60,  2 seeds x  30 configurations
+        truth 25: +0.035 [+0.006, +0.079]  median +0.007  positive 12/19  MC se 0.0003
+        truth 10: +0.035 [+0.005, +0.082]  median +0.007  positive 12/19  MC se 0.0003   change from truth 25: +0.000 [-0.002, +0.003]
+        truth  5: +0.034 [+0.004, +0.081]  median +0.007  positive 12/19  MC se 0.0004   change from truth 25: -0.001 [-0.004, +0.002]
+        truth  2: +0.032 [+0.002, +0.080]  median +0.005  positive 12/19  MC se 0.0004   change from truth 25: -0.003 [-0.008, +0.002]
+    budget  60,  3 seeds x  20 configurations
+        truth 25: +0.043 [+0.002, +0.095]  median +0.003  positive 10/19  MC se 0.0004
+        truth 10: +0.042 [+0.000, +0.097]  median +0.003  positive 11/19  MC se 0.0004   change from truth 25: -0.001 [-0.004, +0.003]
+        truth  5: +0.039 [-0.002, +0.095]  median +0.002  positive 11/19  MC se 0.0004   change from truth 25: -0.004 [-0.009, +0.001]
+        truth  2: +0.033 [-0.006, +0.090]  median +0.004  positive 11/19  MC se 0.0004   change from truth 25: -0.009 [-0.020, -0.001]
+    budget  60,  5 seeds x  12 configurations
+        truth 25: +0.042 [-0.020, +0.115]  median -0.013  positive  9/19  MC se 0.0004
+        truth 10: +0.040 [-0.023, +0.113]  median -0.013  positive  9/19  MC se 0.0004   change from truth 25: -0.003 [-0.007, +0.002]
+        truth  5: +0.035 [-0.026, +0.107]  median -0.011  positive  9/19  MC se 0.0004   change from truth 25: -0.008 [-0.016, -0.000]
+        truth  2: +0.025 [-0.031, +0.095]  median -0.007  positive  9/19  MC se 0.0004   change from truth 25: -0.017 [-0.038, -0.002]
+    budget  60, 10 seeds x   6 configurations
+        truth 25: -0.007 [-0.082, +0.079]  median -0.059  positive  7/19  MC se 0.0004
+        truth 10: -0.010 [-0.086, +0.077]  median -0.057  positive  7/19  MC se 0.0004   change from truth 25: -0.003 [-0.008, +0.001]
+        truth  5: -0.016 [-0.090, +0.069]  median -0.053  positive  7/19  MC se 0.0004   change from truth 25: -0.009 [-0.018, -0.001]
+        truth  2: -0.025 [-0.096, +0.056]  median -0.047  positive  8/19  MC se 0.0004   change from truth 25: -0.018 [-0.039, -0.002]
+    budget 120,  2 seeds x  60 configurations
+        truth 25: +0.040 [+0.013, +0.081]  median +0.012  positive 16/19  MC se 0.0003
+        truth 10: +0.040 [+0.012, +0.084]  median +0.011  positive 16/19  MC se 0.0003   change from truth 25: +0.001 [-0.001, +0.003]
+        truth  5: +0.039 [+0.011, +0.084]  median +0.011  positive 16/19  MC se 0.0004   change from truth 25: -0.000 [-0.003, +0.003]
+        truth  2: +0.038 [+0.010, +0.084]  median +0.011  positive 16/19  MC se 0.0004   change from truth 25: -0.002 [-0.007, +0.003]
+    budget 120,  3 seeds x  40 configurations
+        truth 25: +0.052 [+0.016, +0.102]  median +0.014  positive 14/19  MC se 0.0003
+        truth 10: +0.052 [+0.015, +0.105]  median +0.014  positive 14/19  MC se 0.0004   change from truth 25: -0.000 [-0.003, +0.003]
+        truth  5: +0.050 [+0.013, +0.103]  median +0.013  positive 14/19  MC se 0.0004   change from truth 25: -0.003 [-0.007, +0.002]
+        truth  2: +0.045 [+0.010, +0.100]  median +0.011  positive 14/19  MC se 0.0004   change from truth 25: -0.007 [-0.015, +0.001]
+    budget 120,  5 seeds x  24 configurations
+        truth 25: +0.069 [+0.011, +0.138]  median +0.009  positive 10/19  MC se 0.0003
+        truth 10: +0.066 [+0.009, +0.137]  median +0.008  positive 10/19  MC se 0.0004   change from truth 25: -0.002 [-0.007, +0.002]
+        truth  5: +0.062 [+0.006, +0.131]  median +0.008  positive 10/19  MC se 0.0004   change from truth 25: -0.007 [-0.016, +0.001]
+        truth  2: +0.052 [-0.000, +0.122]  median +0.006  positive 10/19  MC se 0.0004   change from truth 25: -0.017 [-0.037, -0.001]
+    budget 120, 10 seeds x  12 configurations
+        truth 25: +0.053 [-0.020, +0.140]  median -0.020  positive  9/19  MC se 0.0003
+        truth 10: +0.050 [-0.025, +0.138]  median -0.019  positive  9/19  MC se 0.0004   change from truth 25: -0.004 [-0.009, +0.002]
+        truth  5: +0.043 [-0.031, +0.129]  median -0.019  positive  9/19  MC se 0.0004   change from truth 25: -0.010 [-0.022, -0.000]
+        truth  2: +0.029 [-0.039, +0.115]  median -0.015  positive  9/19  MC se 0.0004   change from truth 25: -0.024 [-0.050, -0.003]
+    budget 240,  2 seeds x 120 configurations
+        truth 25: +0.035 [+0.015, +0.062]  median +0.012  positive 18/19  MC se 0.0003
+        truth 10: +0.036 [+0.015, +0.064]  median +0.013  positive 18/19  MC se 0.0003   change from truth 25: +0.000 [-0.001, +0.002]
+        truth  5: +0.035 [+0.015, +0.064]  median +0.013  positive 18/19  MC se 0.0003   change from truth 25: +0.000 [-0.002, +0.002]
+        truth  2: +0.034 [+0.014, +0.064]  median +0.013  positive 18/19  MC se 0.0004   change from truth 25: -0.001 [-0.006, +0.004]
+    budget 240,  3 seeds x  80 configurations
+        truth 25: +0.049 [+0.022, +0.084]  median +0.019  positive 18/19  MC se 0.0003
+        truth 10: +0.049 [+0.022, +0.085]  median +0.018  positive 18/19  MC se 0.0003   change from truth 25: -0.000 [-0.002, +0.002]
+        truth  5: +0.048 [+0.021, +0.084]  median +0.017  positive 18/19  MC se 0.0004   change from truth 25: -0.002 [-0.006, +0.002]
+        truth  2: +0.045 [+0.019, +0.082]  median +0.016  positive 18/19  MC se 0.0004   change from truth 25: -0.005 [-0.012, +0.002]
+    budget 240,  5 seeds x  48 configurations
+        truth 25: +0.071 [+0.026, +0.125]  median +0.020  positive 14/19  MC se 0.0003
+        truth 10: +0.069 [+0.024, +0.122]  median +0.019  positive 14/19  MC se 0.0004   change from truth 25: -0.002 [-0.005, +0.001]
+        truth  5: +0.065 [+0.022, +0.117]  median +0.018  positive 14/19  MC se 0.0004   change from truth 25: -0.006 [-0.014, +0.000]
+        truth  2: +0.058 [+0.018, +0.110]  median +0.015  positive 15/19  MC se 0.0004   change from truth 25: -0.013 [-0.031, +0.000]
+    budget 240, 10 seeds x  24 configurations
+        truth 25: +0.080 [+0.014, +0.158]  median +0.010  positive 10/19  MC se 0.0003
+        truth 10: +0.076 [+0.011, +0.154]  median +0.010  positive 10/19  MC se 0.0003   change from truth 25: -0.004 [-0.008, +0.001]
+        truth  5: +0.070 [+0.007, +0.145]  median +0.009  positive 10/19  MC se 0.0004   change from truth 25: -0.010 [-0.021, -0.001]
+        truth  2: +0.056 [-0.002, +0.127]  median +0.000  positive 10/19  MC se 0.0004   change from truth 25: -0.023 [-0.051, -0.001]
+
+    Attenuation: across the cells above, least-squares slope through the origin of (difference with truth m) on (difference with truth 25)
+        truth 10: slope 0.989 over 19 cells; sign differs from truth 25 in 0 cells
+        truth  5: slope 0.955 over 19 cells; sign differs from truth 25 in 0 cells
+        truth  2: slope 0.882 over 19 cells; sign differs from truth 25 in 0 cells
+
+(b) RL-1: 42 landscapes, 21 environments, 20000 repetitions each.
+    Successive halving (one seed, reduction factor 3, rungs 10/30/100%) minus one-seed random search, percentile rank.
+    budget 15: one-seed random search level truth 2: 0.835  truth 3: 0.842  truth 5: 0.849  truth 7: 0.852  truth 9: 0.854
+        truth 2 seeds: mean +0.004 [-0.018, +0.023]  median +0.025 [+0.004, +0.037]  positive 30/42 (MC sd 0.6; 3 within 2 MC se of zero)  MC se mean 0.0002 median 0.0007
+        truth 3 seeds: mean +0.004 [-0.018, +0.023]  median +0.025 [+0.002, +0.036]  positive 30/42 (MC sd 0.7; 3 within 2 MC se of zero)  MC se mean 0.0002 median 0.0006
+        truth 5 seeds: mean +0.004 [-0.019, +0.023]  median +0.026 [+0.002, +0.037]  positive 29/42 (MC sd 0.4; 2 within 2 MC se of zero)  MC se mean 0.0002 median 0.0006
+        truth 7 seeds: mean +0.004 [-0.018, +0.023]  median +0.027 [+0.002, +0.038]  positive 29/42 (MC sd 0.6; 2 within 2 MC se of zero)  MC se mean 0.0002 median 0.0006
+        truth 9 seeds: mean +0.005 [-0.018, +0.024]  median +0.028 [+0.003, +0.039]  positive 29/42 (MC sd 0.5; 2 within 2 MC se of zero)  MC se mean 0.0002 median 0.0006
+        change, truth 9 minus truth 5 (paired): mean +0.001 [-0.000, +0.002]  median +0.000 [-0.000, +0.001]  positive 26/42  MC se mean 0.0001
+        straight line through the five means against 1/(truth seeds): intercept (infinitely many truth seeds) +0.0043, slope -0.0004
+    budget 30: one-seed random search level truth 2: 0.866  truth 3: 0.874  truth 5: 0.881  truth 7: 0.885  truth 9: 0.887
+        truth 2 seeds: mean -0.001 [-0.021, +0.014]  median +0.017 [+0.002, +0.024]  positive 28/42 (MC sd 0.5; 2 within 2 MC se of zero)  MC se mean 0.0002 median 0.0005
+        truth 3 seeds: mean -0.002 [-0.021, +0.014]  median +0.017 [+0.003, +0.024]  positive 28/42 (MC sd 0.6; 2 within 2 MC se of zero)  MC se mean 0.0002 median 0.0004
+        truth 5 seeds: mean -0.002 [-0.022, +0.014]  median +0.018 [+0.006, +0.024]  positive 29/42 (MC sd 0.3; 1 within 2 MC se of zero)  MC se mean 0.0002 median 0.0003
+        truth 7 seeds: mean -0.001 [-0.021, +0.015]  median +0.018 [+0.007, +0.024]  positive 29/42 (MC sd 0.4; 2 within 2 MC se of zero)  MC se mean 0.0002 median 0.0004
+        truth 9 seeds: mean -0.001 [-0.020, +0.015]  median +0.018 [+0.009, +0.024]  positive 30/42 (MC sd 0.5; 1 within 2 MC se of zero)  MC se mean 0.0002 median 0.0004
+        change, truth 9 minus truth 5 (paired): mean +0.001 [-0.000, +0.002]  median +0.000 [-0.000, +0.001]  positive 22/42  MC se mean 0.0001
+        straight line through the five means against 1/(truth seeds): intercept (infinitely many truth seeds) -0.0009, slope -0.0016
+    budget 60: one-seed random search level truth 2: 0.885  truth 3: 0.893  truth 5: 0.900  truth 7: 0.904  truth 9: 0.906
+        truth 2 seeds: mean +0.001 [-0.015, +0.013]  median +0.012 [+0.005, +0.016]  positive 30/42 (MC sd 0.5; 1 within 2 MC se of zero)  MC se mean 0.0002 median 0.0003
+        truth 3 seeds: mean +0.001 [-0.015, +0.013]  median +0.013 [+0.005, +0.016]  positive 30/42 (MC sd 0.1; 0 within 2 MC se of zero)  MC se mean 0.0002 median 0.0004
+        truth 5 seeds: mean +0.001 [-0.015, +0.014]  median +0.013 [+0.008, +0.017]  positive 30/42 (MC sd 0.3; 1 within 2 MC se of zero)  MC se mean 0.0002 median 0.0003
+        truth 7 seeds: mean +0.001 [-0.015, +0.015]  median +0.013 [+0.010, +0.020]  positive 30/42 (MC sd 0.5; 1 within 2 MC se of zero)  MC se mean 0.0002 median 0.0002
+        truth 9 seeds: mean +0.002 [-0.015, +0.016]  median +0.013 [+0.010, +0.021]  positive 29/42 (MC sd 0.4; 1 within 2 MC se of zero)  MC se mean 0.0002 median 0.0004
+        change, truth 9 minus truth 5 (paired): mean +0.001 [-0.000, +0.002]  median +0.001 [-0.000, +0.002]  positive 26/42  MC se mean 0.0001
+        straight line through the five means against 1/(truth seeds): intercept (infinitely many truth seeds) +0.0018, slope -0.0024
+    Extra: random search with 2 or 3 seeds per configuration minus one seed, truth = draft's 5 held-out seeds, and truth = every seed neither strategy used
+        budget 15, 2 seeds: truth 5 -0.042 [-0.050, -0.033] (median -0.047, positive 4/42)   truth 8 -0.042 [-0.050, -0.034] (median -0.047, positive 4/42)   change -0.000 [-0.000, +0.000]
+        budget 15, 3 seeds: truth 5 -0.074 [-0.085, -0.062] (median -0.079, positive 2/42)   truth 7 -0.074 [-0.085, -0.062] (median -0.080, positive 2/42)   change -0.000 [-0.000, +0.000]
+        budget 15, 5 seeds: truth 5 -0.143 [-0.158, -0.128] (median -0.153, positive 0/42)   (no further seeds exist)
+        budget 30, 2 seeds: truth 5 -0.012 [-0.019, -0.003] (median -0.015, positive 8/42)   truth 8 -0.012 [-0.019, -0.003] (median -0.014, positive 9/42)   change +0.000 [-0.000, +0.001]
+        budget 30, 3 seeds: truth 5 -0.033 [-0.043, -0.020] (median -0.036, positive 5/42)   truth 7 -0.032 [-0.043, -0.020] (median -0.036, positive 5/42)   change +0.000 [-0.000, +0.001]
+        budget 30, 5 seeds: truth 5 -0.076 [-0.091, -0.061] (median -0.085, positive 4/42)   (no further seeds exist)
+        budget 60, 2 seeds: truth 5 +0.001 [-0.006, +0.010] (median -0.001, positive 20/42)   truth 8 +0.002 [-0.006, +0.010] (median -0.001, positive 20/42)   change +0.000 [-0.000, +0.001]
+        budget 60, 3 seeds: truth 5 -0.007 [-0.018, +0.006] (median -0.005, positive 14/42)   truth 7 -0.006 [-0.017, +0.006] (median -0.005, positive 14/42)   change +0.000 [+0.000, +0.001]
+        budget 60, 5 seeds: truth 5 -0.029 [-0.044, -0.013] (median -0.027, positive 9/42)   (no further seeds exist)
+
+    RL-1 (truth 5) next to RL-2 (truth 25, 5, 2): difference from one seed, mean over landscapes; |gap| = distance from the RL-1 value
+        budget 15, 2 seeds: RL-1 -0.042 | RL-2 truth 25 -0.010 (gap 0.032)  truth 5 -0.012 (gap 0.030)  truth 2 -0.014 (gap 0.028)
+        budget 15, 3 seeds: RL-1 -0.074 | RL-2 truth 25 -0.030 (gap 0.044)  truth 5 -0.033 (gap 0.041)  truth 2 -0.036 (gap 0.038)
+        budget 15, 5 seeds: RL-1 -0.143 | RL-2 truth 25 -0.090 (gap 0.053)  truth 5 -0.092 (gap 0.051)  truth 2 -0.093 (gap 0.051)
+        budget 30, 2 seeds: RL-1 -0.012 | RL-2 truth 25 +0.020 (gap 0.032)  truth 5 +0.019 (gap 0.031)  truth 2 +0.016 (gap 0.028)
+        budget 30, 3 seeds: RL-1 -0.033 | RL-2 truth 25 +0.016 (gap 0.049)  truth 5 +0.012 (gap 0.045)  truth 2 +0.006 (gap 0.039)
+        budget 30, 5 seeds: RL-1 -0.076 | RL-2 truth 25 -0.012 (gap 0.064)  truth 5 -0.018 (gap 0.058)  truth 2 -0.026 (gap 0.051)
+        budget 60, 2 seeds: RL-1 +0.001 | RL-2 truth 25 +0.035 (gap 0.034)  truth 5 +0.034 (gap 0.033)  truth 2 +0.032 (gap 0.031)
+        budget 60, 3 seeds: RL-1 -0.007 | RL-2 truth 25 +0.043 (gap 0.049)  truth 5 +0.039 (gap 0.046)  truth 2 +0.033 (gap 0.040)
+        budget 60, 5 seeds: RL-1 -0.029 | RL-2 truth 25 +0.042 (gap 0.072)  truth 5 +0.035 (gap 0.064)  truth 2 +0.025 (gap 0.054)
+    The 12 algorithm-environment pairs present by name in both collections: ppo_brax_halfcheetah, sac_brax_halfcheetah, dqn_cc_acrobot, ppo_cc_acrobot, dqn_cc_cartpole, ppo_cc_cartpole, ppo_cc_continuous_mountain_car, sac_cc_continuous_mountain_car, dqn_cc_mountain_car, ppo_cc_mountain_car, ppo_cc_pendulum, sac_cc_pendulum
+        budget 15, 2 seeds: RL-1 truth 5 -0.026 | RL-2 truth 25 -0.010  truth 10 -0.010  truth 5 -0.010  truth 2 -0.010
+        budget 15, 3 seeds: RL-1 truth 5 -0.050 | RL-2 truth 25 -0.033  truth 10 -0.033  truth 5 -0.034  truth 2 -0.034
+        budget 15, 5 seeds: RL-1 truth 5 -0.107 | RL-2 truth 25 -0.094  truth 10 -0.094  truth 5 -0.094  truth 2 -0.091
+        budget 30, 2 seeds: RL-1 truth 5 -0.003 | RL-2 truth 25 +0.027  truth 10 +0.028  truth 5 +0.027  truth 2 +0.025
+        budget 30, 3 seeds: RL-1 truth 5 -0.019 | RL-2 truth 25 +0.017  truth 10 +0.016  truth 5 +0.015  truth 2 +0.012
+        budget 30, 5 seeds: RL-1 truth 5 -0.055 | RL-2 truth 25 -0.017  truth 10 -0.018  truth 5 -0.020  truth 2 -0.022
+        budget 60, 2 seeds: RL-1 truth 5 +0.009 | RL-2 truth 25 +0.047  truth 10 +0.048  truth 5 +0.047  truth 2 +0.046
+        budget 60, 3 seeds: RL-1 truth 5 +0.003 | RL-2 truth 25 +0.049  truth 10 +0.049  truth 5 +0.047  truth 2 +0.044
+        budget 60, 5 seeds: RL-1 truth 5 -0.017 | RL-2 truth 25 +0.038  truth 10 +0.037  truth 5 +0.034  truth 2 +0.030
+
+Baselines recomputed here against the numbers in paper1/draft.md and the existing logs (same quantity, same protocol).
+    'differs' = |new - old| > 2 * sqrt(se_new^2 + se_old^2) + 0.0005 (rounding), with se_old = se_new * sqrt(R_new / R_old).
+    rl1 diff|m5|B15|RS2        old -0.040  new -0.0423  tolerance 0.0045  agrees   (draft 3.6, arl_v2.py)
+    rl1 diff|m5|B15|RS5        old -0.138  new -0.1435  tolerance 0.0059  agrees   (draft 3.6, arl_v2.py)
+    rl1 diff|m5|B30|RS2        old -0.012  new -0.0119  tolerance 0.0039  agrees   (draft 3.6, arl_v2.py)
+    rl1 diff|m5|B30|RS5        old -0.076  new -0.0765  tolerance 0.0049  agrees   (draft 3.6, arl_v2.py)
+    rl1 diff|m5|B60|RS2        old +0.001  new +0.0014  tolerance 0.0035  agrees   (draft 3.6, arl_v2.py)
+    rl1 diff|m5|B60|RS5        old -0.031  new -0.0293  tolerance 0.0041  agrees   (draft 3.6, arl_v2.py)
+    rl1 diff|m5|B15|SH3        old +0.006  new +0.0039  tolerance 0.0047  agrees   (draft 3.5, arl_v2.py (unstable sort on ties))
+    rl1 diff|m5|B30|SH3        old +0.000  new -0.0015  tolerance 0.0042  agrees   (draft 3.5, arl_v2.py (unstable sort on ties))
+    rl1 diff|m5|B60|SH3        old +0.003  new +0.0011  tolerance 0.0038  agrees   (draft 3.5, arl_v2.py (unstable sort on ties))
+    rl1 diff|m5|B15|SH3        old +0.002  new +0.0039  tolerance 0.0039  agrees   (draft 3.7, arl_alloc_v2.py)
+    rl1 diff|m5|B30|SH3        old -0.003  new -0.0015  tolerance 0.0035  agrees   (draft 3.7, arl_alloc_v2.py)
+    rl1 diff|m5|B60|SH3        old +0.000  new +0.0011  tolerance 0.0032  agrees   (draft 3.7, arl_alloc_v2.py)
+    rl1 diff|m5|B15|SH3        old +0.007  new +0.0039  tolerance 0.0039  agrees   (metric_robustness.log)
+    rl1 diff|m5|B30|SH3        old -0.000  new -0.0015  tolerance 0.0035  agrees   (metric_robustness.log)
+    rl1 diff|m5|B60|SH3        old +0.002  new +0.0011  tolerance 0.0032  agrees   (metric_robustness.log)
+    rl1 level|m5|B15|RS1       old +0.847  new +0.8487  tolerance 0.0033  agrees   (metric_robustness.log, RS1 level)
+    rl1 level|m5|B30|RS1       old +0.880  new +0.8813  tolerance 0.0029  agrees   (metric_robustness.log, RS1 level)
+    rl1 level|m5|B60|RS1       old +0.899  new +0.9003  tolerance 0.0026  agrees   (metric_robustness.log, RS1 level)
+    rl2 level|m25|B15|n1       old +0.790  new +0.7939  tolerance 0.0115  agrees   (arl_rep50.log, one-seed level (2 decimals))
+    rl2 diff|m25|B15|n2        old -0.007  new -0.0104  tolerance 0.0077  agrees   (arl_rep50.log and draft 3.6)
+    rl2 diff|m25|B15|n3        old -0.031  new -0.0297  tolerance 0.0084  agrees   (arl_rep50.log)
+    rl2 diff|m25|B15|n5        old -0.091  new -0.0902  tolerance 0.0093  agrees   (arl_rep50.log and draft 3.6)
+    rl2 diff|m25|B15|n10       old -0.289  new -0.2939  tolerance 0.0110  agrees   (arl_rep50.log)
+    rl2 level|m25|B30|n1       old +0.810  new +0.8153  tolerance 0.0112  agrees   (arl_rep50.log, one-seed level (2 decimals))
+    rl2 diff|m25|B30|n2        old +0.025  new +0.0203  tolerance 0.0072  agrees   (arl_rep50.log and draft 3.6)
+    rl2 diff|m25|B30|n3        old +0.020  new +0.0164  tolerance 0.0079  agrees   (arl_rep50.log)
+    rl2 diff|m25|B30|n5        old -0.011  new -0.0125  tolerance 0.0084  agrees   (arl_rep50.log and draft 3.6)
+    rl2 diff|m25|B30|n10       old -0.097  new -0.1010  tolerance 0.0094  agrees   (arl_rep50.log)
+    rl2 level|m25|B60|n1       old +0.820  new +0.8253  tolerance 0.0110  agrees   (arl_rep50.log, one-seed level (2 decimals))
+    rl2 diff|m25|B60|n2        old +0.040  new +0.0354  tolerance 0.0071  agrees   (arl_rep50.log and draft 3.6)
+    rl2 diff|m25|B60|n3        old +0.048  new +0.0427  tolerance 0.0076  agrees   (arl_rep50.log)
+    rl2 diff|m25|B60|n5        old +0.048  new +0.0423  tolerance 0.0077  agrees   (arl_rep50.log and draft 3.6)
+    rl2 diff|m25|B60|n10       old -0.006  new -0.0071  tolerance 0.0083  agrees   (arl_rep50.log)
+    rl2 level|m25|B120|n1      old +0.830  new +0.8328  tolerance 0.0109  agrees   (arl_rep50.log, one-seed level (2 decimals))
+    rl2 diff|m25|B120|n2       old +0.045  new +0.0398  tolerance 0.0070  agrees   (arl_rep50.log)
+    rl2 diff|m25|B120|n3       old +0.056  new +0.0522  tolerance 0.0074  agrees   (arl_rep50.log)
+    rl2 diff|m25|B120|n5       old +0.073  new +0.0687  tolerance 0.0075  agrees   (arl_rep50.log)
+    rl2 diff|m25|B120|n10      old +0.058  new +0.0532  tolerance 0.0075  agrees   (arl_rep50.log)
+    rl2 level|m25|B240|n1      old +0.840  new +0.8433  tolerance 0.0107  agrees   (arl_rep50.log, one-seed level (2 decimals))
+    rl2 diff|m25|B240|n2       old +0.039  new +0.0352  tolerance 0.0068  agrees   (arl_rep50.log)
+    rl2 diff|m25|B240|n3       old +0.060  new +0.0494  tolerance 0.0073  DIFFERS   (arl_rep50.log)
+    rl2 diff|m25|B240|n5       old +0.079  new +0.0711  tolerance 0.0074  DIFFERS   (arl_rep50.log)
+    rl2 diff|m25|B240|n10      old +0.088  new +0.0798  tolerance 0.0070  DIFFERS   (arl_rep50.log)
+    rl1 SH3-RS1 budget 15: arl_v2.json mean +0.0057 median +0.0197 positive 29/42 | here mean +0.0039 median +0.0264 (MC se 0.0006) positive 29/42 (MC sd 0.4) | per-landscape correlation 0.970, largest per-landscape gap 0.064
+    rl1 SH3-RS1 budget 30: arl_v2.json mean +0.0005 median +0.0199 positive 27/42 | here mean -0.0015 median +0.0177 (MC se 0.0003) positive 29/42 (MC sd 0.3) | per-landscape correlation 0.976, largest per-landscape gap 0.034
+    rl1 SH3-RS1 budget 60: arl_v2.json mean +0.0030 median +0.0148 positive 29/42 | here mean +0.0011 median +0.0128 (MC se 0.0003) positive 30/42 (MC sd 0.3) | per-landscape correlation 0.965, largest per-landscape gap 0.037
+    rl1 budget 15, unrounded: RS1 level here 0.8487 (MC se 0.0002) vs arl_v2.json (R=200) 0.8459, arl_alloc_v2.json (R=300) 0.8512, metric_robustness.json (R=300) 0.8470
+                              SH3-RS1 here +0.0039 (MC se 0.0002) vs arl_v2.json (R=200) +0.0057, arl_alloc_v2.json (R=300) +0.0021, metric_robustness.json (R=300) +0.0070
+    rl1 budget 30, unrounded: RS1 level here 0.8813 (MC se 0.0001) vs arl_v2.json (R=200) 0.8811, arl_alloc_v2.json (R=300) 0.8825, metric_robustness.json (R=300) 0.8801
+                              SH3-RS1 here -0.0015 (MC se 0.0002) vs arl_v2.json (R=200) +0.0005, arl_alloc_v2.json (R=300) -0.0028, metric_robustness.json (R=300) -0.0002
+    rl1 budget 60, unrounded: RS1 level here 0.9003 (MC se 0.0001) vs arl_v2.json (R=200) 0.9016, arl_alloc_v2.json (R=300) 0.9020, metric_robustness.json (R=300) 0.8990
+                              SH3-RS1 here +0.0011 (MC se 0.0002) vs arl_v2.json (R=200) +0.0030, arl_alloc_v2.json (R=300) +0.0004, metric_robustness.json (R=300) +0.0016
+
+done in 274 s

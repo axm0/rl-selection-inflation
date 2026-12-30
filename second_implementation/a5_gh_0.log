@@ -1,0 +1,6 @@
+ 0 dqn_cc_acrobot                     cov k8n5 with 0.818 without 0.730 | normal 0.924 0.938 | pooled rmse (16,2,11) 0.370 (8,4,11) 0.399  t=8s
+ 4 dqn_xland_four_rooms               cov k8n5 with 0.946 without 0.931 | normal 0.930 0.938 | pooled rmse (16,2,11) 0.591 (8,4,11) 0.527  t=15s
+ 8 ppo_cc_cartpole                    cov k8n5 with 0.419 without 0.695 | normal 0.930 0.938 | pooled rmse (16,2,11) 0.336 (8,4,11) 0.280  t=21s
+12 ppo_xland_door_key                 cov k8n5 with 0.769 without 0.770 | normal 0.935 0.938 | pooled rmse (16,2,11) 0.596 (8,4,11) 0.574  t=27s
+16 sac_brax_halfcheetah               cov k8n5 with 0.908 without 0.932 | normal 0.928 0.938 | pooled rmse (16,2,11) 0.542 (8,4,11) 0.496  t=34s
+done 34 s

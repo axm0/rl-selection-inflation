@@ -1,0 +1,155 @@
+{
+ "settings": {
+  "B": 4000,
+  "seed": 1340
+ },
+ "entries": {
+  "RL-1|q50|3": {
+   "value": 0.0917599616040931,
+   "redraw_sd": 0.0015167948461984864,
+   "redraw_2.5": 0.08971557285904722,
+   "redraw_97.5": 0.09578507869076536,
+   "landscapes_with_positive_improvement": 42
+  },
+  "RL-1|q50|5": {
+   "value": 0.05997926256348986,
+   "redraw_sd": 0.0009430265080451773,
+   "redraw_2.5": 0.05811487150698289,
+   "redraw_97.5": 0.06177712360875087,
+   "landscapes_with_positive_improvement": 42
+  },
+  "RL-1|q75|3": {
+   "value": 0.17324431510594668,
+   "redraw_sd": 0.00187400853327133,
+   "redraw_2.5": 0.16951834831827386,
+   "redraw_97.5": 0.17688691993722713,
+   "landscapes_with_positive_improvement": 42
+  },
+  "RL-1|q75|5": {
+   "value": 0.11680034116916173,
+   "redraw_sd": 0.0022379621274263846,
+   "redraw_2.5": 0.11182651666534896,
+   "redraw_97.5": 0.12063470744219683,
+   "landscapes_with_positive_improvement": 42
+  },
+  "RL-1|q80_90|3": {
+   "value": 0.2951005624838027,
+   "redraw_sd": 0.00446066572999709,
+   "redraw_2.5": 0.28571022010370706,
+   "redraw_97.5": 0.3031445987497862,
+   "landscapes_with_positive_improvement": 42
+  },
+  "RL-1|q80_90|5": {
+   "value": 0.18563255276161722,
+   "redraw_sd": 0.002654843754681534,
+   "redraw_2.5": 0.18033146369218694,
+   "redraw_97.5": 0.19086787123289306,
+   "landscapes_with_positive_improvement": 42
+  },
+  "RL-1|q90|3": {
+   "value": 0.49684709174875646,
+   "redraw_sd": 0.005955316335467697,
+   "redraw_2.5": 0.4848684808701926,
+   "redraw_97.5": 0.5084119950639068,
+   "landscapes_with_positive_improvement": 41
+  },
+  "RL-1|q90|5": {
+   "value": 0.3424843948764704,
+   "redraw_sd": 0.00505698097072086,
+   "redraw_2.5": 0.330076233270261,
+   "redraw_97.5": 0.35008666930777116,
+   "landscapes_with_positive_improvement": 40
+  },
+  "RL-1|q90_100|3": {
+   "value": 2.7316825886148224,
+   "redraw_sd": 0.03802343711862316,
+   "redraw_2.5": 2.6809776469506597,
+   "redraw_97.5": 2.82935720815092,
+   "landscapes_with_positive_improvement": 35
+  },
+  "RL-1|q90_100|5": {
+   "value": 3.8816510319485675,
+   "redraw_sd": 0.17780555875890136,
+   "redraw_2.5": 3.332012585482697,
+   "redraw_97.5": 3.9961385339486486,
+   "landscapes_with_positive_improvement": 33
+  },
+  "RL-2|q50|3": {
+   "value": 0.22526564095106683,
+   "redraw_sd": 0.0007260564950445579,
+   "redraw_2.5": 0.22388210639041659,
+   "redraw_97.5": 0.22670555621553676,
+   "landscapes_with_positive_improvement": 19
+  },
+  "RL-2|q50|5": {
+   "value": 0.16300763233340135,
+   "redraw_sd": 0.0010584281703955303,
+   "redraw_2.5": 0.1609278453358139,
+   "redraw_97.5": 0.16502943722440963,
+   "landscapes_with_positive_improvement": 19
+  },
+  "RL-2|q75|3": {
+   "value": 0.30410384847209443,
+   "redraw_sd": 0.005959821305469667,
+   "redraw_2.5": 0.29247107716099885,
+   "redraw_97.5": 0.3154258288749356,
+   "landscapes_with_positive_improvement": 19
+  },
+  "RL-2|q75|5": {
+   "value": 0.21605582783641872,
+   "redraw_sd": 0.005173259356045148,
+   "redraw_2.5": 0.20566464358369754,
+   "redraw_97.5": 0.22641928767812844,
+   "landscapes_with_positive_improvement": 19
+  },
+  "RL-2|q80_90|3": {
+   "value": 0.4967682225367943,
+   "redraw_sd": 0.004692742630243878,
+   "redraw_2.5": 0.48753919864750705,
+   "redraw_97.5": 0.5060195138512373,
+   "landscapes_with_positive_improvement": 19
+  },
+  "RL-2|q80_90|5": {
+   "value": 0.3512613446805249,
+   "redraw_sd": 0.0055538157195920155,
+   "redraw_2.5": 0.3397205206539284,
+   "redraw_97.5": 0.36204463580698754,
+   "landscapes_with_positive_improvement": 19
+  },
+  "RL-2|q90|3": {
+   "value": 0.863076777260305,
+   "redraw_sd": 0.002912269901337677,
+   "redraw_2.5": 0.857511216901563,
+   "redraw_97.5": 0.8689036787567185,
+   "landscapes_with_positive_improvement": 19
+  },
+  "RL-2|q90|5": {
+   "value": 0.7353292171919827,
+   "redraw_sd": 0.004680628274762027,
+   "redraw_2.5": 0.7260968012002927,
+   "redraw_97.5": 0.7444076174273644,
+   "landscapes_with_positive_improvement": 19
+  },
+  "RL-2|q90_100|3": {
+   "value": 2.062788656692237,
+   "redraw_sd": 0.030799056470669363,
+   "redraw_2.5": 2.0073554809597187,
+   "redraw_97.5": 2.127472270573053,
+   "landscapes_with_positive_improvement": 16
+  },
+  "RL-2|q90_100|5": {
+   "value": 2.0334582964122383,
+   "redraw_sd": 0.046565155181381886,
+   "redraw_2.5": 1.960055437549138,
+   "redraw_97.5": 2.136348928164859,
+   "landscapes_with_positive_improvement": 15
+  }
+ },
+ "largest_sd_other_bands": 0.005959821305469667,
+ "sd_last_band": [
+  0.03802343711862316,
+  0.17780555875890136,
+  0.030799056470669363,
+  0.046565155181381886
+ ]
+}

@@ -1,0 +1,207 @@
+rev7_narrow.py  numpy 2.5.5; workers 2; settings {'RL-1': {'nP': 4, 'J': 24, 'ns': (1, 2, 3), 'R_M': 0, 'R_C': 150}, 'RL-2': {'nP': 10, 'J': 12, 'ns': (1, 2, 3, 5), 'R_M': 1000, 'R_C': 200}}
+computed at 75s
+
+## RL-1: pools chosen on 4 separate seeds, 24 pool draws per landscape; everything measured on the other 6 seeds
+
+Pool: reliability of one run inside the pool (median over landscapes) and the pool's pooled seed SD relative to the 'all' pool (median): all: reliability 0.73, seed SD ratio 1.00, landscapes with a zero-variance pool in some draw 0; half: reliability 0.55, seed SD ratio 1.17, landscapes with a zero-variance pool in some draw 0; quarter: reliability 0.37, seed SD ratio 1.28, landscapes with a zero-variance pool in some draw 1
+
+Inflation: median over landscapes [95% interval, environments resampled] in the pool's own pooled seed SD; as a share of the ceiling e_k nominal standard errors; raw inflation relative to the 'all' pool; own standard error (ratio of means) and flagged landscapes (own s.e. zero in more than 5% of searches); formula: ratio of collection medians and median relative error per landscape.
+
+| Search | Seeds | Pool | inflation, pool seed SDs | share of the ceiling | raw inflation / 'all' pool | own s.e.: median [95%]; flagged; median without flagged | formula: ratio of medians / median rel. error | MC s.e. of a landscape: median / max |
+|---|---|---|---|---|---|---|---|---|
+| best of 4 | 1 | all | 0.373 [0.273, 0.464] | 0.36 [0.26, 0.45] | 1 |  | 1.42 / 35% | 0.0024 / 0.0065 |
+| best of 4 | 1 | half | 0.455 [0.297, 0.553] | 0.44 [0.29, 0.54] | 1.28 [1.10, 1.56] |  | 1.52 / 45% | 0.0049 / 0.0247 |
+| best of 4 | 1 | quarter | 0.511 [0.455, 0.663] | 0.50 [0.44, 0.64] | 1.67 [1.27, 2.01] |  | 1.55 / 38% | 0.0066 / 0.0352 |
+| best of 4 | 2 | all | 0.215 [0.181, 0.256] | 0.30 [0.25, 0.35] | 1 | 0.49 [0.44, 0.66]; flagged 10; unflagged 0.53 | 1.32 / 40% | 0.0015 / 0.0064 |
+| best of 4 | 2 | half | 0.285 [0.190, 0.315] | 0.39 [0.26, 0.43] | 1.26 [1.12, 1.56] | 0.74 [0.48, 0.98]; flagged 7; unflagged 0.80 | 1.38 / 39% | 0.0034 / 0.0153 |
+| best of 4 | 2 | quarter | 0.320 [0.263, 0.402] | 0.44 [0.36, 0.55] | 1.64 [1.37, 2.30] | 0.93 [0.66, 1.50]; flagged 5; unflagged 0.94 | 1.51 / 30% | 0.0057 / 0.0220 |
+| best of 4 | 3 | all | 0.156 [0.126, 0.190] | 0.26 [0.21, 0.32] | 1 | 0.37 [0.33, 0.55]; flagged 9; unflagged 0.39 | 1.25 / 43% | 0.0013 / 0.0070 |
+| best of 4 | 3 | half | 0.198 [0.150, 0.222] | 0.33 [0.25, 0.37] | 1.31 [1.14, 1.54] | 0.59 [0.37, 0.74]; flagged 7; unflagged 0.60 | 1.40 / 31% | 0.0030 / 0.0107 |
+| best of 4 | 3 | quarter | 0.241 [0.207, 0.284] | 0.41 [0.35, 0.48] | 1.71 [1.41, 2.48] | 0.74 [0.54, 1.16]; flagged 5; unflagged 0.77 | 1.47 / 28% | 0.0046 / 0.0164 |
+| best of 8 | 1 | all | 0.593 [0.417, 0.715] | 0.42 [0.29, 0.50] | 1 |  | 1.24 / 37% | 0.0043 / 0.0132 |
+| best of 8 | 1 | half | 0.674 [0.509, 0.835] | 0.47 [0.36, 0.59] | 1.25 [1.05, 1.44] |  | 1.42 / 30% | 0.0084 / 0.0189 |
+| best of 8 | 1 | quarter | 0.708 [0.589, 0.922] | 0.50 [0.41, 0.65] | 1.37 [1.13, 1.79] |  | 1.55 / 35% | 0.0117 / 0.0459 |
+| best of 8 | 2 | all | 0.331 [0.243, 0.429] | 0.33 [0.24, 0.43] | 1 | 0.80 [0.53, 0.98]; flagged 8; unflagged 0.81 | 1.19 / 31% | 0.0032 / 0.0134 |
+| best of 8 | 2 | half | 0.424 [0.324, 0.502] | 0.42 [0.32, 0.50] | 1.24 [1.18, 1.49] | 1.03 [0.70, 1.61]; flagged 5; unflagged 1.04 | 1.28 / 32% | 0.0058 / 0.0193 |
+| best of 8 | 2 | quarter | 0.463 [0.363, 0.573] | 0.46 [0.36, 0.57] | 1.56 [1.23, 1.95] | 1.25 [0.88, 2.05]; flagged 5; unflagged 1.30 | 1.44 / 25% | 0.0100 / 0.0284 |
+| best of 8 | 3 | all | 0.230 [0.171, 0.324] | 0.28 [0.21, 0.39] | 1 | 0.60 [0.42, 0.78]; flagged 7; unflagged 0.60 | 1.17 / 29% | 0.0027 / 0.0147 |
+| best of 8 | 3 | half | 0.308 [0.232, 0.376] | 0.37 [0.28, 0.46] | 1.28 [1.20, 1.51] | 0.82 [0.55, 1.15]; flagged 5; unflagged 0.85 | 1.24 / 34% | 0.0047 / 0.0228 |
+| best of 8 | 3 | quarter | 0.380 [0.257, 0.434] | 0.46 [0.31, 0.53] | 1.63 [1.28, 2.04] | 1.01 [0.73, 1.51]; flagged 5; unflagged 1.03 | 1.29 / 20% | 0.0091 / 0.0288 |
+| best of 16 | 1 | all | 0.848 [0.634, 1.029] | 0.48 [0.36, 0.58] | 1 |  | 1.07 / 39% | 0.0082 / 0.0257 |
+| best of 16 | 1 | half | 0.945 [0.662, 1.116] | 0.54 [0.37, 0.63] | 1.18 [1.00, 1.32] |  | 1.25 / 37% | 0.0127 / 0.0368 |
+| best of 16 | 1 | quarter | 0.874 [0.699, 1.115] | 0.49 [0.40, 0.63] | 1.24 [0.96, 1.63] |  | 1.56 / 45% | 0.0208 / 0.0579 |
+| best of 16 | 2 | all | 0.495 [0.369, 0.639] | 0.40 [0.30, 0.51] | 1 | 1.06 [0.72, 1.61]; flagged 5; unflagged 1.10 | 0.99 / 39% | 0.0066 / 0.0258 |
+| best of 16 | 2 | half | 0.550 [0.424, 0.678] | 0.44 [0.34, 0.54] | 1.23 [1.09, 1.36] | 1.29 [0.92, 2.36]; flagged 5; unflagged 1.29 | 1.23 / 34% | 0.0106 / 0.0357 |
+| best of 16 | 2 | quarter | 0.497 [0.425, 0.753] | 0.40 [0.34, 0.60] | 1.33 [1.09, 1.66] | 1.70 [1.06, 3.07]; flagged 4; unflagged 1.70 | 1.67 / 36% | 0.0161 / 0.0471 |
+| best of 16 | 3 | all | 0.357 [0.265, 0.462] | 0.35 [0.26, 0.45] | 1 | 0.89 [0.57, 1.15]; flagged 5; unflagged 0.91 | 0.94 / 38% | 0.0053 / 0.0271 |
+| best of 16 | 3 | half | 0.455 [0.298, 0.519] | 0.45 [0.29, 0.51] | 1.25 [1.11, 1.39] | 0.98 [0.77, 1.69]; flagged 5; unflagged 1.01 | 1.04 / 38% | 0.0081 / 0.0420 |
+| best of 16 | 3 | quarter | 0.392 [0.299, 0.571] | 0.38 [0.29, 0.56] | 1.46 [1.13, 1.65] | 1.38 [0.88, 2.10]; flagged 3; unflagged 1.24 | 1.55 / 35% | 0.0155 / 0.0522 |
+
+Paired contrasts per landscape (narrowed pool minus the 'all' pool), median [95% interval] and landscapes in which the narrowed pool has the larger value:
+
+| Search | Seeds | Pool | inflation, pool seed SDs | share of the ceiling | own standard error |
+|---|---|---|---|---|---|
+| best of 4 | 1 | half | +0.079 [+0.029, +0.100]; 33 of 42 | +0.077 [+0.028, +0.097]; 33 of 42 |  |
+| best of 4 | 1 | quarter | +0.150 [+0.078, +0.230]; 34 of 42 | +0.146 [+0.076, +0.223]; 34 of 42 |  |
+| best of 4 | 2 | half | +0.050 [+0.022, +0.065]; 34 of 42 | +0.068 [+0.031, +0.090]; 34 of 42 | +0.170 [+0.088, +0.322]; 31 of 42 |
+| best of 4 | 2 | quarter | +0.124 [+0.064, +0.152]; 32 of 42 | +0.170 [+0.087, +0.208]; 32 of 42 | +0.357 [+0.213, +0.648]; 38 of 42 |
+| best of 4 | 3 | half | +0.036 [+0.023, +0.047]; 34 of 42 | +0.061 [+0.039, +0.078]; 34 of 42 | +0.133 [+0.071, +0.246]; 31 of 42 |
+| best of 4 | 3 | quarter | +0.098 [+0.052, +0.122]; 33 of 42 | +0.165 [+0.087, +0.205]; 33 of 42 | +0.301 [+0.157, +0.623]; 38 of 42 |
+| best of 8 | 1 | half | +0.052 [+0.020, +0.151]; 28 of 42 | +0.037 [+0.014, +0.106]; 28 of 42 |  |
+| best of 8 | 1 | quarter | +0.141 [+0.028, +0.241]; 28 of 42 | +0.099 [+0.019, +0.169]; 28 of 42 |  |
+| best of 8 | 2 | half | +0.042 [+0.021, +0.092]; 33 of 42 | +0.042 [+0.021, +0.092]; 33 of 42 | +0.211 [+0.093, +0.463]; 36 of 42 |
+| best of 8 | 2 | quarter | +0.103 [+0.028, +0.188]; 32 of 42 | +0.103 [+0.028, +0.187]; 32 of 42 | +0.437 [+0.208, +0.766]; 36 of 42 |
+| best of 8 | 3 | half | +0.042 [+0.025, +0.067]; 33 of 42 | +0.051 [+0.030, +0.081]; 33 of 42 | +0.185 [+0.092, +0.342]; 37 of 42 |
+| best of 8 | 3 | quarter | +0.085 [+0.043, +0.137]; 34 of 42 | +0.104 [+0.052, +0.167]; 34 of 42 | +0.381 [+0.164, +0.624]; 36 of 42 |
+| best of 16 | 1 | half | +0.052 [-0.032, +0.145]; 25 of 42 | +0.029 [-0.018, +0.082]; 25 of 42 |  |
+| best of 16 | 1 | quarter | +0.085 [-0.011, +0.240]; 27 of 42 | +0.048 [-0.006, +0.136]; 27 of 42 |  |
+| best of 16 | 2 | half | +0.035 [+0.002, +0.082]; 28 of 42 | +0.028 [+0.002, +0.065]; 28 of 42 | +0.246 [+0.106, +0.578]; 35 of 42 |
+| best of 16 | 2 | quarter | +0.092 [+0.034, +0.178]; 29 of 42 | +0.073 [+0.027, +0.142]; 29 of 42 | +0.447 [+0.209, +0.882]; 35 of 42 |
+| best of 16 | 3 | half | +0.029 [+0.012, +0.056]; 30 of 42 | +0.029 [+0.012, +0.055]; 30 of 42 | +0.203 [+0.093, +0.392]; 35 of 42 |
+| best of 16 | 3 | quarter | +0.075 [+0.035, +0.144]; 31 of 42 | +0.074 [+0.034, +0.141]; 31 of 42 | +0.353 [+0.141, +0.746]; 35 of 42 |
+
+RL-1: cost of n seeds per configuration against one seed INSIDE the pool at equal budget (negative = n seeds select worse). Mean over landscapes [95% interval] (median); n seeds better in x landscapes; order-statistics bracket (os_lo, os_hi means).
+
+| Unit | Budget | Seeds n | Pool | cost: mean [95%] (median) | n seeds better | order-statistics part: os_lo / os_hi | MC s.e. of the mean |
+|---|---|---|---|---|---|---|---|
+| pool seed SDs | 15 | 2 | all | -0.690 [-0.987, -0.411] (-0.362) | 4 of 42 | -0.852 / -0.984 | 0.0026 |
+| pool seed SDs | 15 | 2 | half | -0.435 [-0.681, -0.209] (-0.119) | 8 of 42 | -0.594 / -0.722 | 0.0027 |
+| pool seed SDs | 15 | 2 | quarter | -0.251 [-0.416, -0.106] (-0.039) | 13 of 42 | -0.396 / -0.518 | 0.0028 |
+| pool seed SDs | 15 | 3 | all | -1.051 [-1.461, -0.665] (-0.576) | 1 of 42 | -1.254 / -1.433 | 0.0035 |
+| pool seed SDs | 15 | 3 | half | -0.670 [-1.015, -0.352] (-0.303) | 6 of 42 | -0.873 / -1.050 | 0.0036 |
+| pool seed SDs | 15 | 3 | quarter | -0.407 [-0.654, -0.190] (-0.095) | 12 of 42 | -0.596 / -0.767 | 0.0037 |
+| pool seed SDs | 30 | 2 | all | -0.502 [-0.819, -0.216] (-0.139) | 9 of 42 | -0.701 / -0.857 | 0.0032 |
+| pool seed SDs | 30 | 2 | half | -0.269 [-0.485, -0.083] (-0.015) | 19 of 42 | -0.456 / -0.595 | 0.0030 |
+| pool seed SDs | 30 | 2 | quarter | -0.098 [-0.208, -0.003] (+0.005) | 22 of 42 | -0.258 / -0.377 | 0.0035 |
+| pool seed SDs | 30 | 3 | all | -0.886 [-1.369, -0.447] (-0.366) | 5 of 42 | -1.143 / -1.374 | 0.0046 |
+| pool seed SDs | 30 | 3 | half | -0.519 [-0.875, -0.205] (-0.039) | 16 of 42 | -0.765 / -0.976 | 0.0043 |
+| pool seed SDs | 30 | 3 | quarter | -0.241 [-0.438, -0.072] (-0.016) | 18 of 42 | -0.456 / -0.642 | 0.0045 |
+| percentile rank in the pool | 15 | 2 | all | -0.042 [-0.049, -0.033] (-0.044) | 4 of 42 | -0.062 / -0.068 | 0.0001 |
+| percentile rank in the pool | 15 | 2 | half | -0.028 [-0.038, -0.016] (-0.029) | 6 of 42 | -0.056 / -0.066 | 0.0003 |
+| percentile rank in the pool | 15 | 2 | quarter | -0.018 [-0.029, -0.005] (-0.020) | 13 of 42 | -0.050 / -0.065 | 0.0005 |
+| percentile rank in the pool | 15 | 3 | all | -0.073 [-0.084, -0.061] (-0.076) | 2 of 42 | -0.102 / -0.112 | 0.0001 |
+| percentile rank in the pool | 15 | 3 | half | -0.053 [-0.067, -0.037] (-0.056) | 5 of 42 | -0.091 / -0.109 | 0.0003 |
+| percentile rank in the pool | 15 | 3 | quarter | -0.037 [-0.054, -0.019] (-0.039) | 12 of 42 | -0.081 / -0.108 | 0.0006 |
+| percentile rank in the pool | 30 | 2 | all | -0.012 [-0.019, -0.003] (-0.014) | 8 of 42 | -0.032 / -0.035 | 0.0002 |
+| percentile rank in the pool | 30 | 2 | half | -0.001 [-0.010, +0.009] (-0.002) | 20 of 42 | -0.028 / -0.034 | 0.0004 |
+| percentile rank in the pool | 30 | 2 | quarter | +0.007 [-0.004, +0.019] (+0.003) | 22 of 42 | -0.025 / -0.033 | 0.0008 |
+| percentile rank in the pool | 30 | 3 | all | -0.033 [-0.043, -0.020] (-0.037) | 5 of 42 | -0.061 / -0.067 | 0.0002 |
+| percentile rank in the pool | 30 | 3 | half | -0.014 [-0.029, +0.002] (-0.010) | 15 of 42 | -0.054 / -0.064 | 0.0005 |
+| percentile rank in the pool | 30 | 3 | quarter | -0.003 [-0.018, +0.015] (-0.004) | 19 of 42 | -0.048 / -0.063 | 0.0010 |
+
+## RL-2: pools chosen on 10 separate seeds, 12 pool draws per landscape; everything measured on the other 40 seeds
+
+Pool: reliability of one run inside the pool (median over landscapes) and the pool's pooled seed SD relative to the 'all' pool (median): all: reliability 0.54, seed SD ratio 1.00, landscapes with a zero-variance pool in some draw 0; half: reliability 0.36, seed SD ratio 1.22, landscapes with a zero-variance pool in some draw 0; quarter: reliability 0.21, seed SD ratio 1.26, landscapes with a zero-variance pool in some draw 0
+
+Inflation: median over landscapes [95% interval, environments resampled] in the pool's own pooled seed SD; as a share of the ceiling e_k nominal standard errors; raw inflation relative to the 'all' pool; own standard error (ratio of means) and flagged landscapes (own s.e. zero in more than 5% of searches); formula: ratio of collection medians and median relative error per landscape.
+
+| Search | Seeds | Pool | inflation, pool seed SDs | share of the ceiling | raw inflation / 'all' pool | own s.e.: median [95%]; flagged; median without flagged | formula: ratio of medians / median rel. error | MC s.e. of a landscape: median / max |
+|---|---|---|---|---|---|---|---|---|
+| best of 4 | 1 | all | 0.514 [0.347, 0.624] | 0.50 [0.34, 0.61] | 1 |  | 1.37 / 27% | 0.0013 / 0.0025 |
+| best of 4 | 1 | half | 0.530 [0.356, 0.624] | 0.52 [0.35, 0.61] | 1.16 [0.91, 1.77] |  | 1.54 / 50% | 0.0018 / 0.0107 |
+| best of 4 | 1 | quarter | 0.544 [0.408, 0.595] | 0.53 [0.40, 0.58] | 1.10 [0.77, 2.47] |  | 1.68 / 55% | 0.0035 / 0.0191 |
+| best of 4 | 2 | all | 0.310 [0.217, 0.407] | 0.43 [0.30, 0.56] | 1 | 0.62 [0.41, 1.17]; flagged 9; unflagged 0.65 | 1.30 / 22% | 0.0015 / 0.0066 |
+| best of 4 | 2 | half | 0.381 [0.249, 0.442] | 0.52 [0.34, 0.61] | 1.09 [1.01, 1.75] | 0.87 [0.52, 2.76]; flagged 8; unflagged 0.87 | 1.30 / 34% | 0.0021 / 0.0061 |
+| best of 4 | 2 | quarter | 0.388 [0.280, 0.439] | 0.53 [0.39, 0.60] | 1.16 [0.86, 2.68] | 1.17 [0.75, 3.04]; flagged 5; unflagged 1.03 | 1.52 / 46% | 0.0033 / 0.0101 |
+| best of 4 | 3 | all | 0.226 [0.175, 0.299] | 0.38 [0.29, 0.50] | 1 | 0.49 [0.33, 0.88]; flagged 9; unflagged 0.56 | 1.26 / 23% | 0.0013 / 0.0039 |
+| best of 4 | 3 | half | 0.265 [0.185, 0.351] | 0.45 [0.31, 0.59] | 1.15 [1.04, 1.82] | 0.71 [0.40, 1.74]; flagged 7; unflagged 0.67 | 1.36 / 29% | 0.0018 / 0.0055 |
+| best of 4 | 3 | quarter | 0.301 [0.219, 0.336] | 0.51 [0.37, 0.57] | 1.21 [0.89, 2.74] | 0.89 [0.59, 2.40]; flagged 5; unflagged 0.83 | 1.48 / 36% | 0.0033 / 0.0089 |
+| best of 4 | 5 | all | 0.163 [0.111, 0.197] | 0.35 [0.24, 0.43] | 1 | 0.38 [0.24, 0.71]; flagged 7; unflagged 0.42 | 1.10 / 24% | 0.0008 / 0.0052 |
+| best of 4 | 5 | half | 0.198 [0.143, 0.230] | 0.43 [0.31, 0.50] | 1.22 [1.01, 1.86] | 0.58 [0.31, 1.08]; flagged 5; unflagged 0.55 | 1.18 / 32% | 0.0014 / 0.0044 |
+| best of 4 | 5 | quarter | 0.209 [0.145, 0.242] | 0.45 [0.32, 0.53] | 1.23 [0.92, 2.84] | 0.73 [0.46, 1.60]; flagged 5; unflagged 0.63 | 1.45 / 38% | 0.0023 / 0.0069 |
+| best of 8 | 1 | all | 0.778 [0.610, 0.880] | 0.55 [0.43, 0.62] | 1 |  | 1.26 / 21% | 0.0017 / 0.0041 |
+| best of 8 | 1 | half | 0.689 [0.582, 0.950] | 0.48 [0.41, 0.67] | 1.04 [0.85, 1.48] |  | 1.64 / 43% | 0.0027 / 0.0194 |
+| best of 8 | 1 | quarter | 0.672 [0.450, 1.117] | 0.47 [0.32, 0.78] | 1.11 [0.55, 1.85] |  | 1.88 / 70% | 0.0050 / 0.0341 |
+| best of 8 | 2 | all | 0.508 [0.336, 0.658] | 0.50 [0.33, 0.65] | 1 | 0.90 [0.52, 3.09]; flagged 8; unflagged 0.90 | 1.10 / 22% | 0.0019 / 0.0074 |
+| best of 8 | 2 | half | 0.527 [0.393, 0.632] | 0.52 [0.39, 0.63] | 1.13 [0.83, 1.52] | 1.28 [0.81, 7.23]; flagged 5; unflagged 0.97 | 1.30 / 39% | 0.0029 / 0.0114 |
+| best of 8 | 2 | quarter | 0.485 [0.298, 0.706] | 0.48 [0.30, 0.70] | 1.51 [0.62, 1.95] | 1.64 [0.94, 10.34]; flagged 5; unflagged 1.39 | 1.68 / 53% | 0.0045 / 0.0189 |
+| best of 8 | 3 | all | 0.390 [0.278, 0.477] | 0.47 [0.34, 0.58] | 1 | 0.75 [0.43, 1.86]; flagged 7; unflagged 0.73 | 1.01 / 23% | 0.0018 / 0.0048 |
+| best of 8 | 3 | half | 0.409 [0.280, 0.474] | 0.50 [0.34, 0.58] | 1.15 [0.82, 1.54] | 0.97 [0.63, 4.81]; flagged 5; unflagged 0.81 | 1.22 / 36% | 0.0028 / 0.0084 |
+| best of 8 | 3 | quarter | 0.425 [0.232, 0.497] | 0.52 [0.28, 0.60] | 1.49 [0.65, 2.02] | 1.19 [0.75, 4.14]; flagged 5; unflagged 0.97 | 1.45 / 34% | 0.0041 / 0.0164 |
+| best of 8 | 5 | all | 0.270 [0.173, 0.296] | 0.42 [0.27, 0.47] | 1 | 0.59 [0.35, 1.16]; flagged 5; unflagged 0.57 | 0.92 / 23% | 0.0013 / 0.0060 |
+| best of 8 | 5 | half | 0.274 [0.180, 0.314] | 0.43 [0.28, 0.49] | 1.14 [0.89, 1.59] | 0.80 [0.49, 2.32]; flagged 5; unflagged 0.67 | 1.18 / 33% | 0.0017 / 0.0067 |
+| best of 8 | 5 | quarter | 0.294 [0.165, 0.330] | 0.46 [0.26, 0.52] | 1.41 [0.72, 2.04] | 0.93 [0.58, 2.61]; flagged 4; unflagged 0.75 | 1.43 / 34% | 0.0028 / 0.0129 |
+| best of 16 | 1 | all | 1.037 [0.845, 1.474] | 0.59 [0.48, 0.83] | 1 |  | 1.17 / 35% | 0.0029 / 0.0073 |
+| best of 16 | 1 | half | 0.908 [0.554, 1.427] | 0.51 [0.31, 0.81] | 1.01 [0.80, 1.30] |  | 1.54 / 44% | 0.0043 / 0.0326 |
+| best of 16 | 1 | quarter | 0.955 [0.420, 1.401] | 0.54 [0.24, 0.79] | 1.03 [0.56, 1.53] |  | 1.64 / 47% | 0.0067 / 0.0539 |
+| best of 16 | 2 | all | 0.724 [0.523, 0.962] | 0.58 [0.42, 0.77] | 1 | 1.34 [0.82, 7.75]; flagged 5; unflagged 1.05 | 0.96 / 28% | 0.0026 / 0.0103 |
+| best of 16 | 2 | half | 0.725 [0.389, 0.943] | 0.58 [0.31, 0.76] | 1.13 [0.82, 1.31] | 2.07 [0.96, 15.71]; flagged 5; unflagged 1.52 | 1.17 / 38% | 0.0034 / 0.0195 |
+| best of 16 | 2 | quarter | 0.560 [0.284, 0.907] | 0.45 [0.23, 0.73] | 1.16 [0.62, 1.52] | 2.04 [1.10, 59.14]; flagged 4; unflagged 1.80 | 1.81 / 37% | 0.0059 / 0.0327 |
+| best of 16 | 3 | all | 0.548 [0.374, 0.696] | 0.54 [0.37, 0.68] | 1 | 1.01 [0.64, 4.92]; flagged 5; unflagged 0.90 | 0.89 / 30% | 0.0026 / 0.0068 |
+| best of 16 | 3 | half | 0.536 [0.303, 0.669] | 0.53 [0.30, 0.66] | 1.13 [0.86, 1.32] | 1.46 [0.79, 6.60]; flagged 5; unflagged 0.99 | 1.15 / 35% | 0.0032 / 0.0144 |
+| best of 16 | 3 | quarter | 0.449 [0.232, 0.715] | 0.44 [0.23, 0.70] | 1.30 [0.67, 1.52] | 1.46 [0.85, 12.23]; flagged 4; unflagged 1.07 | 1.70 / 28% | 0.0051 / 0.0274 |
+| best of 16 | 5 | all | 0.340 [0.241, 0.430] | 0.43 [0.30, 0.54] | 1 | 0.82 [0.49, 2.84]; flagged 5; unflagged 0.75 | 0.90 / 32% | 0.0021 / 0.0066 |
+| best of 16 | 5 | half | 0.337 [0.215, 0.496] | 0.43 [0.27, 0.63] | 1.11 [0.91, 1.34] | 1.07 [0.64, 3.66]; flagged 4; unflagged 0.81 | 1.19 / 46% | 0.0027 / 0.0120 |
+| best of 16 | 5 | quarter | 0.313 [0.177, 0.462] | 0.40 [0.22, 0.58] | 1.35 [0.76, 1.54] | 1.21 [0.65, 5.60]; flagged 4; unflagged 0.96 | 1.66 / 26% | 0.0038 / 0.0220 |
+
+Paired contrasts per landscape (narrowed pool minus the 'all' pool), median [95% interval] and landscapes in which the narrowed pool has the larger value:
+
+| Search | Seeds | Pool | inflation, pool seed SDs | share of the ceiling | own standard error |
+|---|---|---|---|---|---|
+| best of 4 | 1 | half | +0.026 [-0.041, +0.128]; 11 of 19 | +0.025 [-0.040, +0.124]; 11 of 19 |  |
+| best of 4 | 1 | quarter | +0.087 [-0.118, +0.232]; 11 of 19 | +0.084 [-0.115, +0.226]; 11 of 19 |  |
+| best of 4 | 2 | half | +0.031 [-0.002, +0.071]; 14 of 19 | +0.043 [-0.003, +0.097]; 14 of 19 | +0.184 [+0.113, +1.153]; 17 of 19 |
+| best of 4 | 2 | quarter | +0.058 [-0.022, +0.149]; 13 of 19 | +0.080 [-0.031, +0.205]; 13 of 19 | +0.548 [+0.304, +2.141]; 17 of 19 |
+| best of 4 | 3 | half | +0.030 [+0.007, +0.068]; 15 of 19 | +0.051 [+0.012, +0.115]; 15 of 19 | +0.137 [+0.066, +0.707]; 16 of 19 |
+| best of 4 | 3 | quarter | +0.061 [-0.005, +0.120]; 15 of 19 | +0.103 [-0.009, +0.201]; 15 of 19 | +0.357 [+0.099, +1.579]; 16 of 19 |
+| best of 4 | 5 | half | +0.027 [+0.010, +0.044]; 15 of 19 | +0.058 [+0.022, +0.095]; 15 of 19 | +0.107 [+0.053, +0.350]; 15 of 19 |
+| best of 4 | 5 | quarter | +0.064 [+0.012, +0.077]; 16 of 19 | +0.140 [+0.027, +0.168]; 16 of 19 | +0.248 [+0.094, +0.845]; 16 of 19 |
+| best of 8 | 1 | half | +0.028 [-0.132, +0.099]; 10 of 19 | +0.020 [-0.093, +0.070]; 10 of 19 |  |
+| best of 8 | 1 | quarter | +0.023 [-0.230, +0.153]; 11 of 19 | +0.016 [-0.162, +0.108]; 11 of 19 |  |
+| best of 8 | 2 | half | +0.041 [-0.064, +0.075]; 13 of 19 | +0.041 [-0.064, +0.074]; 13 of 19 | +0.426 [+0.078, +3.579]; 16 of 19 |
+| best of 8 | 2 | quarter | +0.063 [-0.107, +0.125]; 14 of 19 | +0.062 [-0.106, +0.124]; 14 of 19 | +0.461 [+0.122, +7.249]; 16 of 19 |
+| best of 8 | 3 | half | +0.040 [-0.042, +0.050]; 14 of 19 | +0.048 [-0.051, +0.061]; 14 of 19 | +0.256 [+0.066, +1.843]; 17 of 19 |
+| best of 8 | 3 | quarter | +0.050 [-0.056, +0.101]; 14 of 19 | +0.061 [-0.068, +0.122]; 14 of 19 | +0.433 [+0.139, +3.206]; 16 of 19 |
+| best of 8 | 5 | half | +0.026 [-0.020, +0.039]; 14 of 19 | +0.042 [-0.031, +0.062]; 14 of 19 | +0.151 [+0.059, +0.777]; 17 of 19 |
+| best of 8 | 5 | quarter | +0.036 [-0.010, +0.063]; 15 of 19 | +0.056 [-0.015, +0.099]; 15 of 19 | +0.416 [+0.119, +1.476]; 16 of 19 |
+| best of 16 | 1 | half | -0.074 [-0.166, +0.018]; 7 of 19 | -0.042 [-0.094, +0.010]; 7 of 19 |  |
+| best of 16 | 1 | quarter | -0.046 [-0.268, +0.079]; 9 of 19 | -0.026 [-0.152, +0.045]; 9 of 19 |  |
+| best of 16 | 2 | half | -0.021 [-0.062, +0.050]; 8 of 19 | -0.017 [-0.050, +0.040]; 8 of 19 | +0.215 [+0.083, +7.091]; 15 of 19 |
+| best of 16 | 2 | quarter | -0.037 [-0.178, +0.064]; 8 of 19 | -0.030 [-0.143, +0.052]; 8 of 19 | +0.336 [-0.073, +55.113]; 13 of 19 |
+| best of 16 | 3 | half | -0.015 [-0.035, +0.037]; 8 of 19 | -0.015 [-0.034, +0.036]; 8 of 19 | +0.236 [+0.079, +2.900]; 16 of 19 |
+| best of 16 | 3 | quarter | -0.028 [-0.092, +0.057]; 8 of 19 | -0.027 [-0.090, +0.056]; 8 of 19 | +0.269 [+0.074, +9.863]; 14 of 19 |
+| best of 16 | 5 | half | -0.001 [-0.025, +0.026]; 9 of 19 | -0.001 [-0.032, +0.033]; 9 of 19 | +0.183 [+0.066, +1.021]; 16 of 19 |
+| best of 16 | 5 | quarter | -0.009 [-0.051, +0.039]; 9 of 19 | -0.011 [-0.065, +0.049]; 9 of 19 | +0.268 [+0.128, +2.671]; 15 of 19 |
+
+RL-2: cost of n seeds per configuration against one seed INSIDE the pool at equal budget (negative = n seeds select worse). Mean over landscapes [95% interval] (median); n seeds better in x landscapes; order-statistics bracket (os_lo, os_hi means).
+
+| Unit | Budget | Seeds n | Pool | cost: mean [95%] (median) | n seeds better | order-statistics part: os_lo / os_hi | MC s.e. of the mean |
+|---|---|---|---|---|---|---|---|
+| pool seed SDs | 15 | 2 | all | -0.325 [-0.585, -0.112] (-0.219) | 6 of 19 | -0.576 / -0.610 | 0.0008 |
+| pool seed SDs | 15 | 2 | half | -0.195 [-0.349, -0.062] (-0.030) | 7 of 19 | -0.400 / -0.432 | 0.0033 |
+| pool seed SDs | 15 | 2 | quarter | -0.122 [-0.256, -0.015] (-0.019) | 8 of 19 | -0.304 / -0.333 | 0.0034 |
+| pool seed SDs | 15 | 3 | all | -0.537 [-0.932, -0.210] (-0.427) | 5 of 19 | -0.870 / -0.917 | 0.0011 |
+| pool seed SDs | 15 | 3 | half | -0.316 [-0.561, -0.106] (-0.064) | 7 of 19 | -0.595 / -0.640 | 0.0049 |
+| pool seed SDs | 15 | 3 | quarter | -0.201 [-0.404, -0.040] (-0.027) | 8 of 19 | -0.449 / -0.489 | 0.0051 |
+| pool seed SDs | 15 | 5 | all | -0.964 [-1.553, -0.461] (-0.696) | 4 of 19 | -1.362 / -1.426 | 0.0015 |
+| pool seed SDs | 15 | 5 | half | -0.571 [-0.963, -0.240] (-0.209) | 5 of 19 | -0.912 / -0.975 | 0.0075 |
+| pool seed SDs | 15 | 5 | quarter | -0.375 [-0.685, -0.126] (-0.074) | 7 of 19 | -0.683 / -0.741 | 0.0082 |
+| pool seed SDs | 30 | 2 | all | -0.154 [-0.311, -0.004] (-0.031) | 8 of 19 | -0.436 / -0.470 | 0.0010 |
+| pool seed SDs | 30 | 2 | half | -0.092 [-0.203, +0.006] (-0.009) | 9 of 19 | -0.321 / -0.353 | 0.0026 |
+| pool seed SDs | 30 | 2 | quarter | -0.061 [-0.182, +0.033] (+0.031) | 12 of 19 | -0.264 / -0.292 | 0.0032 |
+| pool seed SDs | 30 | 3 | all | -0.334 [-0.627, -0.071] (-0.123) | 8 of 19 | -0.728 / -0.781 | 0.0013 |
+| pool seed SDs | 30 | 3 | half | -0.200 [-0.390, -0.027] (-0.016) | 8 of 19 | -0.526 / -0.576 | 0.0042 |
+| pool seed SDs | 30 | 3 | quarter | -0.135 [-0.323, +0.018] (+0.010) | 10 of 19 | -0.422 / -0.466 | 0.0048 |
+| pool seed SDs | 30 | 5 | all | -0.656 [-1.141, -0.235] (-0.396) | 6 of 19 | -1.144 / -1.217 | 0.0017 |
+| pool seed SDs | 30 | 5 | half | -0.401 [-0.705, -0.122] (-0.074) | 7 of 19 | -0.809 / -0.880 | 0.0065 |
+| pool seed SDs | 30 | 5 | quarter | -0.270 [-0.556, -0.031] (-0.035) | 8 of 19 | -0.634 / -0.696 | 0.0073 |
+| percentile rank in the pool | 15 | 2 | all | -0.010 [-0.041, +0.022] (-0.028) | 7 of 19 | -0.063 / -0.067 | 0.0001 |
+| percentile rank in the pool | 15 | 2 | half | +0.000 [-0.023, +0.025] (-0.012) | 8 of 19 | -0.056 / -0.064 | 0.0003 |
+| percentile rank in the pool | 15 | 2 | quarter | +0.007 [-0.013, +0.027] (-0.005) | 9 of 19 | -0.053 / -0.064 | 0.0004 |
+| percentile rank in the pool | 15 | 3 | all | -0.029 [-0.072, +0.016] (-0.057) | 6 of 19 | -0.105 / -0.111 | 0.0002 |
+| percentile rank in the pool | 15 | 3 | half | -0.012 [-0.046, +0.028] (-0.036) | 8 of 19 | -0.094 / -0.107 | 0.0004 |
+| percentile rank in the pool | 15 | 3 | quarter | -0.000 [-0.029, +0.029] (-0.013) | 9 of 19 | -0.088 / -0.106 | 0.0005 |
+| percentile rank in the pool | 15 | 5 | all | -0.090 [-0.143, -0.033] (-0.104) | 3 of 19 | -0.186 / -0.197 | 0.0002 |
+| percentile rank in the pool | 15 | 5 | half | -0.063 [-0.109, -0.010] (-0.096) | 5 of 19 | -0.170 / -0.193 | 0.0005 |
+| percentile rank in the pool | 15 | 5 | quarter | -0.041 [-0.082, -0.000] (-0.040) | 7 of 19 | -0.159 / -0.191 | 0.0006 |
+| percentile rank in the pool | 30 | 2 | all | +0.020 [-0.008, +0.056] (-0.002) | 9 of 19 | -0.029 / -0.031 | 0.0002 |
+| percentile rank in the pool | 30 | 2 | half | +0.024 [+0.005, +0.044] (+0.003) | 11 of 19 | -0.026 / -0.031 | 0.0005 |
+| percentile rank in the pool | 30 | 2 | quarter | +0.028 [+0.011, +0.047] (+0.032) | 15 of 19 | -0.027 / -0.031 | 0.0006 |
+| percentile rank in the pool | 30 | 3 | all | +0.016 [-0.027, +0.063] (-0.014) | 9 of 19 | -0.058 / -0.061 | 0.0002 |
+| percentile rank in the pool | 30 | 3 | half | +0.027 [-0.006, +0.063] (-0.001) | 9 of 19 | -0.051 / -0.060 | 0.0005 |
+| percentile rank in the pool | 30 | 3 | quarter | +0.033 [+0.005, +0.061] (+0.027) | 11 of 19 | -0.051 / -0.060 | 0.0007 |
+| percentile rank in the pool | 30 | 5 | all | -0.012 [-0.073, +0.052] (-0.049) | 7 of 19 | -0.111 / -0.117 | 0.0002 |
+| percentile rank in the pool | 30 | 5 | half | +0.007 [-0.041, +0.061] (-0.025) | 8 of 19 | -0.098 / -0.113 | 0.0006 |
+| percentile rank in the pool | 30 | 5 | quarter | +0.020 [-0.020, +0.062] (-0.002) | 9 of 19 | -0.095 / -0.112 | 0.0008 |
+
+done in 98s

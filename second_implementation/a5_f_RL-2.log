@@ -1,0 +1,38 @@
+ 0 dqn_cc_acrobot                       F    6.00 p 0.0005 share  0.97% null95F 1.39 | rank F   7.96 p 0.0005 | k16n3 shared 0.393 own 0.398 (se diff 0.002)  t=4s
+ 1 dqn_cc_cartpole                      F   24.95 p 0.0005 share  4.47% null95F 1.36 | rank F  72.96 p 0.0005 | k16n3 shared 0.834 own 0.834 (se diff 0.002)  t=8s
+ 2 dqn_cc_mountain_car                  F    4.69 p 0.0005 share  0.71% null95F 1.33 | rank F   6.98 p 0.0005 | k16n3 shared 0.697 own 0.710 (se diff 0.003)  t=11s
+ 3 dqn_xland_empty_random               F   17.25 p 0.0005 share  3.08% null95F 1.36 | rank F  34.56 p 0.0005 | k16n3 shared 0.781 own 0.868 (se diff 0.011)  t=16s
+ 4 dqn_xland_four_rooms                 F    4.73 p 0.0005 share  0.72% null95F 1.36 | rank F   6.47 p 0.0005 | k16n3 shared 0.548 own 0.560 (se diff 0.005)  t=20s
+ 5 ppo_brax_fast                        F   66.39 p 0.0005 share 11.33% null95F 1.36 | rank F  66.75 p 0.0005 | k16n3 shared 0.608 own 0.660 (se diff 0.003)  t=24s
+ 6 ppo_brax_halfcheetah                 F    2.20 p 0.0005 share  0.38% null95F 1.33 | rank F   3.86 p 0.0005 | k16n3 shared 0.052 own 0.049 (se diff 0.002)  t=28s
+ 7 ppo_cc_acrobot                       F   11.89 p 0.0005 share  2.08% null95F 1.35 | rank F  11.67 p 0.0005 | k16n3 shared 0.140 own 0.143 (se diff 0.001)  t=32s
+ 8 ppo_cc_cartpole                      F    5.63 p 0.0005 share  0.90% null95F 1.34 | rank F  29.12 p 0.0005 | k16n3 shared 0.429 own 0.429 (se diff 0.002)  t=36s
+ 9 ppo_cc_continuous_mountain_car       F    2.51 p 0.0005 share  0.32% null95F 1.35 | rank F  45.49 p 0.0005 | k16n3 shared 0.502 own 0.512 (se diff 0.006)  t=39s
+10 ppo_cc_mountain_car                  F    4.10 p 0.0005 share  0.60% null95F 1.36 | rank F   4.74 p 0.0005 | k16n3 shared 0.748 own 0.770 (se diff 0.008)  t=43s
+11 ppo_cc_pendulum                      F   12.65 p 0.0005 share  2.30% null95F 1.35 | rank F  75.97 p 0.0005 | k16n3 shared 0.645 own 0.658 (se diff 0.004)  t=47s
+12 ppo_xland_door_key                   F    6.36 p 0.0005 share  1.04% null95F 1.34 | rank F   7.01 p 0.0005 | k16n3 shared 0.352 own 0.366 (se diff 0.005)  t=50s
+13 ppo_xland_empty_random               F    7.27 p 0.0005 share  1.21% null95F 1.34 | rank F  24.24 p 0.0005 | k16n3 shared 0.034 own 0.036 (se diff 0.000)  t=54s
+14 ppo_xland_four_rooms                 F  116.41 p 0.0005 share 18.40% null95F 1.38 | rank F  98.10 p 0.0005 | k16n3 shared 0.341 own 0.531 (se diff 0.012)  t=59s
+15 sac_brax_fast                        F    3.10 p 0.0005 share  0.41% null95F 1.36 | rank F   3.69 p 0.0005 | k16n3 shared 0.749 own 0.754 (se diff 0.003)  t=62s
+16 sac_brax_halfcheetah                 F    1.09 p 0.3083 share  0.02% null95F 1.36 | rank F   1.56 p 0.0075 | k16n3 shared 0.808 own 0.809 (se diff 0.002)  t=65s
+17 sac_cc_continuous_mountain_car       F    2.80 p 0.0005 share  0.35% null95F 1.34 | rank F   4.25 p 0.0005 | k16n3 shared 0.881 own 0.910 (se diff 0.010)  t=69s
+18 sac_cc_pendulum                      F    1.83 p 0.0005 share  0.16% null95F 1.36 | rank F   2.90 p 0.0005 | k16n3 shared 0.055 own 0.055 (se diff 0.001)  t=72s
+
+RL-2: F median 5.63 (q 2.95 to 12.27; max 116.4); share F>2 89%; share median 0.90% max 18.4%
+RL-2: permutation p < 0.05 in 18 of 19; Holm 18; at minimum p 18.  Rank version: p < 0.05 in 19; Holm 19
+RL-2: not significant: sac_brax_halfcheetah (p=0.308)
+
+RL-2 inflation, shared vs own: cell | collection median shared, own, ratio of medians | median of per-landscape own/shared, max | landscapes differing by > 3 se and > 5%
+k4_n1    | 0.507 0.532 1.049 | 1.019 1.41 | 4
+k4_n3    | 0.224 0.231 1.031 | 1.025 1.44 | 3
+k4_n5    | 0.160 0.163 1.016 | 1.020 1.47 | 2
+k8_n1    | 0.777 0.859 1.105 | 1.017 1.47 | 3
+k8_n3    | 0.390 0.395 1.013 | 1.025 1.52 | 3
+k8_n5    | 0.270 0.273 1.008 | 1.021 1.52 | 3
+k16_n1   | 1.035 1.074 1.038 | 1.014 1.47 | 2
+k16_n3   | 0.548 0.560 1.023 | 1.020 1.56 | 3
+k16_n5   | 0.340 0.345 1.016 | 1.016 1.55 | 4
+k64_n1   | 1.484 1.544 1.040 | 1.022 1.44 | 5
+k64_n3   | 0.842 0.863 1.024 | 1.020 1.58 | 6
+k64_n5   | 0.516 0.543 1.054 | 1.016 1.61 | 5
+done 72 s

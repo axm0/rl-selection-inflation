@@ -1,0 +1,262 @@
+{
+ "normal_baseline": {
+  "3": 0.9454023431813019,
+  "5": 0.9380532306860596
+ },
+ "cells": {
+  "k4_n3": {
+   "zero_error_bar": {
+    "landscapes": 9,
+    "median": 0.7087730816016844,
+    "lowest": 0.6067820425761806,
+    "highest": 0.8046085929365724
+   },
+   "rest": {
+    "landscapes": 10,
+    "median": 0.8988104077457079,
+    "lowest": 0.7170255848006925,
+    "highest": 0.9335148831686018
+   },
+   "zero_error_bar_with_selection": {
+    "landscapes": 9,
+    "median": 0.8174813888438376,
+    "lowest": 0.48011505144081995,
+    "highest": 0.8708719106244794
+   },
+   "rest_with_selection": {
+    "landscapes": 10,
+    "median": 0.897247722812405,
+    "lowest": 0.6363737878458481,
+    "highest": 0.9474562821751069
+   },
+   "zero_error_bar_names": [
+    "dqn_cc_acrobot",
+    "dqn_cc_cartpole",
+    "dqn_cc_mountain_car",
+    "dqn_xland_empty_random",
+    "ppo_brax_fast",
+    "ppo_cc_cartpole",
+    "ppo_cc_mountain_car",
+    "ppo_xland_door_key",
+    "sac_brax_fast"
+   ],
+   "rest_shortfall_points": 4.659193543559404,
+   "zero_error_bar_shortfall_points": 23.66292615796175,
+   "rest_below_0.90": 5,
+   "separate_recomputation": {
+    "same_groups": true,
+    "zero_error_bar_median": 0.7086174001605763,
+    "rest_median": 0.8989819461410747
+   }
+  },
+  "k4_n5": {
+   "zero_error_bar": {
+    "landscapes": 7,
+    "median": 0.7817665210794733,
+    "lowest": 0.7330116321769473,
+    "highest": 0.8131048717386001
+   },
+   "rest": {
+    "landscapes": 12,
+    "median": 0.8862611037649224,
+    "lowest": 0.6932206846026231,
+    "highest": 0.9307073727232366
+   },
+   "zero_error_bar_with_selection": {
+    "landscapes": 7,
+    "median": 0.8342171660166994,
+    "lowest": 0.617812705295981,
+    "highest": 0.891855819077932
+   },
+   "rest_with_selection": {
+    "landscapes": 12,
+    "median": 0.8879932835425375,
+    "lowest": 0.6876730561379991,
+    "highest": 0.9451119483092606
+   },
+   "zero_error_bar_names": [
+    "dqn_cc_mountain_car",
+    "dqn_xland_empty_random",
+    "ppo_brax_fast",
+    "ppo_cc_cartpole",
+    "ppo_cc_mountain_car",
+    "ppo_xland_door_key",
+    "sac_brax_fast"
+   ],
+   "rest_shortfall_points": 5.179212692113722,
+   "zero_error_bar_shortfall_points": 15.628670960658631,
+   "rest_below_0.90": 7,
+   "separate_recomputation": {
+    "same_groups": true,
+    "zero_error_bar_median": 0.7814274700817572,
+    "rest_median": 0.8865689168323585
+   }
+  },
+  "k8_n3": {
+   "zero_error_bar": {
+    "landscapes": 7,
+    "median": 0.7359252030197361,
+    "lowest": 0.6195985404986896,
+    "highest": 0.787350011956744
+   },
+   "rest": {
+    "landscapes": 12,
+    "median": 0.8359387700338297,
+    "lowest": 0.6684922865053959,
+    "highest": 0.9448734499350293
+   },
+   "zero_error_bar_with_selection": {
+    "landscapes": 7,
+    "median": 0.7250114172551775,
+    "lowest": 0.25933271036229977,
+    "highest": 0.9015499750625386
+   },
+   "rest_with_selection": {
+    "landscapes": 12,
+    "median": 0.893011304786535,
+    "lowest": 0.5550772383771404,
+    "highest": 0.9505976433089323
+   },
+   "zero_error_bar_names": [
+    "dqn_cc_cartpole",
+    "dqn_cc_mountain_car",
+    "ppo_brax_fast",
+    "ppo_cc_cartpole",
+    "ppo_cc_mountain_car",
+    "ppo_xland_door_key",
+    "sac_brax_fast"
+   ],
+   "rest_shortfall_points": 10.946357314747225,
+   "zero_error_bar_shortfall_points": 20.94771401615658,
+   "rest_below_0.90": 6,
+   "separate_recomputation": {
+    "same_groups": true,
+    "zero_error_bar_median": 0.736158636237167,
+    "rest_median": 0.8364842139596251
+   }
+  },
+  "k8_n5": {
+   "zero_error_bar": {
+    "landscapes": 5,
+    "median": 0.7537619726904513,
+    "lowest": 0.6937391600720485,
+    "highest": 0.7700691955750568
+   },
+   "rest": {
+    "landscapes": 14,
+    "median": 0.8465614826015114,
+    "lowest": 0.7093614522999041,
+    "highest": 0.938196216958352
+   },
+   "zero_error_bar_with_selection": {
+    "landscapes": 5,
+    "median": 0.5459052803463145,
+    "lowest": 0.41839022853833807,
+    "highest": 0.8954076431256635
+   },
+   "rest_with_selection": {
+    "landscapes": 14,
+    "median": 0.8844864479645583,
+    "lowest": 0.5995140876942029,
+    "highest": 0.9480363239556493
+   },
+   "zero_error_bar_names": [
+    "ppo_brax_fast",
+    "ppo_cc_cartpole",
+    "ppo_cc_mountain_car",
+    "ppo_xland_door_key",
+    "sac_brax_fast"
+   ],
+   "rest_shortfall_points": 9.149174808454818,
+   "zero_error_bar_shortfall_points": 18.42912579956083,
+   "rest_below_0.90": 8,
+   "separate_recomputation": {
+    "same_groups": true,
+    "zero_error_bar_median": 0.7535646359741861,
+    "rest_median": 0.8465745690035984
+   }
+  },
+  "k16_n3": {
+   "zero_error_bar": {
+    "landscapes": 5,
+    "median": 0.6719492165330603,
+    "lowest": 0.5620815478410747,
+    "highest": 0.7718298720431667
+   },
+   "rest": {
+    "landscapes": 14,
+    "median": 0.8001556063951245,
+    "lowest": 0.6722492305696189,
+    "highest": 0.945766541478687
+   },
+   "zero_error_bar_with_selection": {
+    "landscapes": 5,
+    "median": 0.13744918090985375,
+    "lowest": 0.08954438931554835,
+    "highest": 0.9097232927988192
+   },
+   "rest_with_selection": {
+    "landscapes": 14,
+    "median": 0.8946705997564941,
+    "lowest": 0.5471201928020701,
+    "highest": 0.9624697695888076
+   },
+   "zero_error_bar_names": [
+    "dqn_cc_cartpole",
+    "ppo_brax_fast",
+    "ppo_cc_cartpole",
+    "ppo_cc_mountain_car",
+    "sac_brax_fast"
+   ],
+   "rest_shortfall_points": 14.524673678617738,
+   "zero_error_bar_shortfall_points": 27.345312664824164,
+   "rest_below_0.90": 8,
+   "separate_recomputation": {
+    "same_groups": true,
+    "zero_error_bar_median": 0.6727326759489528,
+    "rest_median": 0.8013899295537309
+   }
+  },
+  "k16_n5": {
+   "zero_error_bar": {
+    "landscapes": 5,
+    "median": 0.7222137631011964,
+    "lowest": 0.6352117140197685,
+    "highest": 0.8844558837185332
+   },
+   "rest": {
+    "landscapes": 14,
+    "median": 0.8456440038783941,
+    "lowest": 0.6692080235900952,
+    "highest": 0.9392033440770241
+   },
+   "zero_error_bar_with_selection": {
+    "landscapes": 5,
+    "median": 0.34661209490876194,
+    "lowest": 0.2179866723241624,
+    "highest": 0.9228012177580229
+   },
+   "rest_with_selection": {
+    "landscapes": 14,
+    "median": 0.8830914852615495,
+    "lowest": 0.5785370117884199,
+    "highest": 0.9619537802421501
+   },
+   "zero_error_bar_names": [
+    "dqn_cc_cartpole",
+    "ppo_brax_fast",
+    "ppo_cc_cartpole",
+    "ppo_cc_mountain_car",
+    "sac_brax_fast"
+   ],
+   "rest_shortfall_points": 9.24092268076655,
+   "zero_error_bar_shortfall_points": 21.583946758486316,
+   "rest_below_0.90": 8,
+   "separate_recomputation": {
+    "same_groups": true,
+    "zero_error_bar_median": 0.7197502741939301,
+    "rest_median": 0.8455130927360108
+   }
+  }
+ }
+}

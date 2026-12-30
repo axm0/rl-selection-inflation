@@ -1,0 +1,93 @@
+source pilots/out/rev7_gap8_estimators.json; cells in the order best of 4 / 8 / 16 on 3 and 5 seeds unless stated; unit: pooled seed SDs
+
+1. Shrinkage on the two Acrobot landscapes: rank among 19 landscapes by most negative bias and by highest RMSE ratio to naive; landscapes in which |shrink bias| exceeds the naive bias; range of RMSE shrink / naive; landscapes in which shrink has the higher RMSE
+   best of  4 on 3: ranks (bias, ratio) dqn [7, 14], ppo [4, 6]; |shrink bias| > naive bias in 3 of 19; ratio 0.47 to 1.23; shrink worse than naive in 8: ppo_brax_halfcheetah, ppo_cc_acrobot, ppo_cc_cartpole, ppo_xland_door_key, ppo_xland_empty_random, ppo_xland_four_rooms, sac_brax_halfcheetah, sac_cc_pendulum
+   best of  4 on 5: ranks (bias, ratio) dqn [6, 14], ppo [4, 5]; |shrink bias| > naive bias in 3 of 19; ratio 0.54 to 1.15; shrink worse than naive in 8: ppo_brax_halfcheetah, ppo_cc_acrobot, ppo_cc_cartpole, ppo_xland_door_key, ppo_xland_empty_random, ppo_xland_four_rooms, sac_brax_halfcheetah, sac_cc_pendulum
+   best of  8 on 3: ranks (bias, ratio) dqn [5, 10], ppo [2, 4]; |shrink bias| > naive bias in 4 of 19; ratio 0.42 to 1.38; shrink worse than naive in 5: ppo_brax_halfcheetah, ppo_cc_acrobot, ppo_xland_door_key, ppo_xland_empty_random, sac_cc_pendulum
+   best of  8 on 5: ranks (bias, ratio) dqn [5, 11], ppo [4, 3]; |shrink bias| > naive bias in 3 of 19; ratio 0.50 to 1.27; shrink worse than naive in 5: ppo_brax_halfcheetah, ppo_cc_acrobot, ppo_xland_door_key, ppo_xland_empty_random, sac_cc_pendulum
+   best of 16 on 3: ranks (bias, ratio) dqn [1, 6], ppo [3, 1]; |shrink bias| > naive bias in 5 of 19; ratio 0.42 to 1.47; shrink worse than naive in 6: dqn_cc_acrobot, ppo_brax_halfcheetah, ppo_cc_acrobot, ppo_xland_door_key, ppo_xland_empty_random, sac_cc_pendulum
+   best of 16 on 5: ranks (bias, ratio) dqn [2, 6], ppo [4, 2]; |shrink bias| > naive bias in 5 of 19; ratio 0.50 to 1.52; shrink worse than naive in 6: dqn_cc_acrobot, ppo_brax_halfcheetah, ppo_cc_acrobot, ppo_xland_door_key, ppo_xland_empty_random, sac_cc_pendulum
+   best of 64 on 3: ranks (bias, ratio) dqn [1, 1], ppo [4, 2]; |shrink bias| > naive bias in 4 of 19; ratio 0.42 to 2.59; shrink worse than naive in 5: dqn_cc_acrobot, ppo_brax_halfcheetah, ppo_cc_acrobot, ppo_xland_empty_random, sac_cc_pendulum
+   best of 64 on 5: ranks (bias, ratio) dqn [1, 1], ppo [4, 2]; |shrink bias| > naive bias in 4 of 19; ratio 0.48 to 2.46; shrink worse than naive in 4: dqn_cc_acrobot, ppo_cc_acrobot, ppo_xland_empty_random, sac_cc_pendulum
+
+2. Bias by estimator over the six main cells: range of the median over landscapes; range over single landscapes (landscape of the minimum, of the maximum)
+   shrink           median -0.061 to -0.020; single landscapes -0.401 (dqn_cc_acrobot) to +0.296 (sac_brax_halfcheetah)
+   shrink_top       median -0.079 to -0.049; single landscapes -0.493 (dqn_cc_acrobot) to +0.354 (sac_brax_fast)
+   formula          median -0.053 to +0.066; single landscapes -0.399 (ppo_cc_acrobot) to +0.435 (sac_cc_continuous_mountain_car)
+   loso             median -0.086 to -0.013; single landscapes -0.166 (sac_brax_fast) to +0.004 (ppo_brax_halfcheetah)
+   tt               median -0.044 to +0.123; single landscapes -0.376 (dqn_cc_mountain_car) to +0.818 (sac_cc_continuous_mountain_car)
+   bbc              median -0.120 to -0.041; single landscapes -0.278 (sac_brax_fast) to -0.005 (sac_cc_continuous_mountain_car)
+   boot_max         median +0.206 to +0.682; single landscapes +0.020 (ppo_xland_empty_random) to +1.054 (dqn_cc_cartpole)
+   fresh_m1         median -0.001 to +0.002; single landscapes -0.019 (sac_brax_halfcheetah) to +0.015 (dqn_cc_mountain_car)
+   pool_m1          median +0.077 to +0.279; single landscapes +0.009 (ppo_xland_empty_random) to +0.443 (sac_cc_continuous_mountain_car)
+   shrink_fresh_m1  median -0.036 to -0.005; single landscapes -0.199 (dqn_cc_acrobot) to +0.147 (sac_brax_halfcheetah)
+   ivw_m1           median -0.066 to -0.023; single landscapes -0.447 (ppo_cc_mountain_car) to +0.144 (sac_brax_halfcheetah)
+   ivw_fv_m1        median -0.027 to +0.021; single landscapes -0.576 (ppo_cc_mountain_car) to +0.224 (ppo_cc_cartpole)
+   cu_m1            median -0.013 to +0.019; single landscapes -0.301 (ppo_xland_empty_random) to +0.385 (sac_cc_continuous_mountain_car)
+   cu_own_m1        median -0.009 to -0.002; single landscapes -0.096 (ppo_brax_fast) to +0.247 (sac_cc_continuous_mountain_car)
+   cu_m2            median -0.007 to +0.015; single landscapes -0.174 (ppo_xland_empty_random) to +0.249 (sac_cc_continuous_mountain_car)
+   cu_own_m2        median -0.006 to -0.002; single landscapes -0.071 (ppo_brax_fast) to +0.164 (sac_cc_continuous_mountain_car)
+
+3. Median over landscapes of the per-landscape RMSE ratio, six main cells, RL-2 and normal twins
+   shrink / naive, RL-2: 0.99, 1.00, 0.92, 0.95, 0.90, 0.93
+   shrink / naive, normal: 0.97, 1.00, 0.91, 0.94, 0.80, 0.86
+   formula / naive, RL-2: 1.00, 0.99, 0.94, 0.95, 0.91, 0.91
+   formula / naive, normal: 0.99, 1.00, 0.91, 0.94, 0.81, 0.87
+   shrink_fresh_m1 / pool_m1, RL-2: 1.00, 1.00, 0.96, 0.97, 0.95, 0.97
+   shrink_fresh_m1 / pool_m1, normal: 0.99, 1.00, 0.96, 0.98, 0.90, 0.93
+   cu_m1 / pool_m1, RL-2: 1.07, 1.06, 1.06, 1.04, 1.06, 1.06
+   cu_m1 / pool_m1, normal: 1.08, 1.06, 1.07, 1.06, 1.05, 1.06
+   cu_own_m1 / pool_m1, RL-2: 1.10, 1.07, 1.10, 1.07, 1.11, 1.09
+   cu_own_m1 / pool_m1, normal: 1.09, 1.07, 1.09, 1.07, 1.08, 1.07
+   shrink / fresh_m1, RL-2: 1.04, 1.03, 1.04, 1.03, 1.04, 1.03
+   shrink / fresh_m1, normal: 1.02, 1.02, 1.01, 1.00, 0.98, 0.98
+
+4. Ratio of the RL-2 median RMSE to the normal twins' median RMSE, six main cells
+   naive            1.26, 1.26, 1.28, 1.30, 1.38, 1.45
+   shrink           1.07, 1.06, 1.27, 1.27, 1.46, 1.49
+   shrink_top       1.09, 1.04, 1.24, 1.20, 1.37, 1.32
+   formula          1.11, 1.09, 1.33, 1.30, 1.50, 1.49
+   loso             1.12, 1.15, 1.22, 1.22, 1.38, 1.38
+   tt               1.23, 1.17, 1.31, 1.26, 1.50, 1.34
+   bbc              1.13, 1.11, 1.26, 1.24, 1.42, 1.35
+   boot_max         1.22, 1.25, 1.32, 1.32, 1.22, 1.31
+   fresh_m1         1.07, 1.19, 1.22, 1.24, 1.43, 1.37
+   pool_m1          1.23, 1.24, 1.29, 1.28, 1.41, 1.40
+   shrink_fresh_m1  1.07, 1.07, 1.24, 1.25, 1.47, 1.42
+   cu_m1            1.17, 1.21, 1.26, 1.24, 1.42, 1.39
+   cu_own_m1        1.15, 1.17, 1.24, 1.24, 1.41, 1.41
+
+5. Normal twins: landscapes of 19 with RMSE below naive (of which within 2 Monte Carlo s.e. of zero, either sign), and the median difference
+   shrink     11 (2) -0.016; 10 (4) -0.003; 19 (0) -0.063; 19 (0) -0.031; 19 (0) -0.147; 19 (0) -0.076
+   shrink_top 12 (1) -0.033; 10 (0) -0.006; 14 (1) -0.077; 12 (3) -0.021; 13 (3) -0.078; 10 (3) -0.013
+   formula    10 (2) -0.009; 9 (5) +0.000; 19 (0) -0.060; 19 (0) -0.031; 19 (0) -0.142; 19 (0) -0.073
+   tt         2 (2) +0.023; 1 (0) +0.071; 10 (0) -0.008; 1 (1) +0.068; 13 (2) -0.056; 2 (1) +0.072
+   bbc        1 (0) +0.076; 1 (0) +0.038; 2 (1) +0.066; 2 (1) +0.031; 6 (1) +0.032; 6 (2) +0.025
+   fresh_m1   17 (4) -0.031; 18 (7) -0.013; 19 (2) -0.078; 19 (3) -0.042; 19 (1) -0.120; 19 (2) -0.064
+   pool_m1    19 (0) -0.178; 19 (0) -0.128; 19 (0) -0.209; 19 (0) -0.147; 19 (0) -0.235; 19 (0) -0.163
+   cu_m1      19 (0) -0.142; 19 (0) -0.105; 19 (0) -0.169; 19 (0) -0.121; 19 (0) -0.212; 19 (0) -0.136
+
+6. Two-stage estimators on the Acrobot landscapes, m = n, six main cells: bias of pooled / shrink + fresh / cu / cu_own; RMSE over pooled's for shrink + fresh / cu
+   dqn_cc_acrobot best of  4 on 3: +0.170 / -0.047 / +0.056 / +0.012; 0.95 / 1.03
+   dqn_cc_acrobot best of  4 on 5: +0.114 / -0.044 / +0.026 / -0.004; 0.97 / 1.03
+   dqn_cc_acrobot best of  8 on 3: +0.222 / -0.094 / +0.057 / -0.005; 0.95 / 1.03
+   dqn_cc_acrobot best of  8 on 5: +0.149 / -0.073 / +0.039 / -0.000; 0.97 / 1.03
+   dqn_cc_acrobot best of 16 on 3: +0.198 / -0.199 / -0.007 / -0.011; 1.02 / 1.06
+   dqn_cc_acrobot best of 16 on 5: +0.127 / -0.143 / -0.001 / -0.004; 1.02 / 1.06
+   ppo_cc_acrobot best of  4 on 3: +0.117 / -0.061 / -0.044 / -0.002; 1.02 / 1.16
+   ppo_cc_acrobot best of  4 on 5: +0.077 / -0.047 / -0.023 / +0.003; 1.02 / 1.11
+   ppo_cc_acrobot best of  8 on 3: +0.103 / -0.112 / -0.171 / -0.012; 1.09 / 1.33
+   ppo_cc_acrobot best of  8 on 5: +0.069 / -0.073 / -0.107 / +0.000; 1.05 / 1.26
+   ppo_cc_acrobot best of 16 on 3: +0.072 / -0.142 / -0.272 / -0.020; 1.25 / 1.74
+   ppo_cc_acrobot best of 16 on 5: +0.046 / -0.095 / -0.198 / -0.008; 1.18 / 1.73
+
+7. ppo_cc_continuous_mountain_car, naive / shrink bias, all eight cells: +0.16 / -0.04; +0.10 / -0.04; +0.27 / +0.05; +0.17 / +0.03; +0.48 / +0.25; +0.30 / +0.17; +1.38 / +1.05; +0.93 / +0.74
+
+8. Search-alone estimators against the fresh-seed mean at m = n: landscapes of 19 with lower RMSE, range over the six main cells
+   shrink     below fresh in 4 to 7 ([4, 5, 5, 5, 5, 7]); below naive in 11 to 14 ([11, 11, 14, 14, 13, 13]); environments of 10 below naive [5, 5, 7, 7, 8, 8]
+   shrink_top below fresh in 4 to 7 ([5, 4, 6, 6, 5, 7]); below naive in 10 to 13 ([11, 10, 13, 13, 12, 12]); environments of 10 below naive [6, 7, 8, 8, 8, 8]
+   formula    below fresh in 2 to 6 ([2, 4, 6, 6, 5, 6]); below naive in 10 to 15 ([10, 10, 14, 14, 14, 15]); environments of 10 below naive [5, 6, 8, 8, 8, 9]
+   loso       below fresh in 0 to 0 ([0, 0, 0, 0, 0, 0]); below naive in 1 to 2 ([1, 1, 1, 1, 2, 1]); environments of 10 below naive [1, 1, 1, 1, 1, 1]
+   tt         below fresh in 0 to 2 ([0, 0, 1, 0, 2, 1]); below naive in 3 to 10 ([5, 3, 5, 4, 10, 7]); environments of 10 below naive [1, 0, 5, 0, 7, 1]
+   bbc        below fresh in 0 to 0 ([0, 0, 0, 0, 0, 0]); below naive in 2 to 7 ([2, 2, 2, 3, 5, 7]); environments of 10 below naive [1, 1, 1, 1, 1, 2]
+   boot_max   below fresh in 1 to 3 ([1, 1, 3, 3, 2, 2]); below naive in 0 to 1 ([1, 0, 0, 0, 0, 0]); environments of 10 below naive [0, 0, 0, 0, 0, 0]

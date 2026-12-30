@@ -1,0 +1,8 @@
+RL-1: five seeds at 15 runs, top-quarter seed SDs, MEAN over 42 landscapes: cost -1.888 (mc 0.005) [-2.52, -1.37]; order-statistics part lo -2.272 (mc 0.005) hi -2.322 (mc 0.005)
+   MEDIAN over landscapes: cost -1.272; os lo -1.510; os hi -1.654; landscapes where |os_lo| > |cost|: 41 of 42; where |os_hi| > |cost|: 42
+   most negative costs: [('cc_acrobot_dqn', -10.77, 0.048), ('brax_humanoid_ppo', -5.85, 0.021), ('minigrid_empty_random_ppo', -4.84, 0.093), ('brax_ant_ppo', -3.71, 0.78), ('minigrid_unlock_ppo', -3.68, 1.999)] ; share of the mean cost from the 5 most negative landscapes: 0.36
+   in pooled seed SDs instead: cost -1.661, os lo -1.918, os hi -2.086   [32s]
+RL-2: five seeds at 15 runs, top-quarter seed SDs, MEAN over 19 landscapes: cost -1.301 (mc 0.005) [-2.19, -0.48]; order-statistics part lo -1.758 (mc 0.005) hi -1.791 (mc 0.005)
+   MEDIAN over landscapes: cost -0.577; os lo -0.880; os hi -0.917; landscapes where |os_lo| > |cost|: 19 of 19; where |os_hi| > |cost|: 19
+   most negative costs: [('sac_cc_pendulum', -6.52, 0.297), ('ppo_brax_halfcheetah', -6.32, 0.463), ('ppo_xland_empty_random', -4.29, 0.074), ('ppo_xland_door_key', -1.94, 1.998), ('ppo_xland_four_rooms', -1.12, 1.429)] ; share of the mean cost from the 5 most negative landscapes: 0.82
+   in pooled seed SDs instead: cost -0.970, os lo -1.372, os hi -1.425   [56s]

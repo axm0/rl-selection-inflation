@@ -1,0 +1,351 @@
+
+## RL-2: 9 environments with two algorithms; R = 100000; non-truth seeds 20
+check: largest |tie rate in the pairs file - tie rate in the ties file| = 0.0e+00 (0 expected: same repetitions)
+
+### RL-2: equal searches, wrong rankings in %, median over environments [environments resampled]; then the per-environment counts search-time against fresh
+| Search | Seeds | Convention | search-time median | fresh median | difference, median | search-time mean | fresh mean | difference, mean | worse / better by > 3 points | worse / better by > 2 MCSE | informative environments | of those: worse / better (any size) | largest difference (environment) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 4 v 4 | 1 | half | 16.8 [3.5, 35.9] | 16.2 [3.7, 32.2] | 0.0 [-1.0, 9.3] | 20.5 [10.6, 31.6] | 18.6 [10.2, 27.3] | 2.0 [-1.4, 5.4] | 3 / 1 of 9 | 4 / 3 of 9 | 9 | 5 / 4 | +11.3 (brax_fast); smallest -7.1 (cc_mountain_car) |
+| 4 v 4 | 1 | strict | 15.0 [3.5, 19.2] | 12.6 [2.5, 26.7] | 0.0 [-3.0, 2.4] | 13.1 [6.7, 20.3] | 12.8 [6.5, 19.4] | 0.3 [-2.5, 3.3] | 1 / 2 of 9 | 4 / 3 of 9 | 9 | 5 / 4 | +9.2 (cc_continuous_mountain_car); smallest -8.3 (brax_fast) |
+| 4 v 4 | 1 | ranked | 15.0 [3.5, 35.9] | 13.6 [3.7, 26.7] | 1.1 [-0.1, 9.3] | 18.3 [8.2, 30.6] | 14.7 [7.4, 22.6] | 3.6 [0.5, 7.9] | 2 / 0 of 9 | 6 / 1 of 9 | 9 | 7 / 2 | +18.9 (brax_fast); smallest -0.2 (xland_empty_random) |
+| 8 v 8 | 1 | half | 20.7 [0.8, 48.1] | 18.5 [1.1, 30.5] | 2.2 [-0.5, 10.8] | 22.3 [10.5, 34.6] | 18.6 [9.5, 27.3] | 3.7 [-0.8, 8.4] | 3 / 1 of 9 | 6 / 3 of 9 | 9 | 6 / 3 | +17.7 (cc_continuous_mountain_car); smallest -8.4 (cc_mountain_car) |
+| 8 v 8 | 1 | strict | 8.8 [0.8, 21.3] | 16.9 [1.1, 25.1] | 0.2 [-11.3, 4.4] | 13.1 [5.0, 23.5] | 13.4 [6.3, 20.5] | -0.3 [-6.7, 6.1] | 3 / 2 of 9 | 5 / 4 of 9 | 9 | 5 / 4 | +17.7 (cc_continuous_mountain_car); smallest -19.3 (brax_fast) |
+| 8 v 8 | 1 | ranked | 20.6 [0.8, 48.1] | 17.5 [1.1, 30.3] | 2.2 [-0.5, 17.7] | 21.4 [8.6, 36.2] | 15.6 [7.4, 24.0] | 5.9 [0.5, 12.7] | 3 / 0 of 9 | 6 / 3 of 9 | 9 | 6 / 3 | +28.3 (brax_fast); smallest -1.0 (cc_cartpole) |
+| 16 v 16 | 1 | half | 24.6 [0.1, 49.9] | 21.7 [0.6, 33.1] | 4.2 [-0.6, 12.8] | 24.9 [11.5, 38.3] | 19.1 [9.7, 28.1] | 5.8 [0.5, 11.9] | 5 / 1 of 9 | 6 / 3 of 9 | 8 | 5 / 3 | +25.3 (cc_continuous_mountain_car); smallest -5.9 (cc_mountain_car) |
+| 16 v 16 | 1 | strict | 2.5 [0.1, 30.5] | 20.4 [0.6, 24.4] | 0.2 [-20.7, 8.0] | 14.4 [3.6, 28.0] | 14.7 [7.2, 22.0] | -0.3 [-9.4, 9.0] | 4 / 2 of 9 | 5 / 4 of 9 | 8 | 4 / 4 | +25.2 (cc_continuous_mountain_car); smallest -24.0 (brax_fast) |
+| 16 v 16 | 1 | ranked | 18.9 [0.1, 56.7] | 20.4 [0.6, 31.4] | 3.1 [-0.6, 25.3] | 23.8 [9.3, 39.6] | 16.9 [8.3, 25.5] | 6.8 [-0.8, 15.6] | 5 / 1 of 9 | 6 / 3 of 9 | 8 | 5 / 3 | +32.1 (brax_fast); smallest -10.0 (cc_cartpole) |
+| 4 v 4 | 3 | half | 10.6 [1.9, 23.1] | 10.3 [2.0, 21.1] | 0.3 [-0.2, 2.0] | 13.7 [6.5, 22.7] | 12.4 [6.5, 18.8] | 1.3 [-1.0, 4.6] | 1 / 1 of 9 | 5 / 1 of 9 | 8 | 5 / 3 | +13.1 (brax_fast); smallest -4.1 (cc_mountain_car) |
+| 4 v 4 | 3 | strict | 9.7 [1.9, 23.1] | 9.6 [2.0, 21.1] | 0.3 [-0.1, 2.1] | 11.7 [5.3, 19.5] | 10.2 [4.9, 16.3] | 1.4 [0.2, 3.4] | 1 / 0 of 9 | 5 / 0 of 9 | 8 | 6 / 2 | +8.5 (brax_fast); smallest -0.2 (cc_cartpole) |
+| 4 v 4 | 3 | ranked | 9.7 [1.9, 23.1] | 9.7 [2.0, 21.1] | 0.3 [-0.0, 2.0] | 12.5 [5.5, 21.6] | 10.6 [5.2, 16.9] | 1.9 [0.2, 4.8] | 1 / 0 of 9 | 5 / 0 of 9 | 8 | 6 / 2 | +12.9 (brax_fast); smallest -0.1 (brax_halfcheetah) |
+| 8 v 8 | 3 | half | 12.7 [0.4, 30.5] | 12.4 [0.4, 26.9] | 0.5 [-0.0, 3.6] | 15.8 [6.5, 27.4] | 12.7 [6.2, 19.5] | 3.1 [-0.2, 8.4] | 2 / 0 of 9 | 5 / 2 of 9 | 6 | 5 / 1 | +22.7 (brax_fast); smallest -2.5 (cc_mountain_car) |
+| 8 v 8 | 3 | strict | 12.7 [0.4, 30.5] | 12.2 [0.4, 26.6] | 0.5 [-0.0, 3.6] | 13.3 [5.8, 21.6] | 11.4 [5.1, 18.0] | 1.9 [0.3, 4.1] | 2 / 0 of 9 | 5 / 2 of 9 | 6 | 5 / 1 | +9.5 (brax_fast); smallest -0.4 (cc_cartpole) |
+| 8 v 8 | 3 | ranked | 12.7 [0.4, 30.5] | 12.2 [0.4, 26.9] | 0.5 [-0.0, 3.6] | 15.4 [6.0, 27.3] | 11.8 [5.3, 18.4] | 3.6 [0.4, 9.2] | 2 / 0 of 9 | 6 / 1 of 9 | 6 | 6 / 0 | +25.1 (brax_fast); smallest -0.0 (xland_empty_random) |
+| 16 v 16 | 3 | half | 14.4 [0.0, 36.7] | 13.4 [0.1, 29.1] | 1.0 [-0.0, 6.6] | 18.2 [7.5, 30.6] | 13.7 [6.5, 21.0] | 4.5 [0.6, 10.5] | 4 / 0 of 9 | 5 / 3 of 9 | 6 | 5 / 1 | +26.0 (brax_fast); smallest -0.9 (cc_mountain_car) |
+| 16 v 16 | 3 | strict | 14.1 [0.0, 23.6] | 13.4 [0.1, 24.6] | -0.0 [-1.0, 3.3] | 13.5 [6.1, 21.5] | 12.7 [5.8, 19.8] | 0.7 [-0.6, 2.2] | 2 / 0 of 9 | 4 / 4 of 9 | 6 | 4 / 2 | +4.6 (cc_continuous_mountain_car); smallest -2.6 (cc_cartpole) |
+| 16 v 16 | 3 | ranked | 14.4 [0.0, 36.7] | 13.4 [0.1, 27.0] | 0.8 [-0.0, 4.6] | 18.3 [7.0, 32.4] | 13.1 [6.2, 20.4] | 5.2 [0.5, 13.3] | 3 / 0 of 9 | 6 / 2 of 9 | 6 | 6 / 0 | +36.5 (brax_fast); smallest -0.0 (xland_empty_random) |
+| 4 v 4 | 5 | half | 8.5 [1.4, 19.6] | 8.4 [1.6, 19.5] | -0.0 [-0.7, 0.2] | 10.7 [5.0, 17.8] | 10.3 [5.2, 15.8] | 0.5 [-1.0, 2.6] | 1 / 1 of 9 | 2 / 3 of 9 | 8 | 4 / 4 | +7.8 (brax_fast); smallest -3.1 (cc_mountain_car) |
+| 4 v 4 | 5 | strict | 7.8 [1.4, 19.6] | 8.0 [1.6, 19.5] | 0.1 [-0.1, 1.6] | 9.8 [4.3, 16.6] | 8.9 [4.2, 14.3] | 0.9 [-0.2, 2.5] | 1 / 0 of 9 | 3 / 2 of 9 | 8 | 5 / 3 | +6.8 (brax_fast); smallest -0.7 (cc_cartpole) |
+| 4 v 4 | 5 | ranked | 8.3 [1.4, 19.6] | 8.0 [1.6, 19.5] | 0.1 [-0.2, 1.0] | 10.0 [4.5, 17.0] | 9.1 [4.4, 14.5] | 0.9 [-0.2, 2.6] | 1 / 0 of 9 | 3 / 2 of 9 | 8 | 5 / 3 | +7.5 (brax_fast); smallest -0.7 (cc_cartpole) |
+| 8 v 8 | 5 | half | 10.0 [0.3, 25.9] | 10.5 [0.3, 26.1] | -0.0 [-0.7, 0.7] | 12.3 [4.8, 21.5] | 10.7 [4.9, 17.0] | 1.6 [-0.5, 5.2] | 1 / 0 of 9 | 2 / 3 of 9 | 6 | 3 / 3 | +15.5 (brax_fast); smallest -1.4 (cc_mountain_car) |
+| 8 v 8 | 5 | strict | 9.9 [0.3, 25.9] | 9.9 [0.3, 25.2] | 0.0 [-0.2, 1.6] | 11.6 [4.6, 20.0] | 10.1 [4.3, 16.5] | 1.5 [-0.2, 4.4] | 1 / 0 of 9 | 3 / 2 of 9 | 6 | 4 / 2 | +12.5 (brax_fast); smallest -1.1 (cc_cartpole) |
+| 8 v 8 | 5 | ranked | 10.0 [0.3, 25.9] | 9.9 [0.3, 25.7] | 0.0 [-0.2, 1.1] | 12.0 [4.6, 21.1] | 10.3 [4.5, 16.6] | 1.8 [-0.2, 5.3] | 1 / 0 of 9 | 3 / 2 of 9 | 6 | 4 / 2 | +15.3 (brax_fast); smallest -1.1 (cc_cartpole) |
+| 16 v 16 | 5 | half | 11.1 [0.0, 32.2] | 11.0 [0.0, 27.8] | -0.0 [-0.4, 1.9] | 15.0 [5.4, 26.8] | 12.0 [5.1, 19.6] | 2.9 [-0.1, 8.6] | 1 / 0 of 9 | 3 / 2 of 9 | 6 | 4 / 2 | +24.8 (brax_fast); smallest -0.6 (cc_continuous_mountain_car) |
+| 16 v 16 | 5 | strict | 10.4 [0.0, 32.2] | 11.0 [0.0, 26.2] | -0.0 [-0.6, 1.9] | 13.5 [5.2, 23.1] | 11.7 [5.0, 19.2] | 1.8 [-0.3, 5.4] | 1 / 0 of 9 | 3 / 2 of 9 | 6 | 4 / 2 | +15.6 (brax_fast); smallest -0.9 (cc_cartpole) |
+| 16 v 16 | 5 | ranked | 10.8 [0.0, 32.2] | 11.0 [0.0, 27.1] | -0.0 [-0.5, 1.9] | 14.9 [5.3, 26.8] | 11.8 [5.0, 19.4] | 3.0 [-0.2, 9.0] | 1 / 0 of 9 | 2 / 2 of 9 | 6 | 4 / 2 | +26.2 (brax_fast); smallest -0.6 (cc_continuous_mountain_car) |
+
+### RL-2: exact ties between the two search-time scores, and both winners with zero variance (Welch test undefined; rev8_common calls it significant iff the scores differ)
+   4 v 4, n = 1: largest tie share 65.9%; environments with ties above 5%: ['brax_fast', 'cc_cartpole', 'cc_mountain_car']
+   8 v 8, n = 1: largest tie share 91.0%; environments with ties above 5%: ['brax_fast', 'cc_cartpole', 'cc_mountain_car']
+   16 v 16, n = 1: largest tie share 99.4%; environments with ties above 5%: ['brax_fast', 'cc_cartpole']
+   4 v 4, n = 3: largest tie share 19.0%; environments with ties above 5%: ['brax_fast', 'cc_mountain_car']; zero standard error of the gap: median 0.00%, max 19.0%
+   8 v 8, n = 3: largest tie share 32.4%; environments with ties above 5%: ['brax_fast', 'cc_cartpole']; zero standard error of the gap: median 0.00%, max 32.4%
+   16 v 16, n = 3: largest tie share 62.8%; environments with ties above 5%: ['brax_fast', 'cc_cartpole']; zero standard error of the gap: median 0.00%, max 62.8%
+   4 v 4, n = 5: largest tie share 12.1%; environments with ties above 5%: ['cc_mountain_car']; zero standard error of the gap: median 0.00%, max 12.1%
+   8 v 8, n = 5: largest tie share 8.1%; environments with ties above 5%: ['brax_fast']; zero standard error of the gap: median 0.00%, max 7.8%
+   16 v 16, n = 5: largest tie share 21.6%; environments with ties above 5%: ['brax_fast']; zero standard error of the gap: median 0.00%, max 21.6%
+
+### RL-2: per environment, both best of 16 on 3 seeds, % of comparisons (ordered by the true gap, smallest first)
+| Environment | abs. mean true gap, top-quarter seed SDs | search-time: wrong / tied | fresh: wrong / tied | search-time, ties as half | fresh, ties as half | half: difference (MCSE) | strict: difference | ranked: search-time / fresh |
+|---|---|---|---|---|---|---|---|---|
+| brax_fast | 0.19 | 23.6 / 62.8 | 24.6 / 8.8 | 55.0 | 29.1 | +26.0 (0.23) | -1.0 | 63.4 / 27.0 |
+| cc_continuous_mountain_car | 0.35 | 36.7 / 0.0 | 32.1 / 0.0 | 36.7 | 32.1 | +4.6 (0.24) | +4.6 | 36.7 / 32.1 |
+| cc_acrobot | 0.74 | 20.2 / 0.0 | 16.9 / 0.0 | 20.2 | 16.9 | +3.3 (0.16) | +3.3 | 20.2 / 16.9 |
+| cc_cartpole | 0.94 | 14.1 / 21.5 | 16.8 / 3.1 | 24.9 | 18.3 | +6.6 (0.21) | -2.6 | 18.0 / 17.3 |
+| xland_four_rooms | 1.08 | 14.4 / 0.0 | 13.4 / 0.0 | 14.4 | 13.4 | +1.0 (0.16) | +1.0 | 14.4 / 13.4 |
+| cc_mountain_car | 1.41 | 12.1 / 0.1 | 10.8 / 4.6 | 12.2 | 13.1 | -0.9 (0.11) | +1.3 | 12.1 / 11.3 |
+| xland_empty_random | 6.72 | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 | 0.0 | -0.0 (0.01) | -0.0 | 0.0 / 0.0 |
+| brax_halfcheetah | 6.89 | 0.0 / 0.0 | 0.1 / 0.0 | 0.0 | 0.1 | -0.0 (0.01) | -0.0 | 0.0 / 0.1 |
+| cc_pendulum | 9.56 | 0.0 / 0.0 | 0.1 / 0.0 | 0.0 | 0.1 | -0.0 (0.01) | -0.0 | 0.0 / 0.1 |
+
+### RL-2: per environment, both best of 8 on 3 seeds, % of comparisons (ordered by the true gap, smallest first)
+| Environment | abs. mean true gap, top-quarter seed SDs | search-time: wrong / tied | fresh: wrong / tied | search-time, ties as half | fresh, ties as half | half: difference (MCSE) | strict: difference | ranked: search-time / fresh |
+|---|---|---|---|---|---|---|---|---|
+| brax_fast | 0.00 | 36.1 / 32.4 | 26.6 / 6.1 | 52.4 | 29.8 | +22.7 (0.18) | +9.5 | 53.5 / 28.4 |
+| cc_continuous_mountain_car | 0.22 | 30.5 / 0.0 | 26.9 / 0.0 | 30.5 | 26.9 | +3.6 (0.25) | +3.6 | 30.5 / 26.9 |
+| cc_cartpole | 1.06 | 15.3 / 7.5 | 15.7 / 1.9 | 19.0 | 16.6 | +2.4 (0.14) | -0.4 | 16.5 / 16.0 |
+| cc_mountain_car | 1.09 | 10.4 / 3.8 | 7.8 / 14.8 | 12.7 | 15.2 | -2.5 (0.15) | +2.7 | 10.8 / 9.1 |
+| xland_four_rooms | 1.22 | 12.7 / 0.0 | 12.2 / 0.0 | 12.7 | 12.2 | +0.5 (0.15) | +0.5 | 12.7 / 12.2 |
+| cc_acrobot | 1.26 | 13.7 / 0.0 | 12.4 / 0.1 | 13.7 | 12.4 | +1.3 (0.13) | +1.3 | 13.7 / 12.4 |
+| brax_halfcheetah | 5.84 | 0.4 / 0.0 | 0.5 / 0.0 | 0.4 | 0.5 | -0.0 (0.04) | -0.0 | 0.4 / 0.5 |
+| xland_empty_random | 7.27 | 0.0 / 0.0 | 0.1 / 0.0 | 0.0 | 0.1 | -0.0 (0.01) | -0.0 | 0.0 / 0.1 |
+| cc_pendulum | 9.63 | 0.4 / 0.0 | 0.4 / 0.0 | 0.4 | 0.4 | -0.0 (0.03) | -0.0 | 0.4 / 0.4 |
+
+### RL-2: per environment, both best of 4 on 3 seeds, % of comparisons (ordered by the true gap, smallest first)
+| Environment | abs. mean true gap, top-quarter seed SDs | search-time: wrong / tied | fresh: wrong / tied | search-time, ties as half | fresh, ties as half | half: difference (MCSE) | strict: difference | ranked: search-time / fresh |
+|---|---|---|---|---|---|---|---|---|
+| brax_fast | 0.08 | 36.2 / 13.4 | 27.7 / 4.2 | 43.0 | 29.8 | +13.1 (0.21) | +8.5 | 41.8 / 28.9 |
+| cc_continuous_mountain_car | 0.25 | 23.1 / 0.0 | 21.1 / 0.0 | 23.1 | 21.1 | +2.0 (0.17) | +2.0 | 23.1 / 21.1 |
+| cc_mountain_car | 0.75 | 6.8 / 19.0 | 4.6 / 32.4 | 16.9 | 21.0 | -4.1 (0.18) | +2.1 | 8.4 / 6.8 |
+| cc_cartpole | 1.25 | 13.5 / 2.2 | 13.8 / 1.0 | 14.7 | 14.3 | +0.4 (0.15) | -0.2 | 13.9 / 13.9 |
+| xland_four_rooms | 1.26 | 10.6 / 0.0 | 10.3 / 0.1 | 10.6 | 10.3 | +0.3 (0.11) | +0.3 | 10.6 / 10.3 |
+| cc_acrobot | 1.55 | 9.7 / 0.0 | 9.6 / 0.4 | 9.7 | 9.8 | -0.2 (0.10) | +0.1 | 9.7 / 9.7 |
+| brax_halfcheetah | 4.64 | 1.9 / 0.0 | 2.0 / 0.0 | 1.9 | 2.0 | -0.1 (0.06) | -0.1 | 1.9 / 2.0 |
+| xland_empty_random | 7.47 | 0.2 / 0.0 | 0.2 / 0.0 | 0.2 | 0.2 | -0.0 (0.02) | -0.0 | 0.2 / 0.2 |
+| cc_pendulum | 8.55 | 3.1 / 0.0 | 2.8 / 0.0 | 3.1 | 2.8 | +0.4 (0.07) | +0.4 | 3.1 / 2.8 |
+
+RL-2, six small-search cells, half: search-time median over environments 8.5 (cell k|n = 4|5) to 14.4 (16|3); fresh 8.4 to 13.4; cells with fresh seeds ['16|3', '16|5', '4|3', '4|5', '8|3', '8|5']: worse by > 3 points [4, 1, 1, 1, 2, 1], better by > 3 points [0, 0, 1, 1, 0, 0]; worse by > 2 MCSE [5, 3, 5, 2, 5, 2], better [3, 2, 1, 3, 2, 3]
+
+RL-2, six small-search cells, strict: search-time median over environments 7.8 (cell k|n = 4|5) to 14.1 (16|3); fresh 8.0 to 13.4; cells with fresh seeds ['16|3', '16|5', '4|3', '4|5', '8|3', '8|5']: worse by > 3 points [2, 1, 1, 1, 2, 1], better by > 3 points [0, 0, 0, 0, 0, 0]; worse by > 2 MCSE [4, 3, 5, 3, 5, 3], better [4, 2, 0, 2, 2, 2]
+
+RL-2, six small-search cells, ranked: search-time median over environments 8.3 (cell k|n = 4|5) to 14.4 (16|3); fresh 8.0 to 13.4; cells with fresh seeds ['16|3', '16|5', '4|3', '4|5', '8|3', '8|5']: worse by > 3 points [3, 1, 1, 1, 2, 1], better by > 3 points [0, 0, 0, 0, 0, 0]; worse by > 2 MCSE [6, 2, 5, 3, 6, 3], better [2, 2, 0, 2, 1, 2]
+RL-2, 16 against 4, n = 1, mean over 18 scenarios, %: favoured reported ahead but truly behind, ties as half: search-time 15.0, fresh 9.0; ties not charged (share of all comparisons): search-time 10.8, fresh 6.8; tied reported scores: search-time 16.0, fresh 9.7; favoured reported ahead (half) 64.9, strictly ahead 56.9; truly ahead 57.2
+RL-2, 16 against 4, n = 3, mean over 18 scenarios, %: favoured reported ahead but truly behind, ties as half: search-time 11.1, fresh 6.1; ties not charged (share of all comparisons): search-time 9.9, fresh 5.5; tied reported scores: search-time 4.4, fresh 2.4; favoured reported ahead (half) 66.2, strictly ahead 64.0; truly ahead 59.7
+RL-2, 16 against 4, n = 5, mean over 18 scenarios, %: favoured reported ahead but truly behind, ties as half: search-time 8.3, fresh 4.9; ties not charged (share of all comparisons): search-time 8.0, fresh 4.7; tied reported scores: search-time 1.1, fresh 1.1; favoured reported ahead (half) 66.0, strictly ahead 65.4; truly ahead 61.5
+
+## RL-1: 21 environments with two algorithms; R = 100000; non-truth seeds 5
+check: largest |tie rate in the pairs file - tie rate in the ties file| = 0.0e+00 (0 expected: same repetitions)
+
+### RL-1: equal searches, wrong rankings in %, median over environments [environments resampled]; then the per-environment counts search-time against fresh
+| Search | Seeds | Convention | search-time median | fresh median | difference, median | search-time mean | fresh mean | difference, mean | worse / better by > 3 points | worse / better by > 2 MCSE | informative environments | of those: worse / better (any size) | largest difference (environment) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 4 v 4 | 1 | half | 14.8 [12.8, 22.0] | 14.9 [12.2, 21.3] | -0.1 [-0.6, 0.4] | 17.0 [14.0, 20.3] | 17.2 [14.4, 20.2] | -0.2 [-1.1, 0.8] | 1 / 2 of 21 | 7 / 10 of 21 | 21 | 10 / 11 | +5.9 (cc_cartpole); smallest -5.5 (cc_mountain_car) |
+| 4 v 4 | 1 | strict | 12.9 [10.2, 16.3] | 14.4 [10.2, 17.8] | 0.1 [-0.4, 0.4] | 13.7 [10.4, 16.8] | 13.7 [10.4, 16.8] | -0.0 [-0.7, 0.5] | 0 / 1 of 21 | 9 / 8 of 21 | 21 | 12 / 9 | +2.3 (minigrid_four_rooms); smallest -4.7 (cc_cartpole) |
+| 4 v 4 | 1 | ranked | 12.9 [10.2, 18.0] | 14.4 [10.4, 17.8] | 0.1 [-0.3, 0.6] | 14.2 [11.0, 17.4] | 14.0 [10.8, 17.2] | 0.2 [-0.2, 0.6] | 0 / 0 of 21 | 10 / 7 of 21 | 21 | 13 / 8 | +2.0 (minigrid_four_rooms); smallest -2.1 (cc_continuous_mountain_car) |
+| 8 v 8 | 1 | half | 15.3 [12.0, 20.3] | 16.4 [12.9, 20.8] | -0.6 [-1.2, 0.3] | 17.6 [13.5, 22.2] | 17.5 [14.3, 20.7] | 0.2 [-1.3, 1.9] | 3 / 3 of 21 | 7 / 11 of 21 | 21 | 8 / 13 | +11.0 (cc_cartpole); smallest -5.4 (cc_mountain_car) |
+| 8 v 8 | 1 | strict | 13.3 [7.1, 20.3] | 15.3 [11.3, 19.6] | -0.0 [-0.9, 0.4] | 14.9 [10.8, 19.1] | 15.2 [11.6, 18.8] | -0.3 [-2.0, 1.1] | 2 / 2 of 21 | 9 / 9 of 21 | 21 | 10 / 11 | +7.8 (brax_hopper); smallest -12.5 (cc_cartpole) |
+| 8 v 8 | 1 | ranked | 13.5 [11.8, 20.3] | 15.3 [11.4, 20.8] | -0.0 [-0.9, 0.5] | 15.7 [11.7, 19.9] | 15.5 [11.9, 19.2] | 0.1 [-0.8, 1.2] | 2 / 1 of 21 | 9 / 9 of 21 | 21 | 10 / 11 | +7.8 (brax_hopper); smallest -3.9 (cc_continuous_mountain_car) |
+| 16 v 16 | 1 | half | 15.6 [10.2, 25.6] | 16.8 [12.2, 22.6] | -0.3 [-1.9, 0.5] | 18.4 [13.0, 24.7] | 17.7 [13.7, 21.7] | 0.8 [-1.3, 3.4] | 4 / 5 of 21 | 7 / 11 of 21 | 21 | 8 / 13 | +15.9 (brax_hopper); smallest -5.1 (brax_humanoid) |
+| 16 v 16 | 1 | strict | 14.2 [7.8, 17.6] | 16.8 [10.6, 19.4] | -0.0 [-1.5, 0.5] | 15.9 [10.7, 21.6] | 16.3 [12.2, 20.4] | -0.4 [-3.0, 2.1] | 3 / 4 of 21 | 8 / 9 of 21 | 21 | 10 / 11 | +15.9 (brax_hopper); smallest -18.2 (cc_cartpole) |
+| 16 v 16 | 1 | ranked | 15.6 [10.2, 17.9] | 16.8 [10.6, 22.6] | -0.0 [-1.5, 0.4] | 16.7 [11.8, 22.2] | 16.7 [12.5, 20.8] | 0.1 [-1.8, 2.2] | 3 / 4 of 21 | 7 / 9 of 21 | 21 | 9 / 12 | +15.9 (brax_hopper); smallest -8.4 (cc_cartpole) |
+| 4 v 4 | 3 | half | 10.6 [7.9, 17.0] | n/a | n/a | 12.2 [9.8, 14.7] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 4 v 4 | 3 | strict | 8.1 [6.9, 13.4] | n/a | n/a | 10.3 [7.9, 12.8] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 4 v 4 | 3 | ranked | 8.1 [6.9, 13.4] | n/a | n/a | 10.4 [8.0, 12.9] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 8 v 8 | 3 | half | 9.3 [7.5, 16.6] | n/a | n/a | 12.3 [9.2, 15.7] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 8 v 8 | 3 | strict | 8.8 [6.0, 15.8] | n/a | n/a | 11.3 [8.1, 14.6] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 8 v 8 | 3 | ranked | 8.8 [6.0, 16.6] | n/a | n/a | 11.5 [8.2, 14.8] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 16 v 16 | 3 | half | 8.5 [5.2, 17.7] | n/a | n/a | 12.7 [8.5, 17.3] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 16 v 16 | 3 | strict | 8.5 [5.2, 13.2] | n/a | n/a | 11.6 [7.6, 16.0] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 16 v 16 | 3 | ranked | 8.5 [5.2, 15.7] | n/a | n/a | 11.9 [7.9, 16.2] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 4 v 4 | 5 | half | 9.6 [6.8, 15.1] | n/a | n/a | 10.8 [8.6, 13.0] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 4 v 4 | 5 | strict | 7.0 [6.0, 11.9] | n/a | n/a | 9.2 [7.0, 11.5] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 4 v 4 | 5 | ranked | 7.0 [6.0, 11.9] | n/a | n/a | 9.3 [7.1, 11.5] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 8 v 8 | 5 | half | 8.3 [6.5, 15.2] | n/a | n/a | 10.7 [7.9, 13.6] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 8 v 8 | 5 | strict | 7.4 [4.8, 15.2] | n/a | n/a | 10.1 [7.2, 13.0] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 8 v 8 | 5 | ranked | 7.4 [4.8, 15.2] | n/a | n/a | 10.1 [7.2, 13.1] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 16 v 16 | 5 | half | 7.0 [4.7, 14.9] | n/a | n/a | 10.7 [7.1, 14.7] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 16 v 16 | 5 | strict | 7.0 [4.6, 12.5] | n/a | n/a | 10.3 [6.7, 14.2] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 16 v 16 | 5 | ranked | 7.0 [4.6, 13.4] | n/a | n/a | 10.3 [6.8, 14.2] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+
+### RL-1: exact ties between the two search-time scores, and both winners with zero variance (Welch test undefined; rev8_common calls it significant iff the scores differ)
+   4 v 4, n = 1: largest tie share 51.3%; environments with ties above 5%: ['cc_cartpole', 'cc_mountain_car', 'minigrid_door_key', 'minigrid_unlock']
+   8 v 8, n = 1: largest tie share 69.6%; environments with ties above 5%: ['cc_cartpole', 'minigrid_unlock']
+   16 v 16, n = 1: largest tie share 93.4%; environments with ties above 5%: ['cc_cartpole', 'minigrid_unlock']
+   4 v 4, n = 3: largest tie share 33.5%; environments with ties above 5%: ['cc_cartpole', 'cc_mountain_car', 'minigrid_door_key', 'minigrid_unlock']; zero standard error of the gap: median 0.00%, max 33.4%
+   8 v 8, n = 3: largest tie share 16.2%; environments with ties above 5%: ['cc_cartpole', 'minigrid_unlock']; zero standard error of the gap: median 0.00%, max 16.2%
+   16 v 16, n = 3: largest tie share 37.8%; environments with ties above 5%: ['cc_cartpole']; zero standard error of the gap: median 0.00%, max 37.8%
+   4 v 4, n = 5: largest tie share 24.7%; environments with ties above 5%: ['cc_mountain_car', 'minigrid_door_key', 'minigrid_unlock']; zero standard error of the gap: median 0.00%, max 24.5%
+   8 v 8, n = 5: largest tie share 6.3%; environments with ties above 5%: ['minigrid_unlock']; zero standard error of the gap: median 0.00%, max 6.0%
+   16 v 16, n = 5: largest tie share 11.7%; environments with ties above 5%: ['cc_cartpole']; zero standard error of the gap: median 0.00%, max 11.7%
+
+### RL-1: per environment, both best of 16 on 3 seeds, % of comparisons (ordered by the true gap, smallest first)
+| Environment | abs. mean true gap, top-quarter seed SDs | search-time: wrong / tied | fresh: wrong / tied | search-time, ties as half | fresh, ties as half | half: difference (MCSE) | strict: difference | ranked: search-time / fresh |
+|---|---|---|---|---|---|---|---|---|
+| atari_this_game | 0.04 | 25.5 / 0.0 | n/a | 25.5 | n/a | n/a | n/a | 25.5 / n/a |
+| atari_battle_zone | 0.28 | 33.6 / 0.0 | n/a | 33.6 | n/a | n/a | n/a | 33.6 / n/a |
+| atari_qbert | 0.35 | 11.8 / 0.0 | n/a | 11.8 | n/a | n/a | n/a | 11.8 / n/a |
+| brax_hopper | 0.58 | 31.2 / 0.0 | n/a | 31.2 | n/a | n/a | n/a | 31.2 / n/a |
+| brax_ant | 0.58 | 8.5 / 0.0 | n/a | 8.5 | n/a | n/a | n/a | 8.5 / n/a |
+| atari_phoenix | 0.59 | 17.7 / 0.0 | n/a | 17.7 | n/a | n/a | n/a | 17.7 / n/a |
+| box2d_bipedal_walker | 0.66 | 21.4 / 0.0 | n/a | 21.4 | n/a | n/a | n/a | 21.4 / n/a |
+| cc_cartpole | 0.89 | 9.8 / 37.8 | n/a | 29.1 | n/a | n/a | n/a | 15.7 / n/a |
+| brax_humanoid | 0.90 | 7.3 / 0.0 | n/a | 7.3 | n/a | n/a | n/a | 7.3 / n/a |
+| cc_acrobot | 1.04 | 23.2 / 0.0 | n/a | 23.2 | n/a | n/a | n/a | 23.2 / n/a |
+| brax_halfcheetah | 1.33 | 8.0 / 0.0 | n/a | 8.0 | n/a | n/a | n/a | 8.0 / n/a |
+| cc_pendulum | 1.38 | 13.2 / 0.0 | n/a | 13.2 | n/a | n/a | n/a | 13.2 / n/a |
+| atari_double_dunk | 2.00 | 11.7 / 0.1 | n/a | 11.8 | n/a | n/a | n/a | 11.7 / n/a |
+| box2d_lunar_lander | 2.01 | 3.1 / 0.0 | n/a | 3.1 | n/a | n/a | n/a | 3.1 / n/a |
+| cc_mountain_car | 2.25 | 5.2 / 0.0 | n/a | 5.2 | n/a | n/a | n/a | 5.2 / n/a |
+| minigrid_four_rooms | 2.51 | 7.1 / 0.0 | n/a | 7.1 | n/a | n/a | n/a | 7.1 / n/a |
+| box2d_continuous_lunar_lander | 2.65 | 2.8 / 0.0 | n/a | 2.8 | n/a | n/a | n/a | 2.8 / n/a |
+| minigrid_empty_random | 2.65 | 1.3 / 0.0 | n/a | 1.3 | n/a | n/a | n/a | 1.3 / n/a |
+| minigrid_unlock | 7.43 | 0.7 / 1.6 | n/a | 3.6 | n/a | n/a | n/a | 0.7 / n/a |
+| minigrid_door_key | 9.00 | 0.2 / 0.0 | n/a | 0.3 | n/a | n/a | n/a | 0.2 / n/a |
+| cc_continuous_mountain_car | 11.67 | 0.4 / 0.0 | n/a | 0.4 | n/a | n/a | n/a | 0.4 / n/a |
+
+### RL-1: per environment, both best of 8 on 3 seeds, % of comparisons (ordered by the true gap, smallest first)
+| Environment | abs. mean true gap, top-quarter seed SDs | search-time: wrong / tied | fresh: wrong / tied | search-time, ties as half | fresh, ties as half | half: difference (MCSE) | strict: difference | ranked: search-time / fresh |
+|---|---|---|---|---|---|---|---|---|
+| atari_this_game | 0.15 | 18.8 / 0.0 | n/a | 18.8 | n/a | n/a | n/a | 18.8 / n/a |
+| brax_hopper | 0.30 | 25.5 / 0.0 | n/a | 25.5 | n/a | n/a | n/a | 25.5 / n/a |
+| box2d_bipedal_walker | 0.42 | 23.2 / 0.0 | n/a | 23.2 | n/a | n/a | n/a | 23.2 / n/a |
+| brax_ant | 0.46 | 8.5 / 0.0 | n/a | 8.5 | n/a | n/a | n/a | 8.5 / n/a |
+| brax_humanoid | 0.46 | 8.8 / 0.0 | n/a | 8.8 | n/a | n/a | n/a | 8.8 / n/a |
+| atari_qbert | 0.50 | 8.3 / 0.0 | n/a | 8.3 | n/a | n/a | n/a | 8.3 / n/a |
+| atari_battle_zone | 0.53 | 25.1 / 0.0 | n/a | 25.1 | n/a | n/a | n/a | 25.1 / n/a |
+| atari_phoenix | 0.63 | 14.3 / 0.0 | n/a | 14.3 | n/a | n/a | n/a | 14.3 / n/a |
+| cc_pendulum | 0.88 | 16.6 / 0.0 | n/a | 16.6 | n/a | n/a | n/a | 16.6 / n/a |
+| cc_cartpole | 0.97 | 15.8 / 16.2 | n/a | 24.4 | n/a | n/a | n/a | 18.8 / n/a |
+| atari_double_dunk | 1.30 | 12.4 / 0.1 | n/a | 12.4 | n/a | n/a | n/a | 12.4 / n/a |
+| brax_halfcheetah | 1.45 | 9.3 / 0.0 | n/a | 9.3 | n/a | n/a | n/a | 9.3 / n/a |
+| cc_mountain_car | 2.04 | 5.0 / 0.8 | n/a | 6.1 | n/a | n/a | n/a | 5.0 / n/a |
+| box2d_lunar_lander | 2.04 | 6.0 / 0.0 | n/a | 6.0 | n/a | n/a | n/a | 6.0 / n/a |
+| minigrid_four_rooms | 2.32 | 7.5 / 0.0 | n/a | 7.5 | n/a | n/a | n/a | 7.5 / n/a |
+| cc_acrobot | 2.67 | 21.1 / 0.0 | n/a | 21.1 | n/a | n/a | n/a | 21.1 / n/a |
+| box2d_continuous_lunar_lander | 2.88 | 5.2 / 0.0 | n/a | 5.2 | n/a | n/a | n/a | 5.2 / n/a |
+| minigrid_empty_random | 3.57 | 1.5 / 0.0 | n/a | 1.5 | n/a | n/a | n/a | 1.5 / n/a |
+| minigrid_unlock | 4.37 | 1.1 / 11.5 | n/a | 11.9 | n/a | n/a | n/a | 1.3 / n/a |
+| minigrid_door_key | 8.13 | 1.3 / 1.3 | n/a | 2.5 | n/a | n/a | n/a | 1.3 / n/a |
+| cc_continuous_mountain_car | 10.85 | 2.1 / 0.0 | n/a | 2.1 | n/a | n/a | n/a | 2.1 / n/a |
+
+### RL-1: per environment, both best of 4 on 3 seeds, % of comparisons (ordered by the true gap, smallest first)
+| Environment | abs. mean true gap, top-quarter seed SDs | search-time: wrong / tied | fresh: wrong / tied | search-time, ties as half | fresh, ties as half | half: difference (MCSE) | strict: difference | ranked: search-time / fresh |
+|---|---|---|---|---|---|---|---|---|
+| brax_hopper | 0.13 | 19.6 / 0.0 | n/a | 19.6 | n/a | n/a | n/a | 19.6 / n/a |
+| atari_this_game | 0.23 | 13.4 / 0.1 | n/a | 13.4 | n/a | n/a | n/a | 13.4 / n/a |
+| box2d_bipedal_walker | 0.27 | 18.7 / 0.0 | n/a | 18.7 | n/a | n/a | n/a | 18.7 / n/a |
+| cc_pendulum | 0.46 | 19.6 / 0.0 | n/a | 19.6 | n/a | n/a | n/a | 19.6 / n/a |
+| atari_qbert | 0.50 | 6.9 / 0.0 | n/a | 6.9 | n/a | n/a | n/a | 6.9 / n/a |
+| atari_phoenix | 0.62 | 10.5 / 0.0 | n/a | 10.5 | n/a | n/a | n/a | 10.5 / n/a |
+| atari_battle_zone | 0.75 | 17.0 / 0.0 | n/a | 17.0 | n/a | n/a | n/a | 17.0 / n/a |
+| cc_cartpole | 1.06 | 17.5 / 5.6 | n/a | 20.5 | n/a | n/a | n/a | 18.5 / n/a |
+| atari_double_dunk | 1.35 | 10.9 / 0.1 | n/a | 10.9 | n/a | n/a | n/a | 10.9 / n/a |
+| brax_ant | 1.46 | 6.6 / 0.0 | n/a | 6.6 | n/a | n/a | n/a | 6.6 / n/a |
+| brax_halfcheetah | 1.58 | 11.5 / 0.0 | n/a | 11.5 | n/a | n/a | n/a | 11.5 / n/a |
+| cc_mountain_car | 1.58 | 4.2 / 8.9 | n/a | 10.6 | n/a | n/a | n/a | 4.6 / n/a |
+| box2d_lunar_lander | 1.66 | 8.1 / 0.0 | n/a | 8.1 | n/a | n/a | n/a | 8.1 / n/a |
+| minigrid_four_rooms | 1.98 | 7.7 / 0.0 | n/a | 7.9 | n/a | n/a | n/a | 7.7 / n/a |
+| brax_humanoid | 2.37 | 7.7 / 0.0 | n/a | 7.7 | n/a | n/a | n/a | 7.7 / n/a |
+| minigrid_unlock | 2.41 | 1.0 / 33.5 | n/a | 23.6 | n/a | n/a | n/a | 1.4 / n/a |
+| box2d_continuous_lunar_lander | 2.70 | 6.7 / 0.0 | n/a | 6.7 | n/a | n/a | n/a | 6.7 / n/a |
+| minigrid_empty_random | 4.18 | 2.1 / 0.0 | n/a | 2.1 | n/a | n/a | n/a | 2.1 / n/a |
+| minigrid_door_key | 6.07 | 1.9 / 11.9 | n/a | 9.6 | n/a | n/a | n/a | 2.2 / n/a |
+| cc_continuous_mountain_car | 8.96 | 7.9 / 0.0 | n/a | 7.9 | n/a | n/a | n/a | 7.9 / n/a |
+| cc_acrobot | 9.03 | 17.2 / 0.0 | n/a | 17.2 | n/a | n/a | n/a | 17.2 / n/a |
+
+RL-1, six small-search cells, half: search-time median over environments 7.0 (cell k|n = 16|5) to 10.6 (4|3); no fresh seeds in these cells
+
+RL-1, six small-search cells, strict: search-time median over environments 7.0 (cell k|n = 4|5) to 8.8 (8|3); no fresh seeds in these cells
+
+RL-1, six small-search cells, ranked: search-time median over environments 7.0 (cell k|n = 4|5) to 8.8 (8|3); no fresh seeds in these cells
+RL-1, 16 against 4, n = 1, mean over 42 scenarios, %: favoured reported ahead but truly behind, ties as half: search-time 10.9, fresh 7.7; ties not charged (share of all comparisons): search-time 9.5, fresh 6.5; tied reported scores: search-time 4.8, fresh 4.5; favoured reported ahead (half) 70.8, strictly ahead 68.4; truly ahead 65.3
+RL-1, 16 against 4, n = 3, mean over 42 scenarios, %: favoured reported ahead but truly behind, ties as half: search-time 7.5, fresh nan; ties not charged (share of all comparisons): search-time 6.8, fresh nan; tied reported scores: search-time 1.6, fresh nan; favoured reported ahead (half) 70.2, strictly ahead 69.4; truly ahead 66.7
+RL-1, 16 against 4, n = 5, mean over 42 scenarios, %: favoured reported ahead but truly behind, ties as half: search-time 6.3, fresh nan; ties not charged (share of all comparisons): search-time 5.8, fresh nan; tied reported scores: search-time 0.7, fresh nan; favoured reported ahead (half) 69.7, strictly ahead 69.3; truly ahead 67.1
+
+## RL-1b: 21 environments with two algorithms; R = 100000; non-truth seeds 6
+check: largest |tie rate in the pairs file - tie rate in the ties file| = 0.0e+00 (0 expected: same repetitions)
+
+### RL-1b: equal searches, wrong rankings in %, median over environments [environments resampled]; then the per-environment counts search-time against fresh
+| Search | Seeds | Convention | search-time median | fresh median | difference, median | search-time mean | fresh mean | difference, mean | worse / better by > 3 points | worse / better by > 2 MCSE | informative environments | of those: worse / better (any size) | largest difference (environment) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 4 v 4 | 1 | half | 15.1 [13.0, 22.5] | 15.2 [12.8, 21.7] | -0.4 [-0.7, 0.3] | 17.4 [14.2, 20.7] | 17.6 [14.7, 20.6] | -0.2 [-1.0, 0.7] | 1 / 1 of 21 | 7 / 11 of 21 | 21 | 9 / 12 | +5.6 (cc_cartpole); smallest -5.2 (cc_mountain_car) |
+| 4 v 4 | 1 | strict | 14.3 [10.5, 15.9] | 14.4 [10.5, 18.1] | 0.0 [-0.5, 0.4] | 13.9 [10.6, 17.1] | 14.0 [10.7, 17.2] | -0.1 [-0.8, 0.4] | 0 / 1 of 21 | 9 / 9 of 21 | 21 | 11 / 10 | +1.8 (minigrid_four_rooms); smallest -5.0 (cc_cartpole) |
+| 4 v 4 | 1 | ranked | 14.3 [10.5, 18.2] | 14.4 [10.8, 18.2] | 0.1 [-0.4, 0.4] | 14.4 [11.1, 17.8] | 14.3 [11.0, 17.6] | 0.1 [-0.2, 0.5] | 0 / 0 of 21 | 9 / 8 of 21 | 21 | 12 / 9 | +1.6 (brax_hopper); smallest -1.7 (box2d_bipedal_walker) |
+| 8 v 8 | 1 | half | 15.3 [12.3, 21.0] | 16.4 [13.3, 21.2] | -0.4 [-1.3, 0.3] | 18.0 [13.8, 22.6] | 17.8 [14.5, 21.1] | 0.2 [-1.2, 1.8] | 3 / 2 of 21 | 6 / 12 of 21 | 21 | 8 / 13 | +10.4 (cc_cartpole); smallest -5.0 (cc_mountain_car) |
+| 8 v 8 | 1 | strict | 13.3 [8.1, 20.8] | 15.3 [11.6, 20.2] | -0.2 [-1.1, 0.4] | 15.2 [11.1, 19.5] | 15.5 [11.8, 19.2] | -0.3 [-2.0, 1.1] | 2 / 1 of 21 | 9 / 10 of 21 | 21 | 10 / 11 | +7.3 (brax_hopper); smallest -13.1 (cc_cartpole) |
+| 8 v 8 | 1 | ranked | 13.5 [12.2, 21.0] | 15.3 [11.7, 21.2] | -0.2 [-1.1, 0.5] | 16.0 [12.0, 20.2] | 15.9 [12.1, 19.6] | 0.1 [-0.8, 1.2] | 2 / 0 of 21 | 9 / 10 of 21 | 21 | 10 / 11 | +7.3 (brax_hopper); smallest -2.9 (cc_continuous_mountain_car) |
+| 16 v 16 | 1 | half | 15.8 [10.6, 26.7] | 17.2 [12.3, 22.8] | -0.3 [-1.6, 0.4] | 18.8 [13.3, 25.0] | 18.0 [14.0, 22.2] | 0.8 [-1.2, 3.4] | 4 / 4 of 21 | 7 / 11 of 21 | 21 | 9 / 12 | +15.5 (brax_hopper); smallest -5.0 (brax_humanoid) |
+| 16 v 16 | 1 | strict | 14.5 [8.2, 18.0] | 17.2 [11.1, 19.9] | 0.0 [-1.4, 0.5] | 16.3 [11.0, 22.0] | 16.6 [12.5, 20.8] | -0.4 [-3.0, 2.1] | 3 / 4 of 21 | 8 / 9 of 21 | 21 | 11 / 10 | +15.5 (brax_hopper); smallest -18.7 (cc_cartpole) |
+| 16 v 16 | 1 | ranked | 15.8 [10.6, 18.8] | 17.2 [11.1, 22.8] | 0.0 [-1.4, 0.4] | 17.1 [12.1, 22.6] | 17.0 [12.8, 21.3] | 0.1 [-1.7, 2.2] | 3 / 4 of 21 | 7 / 9 of 21 | 21 | 11 / 10 | +15.5 (brax_hopper); smallest -8.2 (cc_cartpole) |
+| 4 v 4 | 3 | half | 11.3 [8.5, 17.6] | 11.3 [8.6, 17.3] | -0.0 [-0.2, 0.0] | 12.8 [10.3, 15.4] | 13.0 [10.5, 15.6] | -0.2 [-0.6, 0.1] | 0 / 0 of 21 | 3 / 7 of 21 | 21 | 9 / 12 | +1.0 (cc_cartpole); smallest -2.7 (minigrid_unlock) |
+| 4 v 4 | 3 | strict | 9.1 [7.3, 13.8] | 9.2 [7.5, 13.8] | 0.0 [-0.1, 0.2] | 10.7 [8.2, 13.4] | 10.7 [8.1, 13.3] | 0.0 [-0.1, 0.2] | 0 / 0 of 21 | 5 / 4 of 21 | 21 | 12 / 9 | +0.6 (brax_hopper); smallest -0.6 (brax_humanoid) |
+| 4 v 4 | 3 | ranked | 9.1 [7.3, 13.8] | 9.2 [7.5, 13.8] | 0.0 [-0.0, 0.2] | 10.8 [8.3, 13.5] | 10.8 [8.2, 13.4] | 0.1 [-0.1, 0.2] | 0 / 0 of 21 | 5 / 4 of 21 | 21 | 13 / 8 | +0.6 (brax_hopper); smallest -0.6 (brax_humanoid) |
+| 8 v 8 | 3 | half | 9.3 [8.0, 17.1] | 10.7 [8.1, 17.3] | -0.2 [-0.4, 0.1] | 12.9 [9.7, 16.3] | 13.0 [9.9, 16.1] | -0.1 [-0.6, 0.5] | 0 / 1 of 21 | 4 / 9 of 21 | 21 | 8 / 13 | +2.8 (cc_cartpole); smallest -3.0 (minigrid_unlock) |
+| 8 v 8 | 3 | strict | 9.1 [6.3, 16.3] | 10.3 [6.8, 17.3] | -0.0 [-0.4, 0.1] | 11.8 [8.5, 15.2] | 11.8 [8.6, 15.1] | -0.1 [-0.5, 0.3] | 0 / 0 of 21 | 5 / 7 of 21 | 21 | 10 / 11 | +2.2 (brax_hopper); smallest -2.3 (cc_cartpole) |
+| 8 v 8 | 3 | ranked | 9.1 [6.3, 17.1] | 10.3 [6.8, 17.3] | -0.0 [-0.3, 0.1] | 11.9 [8.6, 15.4] | 11.9 [8.7, 15.2] | 0.0 [-0.3, 0.4] | 0 / 0 of 21 | 5 / 6 of 21 | 21 | 9 / 12 | +2.2 (brax_hopper); smallest -1.6 (brax_humanoid) |
+| 16 v 16 | 3 | half | 9.0 [5.7, 18.4] | 11.4 [6.7, 17.3] | -0.2 [-0.7, 0.1] | 13.2 [8.9, 17.9] | 13.0 [9.2, 17.0] | 0.2 [-0.7, 1.4] | 3 / 1 of 21 | 5 / 9 of 21 | 20 | 7 / 13 | +6.9 (cc_cartpole); smallest -3.5 (brax_humanoid) |
+| 16 v 16 | 3 | strict | 9.0 [5.6, 13.6] | 11.4 [6.4, 17.3] | -0.2 [-0.7, 0.1] | 12.1 [8.0, 16.6] | 12.4 [8.7, 16.4] | -0.4 [-1.4, 0.6] | 2 / 2 of 21 | 6 / 9 of 21 | 20 | 7 / 13 | +5.3 (brax_hopper); smallest -7.3 (cc_cartpole) |
+| 16 v 16 | 3 | ranked | 9.0 [5.6, 16.6] | 11.4 [6.4, 17.3] | -0.2 [-0.7, 0.1] | 12.4 [8.2, 16.8] | 12.5 [8.7, 16.5] | -0.1 [-0.9, 0.7] | 2 / 1 of 21 | 6 / 9 of 21 | 20 | 7 / 13 | +5.3 (brax_hopper); smallest -3.5 (brax_humanoid) |
+| 4 v 4 | 5 | half | 10.1 [7.3, 15.8] | n/a | n/a | 11.4 [9.1, 13.7] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 4 v 4 | 5 | strict | 8.2 [6.5, 12.4] | n/a | n/a | 9.7 [7.4, 12.0] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 4 v 4 | 5 | ranked | 8.2 [6.5, 12.4] | n/a | n/a | 9.7 [7.5, 12.1] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 8 v 8 | 5 | half | 8.4 [7.0, 15.8] | n/a | n/a | 11.3 [8.4, 14.3] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 8 v 8 | 5 | strict | 7.8 [5.2, 15.8] | n/a | n/a | 10.6 [7.5, 13.7] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 8 v 8 | 5 | ranked | 7.8 [5.2, 15.8] | n/a | n/a | 10.6 [7.6, 13.7] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 16 v 16 | 5 | half | 7.5 [5.0, 15.8] | n/a | n/a | 11.3 [7.6, 15.5] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 16 v 16 | 5 | strict | 7.5 [4.9, 12.8] | n/a | n/a | 10.8 [7.0, 14.9] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| 16 v 16 | 5 | ranked | 7.5 [4.9, 13.9] | n/a | n/a | 10.9 [7.1, 14.9] | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+
+### RL-1b: exact ties between the two search-time scores, and both winners with zero variance (Welch test undefined; rev8_common calls it significant iff the scores differ)
+   4 v 4, n = 1: largest tie share 51.3%; environments with ties above 5%: ['cc_cartpole', 'cc_mountain_car', 'minigrid_door_key', 'minigrid_unlock']
+   8 v 8, n = 1: largest tie share 69.9%; environments with ties above 5%: ['cc_cartpole', 'minigrid_unlock']
+   16 v 16, n = 1: largest tie share 93.5%; environments with ties above 5%: ['cc_cartpole', 'minigrid_unlock']
+   4 v 4, n = 3: largest tie share 33.4%; environments with ties above 5%: ['cc_cartpole', 'cc_mountain_car', 'minigrid_door_key', 'minigrid_unlock']; zero standard error of the gap: median 0.00%, max 33.2%
+   8 v 8, n = 3: largest tie share 16.2%; environments with ties above 5%: ['cc_cartpole', 'minigrid_unlock']; zero standard error of the gap: median 0.00%, max 16.2%
+   16 v 16, n = 3: largest tie share 37.6%; environments with ties above 5%: ['cc_cartpole']; zero standard error of the gap: median 0.00%, max 37.6%
+   4 v 4, n = 5: largest tie share 24.8%; environments with ties above 5%: ['cc_mountain_car', 'minigrid_door_key', 'minigrid_unlock']; zero standard error of the gap: median 0.00%, max 24.6%
+   8 v 8, n = 5: largest tie share 6.3%; environments with ties above 5%: ['minigrid_unlock']; zero standard error of the gap: median 0.00%, max 6.0%
+   16 v 16, n = 5: largest tie share 11.6%; environments with ties above 5%: ['cc_cartpole']; zero standard error of the gap: median 0.00%, max 11.6%
+
+### RL-1b: per environment, both best of 16 on 3 seeds, % of comparisons (ordered by the true gap, smallest first)
+| Environment | abs. mean true gap, top-quarter seed SDs | search-time: wrong / tied | fresh: wrong / tied | search-time, ties as half | fresh, ties as half | half: difference (MCSE) | strict: difference | ranked: search-time / fresh |
+|---|---|---|---|---|---|---|---|---|
+| atari_this_game | 0.05 | 26.5 / 0.0 | 25.8 / 0.0 | 26.5 | 25.8 | +0.7 (0.20) | +0.7 | 26.5 / 25.8 |
+| atari_battle_zone | 0.28 | 34.5 / 0.0 | 30.7 / 0.0 | 34.5 | 30.7 | +3.8 (0.20) | +3.8 | 34.5 / 30.7 |
+| atari_qbert | 0.35 | 12.4 / 0.0 | 12.4 / 0.0 | 12.4 | 12.4 | -0.1 (0.17) | -0.1 | 12.4 / 12.4 |
+| brax_ant | 0.57 | 9.0 / 0.0 | 8.8 / 0.0 | 9.0 | 8.8 | +0.2 (0.14) | +0.2 | 9.0 / 8.8 |
+| brax_hopper | 0.59 | 31.7 / 0.0 | 26.4 / 0.0 | 31.7 | 26.4 | +5.3 (0.20) | +5.3 | 31.7 / 26.4 |
+| atari_phoenix | 0.59 | 18.4 / 0.0 | 17.3 / 0.0 | 18.4 | 17.3 | +1.2 (0.18) | +1.2 | 18.4 / 17.3 |
+| box2d_bipedal_walker | 0.66 | 22.6 / 0.0 | 24.5 / 0.0 | 22.6 | 24.5 | -1.9 (0.19) | -1.9 | 22.6 / 24.5 |
+| brax_humanoid | 0.86 | 7.9 / 0.0 | 11.4 / 0.0 | 7.9 | 11.4 | -3.5 (0.16) | -3.5 | 7.9 / 11.4 |
+| cc_cartpole | 0.89 | 10.4 / 37.6 | 17.7 / 7.8 | 30.3 | 23.4 | +6.9 (0.17) | -7.3 | 16.6 / 19.2 |
+| cc_acrobot | 1.04 | 23.5 / 0.0 | 23.7 / 0.0 | 23.5 | 23.7 | -0.2 (0.22) | -0.2 | 23.5 / 23.7 |
+| brax_halfcheetah | 1.34 | 7.9 / 0.0 | 10.4 / 0.0 | 7.9 | 10.4 | -2.5 (0.12) | -2.5 | 7.9 / 10.4 |
+| cc_pendulum | 1.36 | 13.6 / 0.0 | 13.9 / 0.0 | 13.6 | 13.9 | -0.3 (0.18) | -0.3 | 13.6 / 13.9 |
+| atari_double_dunk | 1.99 | 12.4 / 0.0 | 12.3 / 0.0 | 12.5 | 12.3 | +0.1 (0.17) | +0.1 | 12.4 / 12.3 |
+| box2d_lunar_lander | 2.01 | 3.5 / 0.0 | 4.2 / 0.0 | 3.5 | 4.2 | -0.7 (0.09) | -0.7 | 3.5 / 4.2 |
+| cc_mountain_car | 2.25 | 5.6 / 0.0 | 6.4 / 0.4 | 5.7 | 6.7 | -1.0 (0.09) | -0.8 | 5.6 / 6.4 |
+| minigrid_four_rooms | 2.51 | 7.7 / 0.0 | 8.0 / 0.0 | 7.7 | 8.0 | -0.2 (0.12) | -0.2 | 7.7 / 8.0 |
+| minigrid_empty_random | 2.66 | 1.4 / 0.0 | 1.9 / 0.0 | 1.4 | 1.9 | -0.4 (0.06) | -0.4 | 1.4 / 1.9 |
+| box2d_continuous_lunar_lander | 2.66 | 3.1 / 0.0 | 4.2 / 0.0 | 3.1 | 4.2 | -1.1 (0.08) | -1.1 | 3.1 / 4.2 |
+| minigrid_unlock | 7.42 | 0.7 / 1.6 | 0.4 / 8.3 | 4.3 | 5.9 | -1.6 (0.12) | +0.3 | 0.7 / 0.4 |
+| minigrid_door_key | 8.99 | 0.3 / 0.0 | 0.2 / 0.2 | 0.3 | 0.3 | +0.0 (0.02) | +0.1 | 0.3 / 0.2 |
+| cc_continuous_mountain_car | 11.67 | 0.6 / 0.0 | 0.9 / 0.0 | 0.6 | 0.9 | -0.3 (0.03) | -0.3 | 0.6 / 0.9 |
+
+### RL-1b: per environment, both best of 8 on 3 seeds, % of comparisons (ordered by the true gap, smallest first)
+| Environment | abs. mean true gap, top-quarter seed SDs | search-time: wrong / tied | fresh: wrong / tied | search-time, ties as half | fresh, ties as half | half: difference (MCSE) | strict: difference | ranked: search-time / fresh |
+|---|---|---|---|---|---|---|---|---|
+| atari_this_game | 0.14 | 19.5 / 0.0 | 19.4 / 0.0 | 19.5 | 19.4 | +0.2 (0.21) | +0.2 | 19.5 / 19.4 |
+| brax_hopper | 0.30 | 26.5 / 0.0 | 24.3 / 0.0 | 26.5 | 24.3 | +2.2 (0.16) | +2.2 | 26.5 / 24.3 |
+| brax_humanoid | 0.40 | 9.1 / 0.0 | 10.7 / 0.0 | 9.1 | 10.7 | -1.6 (0.14) | -1.6 | 9.1 / 10.7 |
+| box2d_bipedal_walker | 0.42 | 23.9 / 0.0 | 24.3 / 0.0 | 23.9 | 24.3 | -0.4 (0.19) | -0.4 | 23.9 / 24.3 |
+| brax_ant | 0.46 | 8.7 / 0.0 | 8.6 / 0.0 | 8.7 | 8.6 | +0.1 (0.11) | +0.1 | 8.7 / 8.6 |
+| atari_qbert | 0.50 | 8.8 / 0.0 | 8.8 / 0.0 | 8.8 | 8.8 | +0.0 (0.14) | +0.0 | 8.8 / 8.8 |
+| atari_battle_zone | 0.53 | 26.1 / 0.0 | 24.7 / 0.0 | 26.1 | 24.7 | +1.4 (0.19) | +1.4 | 26.1 / 24.7 |
+| atari_phoenix | 0.61 | 15.0 / 0.0 | 14.1 / 0.0 | 15.0 | 14.1 | +0.8 (0.16) | +0.8 | 15.0 / 14.1 |
+| cc_pendulum | 0.86 | 17.1 / 0.0 | 17.3 / 0.0 | 17.1 | 17.3 | -0.1 (0.14) | -0.1 | 17.1 / 17.3 |
+| cc_cartpole | 0.97 | 16.3 / 16.2 | 18.7 / 5.2 | 25.3 | 22.5 | +2.8 (0.20) | -2.3 | 19.5 / 19.7 |
+| atari_double_dunk | 1.30 | 13.2 / 0.1 | 13.1 / 0.1 | 13.2 | 13.2 | +0.1 (0.16) | +0.1 | 13.2 / 13.1 |
+| brax_halfcheetah | 1.45 | 9.3 / 0.0 | 10.3 / 0.0 | 9.3 | 10.3 | -1.0 (0.14) | -1.0 | 9.3 / 10.3 |
+| cc_mountain_car | 2.03 | 5.3 / 0.8 | 5.2 / 3.6 | 6.6 | 7.5 | -0.9 (0.15) | +0.1 | 5.3 / 5.4 |
+| box2d_lunar_lander | 2.03 | 6.3 / 0.0 | 6.8 / 0.0 | 6.3 | 6.8 | -0.4 (0.09) | -0.4 | 6.3 / 6.8 |
+| minigrid_four_rooms | 2.32 | 8.0 / 0.0 | 8.0 / 0.0 | 8.0 | 8.1 | -0.0 (0.13) | -0.0 | 8.0 / 8.0 |
+| cc_acrobot | 2.65 | 21.2 / 0.0 | 21.5 / 0.0 | 21.2 | 21.5 | -0.3 (0.19) | -0.3 | 21.2 / 21.5 |
+| box2d_continuous_lunar_lander | 2.87 | 5.5 / 0.0 | 6.2 / 0.0 | 5.5 | 6.2 | -0.7 (0.09) | -0.7 | 5.5 / 6.2 |
+| minigrid_empty_random | 3.57 | 1.6 / 0.0 | 1.8 / 0.0 | 1.6 | 1.8 | -0.2 (0.05) | -0.2 | 1.6 / 1.8 |
+| minigrid_unlock | 4.39 | 1.0 / 11.5 | 0.5 / 25.1 | 12.8 | 15.8 | -3.0 (0.16) | +0.5 | 1.1 / 0.7 |
+| minigrid_door_key | 8.11 | 1.4 / 1.4 | 1.1 / 3.3 | 2.8 | 3.2 | -0.4 (0.08) | +0.3 | 1.4 / 1.1 |
+| cc_continuous_mountain_car | 10.82 | 2.7 / 0.0 | 3.1 / 0.0 | 2.7 | 3.1 | -0.4 (0.08) | -0.4 | 2.7 / 3.1 |
+
+### RL-1b: per environment, both best of 4 on 3 seeds, % of comparisons (ordered by the true gap, smallest first)
+| Environment | abs. mean true gap, top-quarter seed SDs | search-time: wrong / tied | fresh: wrong / tied | search-time, ties as half | fresh, ties as half | half: difference (MCSE) | strict: difference | ranked: search-time / fresh |
+|---|---|---|---|---|---|---|---|---|
+| brax_hopper | 0.12 | 20.7 / 0.0 | 20.0 / 0.0 | 20.7 | 20.0 | +0.6 (0.15) | +0.6 | 20.7 / 20.0 |
+| atari_this_game | 0.22 | 13.8 / 0.1 | 13.8 / 0.0 | 13.9 | 13.9 | -0.0 (0.13) | -0.0 | 13.8 / 13.8 |
+| box2d_bipedal_walker | 0.27 | 19.2 / 0.0 | 19.4 / 0.0 | 19.2 | 19.4 | -0.2 (0.17) | -0.2 | 19.2 / 19.4 |
+| cc_pendulum | 0.46 | 20.4 / 0.0 | 20.4 / 0.0 | 20.4 | 20.4 | +0.0 (0.17) | +0.0 | 20.4 / 20.4 |
+| atari_qbert | 0.51 | 7.3 / 0.0 | 7.3 / 0.0 | 7.3 | 7.3 | +0.0 (0.09) | +0.0 | 7.3 / 7.3 |
+| atari_phoenix | 0.61 | 10.8 / 0.0 | 10.7 / 0.0 | 10.8 | 10.7 | +0.1 (0.13) | +0.1 | 10.8 / 10.7 |
+| atari_battle_zone | 0.75 | 17.8 / 0.0 | 17.3 / 0.0 | 17.8 | 17.3 | +0.5 (0.14) | +0.5 | 17.8 / 17.3 |
+| cc_cartpole | 1.05 | 18.5 / 5.4 | 18.8 / 2.8 | 21.7 | 20.7 | +1.0 (0.23) | -0.3 | 19.5 / 19.3 |
+| atari_double_dunk | 1.34 | 11.3 / 0.1 | 11.3 / 0.1 | 11.3 | 11.3 | +0.0 (0.13) | +0.0 | 11.3 / 11.3 |
+| brax_ant | 1.46 | 6.8 / 0.0 | 6.7 / 0.0 | 6.8 | 6.7 | +0.2 (0.11) | +0.2 | 6.8 / 6.7 |
+| cc_mountain_car | 1.58 | 4.3 / 9.0 | 3.8 / 14.9 | 11.4 | 12.7 | -1.4 (0.15) | +0.5 | 4.7 / 4.4 |
+| brax_halfcheetah | 1.58 | 11.3 / 0.0 | 11.6 / 0.0 | 11.3 | 11.6 | -0.3 (0.13) | -0.3 | 11.3 / 11.6 |
+| box2d_lunar_lander | 1.64 | 8.5 / 0.0 | 8.6 / 0.0 | 8.5 | 8.6 | -0.0 (0.12) | -0.0 | 8.5 / 8.6 |
+| minigrid_four_rooms | 1.99 | 8.0 / 0.0 | 7.8 / 0.5 | 8.2 | 8.2 | -0.0 (0.13) | +0.2 | 8.0 / 7.8 |
+| minigrid_unlock | 2.41 | 0.9 / 33.4 | 0.5 / 46.2 | 24.4 | 27.1 | -2.7 (0.18) | +0.4 | 1.3 / 0.9 |
+| brax_humanoid | 2.46 | 7.8 / 0.0 | 8.5 / 0.0 | 7.8 | 8.5 | -0.6 (0.14) | -0.6 | 7.8 / 8.5 |
+| box2d_continuous_lunar_lander | 2.70 | 7.2 / 0.0 | 7.5 / 0.0 | 7.2 | 7.5 | -0.3 (0.12) | -0.3 | 7.2 / 7.5 |
+| minigrid_empty_random | 4.18 | 2.2 / 0.0 | 2.4 / 0.0 | 2.2 | 2.4 | -0.2 (0.06) | -0.2 | 2.2 / 2.4 |
+| minigrid_door_key | 6.05 | 2.0 / 12.0 | 1.5 / 16.7 | 10.2 | 11.2 | -1.0 (0.16) | +0.5 | 2.2 / 1.8 |
+| cc_continuous_mountain_car | 8.93 | 9.1 / 0.0 | 9.2 / 0.0 | 9.1 | 9.2 | -0.1 (0.11) | -0.1 | 9.1 / 9.2 |
+| cc_acrobot | 9.10 | 17.6 / 0.0 | 17.5 / 0.0 | 17.6 | 17.5 | +0.0 (0.15) | +0.0 | 17.6 / 17.5 |
+
+RL-1b, six small-search cells, half: search-time median over environments 7.5 (cell k|n = 16|5) to 11.3 (4|3); fresh 10.7 to 11.4; cells with fresh seeds ['16|3', '4|3', '8|3']: worse by > 3 points [3, 0, 0], better by > 3 points [1, 0, 1]; worse by > 2 MCSE [5, 3, 4], better [9, 7, 9]
+
+RL-1b, six small-search cells, strict: search-time median over environments 7.5 (cell k|n = 16|5) to 9.1 (8|3); fresh 9.2 to 11.4; cells with fresh seeds ['16|3', '4|3', '8|3']: worse by > 3 points [2, 0, 0], better by > 3 points [2, 0, 0]; worse by > 2 MCSE [6, 5, 5], better [9, 4, 7]
+
+RL-1b, six small-search cells, ranked: search-time median over environments 7.5 (cell k|n = 16|5) to 9.1 (8|3); fresh 9.2 to 11.4; cells with fresh seeds ['16|3', '4|3', '8|3']: worse by > 3 points [2, 0, 0], better by > 3 points [1, 0, 0]; worse by > 2 MCSE [6, 5, 5], better [9, 4, 6]
+RL-1b, 16 against 4, n = 1, mean over 42 scenarios, %: favoured reported ahead but truly behind, ties as half: search-time 11.1, fresh 7.9; ties not charged (share of all comparisons): search-time 9.6, fresh 6.7; tied reported scores: search-time 4.8, fresh 4.5; favoured reported ahead (half) 70.8, strictly ahead 68.4; truly ahead 65.3
+RL-1b, 16 against 4, n = 3, mean over 42 scenarios, %: favoured reported ahead but truly behind, ties as half: search-time 7.8, fresh 6.0; ties not charged (share of all comparisons): search-time 7.0, fresh 5.3; tied reported scores: search-time 1.6, fresh 2.0; favoured reported ahead (half) 70.2, strictly ahead 69.4; truly ahead 66.7
+RL-1b, 16 against 4, n = 5, mean over 42 scenarios, %: favoured reported ahead but truly behind, ties as half: search-time 6.6, fresh nan; ties not charged (share of all comparisons): search-time 6.1, fresh nan; tied reported scores: search-time 0.7, fresh nan; favoured reported ahead (half) 69.7, strictly ahead 69.3; truly ahead 67.1

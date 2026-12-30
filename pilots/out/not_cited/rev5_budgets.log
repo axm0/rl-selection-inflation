@@ -1,0 +1,245 @@
+PART (a): seeds per configuration, n seeds minus one seed, percentile rank of the chosen configuration
+
+RL-1 (ARLBench; selection 5 seeds, truth 5 seeds): 42 landscapes, 21 environments, pool 256 to 256 configurations, 2000 repetitions per landscape
+  budget n | configs drawn (1 seed / n seeds) | runs spent (n seeds) | share of smallest pool drawn by 1 seed | level 1 seed | n minus 1: mean [95% CI env-clustered] | median | positive/negative of L | MC se of the mean | range of the mean when one environment is left out
+    15  2 |  15 /   7 |  14 | 0.06 | 0.849 | -0.042 [-0.050, -0.033] | -0.047 | 3/39 of 42 (sign test p = 0.000) | 0.0006 | leave one environment out: -0.046 (without cc_cartpole) to -0.041
+    15  3 |  15 /   5 |  15 | 0.06 | 0.849 | -0.074 [-0.085, -0.062] | -0.078 | 2/40 of 42 (sign test p = 0.000) | 0.0007 | leave one environment out: -0.078 (without cc_cartpole) to -0.072
+    15  5 |  15 /   3 |  15 | 0.06 | 0.849 | -0.144 [-0.158, -0.128] | -0.152 | 0/42 of 42 (sign test p = 0.000) | 0.0008 | leave one environment out: -0.149 (without cc_cartpole) to -0.141
+    30  2 |  30 /  15 |  30 | 0.12 | 0.882 | -0.012 [-0.019, -0.003] | -0.014 | 8/34 of 42 (sign test p = 0.000) | 0.0005 | leave one environment out: -0.015 (without cc_cartpole) to -0.011
+    30  3 |  30 /  10 |  30 | 0.12 | 0.882 | -0.033 [-0.043, -0.021] | -0.036 | 5/37 of 42 (sign test p = 0.000) | 0.0006 | leave one environment out: -0.037 (without cc_cartpole) to -0.031
+    30  5 |  30 /   6 |  30 | 0.12 | 0.882 | -0.077 [-0.091, -0.061] | -0.081 | 3/39 of 42 (sign test p = 0.000) | 0.0007 | leave one environment out: -0.082 (without cc_cartpole) to -0.075
+    60  2 |  60 /  30 |  60 | 0.23 | 0.901 | +0.002 [-0.006, +0.010] | +0.002 | 22/20 of 42 (sign test p = 0.878) | 0.0005 | leave one environment out: -0.001 (without cc_cartpole) to +0.003
+    60  3 |  60 /  20 |  60 | 0.23 | 0.901 | -0.007 [-0.017, +0.005] | -0.005 | 14/28 of 42 (sign test p = 0.044) | 0.0005 | leave one environment out: -0.011 (without cc_cartpole) to -0.005
+    60  5 |  60 /  12 |  60 | 0.23 | 0.901 | -0.029 [-0.044, -0.014] | -0.030 | 7/35 of 42 (sign test p = 0.000) | 0.0006 | leave one environment out: -0.035 (without cc_cartpole) to -0.027
+   120  2 | 120 /  60 | 120 | 0.47 | 0.911 | +0.008 [+0.001, +0.016] | -0.001 | 20/22 of 42 (sign test p = 0.878) | 0.0004 | leave one environment out: +0.005 (without cc_cartpole) to +0.009
+   120  3 | 120 /  40 | 120 | 0.47 | 0.911 | +0.007 [-0.003, +0.018] | +0.000 | 21/21 of 42 (sign test p = 1.000) | 0.0005 | leave one environment out: +0.003 (without cc_cartpole) to +0.008
+   120  5 | 120 /  24 | 120 | 0.47 | 0.911 | -0.002 [-0.015, +0.013] | -0.008 | 20/22 of 42 (sign test p = 0.878) | 0.0005 | leave one environment out: -0.007 (without cc_cartpole) to +0.000
+   240  2 | 240 / 120 | 240 | 0.94 CENSORED | 0.920 | +0.008 [-0.000, +0.017] | -0.000 | 21/21 of 42 (sign test p = 1.000) | 0.0004 | leave one environment out: +0.005 (without cc_cartpole) to +0.010
+   240  3 | 240 /  80 | 240 | 0.94 CENSORED | 0.920 | +0.010 [-0.001, +0.021] | -0.002 | 20/22 of 42 (sign test p = 0.878) | 0.0004 | leave one environment out: +0.006 (without cc_cartpole) to +0.011
+   240  5 | 240 /  48 | 240 | 0.94 CENSORED | 0.920 | +0.008 [-0.005, +0.023] | -0.005 | 18/24 of 42 (sign test p = 0.441) | 0.0004 | leave one environment out: +0.003 (without cc_cartpole) to +0.010
+  break-even on RL-1:
+  n =  2: mean difference first positive at budget 60; zero crossing interpolated in log budget at 55; interval first entirely above zero at 120; interval last entirely below zero at 30
+  n =  3: mean difference first positive at budget 120; zero crossing interpolated in log budget at 85; interval first entirely above zero at None; interval last entirely below zero at 30
+  n =  5: mean difference first positive at budget 240; zero crossing interpolated in log budget at 135; interval first entirely above zero at None; interval last entirely below zero at 60
+
+RL-2 (Risk-aware ARLBench; selection 25 seeds, truth 25 seeds): 19 landscapes, 10 environments, pool 318 to 512 configurations, 2000 repetitions per landscape
+  budget n | configs drawn (1 seed / n seeds) | runs spent (n seeds) | share of smallest pool drawn by 1 seed | level 1 seed | n minus 1: mean [95% CI env-clustered] | median | positive/negative of L | MC se of the mean | range of the mean when one environment is left out
+    15  2 |  15 /   7 |  14 | 0.05 | 0.794 | -0.012 [-0.041, +0.021] | -0.025 | 8/11 of 19 (sign test p = 0.648) | 0.0011 | leave one environment out: -0.022 (without cc_continuous_mountain_car) to -0.006
+    15  3 |  15 /   5 |  15 | 0.05 | 0.794 | -0.029 [-0.071, +0.016] | -0.053 | 6/13 of 19 (sign test p = 0.167) | 0.0012 | leave one environment out: -0.047 (without brax_fast) to -0.023
+    15  5 |  15 /   3 |  15 | 0.05 | 0.794 | -0.089 [-0.140, -0.030] | -0.108 | 4/15 of 19 (sign test p = 0.019) | 0.0014 | leave one environment out: -0.110 (without brax_fast) to -0.080
+    15 10 |  15 /   1 |  10 | 0.05 | 0.794 | -0.294 [-0.352, -0.231] | -0.319 | 0/19 of 19 (sign test p = 0.000) | 0.0017 | leave one environment out: -0.320 (without brax_fast) to -0.282
+    30  2 |  30 /  15 |  30 | 0.09 | 0.816 | +0.018 [-0.009, +0.053] | -0.004 | 9/10 of 19 (sign test p = 1.000) | 0.0011 | leave one environment out: +0.003 (without cc_continuous_mountain_car) to +0.025
+    30  3 |  30 /  10 |  30 | 0.09 | 0.816 | +0.015 [-0.028, +0.064] | -0.014 | 9/10 of 19 (sign test p = 1.000) | 0.0012 | leave one environment out: -0.001 (without cc_continuous_mountain_car) to +0.026
+    30  5 |  30 /   6 |  30 | 0.09 | 0.816 | -0.012 [-0.072, +0.056] | -0.045 | 7/12 of 19 (sign test p = 0.359) | 0.0012 | leave one environment out: -0.035 (without brax_fast) to +0.001
+    30 10 |  30 /   3 |  30 | 0.09 | 0.816 | -0.100 [-0.168, -0.022] | -0.146 | 5/14 of 19 (sign test p = 0.064) | 0.0014 | leave one environment out: -0.125 (without brax_fast) to -0.087
+    60  2 |  60 /  30 |  60 | 0.19 | 0.825 | +0.035 [+0.005, +0.079] | +0.005 | 11/8 of 19 (sign test p = 0.648) | 0.0010 | leave one environment out: +0.015 (without cc_continuous_mountain_car) to +0.041
+    60  3 |  60 /  20 |  60 | 0.19 | 0.825 | +0.043 [+0.000, +0.096] | +0.004 | 10/9 of 19 (sign test p = 1.000) | 0.0011 | leave one environment out: +0.020 (without cc_continuous_mountain_car) to +0.052
+    60  5 |  60 /  12 |  60 | 0.19 | 0.825 | +0.043 [-0.021, +0.116] | -0.013 | 9/10 of 19 (sign test p = 1.000) | 0.0011 | leave one environment out: +0.018 (without cc_continuous_mountain_car) to +0.057
+    60 10 |  60 /   6 |  60 | 0.19 | 0.825 | -0.007 [-0.083, +0.080] | -0.060 | 7/12 of 19 (sign test p = 0.359) | 0.0012 | leave one environment out: -0.034 (without cc_continuous_mountain_car) to +0.011
+   120  2 | 120 /  60 | 120 | 0.38 | 0.832 | +0.040 [+0.012, +0.083] | +0.008 | 16/3 of 19 (sign test p = 0.004) | 0.0010 | leave one environment out: +0.021 (without cc_continuous_mountain_car) to +0.045
+   120  3 | 120 /  40 | 120 | 0.38 | 0.832 | +0.053 [+0.015, +0.103] | +0.015 | 15/4 of 19 (sign test p = 0.019) | 0.0011 | leave one environment out: +0.031 (without cc_continuous_mountain_car) to +0.060
+   120  5 | 120 /  24 | 120 | 0.38 | 0.832 | +0.070 [+0.011, +0.138] | +0.012 | 11/8 of 19 (sign test p = 0.648) | 0.0011 | leave one environment out: +0.045 (without cc_continuous_mountain_car) to +0.081
+   120 10 | 120 /  12 | 120 | 0.38 | 0.832 | +0.054 [-0.021, +0.140] | -0.019 | 9/10 of 19 (sign test p = 1.000) | 0.0011 | leave one environment out: +0.026 (without cc_continuous_mountain_car) to +0.070
+   240  2 | 240 / 120 | 240 | 0.75 CENSORED | 0.842 | +0.036 [+0.015, +0.064] | +0.011 | 18/1 of 19 (sign test p = 0.000) | 0.0010 | leave one environment out: +0.023 (without cc_continuous_mountain_car) to +0.040
+   240  3 | 240 /  80 | 240 | 0.75 CENSORED | 0.842 | +0.050 [+0.021, +0.087] | +0.019 | 17/2 of 19 (sign test p = 0.001) | 0.0011 | leave one environment out: +0.035 (without cc_continuous_mountain_car) to +0.056
+   240  5 | 240 /  48 | 240 | 0.75 CENSORED | 0.842 | +0.072 [+0.024, +0.127] | +0.022 | 14/5 of 19 (sign test p = 0.064) | 0.0011 | leave one environment out: +0.055 (without cc_continuous_mountain_car) to +0.081
+   240 10 | 240 /  24 | 240 | 0.75 CENSORED | 0.842 | +0.081 [+0.013, +0.163] | +0.014 | 10/9 of 19 (sign test p = 1.000) | 0.0010 | leave one environment out: +0.052 (without brax_fast) to +0.094
+  break-even on RL-2:
+  n =  2: mean difference first positive at budget 30; zero crossing interpolated in log budget at 20; interval first entirely above zero at 60; interval last entirely below zero at None
+  n =  3: mean difference first positive at budget 30; zero crossing interpolated in log budget at 24; interval first entirely above zero at 60; interval last entirely below zero at None
+  n =  5: mean difference first positive at budget 60; zero crossing interpolated in log budget at 35; interval first entirely above zero at 120; interval last entirely below zero at 15
+  n = 10: mean difference first positive at budget 120; zero crossing interpolated in log budget at 65; interval first entirely above zero at 240; interval last entirely below zero at 30
+  RL-2 pool sizes: {'ppo_brax_halfcheetah': 318, 'ppo_cc_continuous_mountain_car': 464, 'ppo_cc_pendulum': 494, 'sac_brax_halfcheetah': 510} (all others 512)
+
+  RL-2, the 15 landscapes with 512 configurations only (budget 240 draws 47% of the pool):
+    15  2 | -0.015 [-0.046, +0.020] | median -0.042 | 6/9 of 15
+    15  3 | -0.032 [-0.078, +0.024] | median -0.064 | 4/11 of 15
+    15  5 | -0.090 [-0.147, -0.021] | median -0.108 | 3/12 of 15
+    15 10 | -0.289 [-0.353, -0.215] | median -0.319 | 0/15 of 15
+    30  2 | +0.013 [-0.011, +0.041] | median -0.008 | 7/8 of 15
+    30  3 | +0.010 [-0.035, +0.062] | median -0.027 | 7/8 of 15
+    30  5 | -0.019 [-0.083, +0.060] | median -0.074 | 5/10 of 15
+    30 10 | -0.106 [-0.178, -0.018] | median -0.173 | 4/11 of 15
+    60  2 | +0.029 [+0.005, +0.064] | median +0.005 | 9/6 of 15
+    60  3 | +0.037 [-0.002, +0.082] | median +0.004 | 8/7 of 15
+    60  5 | +0.037 [-0.029, +0.113] | median -0.018 | 7/8 of 15
+    60 10 | -0.014 [-0.093, +0.078] | median -0.080 | 5/10 of 15
+   120  2 | +0.038 [+0.014, +0.075] | median +0.008 | 13/2 of 15
+   120  3 | +0.049 [+0.017, +0.091] | median +0.015 | 12/3 of 15
+   120  5 | +0.067 [+0.010, +0.135] | median +0.012 | 8/7 of 15
+   120 10 | +0.050 [-0.027, +0.141] | median -0.019 | 7/8 of 15
+   240  2 | +0.037 [+0.018, +0.064] | median +0.011 | 15/0 of 15
+   240  3 | +0.051 [+0.024, +0.084] | median +0.019 | 14/1 of 15
+   240  5 | +0.074 [+0.028, +0.129] | median +0.022 | 11/4 of 15
+   240 10 | +0.082 [+0.013, +0.169] | median +0.014 | 8/7 of 15
+
+  Exploratory, chosen after seeing the tables above: two seeds minus one, by the landscape's ratio of (95th percentile - median of configuration means) to one seed's standard deviation
+  RL-1: 5 landscapes with a ratio below 1, 37 at or above 1
+    budget  15: ratio below 1: mean -0.021, positive in 1 of 5 | ratio at least 1: mean -0.045, positive in 2 of 37 | Spearman between ratio and difference -0.68
+    budget  30: ratio below 1: mean -0.013, positive in 1 of 5 | ratio at least 1: mean -0.011, positive in 7 of 37 | Spearman between ratio and difference -0.45
+    budget  60: ratio below 1: mean -0.007, positive in 3 of 5 | ratio at least 1: mean +0.003, positive in 19 of 37 | Spearman between ratio and difference -0.34
+    budget 120: ratio below 1: mean -0.001, positive in 2 of 5 | ratio at least 1: mean +0.009, positive in 18 of 37 | Spearman between ratio and difference -0.20
+    budget 240: ratio below 1: mean +0.002, positive in 2 of 5 | ratio at least 1: mean +0.009, positive in 19 of 37 | Spearman between ratio and difference -0.04
+  RL-2: 7 landscapes with a ratio below 1, 12 at or above 1
+    budget  15: ratio below 1: mean +0.051, positive in 7 of 7 | ratio at least 1: mean -0.048, positive in 1 of 12 | Spearman between ratio and difference -0.79
+    budget  30: ratio below 1: mean +0.075, positive in 7 of 7 | ratio at least 1: mean -0.015, positive in 2 of 12 | Spearman between ratio and difference -0.74
+    budget  60: ratio below 1: mean +0.093, positive in 7 of 7 | ratio at least 1: mean +0.002, positive in 4 of 12 | Spearman between ratio and difference -0.67
+    budget 120: ratio below 1: mean +0.091, positive in 7 of 7 | ratio at least 1: mean +0.011, positive in 9 of 12 | Spearman between ratio and difference -0.56
+    budget 240: ratio below 1: mean +0.073, positive in 7 of 7 | ratio at least 1: mean +0.014, positive in 11 of 12 | Spearman between ratio and difference -0.59
+
+  Exact replication of arl_rep50.json section D (all 25 cells x 19 landscapes, including budgets 120 and 240) with its own random draws: largest absolute difference 0.00e+00
+  Exact replication of arl_v2.json with its own random draws: section D largest absolute difference 0.00e+00; section E RS1/stop5/stop7 0.00e+00; successive halving 5.47e-02 (20 of 42 landscapes differ: arl_v2.py breaks ties at a rung with an unstable sort, this script with a stable one)
+  Spread of the RL-2 across-landscape mean over 30 independent 200-repetition runs, and where the saved arl_rep50.json value falls:
+    budget  15: n=2: saved -0.007, runs -0.011 sd 0.0040 (z +1.0) | n=3: saved -0.031, runs -0.029 sd 0.0049 (z -0.3) | n=5: saved -0.091, runs -0.089 sd 0.0056 (z -0.3) | n=10: saved -0.289, runs -0.295 sd 0.0060 (z +0.9)
+    budget  30: n=2: saved +0.025, runs +0.020 sd 0.0029 (z +1.5) | n=3: saved +0.020, runs +0.017 sd 0.0035 (z +1.0) | n=5: saved -0.011, runs -0.011 sd 0.0033 (z -0.0) | n=10: saved -0.097, runs -0.099 sd 0.0042 (z +0.3)
+    budget  60: n=2: saved +0.040, runs +0.035 sd 0.0019 (z +2.7) | n=3: saved +0.048, runs +0.043 sd 0.0027 (z +1.5) | n=5: saved +0.048, runs +0.043 sd 0.0032 (z +1.5) | n=10: saved -0.006, runs -0.006 sd 0.0035 (z +0.1)
+    budget 120: n=2: saved +0.045, runs +0.040 sd 0.0024 (z +1.7) | n=3: saved +0.056, runs +0.053 sd 0.0028 (z +1.1) | n=5: saved +0.073, runs +0.069 sd 0.0032 (z +1.2) | n=10: saved +0.058, runs +0.054 sd 0.0035 (z +1.3)
+    budget 240: n=2: saved +0.039, runs +0.035 sd 0.0026 (z +1.6) | n=3: saved +0.060, runs +0.049 sd 0.0031 (z +3.7) | n=5: saved +0.079, runs +0.071 sd 0.0029 (z +2.9) | n=10: saved +0.088, runs +0.079 sd 0.0034 (z +2.4)
+
+  Check against saved outputs (saved minus recomputed, across-landscape mean of the difference from one seed):
+    RL-2 arl_rep50.json  B= 15 n= 2: saved -0.007, recomputed -0.012, difference +0.0044 (MC se of the difference 0.0037); landscapes beyond 2 se: 1 of 19
+    RL-2 arl_rep50.json  B= 15 n= 3: saved -0.031, recomputed -0.029, difference -0.0013 (MC se of the difference 0.0041); landscapes beyond 2 se: 2 of 19
+    RL-2 arl_rep50.json  B= 15 n= 5: saved -0.091, recomputed -0.089, difference -0.0024 (MC se of the difference 0.0046); landscapes beyond 2 se: 3 of 19
+    RL-2 arl_rep50.json  B= 15 n=10: saved -0.289, recomputed -0.294, difference +0.0052 (MC se of the difference 0.0055); landscapes beyond 2 se: 2 of 19
+    RL-2 arl_rep50.json  B= 30 n= 2: saved +0.025, recomputed +0.018, difference +0.0063 (MC se of the difference 0.0035); landscapes beyond 2 se: 2 of 19
+    RL-2 arl_rep50.json  B= 30 n= 3: saved +0.020, recomputed +0.015, difference +0.0047 (MC se of the difference 0.0039); landscapes beyond 2 se: 1 of 19
+    RL-2 arl_rep50.json  B= 30 n= 5: saved -0.011, recomputed -0.012, difference +0.0009 (MC se of the difference 0.0041); landscapes beyond 2 se: 1 of 19
+    RL-2 arl_rep50.json  B= 30 n=10: saved -0.097, recomputed -0.100, difference +0.0023 (MC se of the difference 0.0047); landscapes beyond 2 se: 5 of 19
+    RL-2 arl_rep50.json  B= 60 n= 2: saved +0.040, recomputed +0.035, difference +0.0049 (MC se of the difference 0.0034); landscapes beyond 2 se: 0 of 19
+    RL-2 arl_rep50.json  B= 60 n= 3: saved +0.048, recomputed +0.043, difference +0.0048 (MC se of the difference 0.0037); landscapes beyond 2 se: 0 of 19
+    RL-2 arl_rep50.json  B= 60 n= 5: saved +0.048, recomputed +0.043, difference +0.0050 (MC se of the difference 0.0038); landscapes beyond 2 se: 3 of 19
+    RL-2 arl_rep50.json  B= 60 n=10: saved -0.006, recomputed -0.007, difference +0.0009 (MC se of the difference 0.0041); landscapes beyond 2 se: 3 of 19
+    RL-2 arl_rep50.json  B=120 n= 2: saved +0.045, recomputed +0.040, difference +0.0044 (MC se of the difference 0.0033); landscapes beyond 2 se: 0 of 19
+    RL-2 arl_rep50.json  B=120 n= 3: saved +0.056, recomputed +0.053, difference +0.0030 (MC se of the difference 0.0036); landscapes beyond 2 se: 1 of 19
+    RL-2 arl_rep50.json  B=120 n= 5: saved +0.073, recomputed +0.070, difference +0.0034 (MC se of the difference 0.0036); landscapes beyond 2 se: 0 of 19
+    RL-2 arl_rep50.json  B=120 n=10: saved +0.058, recomputed +0.054, difference +0.0046 (MC se of the difference 0.0036); landscapes beyond 2 se: 2 of 19
+    RL-2 arl_rep50.json  B=240 n= 2: saved +0.039, recomputed +0.036, difference +0.0033 (MC se of the difference 0.0033); landscapes beyond 2 se: 0 of 19
+    RL-2 arl_rep50.json  B=240 n= 3: saved +0.060, recomputed +0.050, difference +0.0103 (MC se of the difference 0.0035); landscapes beyond 2 se: 0 of 19
+    RL-2 arl_rep50.json  B=240 n= 5: saved +0.079, recomputed +0.072, difference +0.0070 (MC se of the difference 0.0036); landscapes beyond 2 se: 1 of 19
+    RL-2 arl_rep50.json  B=240 n=10: saved +0.088, recomputed +0.081, difference +0.0070 (MC se of the difference 0.0034); landscapes beyond 2 se: 3 of 19
+    RL-1 arl_v2.json (200 repetitions)        B= 15 n=2: saved -0.040, recomputed -0.042, difference +0.0019 (MC se 0.0021); landscapes beyond 2 se: 1 of 42
+    RL-1 arl_v2.json (200 repetitions)        B= 15 n=3: saved -0.070, recomputed -0.074, difference +0.0039 (MC se 0.0024); landscapes beyond 2 se: 0 of 42
+    RL-1 arl_v2.json (200 repetitions)        B= 15 n=5: saved -0.138, recomputed -0.144, difference +0.0052 (MC se 0.0028); landscapes beyond 2 se: 3 of 42
+    RL-1 arl_v2.json (200 repetitions)        B= 30 n=2: saved -0.012, recomputed -0.012, difference -0.0006 (MC se 0.0018); landscapes beyond 2 se: 2 of 42
+    RL-1 arl_v2.json (200 repetitions)        B= 30 n=3: saved -0.032, recomputed -0.033, difference +0.0004 (MC se 0.0020); landscapes beyond 2 se: 4 of 42
+    RL-1 arl_v2.json (200 repetitions)        B= 30 n=5: saved -0.076, recomputed -0.077, difference +0.0005 (MC se 0.0023); landscapes beyond 2 se: 3 of 42
+    RL-1 arl_v2.json (200 repetitions)        B= 60 n=2: saved +0.001, recomputed +0.002, difference -0.0004 (MC se 0.0016); landscapes beyond 2 se: 4 of 42
+    RL-1 arl_v2.json (200 repetitions)        B= 60 n=3: saved -0.008, recomputed -0.007, difference -0.0016 (MC se 0.0017); landscapes beyond 2 se: 3 of 42
+    RL-1 arl_v2.json (200 repetitions)        B= 60 n=5: saved -0.031, recomputed -0.029, difference -0.0017 (MC se 0.0019); landscapes beyond 2 se: 2 of 42
+    RL-1 arl_alloc_v2.json (300 repetitions)  B= 15 n=2: saved -0.041, recomputed -0.042, difference +0.0015 (MC se 0.0018); landscapes beyond 2 se: 2 of 42
+    RL-1 arl_alloc_v2.json (300 repetitions)  B= 15 n=3: saved -0.072, recomputed -0.074, difference +0.0018 (MC se 0.0020); landscapes beyond 2 se: 4 of 42
+    RL-1 arl_alloc_v2.json (300 repetitions)  B= 15 n=5: saved -0.144, recomputed -0.144, difference +0.0001 (MC se 0.0023); landscapes beyond 2 se: 1 of 42
+    RL-1 arl_alloc_v2.json (300 repetitions)  B= 30 n=2: saved -0.012, recomputed -0.012, difference +0.0000 (MC se 0.0015); landscapes beyond 2 se: 1 of 42
+    RL-1 arl_alloc_v2.json (300 repetitions)  B= 30 n=3: saved -0.031, recomputed -0.033, difference +0.0013 (MC se 0.0017); landscapes beyond 2 se: 1 of 42
+    RL-1 arl_alloc_v2.json (300 repetitions)  B= 30 n=5: saved -0.075, recomputed -0.077, difference +0.0018 (MC se 0.0019); landscapes beyond 2 se: 1 of 42
+    RL-1 arl_alloc_v2.json (300 repetitions)  B= 60 n=2: saved +0.000, recomputed +0.002, difference -0.0011 (MC se 0.0013); landscapes beyond 2 se: 0 of 42
+    RL-1 arl_alloc_v2.json (300 repetitions)  B= 60 n=3: saved -0.009, recomputed -0.007, difference -0.0023 (MC se 0.0014); landscapes beyond 2 se: 2 of 42
+    RL-1 arl_alloc_v2.json (300 repetitions)  B= 60 n=5: saved -0.029, recomputed -0.029, difference +0.0001 (MC se 0.0016); landscapes beyond 2 se: 0 of 42
+  [part (a) done, 32 s]
+
+PART (b): fixed-fidelity early stopping on RL-1, difference from one-seed random search in percentile rank
+ Saved cells in arl_v2.json (200 repetitions; keys E.B<budget>_stop5, _stop7, _SH3, _RS1):
+  budget 15 stop at 70%, finish winner +0.009 [+0.001, +0.015] | median +0.012 | range -0.062 to +0.057 | positive 32, negative 10 of 42 (sign test p = 0.001)
+  budget 15 stop at 50%, finish winner -0.006 [-0.019, +0.006] | median +0.007 | range -0.120 to +0.074 | positive 25, negative 17 of 42 (sign test p = 0.280)
+  budget 15 successive halving       +0.006 [-0.018, +0.025] | median +0.020 | range -0.239 to +0.083 | positive 29, negative 13 of 42 (sign test p = 0.020)
+  budget 30 stop at 70%, finish winner +0.001 [-0.006, +0.008] | median +0.004 | range -0.065 to +0.040 | positive 26, negative 16 of 42 (sign test p = 0.164)
+  budget 30 stop at 50%, finish winner -0.020 [-0.034, -0.006] | median -0.006 | range -0.122 to +0.052 | positive 17, negative 25 of 42 (sign test p = 0.280)
+  budget 30 successive halving       +0.000 [-0.018, +0.016] | median +0.020 | range -0.254 to +0.072 | positive 27, negative 15 of 42 (sign test p = 0.088)
+  budget 60 stop at 70%, finish winner -0.003 [-0.010, +0.002] | median +0.000 | range -0.066 to +0.031 | positive 21, negative 21 of 42 (sign test p = 1.000)
+  budget 60 stop at 50%, finish winner -0.026 [-0.039, -0.014] | median -0.017 | range -0.154 to +0.023 | positive 11, negative 31 of 42 (sign test p = 0.003)
+  budget 60 successive halving       +0.003 [-0.011, +0.015] | median +0.015 | range -0.190 to +0.082 | positive 29, negative 13 of 42 (sign test p = 0.020)
+ Saved cells in arl_alloc_v2.json (300 repetitions, a separate run; FIX_1_f = one seed, every run stopped at checkpoint f of 10, winner finished; HB = three-bracket mix):
+  budget 15 FIX_1_1                  -0.151 [-0.199, -0.107] | median -0.086 | range -0.470 to +0.031 | positive 6, negative 36 of 42 (sign test p = 0.000)
+  budget 15 FIX_1_2                  -0.075 [-0.100, -0.052] | median -0.053 | range -0.309 to +0.043 | positive 10, negative 32 of 42 (sign test p = 0.001)
+  budget 15 FIX_1_3                  -0.039 [-0.063, -0.018] | median -0.009 | range -0.248 to +0.041 | positive 15, negative 27 of 42 (sign test p = 0.088)
+  budget 15 FIX_1_4                  -0.021 [-0.038, -0.005] | median +0.001 | range -0.185 to +0.040 | positive 22, negative 20 of 42 (sign test p = 0.878)
+  budget 15 FIX_1_5                  -0.012 [-0.024, -0.001] | median -0.001 | range -0.143 to +0.046 | positive 19, negative 23 of 42 (sign test p = 0.644)
+  budget 15 FIX_1_6                  -0.005 [-0.014, +0.003] | median +0.002 | range -0.108 to +0.037 | positive 23, negative 19 of 42 (sign test p = 0.644)
+  budget 15 FIX_1_7                  +0.004 [-0.003, +0.009] | median +0.005 | range -0.055 to +0.049 | positive 31, negative 11 of 42 (sign test p = 0.003)
+  budget 15 FIX_1_8                  +0.001 [-0.003, +0.004] | median +0.005 | range -0.050 to +0.025 | positive 29, negative 13 of 42 (sign test p = 0.020)
+  budget 15 SH3                      +0.002 [-0.020, +0.021] | median +0.026 | range -0.225 to +0.070 | positive 27, negative 15 of 42 (sign test p = 0.088)
+  budget 15 HB                       +0.009 [+0.000, +0.018] | median +0.016 | range -0.074 to +0.047 | positive 32, negative 10 of 42 (sign test p = 0.001)
+  budget 30 FIX_1_1: not saved (it would draw more than the 256 configurations)
+  budget 30 FIX_1_2                  -0.092 [-0.120, -0.065] | median -0.069 | range -0.379 to +0.025 | positive 6, negative 36 of 42 (sign test p = 0.000)
+  budget 30 FIX_1_3                  -0.053 [-0.078, -0.029] | median -0.024 | range -0.305 to +0.056 | positive 12, negative 30 of 42 (sign test p = 0.008)
+  budget 30 FIX_1_4                  -0.030 [-0.050, -0.013] | median -0.010 | range -0.201 to +0.030 | positive 14, negative 28 of 42 (sign test p = 0.044)
+  budget 30 FIX_1_5                  -0.021 [-0.034, -0.009] | median -0.008 | range -0.152 to +0.020 | positive 16, negative 26 of 42 (sign test p = 0.164)
+  budget 30 FIX_1_6                  -0.013 [-0.025, -0.003] | median -0.003 | range -0.104 to +0.022 | positive 17, negative 25 of 42 (sign test p = 0.280)
+  budget 30 FIX_1_7                  -0.001 [-0.007, +0.004] | median +0.003 | range -0.044 to +0.024 | positive 26, negative 16 of 42 (sign test p = 0.164)
+  budget 30 FIX_1_8                  -0.002 [-0.006, +0.002] | median +0.001 | range -0.039 to +0.017 | positive 21, negative 21 of 42 (sign test p = 1.000)
+  budget 30 SH3                      -0.003 [-0.021, +0.013] | median +0.018 | range -0.245 to +0.066 | positive 27, negative 15 of 42 (sign test p = 0.088)
+  budget 30 HB                       +0.007 [-0.001, +0.014] | median +0.010 | range -0.063 to +0.061 | positive 31, negative 11 of 42 (sign test p = 0.003)
+  budget 60 FIX_1_1: not saved (it would draw more than the 256 configurations)
+  budget 60 FIX_1_2: not saved (it would draw more than the 256 configurations)
+  budget 60 FIX_1_3                  -0.063 [-0.093, -0.035] | median -0.024 | range -0.452 to +0.117 | positive 11, negative 31 of 42 (sign test p = 0.003)
+  budget 60 FIX_1_4                  -0.036 [-0.060, -0.015] | median -0.018 | range -0.228 to +0.043 | positive 13, negative 29 of 42 (sign test p = 0.020)
+  budget 60 FIX_1_5                  -0.027 [-0.040, -0.015] | median -0.017 | range -0.190 to +0.042 | positive 10, negative 32 of 42 (sign test p = 0.001)
+  budget 60 FIX_1_6                  -0.016 [-0.029, -0.005] | median -0.005 | range -0.121 to +0.039 | positive 17, negative 25 of 42 (sign test p = 0.280)
+  budget 60 FIX_1_7                  -0.002 [-0.010, +0.005] | median +0.002 | range -0.085 to +0.049 | positive 25, negative 17 of 42 (sign test p = 0.280)
+  budget 60 FIX_1_8                  -0.004 [-0.009, +0.001] | median +0.002 | range -0.043 to +0.027 | positive 23, negative 19 of 42 (sign test p = 0.644)
+  budget 60 SH3                      +0.000 [-0.015, +0.014] | median +0.011 | range -0.191 to +0.095 | positive 30, negative 12 of 42 (sign test p = 0.008)
+  budget 60 HB                       +0.004 [-0.002, +0.010] | median +0.006 | range -0.041 to +0.062 | positive 27, negative 15 of 42 (sign test p = 0.088)
+ Other fixed-fidelity cells saved in arl_alloc_v2.json (n seeds, stopped at checkpoint f), mean difference from one-seed random search:
+  budget 15, 2 seeds: f=1: -0.136, f=2: -0.070, f=3: -0.043, f=4: -0.028, f=5: -0.024, f=6: -0.025, f=7: -0.021, f=8: -0.024
+  budget 15, 3 seeds: f=1: -0.135, f=2: -0.071, f=3: -0.055, f=4: -0.053, f=5: -0.045, f=6: -0.055, f=7: -0.061, f=8: -0.056
+  budget 15, 5 seeds: f=1: -0.139, f=2: -0.091, f=3: -0.093, f=4: -0.091, f=5: -0.097, f=6: -0.113, f=7: -0.152, f=8: -0.148
+  budget 30, 2 seeds: f=1: -0.162, f=2: -0.082, f=3: -0.048, f=4: -0.031, f=5: -0.019, f=6: -0.013, f=7: -0.006, f=8: -0.010
+  budget 30, 3 seeds: f=1: -0.159, f=2: -0.082, f=3: -0.053, f=4: -0.037, f=5: -0.026, f=6: -0.021, f=7: -0.023, f=8: -0.024
+  budget 30, 5 seeds: f=1: -0.154, f=2: -0.085, f=3: -0.065, f=4: -0.058, f=5: -0.050, f=6: -0.053, f=7: -0.054, f=8: -0.062
+  budget 60, 2 seeds: f=2: -0.084, f=3: -0.050, f=4: -0.028, f=5: -0.015, f=6: -0.009, f=7: +0.002, f=8: -0.000
+  budget 60, 3 seeds: f=1: -0.175, f=2: -0.082, f=3: -0.049, f=4: -0.030, f=5: -0.017, f=6: -0.009, f=7: -0.001, f=8: -0.006
+  budget 60, 5 seeds: f=1: -0.167, f=2: -0.086, f=3: -0.051, f=4: -0.037, f=5: -0.026, f=6: -0.021, f=7: -0.018, f=8: -0.024
+ Recomputed here (2000 repetitions per landscape, independent random numbers):
+  budget 15: successive halving starts 61 of 256 configurations and pays for 14.3 runs; stop-at-f draws f=1: 141, f=2: 70, f=3: 47, f=4: 36, f=5: 29, f=6: 24, f=7: 21, f=8: 18, f=9: 16
+  budget 15 SH3                      +0.003 [-0.017, +0.021] | median +0.025 | range -0.222 to +0.083 | positive 28, negative 14 of 42 (sign test p = 0.044) | MC se 0.0007
+  budget 15 stop1 CENSORED           -0.149 [-0.197, -0.105] | median -0.082 | range -0.481 to +0.033 | positive 6, negative 36 of 42 (sign test p = 0.000) | MC se 0.0008
+  budget 15 stop2                    -0.073 [-0.099, -0.048] | median -0.045 | range -0.322 to +0.041 | positive 12, negative 30 of 42 (sign test p = 0.008) | MC se 0.0008
+  budget 15 stop3                    -0.039 [-0.062, -0.017] | median -0.008 | range -0.224 to +0.049 | positive 18, negative 24 of 42 (sign test p = 0.441) | MC se 0.0008
+  budget 15 stop4                    -0.019 [-0.036, -0.003] | median +0.002 | range -0.177 to +0.043 | positive 22, negative 20 of 42 (sign test p = 0.878) | MC se 0.0007
+  budget 15 stop5                    -0.010 [-0.022, +0.001] | median -0.002 | range -0.106 to +0.048 | positive 20, negative 22 of 42 (sign test p = 0.878) | MC se 0.0007
+  budget 15 stop6                    -0.003 [-0.010, +0.004] | median +0.006 | range -0.085 to +0.033 | positive 25, negative 17 of 42 (sign test p = 0.280) | MC se 0.0006
+  budget 15 stop7                    +0.005 [-0.000, +0.010] | median +0.009 | range -0.052 to +0.027 | positive 35, negative 7 of 42 (sign test p = 0.000) | MC se 0.0006
+  budget 15 stop8                    +0.001 [-0.002, +0.003] | median +0.004 | range -0.043 to +0.021 | positive 28, negative 14 of 42 (sign test p = 0.044) | MC se 0.0006
+  budget 15 stop9                    +0.003 [+0.000, +0.005] | median +0.001 | range -0.024 to +0.039 | positive 28, negative 14 of 42 (sign test p = 0.044) | MC se 0.0005
+  budget 30: successive halving starts 122 of 256 configurations and pays for 29.3 runs; stop-at-f draws f=1: 256, f=2: 146, f=3: 97, f=4: 73, f=5: 59, f=6: 49, f=7: 42, f=8: 37, f=9: 33
+  budget 30 SH3                      -0.001 [-0.019, +0.014] | median +0.017 | range -0.230 to +0.061 | positive 29, negative 13 of 42 (sign test p = 0.020) | MC se 0.0006
+  budget 30 stop1 CENSORED           -0.181 [-0.235, -0.134] | median -0.118 | range -0.559 to +0.017 | positive 3, negative 39 of 42 (sign test p = 0.000) | MC se 0.0008
+  budget 30 stop2 CENSORED           -0.092 [-0.122, -0.064] | median -0.069 | range -0.399 to +0.034 | positive 6, negative 36 of 42 (sign test p = 0.000) | MC se 0.0008
+  budget 30 stop3                    -0.055 [-0.082, -0.031] | median -0.023 | range -0.314 to +0.050 | positive 12, negative 30 of 42 (sign test p = 0.008) | MC se 0.0007
+  budget 30 stop4                    -0.029 [-0.050, -0.012] | median -0.007 | range -0.199 to +0.032 | positive 14, negative 28 of 42 (sign test p = 0.044) | MC se 0.0007
+  budget 30 stop5                    -0.020 [-0.033, -0.008] | median -0.007 | range -0.139 to +0.034 | positive 15, negative 27 of 42 (sign test p = 0.088) | MC se 0.0007
+  budget 30 stop6                    -0.011 [-0.020, -0.002] | median +0.001 | range -0.106 to +0.026 | positive 22, negative 20 of 42 (sign test p = 0.878) | MC se 0.0006
+  budget 30 stop7                    +0.001 [-0.005, +0.006] | median +0.004 | range -0.055 to +0.027 | positive 29, negative 13 of 42 (sign test p = 0.020) | MC se 0.0006
+  budget 30 stop8                    -0.001 [-0.005, +0.002] | median +0.003 | range -0.038 to +0.019 | positive 24, negative 18 of 42 (sign test p = 0.441) | MC se 0.0005
+  budget 30 stop9                    +0.004 [+0.001, +0.008] | median +0.003 | range -0.022 to +0.061 | positive 30, negative 12 of 42 (sign test p = 0.008) | MC se 0.0005
+  budget 60: successive halving starts 245 of 256 configurations and pays for 59.6 runs; stop-at-f draws f=1: 256, f=2: 256, f=3: 197, f=4: 148, f=5: 119, f=6: 99, f=7: 85, f=8: 74, f=9: 66
+  budget 60 SH3 CENSORED             +0.001 [-0.015, +0.014] | median +0.013 | range -0.178 to +0.094 | positive 29, negative 13 of 42 (sign test p = 0.020) | MC se 0.0005
+  budget 60 stop1 CENSORED           -0.200 [-0.256, -0.152] | median -0.127 | range -0.619 to +0.019 | positive 2, negative 40 of 42 (sign test p = 0.000) | MC se 0.0008
+  budget 60 stop2 CENSORED           -0.101 [-0.137, -0.067] | median -0.070 | range -0.506 to +0.148 | positive 10, negative 32 of 42 (sign test p = 0.001) | MC se 0.0007
+  budget 60 stop3 CENSORED           -0.062 [-0.093, -0.033] | median -0.029 | range -0.465 to +0.119 | positive 11, negative 31 of 42 (sign test p = 0.003) | MC se 0.0007
+  budget 60 stop4 CENSORED           -0.035 [-0.059, -0.014] | median -0.018 | range -0.221 to +0.042 | positive 12, negative 30 of 42 (sign test p = 0.008) | MC se 0.0007
+  budget 60 stop5                    -0.025 [-0.038, -0.013] | median -0.018 | range -0.154 to +0.039 | positive 10, negative 32 of 42 (sign test p = 0.001) | MC se 0.0006
+  budget 60 stop6                    -0.015 [-0.029, -0.004] | median -0.004 | range -0.141 to +0.031 | positive 14, negative 28 of 42 (sign test p = 0.044) | MC se 0.0006
+  budget 60 stop7                    -0.000 [-0.007, +0.005] | median +0.003 | range -0.056 to +0.040 | positive 26, negative 16 of 42 (sign test p = 0.164) | MC se 0.0005
+  budget 60 stop8                    -0.005 [-0.009, -0.001] | median -0.002 | range -0.047 to +0.021 | positive 18, negative 24 of 42 (sign test p = 0.441) | MC se 0.0005
+  budget 60 stop9                    +0.004 [-0.000, +0.008] | median +0.002 | range -0.018 to +0.067 | positive 29, negative 13 of 42 (sign test p = 0.020) | MC se 0.0005
+  [part (b) done, 52 s]
+
+PART (c): successive halving (reduction factor 3; rungs 10%, 30%, 100%) minus one-seed random search, from saved outputs
+  RL-1 arl_v2.json (200  B=15        +0.006 [-0.018, +0.025] | median +0.020 | range -0.239 to +0.083 | positive 29, negative 13 of 42 (sign test p = 0.020) | lowest cc_continuous_mountain_car_ppo, highest brax_hopper_sac
+  RL-1 arl_v2.json (200  B=30        +0.000 [-0.018, +0.016] | median +0.020 | range -0.254 to +0.072 | positive 27, negative 15 of 42 (sign test p = 0.088) | lowest cc_continuous_mountain_car_ppo, highest brax_hopper_sac
+  RL-1 arl_v2.json (200  B=60        +0.003 [-0.011, +0.015] | median +0.015 | range -0.190 to +0.082 | positive 29, negative 13 of 42 (sign test p = 0.020) | lowest cc_continuous_mountain_car_ppo, highest brax_halfcheetah_ppo
+  RL-1 arl_alloc_v2.json B=15        +0.002 [-0.020, +0.021] | median +0.026 | range -0.225 to +0.070 | positive 27, negative 15 of 42 (sign test p = 0.088) | lowest cc_continuous_mountain_car_ppo, highest cc_acrobot_dqn
+  RL-1 arl_alloc_v2.json B=30        -0.003 [-0.021, +0.013] | median +0.018 | range -0.245 to +0.066 | positive 27, negative 15 of 42 (sign test p = 0.088) | lowest cc_continuous_mountain_car_ppo, highest cc_cartpole_dqn
+  RL-1 arl_alloc_v2.json B=60        +0.000 [-0.015, +0.014] | median +0.011 | range -0.191 to +0.095 | positive 30, negative 12 of 42 (sign test p = 0.008) | lowest cc_continuous_mountain_car_ppo, highest brax_halfcheetah_ppo
+  RL-3 all landscapes B=15           +0.021 [+0.000, +0.039] | median +0.030 | range -0.097 to +0.094 | positive 19, negative 8 of 27 (sign test p = 0.052) | MC se 0.0009 | largest share of the pool started 0.56 | beyond 1.96 MC se: +19 / -6 / unclear 2
+  RL-3 all landscapes B=30           +0.008 [-0.016, +0.027] | median +0.011 | range -0.126 to +0.063 | positive 15, negative 9 of 24 (sign test p = 0.307) | MC se 0.0009 | largest share of the pool started 0.88 | beyond 1.96 MC se: +15 / -8 / unclear 1
+  RL-3 all landscapes B=60           +0.011 [-0.037, +0.042] | median +0.031 | range -0.148 to +0.058 | positive 9, negative 3 of 12 (sign test p = 0.146) | MC se 0.0014 | largest share of the pool started 0.23 | beyond 1.96 MC se: +9 / -3 / unclear 0
+  RL-3 PPO only B=15                 +0.018 [-0.001, +0.035] | median +0.022 | range -0.097 to +0.094 | positive 14, negative 7 of 21 (sign test p = 0.189) | MC se 0.0009 | largest share of the pool started 0.56 | beyond 1.96 MC se: +14 / -5 / unclear 2
+  RL-3 PPO only B=30                 +0.003 [-0.017, +0.021] | median +0.006 | range -0.126 to +0.058 | positive 11, negative 8 of 19 (sign test p = 0.648) | MC se 0.0008 | largest share of the pool started 0.88 | beyond 1.96 MC se: +11 / -7 / unclear 1
+  RL-3 PPO only B=60                 +0.004 [-0.052, +0.041] | median +0.029 | range -0.148 to +0.057 | positive 5, negative 2 of 7 (sign test p = 0.453) | MC se 0.0015 | largest share of the pool started 0.20 | beyond 1.96 MC se: +5 / -2 / unclear 0
+  RL-3 the 13 PPO environments o B=15 +0.012 [-0.015, +0.037] | median +0.011 | range -0.097 to +0.094 | positive 8, negative 5 of 13 (sign test p = 0.581) | MC se 0.0010 | largest share of the pool started 0.44 | beyond 1.96 MC se: +8 / -5 / unclear 0
+  RL-3 the 13 PPO environments o B=30 -0.000 [-0.027, +0.022] | median +0.006 | range -0.126 to +0.053 | positive 8, negative 5 of 13 (sign test p = 0.581) | MC se 0.0009 | largest share of the pool started 0.88 | beyond 1.96 MC se: +8 / -5 / unclear 0
+  RL-3 the 13 PPO environments o B=60 -0.012 [-0.079, +0.035] | median +0.026 | range -0.148 to +0.046 | positive 3, negative 2 of 5 (sign test p = 1.000) | MC se 0.0018 | largest share of the pool started 0.20 | beyond 1.96 MC se: +3 / -2 / unclear 0
+
+done in 53 s

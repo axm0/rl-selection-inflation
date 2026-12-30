@@ -1,0 +1,113 @@
+landscapes 19 environments 10 {np.str_('brax_fast'): 2, np.str_('brax_halfcheetah'): 2, np.str_('cc_acrobot'): 2, np.str_('cc_cartpole'): 2, np.str_('cc_continuous_mountain_car'): 2, np.str_('cc_mountain_car'): 2, np.str_('cc_pendulum'): 2, np.str_('xland_door_key'): 1, np.str_('xland_empty_random'): 2, np.str_('xland_four_rooms'): 2} algorithms {np.str_('dqn'): 5, np.str_('ppo'): 10, np.str_('sac'): 4}
+
+===== Q5: coverage with minus without selection
+
+best of 4 on 3: per-landscape here vs main: max |diff| 0.0048, median |diff| 0.0011; median MC s.e. (here) 0.0018, max 0.0039
+   main M2 as reported      +0.005 [-0.047, +0.057] p 0.8442 Holm 1.000
+   own REML on main values   +0.005 [-0.047, +0.057] p 0.8442 lam 0.827
+   own REML on own values      +0.005 [-0.047, +0.057] p 0.8246 lam 0.850   (df 7: p 0.8261)
+   here: mean of env means, t(9) -0.004 [-0.062, +0.054] p 0.8772; env bootstrap of mean -0.006 [-0.059, +0.041]; bootstrap-t over env means -0.004 [-0.083, +0.043]; algorithm-balanced mean, env bootstrap +0.003 [-0.046, +0.043]
+   here: median, env bootstrap -0.003 [-0.065, +0.033]; negative in 10 of 19 landscapes, 5 of 10 environment means (sign test p 1.000; Wilcoxon over env means p 0.922)
+
+best of 4 on 5: per-landscape here vs main: max |diff| 0.0037, median |diff| 0.0010; median MC s.e. (here) 0.0019, max 0.0027
+   main M2 as reported      +0.011 [-0.027, +0.049] p 0.5315 Holm 1.000
+   own REML on main values   +0.011 [-0.027, +0.049] p 0.5315 lam 0.553
+   own REML on own values      +0.011 [-0.027, +0.049] p 0.5238 lam 0.515   (df 7: p 0.5284)
+   here: mean of env means, t(9) +0.003 [-0.039, +0.044] p 0.8920; env bootstrap of mean +0.002 [-0.035, +0.037]; bootstrap-t over env means +0.003 [-0.045, +0.041]; algorithm-balanced mean, env bootstrap +0.010 [-0.023, +0.038]
+   here: median, env bootstrap -0.008 [-0.035, +0.024]; negative in 10 of 19 landscapes, 5 of 10 environment means (sign test p 1.000; Wilcoxon over env means p 0.922)
+
+best of 8 on 3: per-landscape here vs main: max |diff| 0.0075, median |diff| 0.0011; median MC s.e. (here) 0.0019, max 0.0033
+   main M2 as reported      -0.035 [-0.133, +0.062] p 0.4333 Holm 1.000
+   own REML on main values   -0.035 [-0.133, +0.062] p 0.4333 lam 1.872
+   own REML on own values      -0.035 [-0.133, +0.062] p 0.4351 lam 1.846   (df 7: p 0.4409)
+   here: mean of env means, t(9) -0.046 [-0.146, +0.055] p 0.3292; env bootstrap of mean -0.048 [-0.141, +0.030]; bootstrap-t over env means -0.046 [-0.216, +0.029]; algorithm-balanced mean, env bootstrap -0.040 [-0.133, +0.032]
+   here: median, env bootstrap -0.028 [-0.084, +0.008]; negative in 13 of 19 landscapes, 7 of 10 environment means (sign test p 0.344; Wilcoxon over env means p 0.322)
+
+best of 8 on 5: per-landscape here vs main: max |diff| 0.0041, median |diff| 0.0019; median MC s.e. (here) 0.0019, max 0.0031
+   main M2 as reported      -0.020 [-0.093, +0.053] p 0.5534 Holm 1.000
+   own REML on main values   -0.020 [-0.093, +0.053] p 0.5534 lam 1.235
+   own REML on own values      -0.020 [-0.092, +0.052] p 0.5525 lam 1.232   (df 7: p 0.5568)
+   here: mean of env means, t(9) -0.031 [-0.103, +0.041] p 0.3567; env bootstrap of mean -0.033 [-0.098, +0.026]; bootstrap-t over env means -0.031 [-0.137, +0.026]; algorithm-balanced mean, env bootstrap -0.023 [-0.085, +0.028]
+   here: median, env bootstrap -0.025 [-0.062, +0.009]; negative in 12 of 19 landscapes, 6 of 10 environment means (sign test p 0.754; Wilcoxon over env means p 0.375)
+
+best of 16 on 3: per-landscape here vs main: max |diff| 0.0051, median |diff| 0.0012; median MC s.e. (here) 0.0020, max 0.0029
+   main M2 as reported      -0.089 [-0.228, +0.049] p 0.1785 Holm 1.000
+   own REML on main values   -0.089 [-0.228, +0.049] p 0.1785 lam 3.369
+   own REML on own values      -0.089 [-0.228, +0.049] p 0.1795 lam 3.317   (df 7: p 0.1888)
+   here: mean of env means, t(9) -0.095 [-0.234, +0.043] p 0.1540; env bootstrap of mean -0.096 [-0.225, +0.012]; bootstrap-t over env means -0.095 [-0.363, +0.009]; algorithm-balanced mean, env bootstrap -0.093 [-0.230, +0.013]
+   here: median, env bootstrap -0.048 [-0.213, -0.001]; negative in 15 of 19 landscapes, 7 of 10 environment means (sign test p 0.344; Wilcoxon over env means p 0.160)
+
+best of 16 on 5: per-landscape here vs main: max |diff| 0.0056, median |diff| 0.0014; median MC s.e. (here) 0.0020, max 0.0030
+   main M2 as reported      -0.064 [-0.177, +0.050] p 0.2366 Holm 1.000
+   own REML on main values   -0.064 [-0.177, +0.050] p 0.2366 lam 1.925
+   own REML on own values      -0.063 [-0.175, +0.049] p 0.2365 lam 1.895   (df 7: p 0.2452)
+   here: mean of env means, t(9) -0.074 [-0.183, +0.035] p 0.1576; env bootstrap of mean -0.075 [-0.177, +0.011]; bootstrap-t over env means -0.074 [-0.284, +0.008]; algorithm-balanced mean, env bootstrap -0.066 [-0.170, +0.016]
+   here: median, env bootstrap -0.036 [-0.127, +0.002]; negative in 14 of 19 landscapes, 6 of 10 environment means (sign test p 0.754; Wilcoxon over env means p 0.193)
+
+===== Q1: RMSE fresh (m = n) minus RMSE naive, pooled seed SDs
+
+best of 4 on 3: per-landscape here vs main: max |diff| 0.0317, median |diff| 0.0045; median MC s.e. (here) 0.0039, max 0.0139
+   main M2 as reported      -0.077 [-0.139, -0.016] p 0.0196 Holm 0.137
+   own REML on main values   -0.077 [-0.139, -0.016] p 0.0196 lam 0.349
+   own REML on own values      -0.081 [-0.145, -0.017] p 0.0188 lam 0.328   (df 7: p 0.0244)
+   here: mean of env means, t(9) -0.063 [-0.126, +0.000] p 0.0503; env bootstrap of mean -0.066 [-0.128, -0.026]; bootstrap-t over env means -0.063 [-0.233, -0.022]; algorithm-balanced mean, env bootstrap -0.082 [-0.170, -0.022]
+   here: median, env bootstrap -0.029 [-0.079, -0.023]; negative in 16 of 19 landscapes, 10 of 10 environment means (sign test p 0.002; Wilcoxon over env means p 0.002)
+
+best of 4 on 5: per-landscape here vs main: max |diff| 0.0096, median |diff| 0.0020; median MC s.e. (here) 0.0033, max 0.0102
+   main M2 as reported      -0.047 [-0.082, -0.011] p 0.0151 Holm 0.121
+   own REML on main values   -0.047 [-0.082, -0.011] p 0.0151 lam 0.258
+   own REML on own values      -0.046 [-0.081, -0.012] p 0.0139 lam 0.216   (df 7: p 0.0187)
+   here: mean of env means, t(9) -0.036 [-0.071, -0.002] p 0.0420; env bootstrap of mean -0.038 [-0.072, -0.016]; bootstrap-t over env means -0.036 [-0.144, -0.013]; algorithm-balanced mean, env bootstrap -0.047 [-0.093, -0.012]
+   here: median, env bootstrap -0.016 [-0.040, -0.012]; negative in 16 of 19 landscapes, 10 of 10 environment means (sign test p 0.002; Wilcoxon over env means p 0.002)
+
+best of 8 on 3: per-landscape here vs main: max |diff| 0.0238, median |diff| 0.0045; median MC s.e. (here) 0.0044, max 0.0118
+   main M2 as reported      -0.145 [-0.242, -0.048] p 0.0080 Holm 0.072
+   own REML on main values   -0.145 [-0.242, -0.048] p 0.0080 lam 0.254
+   own REML on own values      -0.148 [-0.247, -0.049] p 0.0082 lam 0.276   (df 7: p 0.0119)
+   here: mean of env means, t(9) -0.115 [-0.215, -0.014] p 0.0300; env bootstrap of mean -0.121 [-0.216, -0.057]; bootstrap-t over env means -0.115 [-0.383, -0.046]; algorithm-balanced mean, env bootstrap -0.150 [-0.284, -0.054]
+   here: median, env bootstrap -0.091 [-0.141, -0.039]; negative in 16 of 19 landscapes, 9 of 10 environment means (sign test p 0.021; Wilcoxon over env means p 0.004)
+
+best of 8 on 5: per-landscape here vs main: max |diff| 0.0093, median |diff| 0.0021; median MC s.e. (here) 0.0035, max 0.0078
+   main M2 as reported      -0.087 [-0.144, -0.030] p 0.0069 Holm 0.069
+   own REML on main values   -0.087 [-0.144, -0.030] p 0.0069 lam 0.250
+   own REML on own values      -0.086 [-0.142, -0.030] p 0.0071 lam 0.255   (df 7: p 0.0104)
+   here: mean of env means, t(9) -0.067 [-0.125, -0.009] p 0.0285; env bootstrap of mean -0.071 [-0.125, -0.032]; bootstrap-t over env means -0.067 [-0.218, -0.026]; algorithm-balanced mean, env bootstrap -0.087 [-0.161, -0.031]
+   here: median, env bootstrap -0.045 [-0.088, -0.026]; negative in 16 of 19 landscapes, 9 of 10 environment means (sign test p 0.021; Wilcoxon over env means p 0.004)
+
+best of 16 on 3: per-landscape here vs main: max |diff| 0.0176, median |diff| 0.0024; median MC s.e. (here) 0.0045, max 0.0165
+   main M2 as reported      -0.224 [-0.360, -0.088] p 0.0046 Holm 0.051
+   own REML on main values   -0.224 [-0.360, -0.088] p 0.0046 lam 0.203
+   own REML on own values      -0.226 [-0.364, -0.089] p 0.0048 lam 0.229   (df 7: p 0.0075)
+   here: mean of env means, t(9) -0.173 [-0.315, -0.031] p 0.0223; env bootstrap of mean -0.185 [-0.315, -0.096]; bootstrap-t over env means -0.173 [-0.497, -0.077]; algorithm-balanced mean, env bootstrap -0.229 [-0.413, -0.098]
+   here: median, env bootstrap -0.146 [-0.222, -0.063]; negative in 16 of 19 landscapes, 9 of 10 environment means (sign test p 0.021; Wilcoxon over env means p 0.004)
+
+best of 16 on 5: per-landscape here vs main: max |diff| 0.0185, median |diff| 0.0027; median MC s.e. (here) 0.0030, max 0.0085
+   main M2 as reported      -0.137 [-0.216, -0.058] p 0.0035 Holm 0.042
+   own REML on main values   -0.137 [-0.216, -0.058] p 0.0035 lam 0.227
+   own REML on own values      -0.135 [-0.211, -0.058] p 0.0033 lam 0.219   (df 7: p 0.0054)
+   here: mean of env means, t(9) -0.103 [-0.184, -0.022] p 0.0186; env bootstrap of mean -0.109 [-0.184, -0.054]; bootstrap-t over env means -0.103 [-0.308, -0.045]; algorithm-balanced mean, env bootstrap -0.136 [-0.236, -0.056]
+   here: median, env bootstrap -0.081 [-0.132, -0.060]; negative in 16 of 19 landscapes, 9 of 10 environment means (sign test p 0.021; Wilcoxon over env means p 0.004)
+
+== Holm, source m2_mine: Q1 cells (k, n): raw p / Holm over 30 / Holm over the 12 (Q1, Q5) / Holm over the 6 Q1 / Holm over 30 with df 7 / BH over 30
+   (4, 3): 0.0188 / 0.132 / 0.132 / 0.028 / 0.171 / 0.024
+   (4, 5): 0.0139 / 0.111 / 0.111 / 0.028 / 0.149 / 0.018
+   (8, 3): 0.0082 / 0.074 / 0.074 / 0.028 / 0.107 / 0.011
+   (8, 5): 0.0071 / 0.071 / 0.071 / 0.028 / 0.104 / 0.010
+   (16, 3): 0.0048 / 0.053 / 0.053 / 0.024 / 0.083 / 0.007
+   (16, 5): 0.0033 / 0.039 / 0.039 / 0.020 / 0.065 / 0.005
+   counts < 0.05: raw 6; Holm 30: 1; Holm 12: 1; Holm 6: 6; Holm 30, df 7: 0; BH 30: 6
+   Q5 raw p: [0.825, 0.524, 0.435, 0.553, 0.179, 0.236]; others (Q2, Q3, Q4) max raw p 2.12e-03
+
+== Holm, source m2_theirs: Q1 cells (k, n): raw p / Holm over 30 / Holm over the 12 (Q1, Q5) / Holm over the 6 Q1 / Holm over 30 with df 7 / BH over 30
+   (4, 3): 0.0196 / 0.137 / 0.137 / 0.030 / 0.177 / 0.024
+   (4, 5): 0.0151 / 0.121 / 0.121 / 0.030 / 0.161 / 0.020
+   (8, 3): 0.0080 / 0.072 / 0.072 / 0.028 / 0.105 / 0.011
+   (8, 5): 0.0069 / 0.069 / 0.069 / 0.028 / 0.103 / 0.010
+   (16, 3): 0.0046 / 0.051 / 0.051 / 0.023 / 0.080 / 0.007
+   (16, 5): 0.0035 / 0.042 / 0.042 / 0.021 / 0.069 / 0.006
+   counts < 0.05: raw 6; Holm 30: 1; Holm 12: 1; Holm 6: 6; Holm 30, df 7: 0; BH 30: 6
+   Q5 raw p: [0.844, 0.532, 0.433, 0.553, 0.179, 0.237]; others (Q2, Q3, Q4) max raw p 2.16e-03
+
+size of the M2 Wald-t(9) test at nominal 0.05 under the fitted normal model, Q1 (16, 3): 0.038 (s.e. 0.004)
+
+size of the M2 Wald-t(9) test at nominal 0.05 under the fitted normal model, Q5 (16, 3): 0.044 (s.e. 0.005)

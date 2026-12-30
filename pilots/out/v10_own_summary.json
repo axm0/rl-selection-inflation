@@ -1,0 +1,925 @@
+{
+ "scale: landscapes": {
+  "1": 61,
+  "2": 61,
+  "3": 61
+ },
+ "scale: runs": {
+  "1": 580820,
+  "2": 580820,
+  "3": 580820
+ },
+ "ARLBench: inflation, own standard errors, median, best of 4 on 3": {
+  "1": 0.37750123520574996,
+  "2": 0.37754417649929395,
+  "3": 0.3774912959022745
+ },
+ "ARLBench: inflation, pooled seed SDs, median, best of 4 on 3": {
+  "1": 0.15531568219618447,
+  "2": 0.15531554643675993,
+  "3": 0.1553138039388297
+ },
+ "ARLBench: own standard errors, quartiles, best of 4 on 3": {
+  "1": [
+   0.2754991620298005,
+   0.6521720338931002
+  ],
+  "2": [
+   0.2755032421459797,
+   0.6528325806692536
+  ],
+  "3": [
+   0.2754955247636104,
+   0.653046594200564
+  ]
+ },
+ "ARLBench: zero-error-bar landscapes, best of 4 on 3": {
+  "1": 9,
+  "2": 9,
+  "3": 9
+ },
+ "ARLBench: inflation, own standard errors, median, best of 4 on 5": {
+  "1": 0.30302145642045875,
+  "2": 0.30303519105637367,
+  "3": 0.3028750024911643
+ },
+ "ARLBench: inflation, pooled seed SDs, median, best of 4 on 5": {
+  "1": 0.09460580565255769,
+  "2": 0.09460596459761743,
+  "3": 0.09460586153881076
+ },
+ "ARLBench: own standard errors, quartiles, best of 4 on 5": {
+  "1": [
+   0.2092329707695806,
+   0.48030096039972103
+  ],
+  "2": [
+   0.20923130252143401,
+   0.4803045967997806
+  ],
+  "3": [
+   0.20923208990010023,
+   0.4803013490069225
+  ]
+ },
+ "ARLBench: zero-error-bar landscapes, best of 4 on 5": {
+  "1": 8,
+  "2": 8,
+  "3": 8
+ },
+ "ARLBench: inflation, own standard errors, median, best of 8 on 3": {
+  "1": 0.6029531126590051,
+  "2": 0.602932956598176,
+  "3": 0.6029421672114967
+ },
+ "ARLBench: inflation, pooled seed SDs, median, best of 8 on 3": {
+  "1": 0.2333410722004656,
+  "2": 0.2333267996815676,
+  "3": 0.2333321241788383
+ },
+ "ARLBench: own standard errors, quartiles, best of 8 on 3": {
+  "1": [
+   0.3760601066152258,
+   0.9746946514060043
+  ],
+  "2": [
+   0.37605126295621444,
+   0.9746946449790174
+  ],
+  "3": [
+   0.3759683261569968,
+   0.9746946496872351
+  ]
+ },
+ "ARLBench: zero-error-bar landscapes, best of 8 on 3": {
+  "1": 7,
+  "2": 7,
+  "3": 7
+ },
+ "ARLBench: inflation, own standard errors, median, best of 8 on 5": {
+  "1": 0.4495839142368386,
+  "2": 0.4495890362504008,
+  "3": 0.44958186383881105
+ },
+ "ARLBench: inflation, pooled seed SDs, median, best of 8 on 5": {
+  "1": 0.15429901343183422,
+  "2": 0.15429817563710016,
+  "3": 0.15429475415752625
+ },
+ "ARLBench: own standard errors, quartiles, best of 8 on 5": {
+  "1": [
+   0.2819097356858821,
+   0.7218565117652205
+  ],
+  "2": [
+   0.28200083158512507,
+   0.7228494126585324
+  ],
+  "3": [
+   0.28199434844063037,
+   0.7224083268604873
+  ]
+ },
+ "ARLBench: zero-error-bar landscapes, best of 8 on 5": {
+  "1": 7,
+  "2": 7,
+  "3": 7
+ },
+ "ARLBench: inflation, own standard errors, median, best of 16 on 3": {
+  "1": 0.8843065135118504,
+  "2": 0.8843156530259775,
+  "3": 0.8843080628410227
+ },
+ "ARLBench: inflation, pooled seed SDs, median, best of 16 on 3": {
+  "1": 0.3539147353663168,
+  "2": 0.3539149264124881,
+  "3": 0.3539154343026779
+ },
+ "ARLBench: own standard errors, quartiles, best of 16 on 3": {
+  "1": [
+   0.5335022436602794,
+   1.2562667912651353
+  ],
+  "2": [
+   0.5335020046819333,
+   1.2567312672857374
+  ],
+  "3": [
+   0.5335024890505922,
+   1.2555128147131274
+  ]
+ },
+ "ARLBench: zero-error-bar landscapes, best of 16 on 3": {
+  "1": 5,
+  "2": 5,
+  "3": 5
+ },
+ "ARLBench: inflation, own standard errors, median, best of 16 on 5": {
+  "1": 0.6842384863240872,
+  "2": 0.6842414088313624,
+  "3": 0.6842408763346226
+ },
+ "ARLBench: inflation, pooled seed SDs, median, best of 16 on 5": {
+  "1": 0.22938468917489602,
+  "2": 0.2293835513149866,
+  "3": 0.22938442498543005
+ },
+ "ARLBench: own standard errors, quartiles, best of 16 on 5": {
+  "1": [
+   0.40444625503316467,
+   0.9790820381210501
+  ],
+  "2": [
+   0.4044456924641764,
+   0.97992078669633
+  ],
+  "3": [
+   0.40444549696752463,
+   0.9797662826382185
+  ]
+ },
+ "ARLBench: zero-error-bar landscapes, best of 16 on 5": {
+  "1": 5,
+  "2": 5,
+  "3": 5
+ },
+ "ARLBench: own standard errors, six sizes, low": {
+  "1": 0.30302145642045875,
+  "2": 0.30303519105637367,
+  "3": 0.3028750024911643
+ },
+ "ARLBench: own standard errors, six sizes, high": {
+  "1": 0.8843065135118504,
+  "2": 0.8843156530259775,
+  "3": 0.8843080628410227
+ },
+ "ARLBench: pooled seed SDs, six sizes, low": {
+  "1": 0.09460580565255769,
+  "2": 0.09460596459761743,
+  "3": 0.09460586153881076
+ },
+ "ARLBench: pooled seed SDs, six sizes, high": {
+  "1": 0.3539147353663168,
+  "2": 0.3539149264124881,
+  "3": 0.3539154343026779
+ },
+ "ARLBench: formula / measured, ratio of medians, low": {
+  "1": 0.894347258868727,
+  "2": 0.8943516952892338,
+  "3": 0.8943482889174094
+ },
+ "ARLBench: formula / measured, ratio of medians, high": {
+  "1": 1.2639736186507913,
+  "2": 1.2639714950810652,
+  "3": 1.2639728719872296
+ },
+ "ARLBench: formula, median relative error per landscape, low": {
+  "1": 0.28924784649717467,
+  "2": 0.28844548313989415,
+  "3": 0.28820850787402486
+ },
+ "ARLBench: formula, median relative error per landscape, high": {
+  "1": 0.4189606772455282,
+  "2": 0.418953870671396,
+  "3": 0.41896858840539075
+ },
+ "Risk-Aware ARLBench: inflation, own standard errors, median, best of 4 on 3": {
+  "1": 0.48797203372482717,
+  "2": 0.4894145147398708,
+  "3": 0.4891492068155709
+ },
+ "Risk-Aware ARLBench: inflation, pooled seed SDs, median, best of 4 on 3": {
+  "1": 0.22578728791649388,
+  "2": 0.2253815523384005,
+  "3": 0.22536418315396886
+ },
+ "Risk-Aware ARLBench: own standard errors, quartiles, best of 4 on 3": {
+  "1": [
+   0.3313394605309715,
+   0.898047913608969
+  ],
+  "2": [
+   0.33139244063800943,
+   0.8969609630068855
+  ],
+  "3": [
+   0.3311569407491337,
+   0.8976922072718698
+  ]
+ },
+ "Risk-Aware ARLBench: zero-error-bar landscapes, best of 4 on 3": {
+  "1": 9,
+  "2": 9,
+  "3": 9
+ },
+ "Risk-Aware ARLBench: inflation, own standard errors, median, best of 4 on 5": {
+  "1": 0.38224811587407115,
+  "2": 0.38158371115878936,
+  "3": 0.3821045068933031
+ },
+ "Risk-Aware ARLBench: inflation, pooled seed SDs, median, best of 4 on 5": {
+  "1": 0.16074468786555463,
+  "2": 0.16056842471176236,
+  "3": 0.16066452177836546
+ },
+ "Risk-Aware ARLBench: own standard errors, quartiles, best of 4 on 5": {
+  "1": [
+   0.2506383941911422,
+   0.7064787617208861
+  ],
+  "2": [
+   0.25054008117824633,
+   0.7054456383979337
+  ],
+  "3": [
+   0.25090653128592677,
+   0.706301732881693
+  ]
+ },
+ "Risk-Aware ARLBench: zero-error-bar landscapes, best of 4 on 5": {
+  "1": 7,
+  "2": 7,
+  "3": 7
+ },
+ "Risk-Aware ARLBench: inflation, own standard errors, median, best of 8 on 3": {
+  "1": 0.7510303362705988,
+  "2": 0.7507863173861982,
+  "3": 0.7500243779110745
+ },
+ "Risk-Aware ARLBench: inflation, pooled seed SDs, median, best of 8 on 3": {
+  "1": 0.3902113513023204,
+  "2": 0.39043259663876684,
+  "3": 0.3903828678372568
+ },
+ "Risk-Aware ARLBench: own standard errors, quartiles, best of 8 on 3": {
+  "1": [
+   0.4467104758106719,
+   2.0362025934986088
+  ],
+  "2": [
+   0.44681359294426365,
+   2.0338318681948144
+  ],
+  "3": [
+   0.44651717610762015,
+   2.0336651927605818
+  ]
+ },
+ "Risk-Aware ARLBench: zero-error-bar landscapes, best of 8 on 3": {
+  "1": 7,
+  "2": 7,
+  "3": 7
+ },
+ "Risk-Aware ARLBench: inflation, own standard errors, median, best of 8 on 5": {
+  "1": 0.5854902588168676,
+  "2": 0.5857568210023446,
+  "3": 0.585247835260146
+ },
+ "Risk-Aware ARLBench: inflation, pooled seed SDs, median, best of 8 on 5": {
+  "1": 0.27036865181121966,
+  "2": 0.2702768127635199,
+  "3": 0.2703131864244683
+ },
+ "Risk-Aware ARLBench: own standard errors, quartiles, best of 8 on 5": {
+  "1": [
+   0.35626871486538525,
+   1.3556057097674477
+  ],
+  "2": [
+   0.3557241655103492,
+   1.3526640930910838
+  ],
+  "3": [
+   0.35625651002072867,
+   1.3540905187040602
+  ]
+ },
+ "Risk-Aware ARLBench: zero-error-bar landscapes, best of 8 on 5": {
+  "1": 5,
+  "2": 5,
+  "3": 5
+ },
+ "Risk-Aware ARLBench: inflation, own standard errors, median, best of 16 on 3": {
+  "1": 1.0157549634473158,
+  "2": 1.0145176449880229,
+  "3": 1.0155436489003693
+ },
+ "Risk-Aware ARLBench: inflation, pooled seed SDs, median, best of 16 on 3": {
+  "1": 0.5467214363042422,
+  "2": 0.546911125274081,
+  "3": 0.5471769875315656
+ },
+ "Risk-Aware ARLBench: own standard errors, quartiles, best of 16 on 3": {
+  "1": [
+   0.6128871248594598,
+   4.997670815067624
+  ],
+  "2": [
+   0.6130713545407074,
+   4.995459156041629
+  ],
+  "3": [
+   0.613238932632516,
+   4.994864527884446
+  ]
+ },
+ "Risk-Aware ARLBench: zero-error-bar landscapes, best of 16 on 3": {
+  "1": 5,
+  "2": 5,
+  "3": 5
+ },
+ "Risk-Aware ARLBench: inflation, own standard errors, median, best of 16 on 5": {
+  "1": 0.823424501472028,
+  "2": 0.8233270901672232,
+  "3": 0.8235570115317218
+ },
+ "Risk-Aware ARLBench: inflation, pooled seed SDs, median, best of 16 on 5": {
+  "1": 0.3396516862918961,
+  "2": 0.3399921714339087,
+  "3": 0.3400574064720609
+ },
+ "Risk-Aware ARLBench: own standard errors, quartiles, best of 16 on 5": {
+  "1": [
+   0.477740990478006,
+   2.8223425938833735
+  ],
+  "2": [
+   0.4775582303421243,
+   2.8180332600939284
+  ],
+  "3": [
+   0.4776372953334578,
+   2.8207986843748363
+  ]
+ },
+ "Risk-Aware ARLBench: zero-error-bar landscapes, best of 16 on 5": {
+  "1": 5,
+  "2": 5,
+  "3": 5
+ },
+ "Risk-Aware ARLBench: own standard errors, six sizes, low": {
+  "1": 0.38224811587407115,
+  "2": 0.38158371115878936,
+  "3": 0.3821045068933031
+ },
+ "Risk-Aware ARLBench: own standard errors, six sizes, high": {
+  "1": 1.0157549634473158,
+  "2": 1.0145176449880229,
+  "3": 1.0155436489003693
+ },
+ "Risk-Aware ARLBench: pooled seed SDs, six sizes, low": {
+  "1": 0.16074468786555463,
+  "2": 0.16056842471176236,
+  "3": 0.16066452177836546
+ },
+ "Risk-Aware ARLBench: pooled seed SDs, six sizes, high": {
+  "1": 0.5467214363042422,
+  "2": 0.546911125274081,
+  "3": 0.5471769875315656
+ },
+ "Risk-Aware ARLBench: formula / measured, ratio of medians, low": {
+  "1": 0.8759407175300279,
+  "2": 0.8786178658784325,
+  "3": 0.877656105029793
+ },
+ "Risk-Aware ARLBench: formula / measured, ratio of medians, high": {
+  "1": 1.2363075498054934,
+  "2": 1.2427495465253764,
+  "3": 1.2420883780410217
+ },
+ "Risk-Aware ARLBench: formula, median relative error per landscape, low": {
+  "1": 0.22242241087320233,
+  "2": 0.22282688531818037,
+  "3": 0.22351042677723126
+ },
+ "Risk-Aware ARLBench: formula, median relative error per landscape, high": {
+  "1": 0.331364497444407,
+  "2": 0.325953227337274,
+  "3": 0.3186711802634591
+ },
+ "example: median landscape of Risk-Aware ARLBench at best of 16 on 3": {
+  "1": "dqn_cc_acrobot",
+  "2": "dqn_cc_acrobot",
+  "3": "dqn_cc_acrobot"
+ },
+ "example: DQN on Acrobot, best of 16 on 3, search_time_score": {
+  "1": -150.19917521486164,
+  "2": -150.2229592306804,
+  "3": -150.20868627502458
+ },
+ "example: DQN on Acrobot, best of 16 on 3, held_out_mean": {
+  "1": -188.62662003316896,
+  "2": -188.61393987845315,
+  "3": -188.62550737125355
+ },
+ "example: DQN on Acrobot, best of 16 on 3, inflation_raw": {
+  "1": 38.42744481830734,
+  "2": 38.39098064777279,
+  "3": 38.416821096228965
+ },
+ "example: DQN on Acrobot, best of 16 on 3, own_se_raw": {
+  "1": 37.83141230035492,
+  "2": 37.841609593913,
+  "3": 37.828823150857865
+ },
+ "example: PPO on Acrobot, best of 16 on 3, search_time_score": {
+  "1": -85.04709021483781,
+  "2": -85.04981202408133,
+  "3": -85.05012582330372
+ },
+ "example: PPO on Acrobot, best of 16 on 3, held_out_mean": {
+  "1": -103.97473069893161,
+  "2": -103.95304284544297,
+  "3": -103.96293554319959
+ },
+ "example: PPO on Acrobot, best of 16 on 3, inflation_raw": {
+  "1": 18.9276404840938,
+  "2": 18.903230821361635,
+  "3": 18.912809719895883
+ },
+ "example: PPO on Acrobot, best of 16 on 3, own_se_raw": {
+  "1": 2.2183735224723318,
+  "2": 2.2202767321183696,
+  "3": 2.220553379065468
+ },
+ "example: reported gap, PPO minus DQN": {
+  "1": 65.15208500002383,
+  "2": 65.17314720659907,
+  "3": 65.15856045172086
+ },
+ "example: held-out gap, PPO minus DQN": {
+  "1": 84.65188933423735,
+  "2": 84.66089703301019,
+  "3": 84.66257182805396
+ },
+ "normal baseline, 3 seeds": {
+  "1": 0.9454023431813019,
+  "2": 0.9454023431813019,
+  "3": 0.9454023431813019
+ },
+ "normal baseline, 5 seeds": {
+  "1": 0.9380532306860592,
+  "2": 0.9380532306860592,
+  "3": 0.9380532306860592
+ },
+ "fresh at m = n better than search-time, landscapes of 19, best of 4 on 3": {
+  "1": 16,
+  "2": 16,
+  "3": 16
+ },
+ "fresh at m = n + 2 better, landscapes of 19, best of 4 on 3": {
+  "1": 19,
+  "2": 19,
+  "3": 19
+ },
+ "pooled better than search-time, landscapes of 19, best of 4 on 3": {
+  "1": 19,
+  "2": 19,
+  "3": 19
+ },
+ "coverage without selection, median landscape, best of 4 on 3": {
+  "1": 0.7790931630923191,
+  "2": 0.7776775356519158,
+  "3": 0.7776602376014609
+ },
+ "closest landscape: |fresh - search| / Monte Carlo s.e., best of 4 on 3": {
+  "1": 4.010735342885118,
+  "2": 3.1382905009708275,
+  "3": 4.864148645584189
+ },
+ "fresh at m = n better than search-time, landscapes of 19, best of 4 on 5": {
+  "1": 16,
+  "2": 16,
+  "3": 16
+ },
+ "fresh at m = n + 2 better, landscapes of 19, best of 4 on 5": {
+  "1": 19,
+  "2": 19,
+  "3": 19
+ },
+ "pooled better than search-time, landscapes of 19, best of 4 on 5": {
+  "1": 19,
+  "2": 19,
+  "3": 19
+ },
+ "coverage without selection, median landscape, best of 4 on 5": {
+  "1": 0.8054009549210741,
+  "2": 0.8056026033266417,
+  "3": 0.8062100136579072
+ },
+ "closest landscape: |fresh - search| / Monte Carlo s.e., best of 4 on 5": {
+  "1": 2.1380006025007985,
+  "2": 1.5541083737787569,
+  "3": 0.30891089454505927
+ },
+ "fresh at m = n better than search-time, landscapes of 19, best of 8 on 3": {
+  "1": 16,
+  "2": 16,
+  "3": 16
+ },
+ "fresh at m = n + 2 better, landscapes of 19, best of 8 on 3": {
+  "1": 19,
+  "2": 19,
+  "3": 19
+ },
+ "pooled better than search-time, landscapes of 19, best of 8 on 3": {
+  "1": 19,
+  "2": 19,
+  "3": 19
+ },
+ "coverage without selection, median landscape, best of 8 on 3": {
+  "1": 0.75779531430693,
+  "2": 0.7578993917513389,
+  "3": 0.7581107690554485
+ },
+ "closest landscape: |fresh - search| / Monte Carlo s.e., best of 8 on 3": {
+  "1": 6.585895071432327,
+  "2": 6.760523885359437,
+  "3": 5.270711777574432
+ },
+ "fresh at m = n better than search-time, landscapes of 19, best of 8 on 5": {
+  "1": 16,
+  "2": 16,
+  "3": 16
+ },
+ "fresh at m = n + 2 better, landscapes of 19, best of 8 on 5": {
+  "1": 19,
+  "2": 19,
+  "3": 19
+ },
+ "pooled better than search-time, landscapes of 19, best of 8 on 5": {
+  "1": 19,
+  "2": 19,
+  "3": 19
+ },
+ "coverage without selection, median landscape, best of 8 on 5": {
+  "1": 0.771406901730598,
+  "2": 0.7717684522531961,
+  "3": 0.7715817301057343
+ },
+ "closest landscape: |fresh - search| / Monte Carlo s.e., best of 8 on 5": {
+  "1": 2.790802054924749,
+  "2": 1.9925939016943437,
+  "3": 0.914834795743081
+ },
+ "fresh at m = n better than search-time, landscapes of 19, best of 16 on 3": {
+  "1": 17,
+  "2": 16,
+  "3": 16
+ },
+ "fresh at m = n + 2 better, landscapes of 19, best of 16 on 3": {
+  "1": 19,
+  "2": 19,
+  "3": 19
+ },
+ "pooled better than search-time, landscapes of 19, best of 16 on 3": {
+  "1": 19,
+  "2": 19,
+  "3": 19
+ },
+ "coverage without selection, median landscape, best of 16 on 3": {
+  "1": 0.763923250783721,
+  "2": 0.7637391823232068,
+  "3": 0.7645500342259974
+ },
+ "closest landscape: |fresh - search| / Monte Carlo s.e., best of 16 on 3": {
+  "1": 0.017548515115511903,
+  "2": 1.7700672526851557,
+  "3": 0.6624739117695876
+ },
+ "fresh at m = n better than search-time, landscapes of 19, best of 16 on 5": {
+  "1": 16,
+  "2": 16,
+  "3": 16
+ },
+ "fresh at m = n + 2 better, landscapes of 19, best of 16 on 5": {
+  "1": 19,
+  "2": 19,
+  "3": 19
+ },
+ "pooled better than search-time, landscapes of 19, best of 16 on 5": {
+  "1": 19,
+  "2": 19,
+  "3": 19
+ },
+ "coverage without selection, median landscape, best of 16 on 5": {
+  "1": 0.7865567099885115,
+  "2": 0.7857799065224322,
+  "3": 0.7862557460203545
+ },
+ "closest landscape: |fresh - search| / Monte Carlo s.e., best of 16 on 5": {
+  "1": 5.055063398604106,
+  "2": 3.839786847061159,
+  "3": 4.061369765542346
+ },
+ "coverage without selection, median landscape, low": {
+  "1": 0.75779531430693,
+  "2": 0.7578993917513389,
+  "3": 0.7581107690554485
+ },
+ "coverage without selection, median landscape, high": {
+  "1": 0.8054009549210741,
+  "2": 0.8056026033266417,
+  "3": 0.8062100136579072
+ },
+ "Risk-Aware ARLBench: environments with two algorithms": {
+  "1": 9,
+  "2": 9,
+  "3": 9
+ },
+ "Risk-Aware ARLBench: 16 against 4 on 3 seeds, larger search reported ahead, %": {
+  "1": 66.22019444444445,
+  "2": 66.19702777777778,
+  "3": 66.2126111111111
+ },
+ "Risk-Aware ARLBench: 16 against 4 on 3 seeds, larger search ahead on held-out seeds, %": {
+  "1": 59.742305555555554,
+  "2": 59.74694444444445,
+  "3": 59.740361111111106
+ },
+ "Risk-Aware ARLBench: 16 against 4 on 3 seeds, larger search reported ahead on fresh seeds, %": {
+  "1": 59.46958333333333,
+  "2": 59.511027777777784,
+  "3": 59.46963888888887
+ },
+ "Risk-Aware ARLBench: 16 against 4 on 3 seeds, larger search reported ahead but behind on held-out seeds, %": {
+  "1": 11.052638888888888,
+  "2": 11.073416666666667,
+  "3": 11.06622222222222
+ },
+ "Risk-Aware ARLBench: equal searches, best of 4 on 3, misordered by search-time scores, median environment, %": {
+  "1": 10.574,
+  "2": 10.756,
+  "3": 10.5995
+ },
+ "Risk-Aware ARLBench: equal searches, best of 4 on 3, misordered by fresh-seed means, median environment, %": {
+  "1": 10.2575,
+  "2": 10.269,
+  "3": 10.514
+ },
+ "Risk-Aware ARLBench: equal searches, best of 8 on 3, misordered by search-time scores, median environment, %": {
+  "1": 12.632499999999999,
+  "2": 12.744,
+  "3": 12.7865
+ },
+ "Risk-Aware ARLBench: equal searches, best of 8 on 3, misordered by fresh-seed means, median environment, %": {
+  "1": 12.466000000000001,
+  "2": 12.299,
+  "3": 12.2645
+ },
+ "Risk-Aware ARLBench: equal searches, best of 16 on 3, misordered by search-time scores, median environment, %": {
+  "1": 14.4745,
+  "2": 14.491000000000001,
+  "3": 14.652999999999999
+ },
+ "Risk-Aware ARLBench: equal searches, best of 16 on 3, misordered by fresh-seed means, median environment, %": {
+  "1": 13.642499999999998,
+  "2": 13.392000000000001,
+  "3": 13.544999999999998
+ },
+ "Risk-Aware ARLBench: 16 against 4 on 5 seeds, larger search reported ahead, %": {
+  "1": 65.97522222222221,
+  "2": 65.97205555555557,
+  "3": 65.97202777777778
+ },
+ "Risk-Aware ARLBench: 16 against 4 on 5 seeds, larger search ahead on held-out seeds, %": {
+  "1": 61.492416666666664,
+  "2": 61.497749999999996,
+  "3": 61.46966666666667
+ },
+ "Risk-Aware ARLBench: 16 against 4 on 5 seeds, larger search reported ahead on fresh seeds, %": {
+  "1": 60.92411111111111,
+  "2": 60.95155555555556,
+  "3": 60.94902777777777
+ },
+ "Risk-Aware ARLBench: 16 against 4 on 5 seeds, larger search reported ahead but behind on held-out seeds, %": {
+  "1": 8.231319444444445,
+  "2": 8.250666666666667,
+  "3": 8.27425
+ },
+ "Risk-Aware ARLBench: equal searches, best of 4 on 5, misordered by search-time scores, median environment, %": {
+  "1": 8.459,
+  "2": 8.5325,
+  "3": 8.623
+ },
+ "Risk-Aware ARLBench: equal searches, best of 4 on 5, misordered by fresh-seed means, median environment, %": {
+  "1": 8.302,
+  "2": 8.302,
+  "3": 8.472
+ },
+ "Risk-Aware ARLBench: equal searches, best of 8 on 5, misordered by search-time scores, median environment, %": {
+  "1": 9.984,
+  "2": 9.945,
+  "3": 10.2575
+ },
+ "Risk-Aware ARLBench: equal searches, best of 8 on 5, misordered by fresh-seed means, median environment, %": {
+  "1": 10.5585,
+  "2": 10.474,
+  "3": 10.6035
+ },
+ "Risk-Aware ARLBench: equal searches, best of 16 on 5, misordered by search-time scores, median environment, %": {
+  "1": 11.086,
+  "2": 11.2255,
+  "3": 11.2895
+ },
+ "Risk-Aware ARLBench: equal searches, best of 16 on 5, misordered by fresh-seed means, median environment, %": {
+  "1": 10.7915,
+  "2": 10.81,
+  "3": 10.9125
+ },
+ "Risk-Aware ARLBench: equal searches, search-time, low, %": {
+  "1": 8.459,
+  "2": 8.5325,
+  "3": 8.623
+ },
+ "Risk-Aware ARLBench: equal searches, search-time, high, %": {
+  "1": 14.4745,
+  "2": 14.491000000000001,
+  "3": 14.652999999999999
+ },
+ "Risk-Aware ARLBench: equal searches, fresh, low, %": {
+  "1": 8.302,
+  "2": 8.302,
+  "3": 8.472
+ },
+ "Risk-Aware ARLBench: equal searches, fresh, high, %": {
+  "1": 13.642499999999998,
+  "2": 13.392000000000001,
+  "3": 13.544999999999998
+ },
+ "ARLBench: environments with two algorithms": {
+  "1": 21,
+  "2": 21,
+  "3": 21
+ },
+ "ARLBench: 16 against 4 on 3 seeds, larger search reported ahead, %": {
+  "1": 70.19967857142856,
+  "2": 70.20448809523809,
+  "3": 70.2082380952381
+ },
+ "ARLBench: 16 against 4 on 3 seeds, larger search ahead on held-out seeds, %": {
+  "1": 66.67085714285713,
+  "2": 66.6867738095238,
+  "3": 66.64935714285714
+ },
+ "ARLBench: 16 against 4 on 3 seeds, larger search reported ahead on fresh seeds, %": {
+  "1": 66.55111904761904,
+  "2": 66.58664285714285,
+  "3": 66.56740476190475
+ },
+ "ARLBench: 16 against 4 on 3 seeds, larger search reported ahead but behind on held-out seeds, %": {
+  "1": 7.746452380952381,
+  "2": 7.71985119047619,
+  "3": 7.75977380952381
+ },
+ "ARLBench: equal searches, best of 4 on 3, misordered by search-time scores, median environment, %": {
+  "1": 11.378,
+  "2": 11.2605,
+  "3": 11.2865
+ },
+ "ARLBench: equal searches, best of 4 on 3, misordered by fresh-seed means, median environment, %": {
+  "1": 11.416,
+  "2": 11.3205,
+  "3": 11.522499999999999
+ },
+ "ARLBench: equal searches, best of 8 on 3, misordered by search-time scores, median environment, %": {
+  "1": 9.218,
+  "2": 9.193,
+  "3": 9.447
+ },
+ "ARLBench: equal searches, best of 8 on 3, misordered by fresh-seed means, median environment, %": {
+  "1": 10.651,
+  "2": 10.853,
+  "3": 10.72
+ },
+ "ARLBench: equal searches, best of 16 on 3, misordered by search-time scores, median environment, %": {
+  "1": 8.819,
+  "2": 8.859,
+  "3": 8.951
+ },
+ "ARLBench: equal searches, best of 16 on 3, misordered by fresh-seed means, median environment, %": {
+  "1": 11.336,
+  "2": 11.273,
+  "3": 11.181000000000001
+ },
+ "ARLBench: equal searches, search-time, low, %": {
+  "1": 8.819,
+  "2": 8.859,
+  "3": 8.951
+ },
+ "ARLBench: equal searches, search-time, high, %": {
+  "1": 11.378,
+  "2": 11.2605,
+  "3": 11.2865
+ },
+ "ARLBench: equal searches, fresh, low, %": {
+  "1": 10.651,
+  "2": 10.853,
+  "3": 10.72
+ },
+ "ARLBench: equal searches, fresh, high, %": {
+  "1": 11.416,
+  "2": 11.3205,
+  "3": 11.522499999999999
+ },
+ "ARLBench: 2 seeds against one at 15 runs, percentile rank, mean over landscapes": {
+  "1": -0.04201858368751922,
+  "2": -0.041970989827262585,
+  "3": -0.04197941941131976
+ },
+ "ARLBench: 2 seeds against one at 15 runs, top-quarter seed SDs, mean over landscapes": {
+  "1": -0.5210340712094338,
+  "2": -0.5196751709086939,
+  "3": -0.5211615492421375
+ },
+ "ARLBench: 3 seeds against one at 15 runs, percentile rank, mean over landscapes": {
+  "1": -0.07369466832573035,
+  "2": -0.07366033033440728,
+  "3": -0.0736811999401373
+ },
+ "ARLBench: 3 seeds against one at 15 runs, top-quarter seed SDs, mean over landscapes": {
+  "1": -0.9146421287672224,
+  "2": -0.9138553118367808,
+  "3": -0.9149727275394538
+ },
+ "ARLBench: 5 seeds against one at 15 runs, percentile rank, mean over landscapes": {
+  "1": -0.14332828697065575,
+  "2": -0.14331256485627075,
+  "3": -0.14332489728982703
+ },
+ "ARLBench: 5 seeds against one at 15 runs, top-quarter seed SDs, mean over landscapes": {
+  "1": -1.8840109622463748,
+  "2": -1.8836164169083072,
+  "3": -1.88450262837811
+ },
+ "Risk-Aware ARLBench: 2 seeds against one at 15 runs, percentile rank, mean over landscapes": {
+  "1": -0.010285632842554545,
+  "2": -0.010250163114807002,
+  "3": -0.010211016789934973
+ },
+ "Risk-Aware ARLBench: 2 seeds against one at 15 runs, top-quarter seed SDs, mean over landscapes": {
+  "1": -0.2817570101131341,
+  "2": -0.28108354937083807,
+  "3": -0.28167948220351985
+ },
+ "Risk-Aware ARLBench: 3 seeds against one at 15 runs, percentile rank, mean over landscapes": {
+  "1": -0.029210694979896836,
+  "2": -0.029148594137764817,
+  "3": -0.02908915120805301
+ },
+ "Risk-Aware ARLBench: 3 seeds against one at 15 runs, top-quarter seed SDs, mean over landscapes": {
+  "1": -0.5567890318656145,
+  "2": -0.555870335223038,
+  "3": -0.5564706600911643
+ },
+ "Risk-Aware ARLBench: 5 seeds against one at 15 runs, percentile rank, mean over landscapes": {
+  "1": -0.08961413607637093,
+  "2": -0.08955023194605367,
+  "3": -0.08950470318294851
+ },
+ "Risk-Aware ARLBench: 5 seeds against one at 15 runs, top-quarter seed SDs, mean over landscapes": {
+  "1": -1.2961675927267844,
+  "2": -1.2951675119395294,
+  "3": -1.2957948016524936
+ }
+}

@@ -1,0 +1,109 @@
+exact normal-data baseline for coverage against a 30-seed truth: n = 3: 0.9454, n = 5: 0.9381
+
+## Family of 30: as_fixed_in_rev7_hier (coverage without selection against 0.95)
+
+### 9 degrees of freedom (t quantile 2.262); interval width over the environment-resampled interval of the median: median over the 30 quantities 1.44 (range 0.59 to 4.75); the six 'with against without selection' rows: 1.05, 1.29, 2.03, 2.27, 1.32, 1.75
+| Difference | cells of 6 whose interval excludes zero | cells of 6 with Holm-adjusted p < 0.05 (family of 30) | Holm-adjusted p, smallest to largest over the six cells |
+|---|---|---|---|
+| Q1 error: fresh at m = n against search-time | 6 | 1 | 0.0419 to 0.1369 |
+| Q2 error: pooled against search-time | 6 | 6 | 0.0000 to 0.0016 |
+| Q3 error: pooled against fresh | 6 | 6 | 0.0001 to 0.0182 |
+| Q4 coverage without selection against the reference | 6 | 6 | 0.0079 to 0.0281 |
+| Q5 coverage with against without selection | 0 | 0 | 1.0000 to 1.0000 |
+
+### 7 degrees of freedom (t quantile 2.365); interval width over the environment-resampled interval of the median: median over the 30 quantities 1.51 (range 0.62 to 4.97); the six 'with against without selection' rows: 1.10, 1.35, 2.13, 2.37, 1.38, 1.83
+| Difference | cells of 6 whose interval excludes zero | cells of 6 with Holm-adjusted p < 0.05 (family of 30) | Holm-adjusted p, smallest to largest over the six cells |
+|---|---|---|---|
+| Q1 error: fresh at m = n against search-time | 6 | 0 | 0.0687 to 0.1766 |
+| Q2 error: pooled against search-time | 6 | 6 | 0.0001 to 0.0052 |
+| Q3 error: pooled against fresh | 6 | 6 | 0.0004 to 0.0355 |
+| Q4 coverage without selection against the reference | 6 | 6 | 0.0187 to 0.0496 |
+| Q5 coverage with against without selection | 0 | 0 | 1.0000 to 1.0000 |
+
+### 7 degrees of freedom, every quantity: mean [95% interval]; p; Holm-adjusted p
+| Quantity | mean [95% interval, 7 d.f.] | p | Holm p | 9 d.f. interval (rev7_hier) |
+|---|---|---|---|---|
+| Q1 RMSE fresh3 - naive, best of 4 on 3 | -0.077 [-0.141, -0.013] | 0.0252 | 0.177 | [-0.139, -0.016] |
+| Q2 RMSE pooled3 - naive, best of 4 on 3 | -0.236 [-0.282, -0.190] | 0.0000 | 0.000 | [-0.280, -0.192] |
+| Q3 RMSE pooled3 - fresh3, best of 4 on 3 | -0.159 [-0.200, -0.118] | 0.0000 | 0.001 | [-0.198, -0.120] |
+| Q4 coverage without selection - 0.95, best of 4 on 3 | -0.163 [-0.236, -0.090] | 0.0012 | 0.022 | [-0.233, -0.093] |
+| Q5 coverage with - without selection, best of 4 on 3 | +0.005 [-0.050, +0.059] | 0.8455 | 1.000 | [-0.047, +0.057] |
+| Q1 RMSE fresh5 - naive, best of 4 on 5 | -0.047 [-0.083, -0.010] | 0.0201 | 0.161 | [-0.082, -0.011] |
+| Q2 RMSE pooled5 - naive, best of 4 on 5 | -0.170 [-0.202, -0.138] | 0.0000 | 0.000 | [-0.201, -0.140] |
+| Q3 RMSE pooled5 - fresh5, best of 4 on 5 | -0.124 [-0.151, -0.096] | 0.0000 | 0.000 | [-0.150, -0.097] |
+| Q4 coverage without selection - 0.95, best of 4 on 5 | -0.133 [-0.191, -0.076] | 0.0009 | 0.019 | [-0.189, -0.078] |
+| Q5 coverage with - without selection, best of 4 on 5 | +0.011 [-0.029, +0.051] | 0.5360 | 1.000 | [-0.027, +0.049] |
+| Q1 RMSE fresh3 - naive, best of 8 on 3 | -0.145 [-0.246, -0.044] | 0.0116 | 0.105 | [-0.242, -0.048] |
+| Q2 RMSE pooled3 - naive, best of 8 on 3 | -0.292 [-0.370, -0.213] | 0.0001 | 0.001 | [-0.367, -0.216] |
+| Q3 RMSE pooled3 - fresh3, best of 8 on 3 | -0.147 [-0.204, -0.090] | 0.0005 | 0.010 | [-0.201, -0.092] |
+| Q4 coverage without selection - 0.95, best of 8 on 3 | -0.164 [-0.246, -0.082] | 0.0022 | 0.035 | [-0.243, -0.085] |
+| Q5 coverage with - without selection, best of 8 on 3 | -0.035 [-0.137, +0.066] | 0.4392 | 1.000 | [-0.133, +0.062] |
+| Q1 RMSE fresh5 - naive, best of 8 on 5 | -0.087 [-0.146, -0.028] | 0.0103 | 0.103 | [-0.144, -0.030] |
+| Q2 RMSE pooled5 - naive, best of 8 on 5 | -0.205 [-0.260, -0.151] | 0.0000 | 0.001 | [-0.257, -0.153] |
+| Q3 RMSE pooled5 - fresh5, best of 8 on 5 | -0.118 [-0.158, -0.078] | 0.0002 | 0.005 | [-0.157, -0.080] |
+| Q4 coverage without selection - 0.95, best of 8 on 5 | -0.136 [-0.201, -0.070] | 0.0018 | 0.030 | [-0.198, -0.073] |
+| Q5 coverage with - without selection, best of 8 on 5 | -0.020 [-0.096, +0.056] | 0.5576 | 1.000 | [-0.093, +0.053] |
+| Q1 RMSE fresh3 - naive, best of 16 on 3 | -0.224 [-0.366, -0.082] | 0.0073 | 0.080 | [-0.360, -0.088] |
+| Q2 RMSE pooled3 - naive, best of 16 on 3 | -0.353 [-0.475, -0.232] | 0.0002 | 0.005 | [-0.470, -0.237] |
+| Q3 RMSE pooled3 - fresh3, best of 16 on 3 | -0.128 [-0.194, -0.063] | 0.0024 | 0.035 | [-0.191, -0.066] |
+| Q4 coverage without selection - 0.95, best of 16 on 3 | -0.166 [-0.258, -0.073] | 0.0038 | 0.050 | [-0.254, -0.077] |
+| Q5 coverage with - without selection, best of 16 on 3 | -0.089 [-0.234, +0.055] | 0.1879 | 1.000 | [-0.228, +0.049] |
+| Q1 RMSE fresh5 - naive, best of 16 on 5 | -0.137 [-0.219, -0.054] | 0.0057 | 0.069 | [-0.216, -0.058] |
+| Q2 RMSE pooled5 - naive, best of 16 on 5 | -0.245 [-0.328, -0.162] | 0.0002 | 0.005 | [-0.325, -0.166] |
+| Q3 RMSE pooled5 - fresh5, best of 16 on 5 | -0.108 [-0.157, -0.059] | 0.0012 | 0.022 | [-0.155, -0.061] |
+| Q4 coverage without selection - 0.95, best of 16 on 5 | -0.140 [-0.216, -0.065] | 0.0032 | 0.045 | [-0.212, -0.068] |
+| Q5 coverage with - without selection, best of 16 on 5 | -0.064 [-0.182, +0.055] | 0.2453 | 1.000 | [-0.177, +0.050] |
+
+## Family of 30: coverage without selection against the normal-data baseline
+
+### 9 degrees of freedom (t quantile 2.262); interval width over the environment-resampled interval of the median: median over the 30 quantities 1.44 (range 0.59 to 4.75); the six 'with against without selection' rows: 1.05, 1.29, 2.03, 2.27, 1.32, 1.75
+| Difference | cells of 6 whose interval excludes zero | cells of 6 with Holm-adjusted p < 0.05 (family of 30) | Holm-adjusted p, smallest to largest over the six cells |
+|---|---|---|---|
+| Q1 error: fresh at m = n against search-time | 6 | 1 | 0.0419 to 0.1369 |
+| Q2 error: pooled against search-time | 6 | 6 | 0.0000 to 0.0016 |
+| Q3 error: pooled against fresh | 6 | 6 | 0.0001 to 0.0207 |
+| Q4 coverage without selection against the reference | 6 | 6 | 0.0118 to 0.0397 |
+| Q5 coverage with against without selection | 0 | 0 | 1.0000 to 1.0000 |
+
+### 7 degrees of freedom (t quantile 2.365); interval width over the environment-resampled interval of the median: median over the 30 quantities 1.51 (range 0.62 to 4.97); the six 'with against without selection' rows: 1.10, 1.35, 2.13, 2.37, 1.38, 1.83
+| Difference | cells of 6 whose interval excludes zero | cells of 6 with Holm-adjusted p < 0.05 (family of 30) | Holm-adjusted p, smallest to largest over the six cells |
+|---|---|---|---|
+| Q1 error: fresh at m = n against search-time | 6 | 0 | 0.0687 to 0.1766 |
+| Q2 error: pooled against search-time | 6 | 6 | 0.0001 to 0.0052 |
+| Q3 error: pooled against fresh | 6 | 6 | 0.0004 to 0.0402 |
+| Q4 coverage without selection against the reference | 6 | 4 | 0.0258 to 0.0664 |
+| Q5 coverage with against without selection | 0 | 0 | 1.0000 to 1.0000 |
+
+### 7 degrees of freedom, every quantity: mean [95% interval]; p; Holm-adjusted p
+| Quantity | mean [95% interval, 7 d.f.] | p | Holm p | 9 d.f. interval (rev7_hier) |
+|---|---|---|---|---|
+| Q1 RMSE fresh3 - naive, best of 4 on 3 | -0.077 [-0.141, -0.013] | 0.0252 | 0.177 | [-0.139, -0.016] |
+| Q2 RMSE pooled3 - naive, best of 4 on 3 | -0.236 [-0.282, -0.190] | 0.0000 | 0.000 | [-0.280, -0.192] |
+| Q3 RMSE pooled3 - fresh3, best of 4 on 3 | -0.159 [-0.200, -0.118] | 0.0000 | 0.001 | [-0.198, -0.120] |
+| Q4 coverage without selection - 0.95, best of 4 on 3 | -0.159 [-0.232, -0.086] | 0.0014 | 0.026 | [-0.229, -0.089] |
+| Q5 coverage with - without selection, best of 4 on 3 | +0.005 [-0.050, +0.059] | 0.8455 | 1.000 | [-0.047, +0.057] |
+| Q1 RMSE fresh5 - naive, best of 4 on 5 | -0.047 [-0.083, -0.010] | 0.0201 | 0.161 | [-0.082, -0.011] |
+| Q2 RMSE pooled5 - naive, best of 4 on 5 | -0.170 [-0.202, -0.138] | 0.0000 | 0.000 | [-0.201, -0.140] |
+| Q3 RMSE pooled5 - fresh5, best of 4 on 5 | -0.124 [-0.151, -0.096] | 0.0000 | 0.000 | [-0.150, -0.097] |
+| Q4 coverage without selection - 0.95, best of 4 on 5 | -0.122 [-0.179, -0.064] | 0.0016 | 0.029 | [-0.177, -0.066] |
+| Q5 coverage with - without selection, best of 4 on 5 | +0.011 [-0.029, +0.051] | 0.5360 | 1.000 | [-0.027, +0.049] |
+| Q1 RMSE fresh3 - naive, best of 8 on 3 | -0.145 [-0.246, -0.044] | 0.0116 | 0.105 | [-0.242, -0.048] |
+| Q2 RMSE pooled3 - naive, best of 8 on 3 | -0.292 [-0.370, -0.213] | 0.0001 | 0.001 | [-0.367, -0.216] |
+| Q3 RMSE pooled3 - fresh3, best of 8 on 3 | -0.147 [-0.204, -0.090] | 0.0005 | 0.010 | [-0.201, -0.092] |
+| Q4 coverage without selection - 0.95, best of 8 on 3 | -0.159 [-0.242, -0.077] | 0.0025 | 0.041 | [-0.238, -0.081] |
+| Q5 coverage with - without selection, best of 8 on 3 | -0.035 [-0.137, +0.066] | 0.4392 | 1.000 | [-0.133, +0.062] |
+| Q1 RMSE fresh5 - naive, best of 8 on 5 | -0.087 [-0.146, -0.028] | 0.0103 | 0.103 | [-0.144, -0.030] |
+| Q2 RMSE pooled5 - naive, best of 8 on 5 | -0.205 [-0.260, -0.151] | 0.0000 | 0.001 | [-0.257, -0.153] |
+| Q3 RMSE pooled5 - fresh5, best of 8 on 5 | -0.118 [-0.158, -0.078] | 0.0002 | 0.005 | [-0.157, -0.080] |
+| Q4 coverage without selection - 0.95, best of 8 on 5 | -0.124 [-0.189, -0.058] | 0.0030 | 0.044 | [-0.186, -0.061] |
+| Q5 coverage with - without selection, best of 8 on 5 | -0.020 [-0.096, +0.056] | 0.5576 | 1.000 | [-0.093, +0.053] |
+| Q1 RMSE fresh3 - naive, best of 16 on 3 | -0.224 [-0.366, -0.082] | 0.0073 | 0.080 | [-0.360, -0.088] |
+| Q2 RMSE pooled3 - naive, best of 16 on 3 | -0.353 [-0.475, -0.232] | 0.0002 | 0.005 | [-0.470, -0.237] |
+| Q3 RMSE pooled3 - fresh3, best of 16 on 3 | -0.128 [-0.194, -0.063] | 0.0024 | 0.040 | [-0.191, -0.066] |
+| Q4 coverage without selection - 0.95, best of 16 on 3 | -0.161 [-0.254, -0.069] | 0.0044 | 0.062 | [-0.250, -0.073] |
+| Q5 coverage with - without selection, best of 16 on 3 | -0.089 [-0.234, +0.055] | 0.1879 | 1.000 | [-0.228, +0.049] |
+| Q1 RMSE fresh5 - naive, best of 16 on 5 | -0.137 [-0.219, -0.054] | 0.0057 | 0.069 | [-0.216, -0.058] |
+| Q2 RMSE pooled5 - naive, best of 16 on 5 | -0.245 [-0.328, -0.162] | 0.0002 | 0.005 | [-0.325, -0.166] |
+| Q3 RMSE pooled5 - fresh5, best of 16 on 5 | -0.108 [-0.157, -0.059] | 0.0012 | 0.024 | [-0.155, -0.061] |
+| Q4 coverage without selection - 0.95, best of 16 on 5 | -0.128 [-0.204, -0.053] | 0.0051 | 0.066 | [-0.200, -0.056] |
+| Q5 coverage with - without selection, best of 16 on 5 | -0.064 [-0.182, +0.055] | 0.2453 | 1.000 | [-0.177, +0.050] |

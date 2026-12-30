@@ -1,0 +1,29 @@
+# datasets are fetched, never committed (see data/fetch.py and THIRD_PARTY.md)
+data/arlbench/
+data/risk_arlbench/
+data/hpo_rl_bench/
+data/taskset/
+data/*/
+data/.cache/
+*.part
+# caches of raw data written by the scripts (never commit these)
+second_implementation/rl1.npz
+second_implementation/rl2.npz
+third_implementation/a6_cache.npz
+third_implementation/a6_raw.npz
+pilots/out/rev7_rl3_cache_*.npz
+pilots/out/rev7_inflation_rl3.npz
+# LaTeX build products
+paper1/arxiv/*.aux
+paper1/arxiv/*.bbl
+paper1/arxiv/*.blg
+paper1/arxiv/*.log
+paper1/arxiv/*.out
+paper1/arxiv/*.pdf
+!paper1/arxiv/main.pdf
+paper1/arxiv/*.txt
+paper1/arxiv/preview*/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store

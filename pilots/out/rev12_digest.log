@@ -1,0 +1,75 @@
+
+## A. RL-2: two tuned winners under equal searches, misordered in % of comparisons, exact tie in the reports charged as half; 9 environments
+
+| Search | Seeds | search-time, median | fresh, median | pooled, median | search-time, mean | fresh, mean | pooled, mean | search-time minus fresh, mean over environments [environment-resampling range], points | same, median | environments above +1 point / below -1 point | smallest to largest environment |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | 10.6 | 10.3 | 7.8 | 13.7 | 12.4 | 9.8 | +1.3 [-1.0, +4.6] | +0.3 | 2 / 1 | -4.1 to +13.1 |
+| best of 4 | 5 | 8.5 | 8.4 | 6.1 | 10.7 | 10.3 | 8.1 | +0.5 [-1.0, +2.6] | -0.0 | 1 / 1 | -3.1 to +7.8 |
+| best of 8 | 3 | 12.7 | 12.4 | 10.1 | 15.8 | 12.7 | 10.4 | +3.1 [-0.2, +8.4] | +0.5 | 4 / 1 | -2.5 to +22.7 |
+| best of 8 | 5 | 10.0 | 10.5 | 7.5 | 12.3 | 10.7 | 8.6 | +1.6 [-0.5, +5.2] | -0.0 | 1 / 1 | -1.4 to +15.5 |
+| best of 16 | 3 | 14.4 | 13.4 | 10.1 | 18.2 | 13.7 | 11.6 | +4.5 [+0.6, +10.5] | +1.0 | 4 / 0 | -0.9 to +26.0 |
+| best of 16 | 5 | 11.1 | 11.0 | 7.7 | 15.0 | 12.0 | 10.0 | +2.9 [-0.1, +8.6] | -0.0 | 2 / 0 | -0.6 to +24.8 |
+
+RL-2, best of 16 on 3 seeds: search-time minus fresh by environment, points (Monte Carlo standard errors of the two rates in brackets): brax_fast +26.0 (0.17, 0.15); cc_cartpole +6.6 (0.19, 0.10); cc_continuous_mountain_car +4.6 (0.19, 0.16); cc_acrobot +3.3 (0.12, 0.11); xland_four_rooms +1.0 (0.13, 0.09); brax_halfcheetah -0.0 (0.01, 0.01); cc_pendulum -0.0 (0.00, 0.01); xland_empty_random -0.0 (0.00, 0.01); cc_mountain_car -0.9 (0.08, 0.08)
+
+RL-2, best of 16 on 5 seeds: search-time minus fresh by environment, points (Monte Carlo standard errors of the two rates in brackets): brax_fast +24.8 (0.20, 0.18); cc_acrobot +1.9 (0.14, 0.12); cc_cartpole +0.7 (0.13, 0.09); xland_four_rooms +0.1 (0.10, 0.09); xland_empty_random -0.0 (0.00, 0.00); cc_pendulum -0.0 (0.00, 0.00); brax_halfcheetah -0.0 (0.00, 0.01); cc_mountain_car -0.4 (0.08, 0.12); cc_continuous_mountain_car -0.6 (0.14, 0.10)
+
+## A. RL-1b: two tuned winners under equal searches, misordered in % of comparisons, exact tie in the reports charged as half; 21 environments
+
+| Search | Seeds | search-time, median | fresh, median | pooled, median | search-time, mean | fresh, mean | pooled, mean | search-time minus fresh, mean over environments [environment-resampling range], points | same, median | environments above +1 point / below -1 point | smallest to largest environment |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | 11.3 | 11.3 | 9.8 | 12.8 | 13.0 | 11.1 | -0.2 [-0.6, +0.1] | -0.0 | 0 / 2 | -2.7 to +1.0 |
+| best of 8 | 3 | 9.3 | 10.7 | 8.9 | 12.9 | 13.0 | 11.0 | -0.1 [-0.6, +0.5] | -0.2 | 3 / 2 | -3.0 to +2.8 |
+| best of 16 | 3 | 9.0 | 11.4 | 8.8 | 13.2 | 13.0 | 11.1 | +0.2 [-0.7, +1.4] | -0.2 | 4 / 5 | -3.5 to +6.9 |
+
+RL-1b, best of 16 on 3 seeds: search-time minus fresh by environment, points (Monte Carlo standard errors of the two rates in brackets): cc_cartpole +6.9 (0.12, 0.12); brax_hopper +5.3 (0.14, 0.13); atari_battle_zone +3.8 (0.13, 0.15); atari_phoenix +1.2 (0.11, 0.14); atari_this_game +0.7 (0.13, 0.15); brax_ant +0.2 (0.10, 0.09); atari_double_dunk +0.1 (0.13, 0.10); minigrid_door_key +0.0 (0.02, 0.01); atari_qbert -0.1 (0.12, 0.11); cc_acrobot -0.2 (0.11, 0.19); minigrid_four_rooms -0.2 (0.08, 0.08); cc_continuous_mountain_car -0.3 (0.02, 0.03); cc_pendulum -0.3 (0.13, 0.13); minigrid_empty_random -0.4 (0.04, 0.04); box2d_lunar_lander -0.7 (0.07, 0.05); cc_mountain_car -1.0 (0.07, 0.07); box2d_continuous_lunar_lander -1.1 (0.06, 0.05); minigrid_unlock -1.6 (0.09, 0.07); box2d_bipedal_walker -1.9 (0.13, 0.14); brax_halfcheetah -2.5 (0.08, 0.09); brax_humanoid -3.5 (0.11, 0.12)
+
+## B. Best of 16 against best of 4: the favoured winner, % of comparisons; means over the combinations of favoured algorithm and environment (18 on RL-2, 42 on RL-1)
+
+| Layout | Seeds | reported ahead | truly ahead | reported ahead on fresh seeds | reported ahead, truly behind | same on fresh seeds | reported ahead, truly behind, ties not charged | same on fresh seeds | median: reported ahead | median: truly ahead | median: reported ahead on fresh |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| RL-2 | 3 | 66.2 | 59.7 | 59.5 | 11.1 | 6.1 | 9.9 | 5.5 | 78.2 | 58.3 | 57.4 |
+| RL-2 | 5 | 66.0 | 61.5 | 60.9 | 8.3 | 4.9 | 8.0 | 4.7 | 79.3 | 67.3 | 61.6 |
+| RL-1b | 3 | 70.2 | 66.7 | 66.6 | 7.8 | 6.0 | 7.0 | 5.3 | 79.0 | 76.5 | 76.3 |
+| RL-1b | 5 | 69.7 | 67.1 | n/a | 6.6 | n/a | 6.1 | n/a | 78.8 | 76.8 | n/a |
+| RL-1 | 3 | 70.2 | 66.7 | n/a | 7.5 | n/a | 6.8 | n/a | 79.0 | 76.5 | n/a |
+| RL-1 | 5 | 69.7 | 67.1 | n/a | 6.3 | n/a | 5.8 | n/a | 78.7 | 76.9 | n/a |
+
+## C. Comparisons in which the two winners' truths are exactly equal (decided by a fair coin in rev8_common.compare), % of comparisons over environments
+
+| Layout | Searches | Seeds | mean | median | largest | environment of the largest | environments above 1% |
+|---|---|---|---|---|---|---|---|
+| RL-2 | 4 against 4 | 3 | 1.23 | 0.00 | 11.0 | cc_mountain_car | 1 of 9 |
+| RL-2 | 8 against 8 | 3 | 0.30 | 0.00 | 2.6 | cc_mountain_car | 1 of 9 |
+| RL-2 | 16 against 16 | 3 | 0.04 | 0.00 | 0.2 | cc_mountain_car | 0 of 9 |
+| RL-2 | 16 against 4 | 3 | 0.28 | 0.00 | 4.3 | cc_mountain_car | 1 of 18 |
+| RL-2 | 4 against 4 | 5 | 0.92 | 0.00 | 8.3 | cc_mountain_car | 1 of 9 |
+| RL-2 | 8 against 8 | 5 | 0.16 | 0.00 | 1.4 | cc_mountain_car | 1 of 9 |
+| RL-2 | 16 against 16 | 5 | 0.01 | 0.00 | 0.1 | cc_mountain_car | 0 of 9 |
+| RL-2 | 16 against 4 | 5 | 0.16 | 0.00 | 2.5 | cc_mountain_car | 1 of 18 |
+| RL-1b | 4 against 4 | 3 | 3.44 | 0.00 | 42.6 | minigrid_unlock | 4 of 21 |
+| RL-1b | 8 against 8 | 3 | 1.44 | 0.00 | 22.0 | minigrid_unlock | 4 of 21 |
+| RL-1b | 16 against 16 | 3 | 0.54 | 0.00 | 6.8 | minigrid_unlock | 2 of 21 |
+| RL-1b | 16 against 4 | 3 | 1.68 | 0.00 | 41.7 | minigrid_unlock | 6 of 42 |
+| RL-1b | 4 against 4 | 5 | 3.17 | 0.00 | 39.8 | minigrid_unlock | 4 of 21 |
+| RL-1b | 8 against 8 | 5 | 1.28 | 0.00 | 19.5 | minigrid_unlock | 4 of 21 |
+| RL-1b | 16 against 16 | 5 | 0.53 | 0.00 | 5.9 | minigrid_unlock | 2 of 21 |
+| RL-1b | 16 against 4 | 5 | 1.53 | 0.00 | 38.6 | minigrid_unlock | 6 of 42 |
+| RL-1 | 4 against 4 | 3 | 3.14 | 0.00 | 39.7 | minigrid_unlock | 3 of 21 |
+| RL-1 | 8 against 8 | 3 | 1.20 | 0.00 | 19.5 | minigrid_unlock | 4 of 21 |
+| RL-1 | 16 against 16 | 3 | 0.38 | 0.00 | 5.6 | minigrid_unlock | 2 of 21 |
+| RL-1 | 16 against 4 | 3 | 1.47 | 0.00 | 38.8 | minigrid_unlock | 6 of 42 |
+| RL-1 | 4 against 4 | 5 | 2.83 | 0.00 | 36.4 | minigrid_unlock | 3 of 21 |
+| RL-1 | 8 against 8 | 5 | 1.04 | 0.00 | 16.9 | minigrid_unlock | 4 of 21 |
+| RL-1 | 16 against 16 | 5 | 0.35 | 0.00 | 4.7 | minigrid_unlock | 2 of 21 |
+| RL-1 | 16 against 4 | 5 | 1.30 | 0.00 | 35.3 | minigrid_unlock | 6 of 42 |
+RL-2, equal searches, six cells: mean over environments 0.01% to 1.23%; largest single environment 11.0% (best of 4: 11.0%, best of 16: 0.2%)
+RL-1b, equal searches, six cells: mean over environments 0.53% to 3.44%; largest single environment 42.6% (best of 4: 42.6%, best of 16: 6.8%)
+RL-1, equal searches, six cells: mean over environments 0.35% to 3.14%; largest single environment 39.7% (best of 4: 39.7%, best of 16: 5.6%)
+
+## D. Ranges over cells quoted in Section 5
+
+RL-2: over its 6 cells with fresh seeds, medians: search-time 8.5 to 14.4, fresh 8.4 to 13.4, pooled 6.1 to 10.1; means: search-time 10.7 to 18.2, fresh 10.3 to 13.7, pooled 8.1 to 11.6; mean difference search-time minus fresh +0.5 to +4.5 points; pooled lowest by median in 6 and by mean in 6 of 6 cells; cells whose range of the mean difference excludes zero: ['16|3']
+RL-1b: over its 3 cells with fresh seeds, medians: search-time 9.0 to 11.3, fresh 10.7 to 11.4, pooled 8.8 to 9.8; means: search-time 12.8 to 13.2, fresh 13.0 to 13.0, pooled 11.0 to 11.1; mean difference search-time minus fresh -0.2 to +0.2 points; pooled lowest by median in 3 and by mean in 3 of 3 cells; cells whose range of the mean difference excludes zero: []
+
+wrote pilots/out/rev12_digest.json

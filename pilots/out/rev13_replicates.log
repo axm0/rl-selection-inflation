@@ -1,0 +1,596 @@
+run 1 (this repository): 2598 checks of part A; TOTAL: 2598 pass, 0 fail, 0 skipped, 0 pending, of 2598 checks; 1 s | (only the abstract's and Table 1's checks and any failure are listed above; --verbose lists all)
+run 2 (replicate tree): 2516 checks of part A; TOTAL: 2107 pass, 409 fail, 0 skipped, 0 pending, of 2516 checks; 1 s | (only the abstract's and Table 1's checks and any failure are listed above; --verbose lists all)
+run 3 (replicate tree): 2516 checks of part A; TOTAL: 2110 pass, 406 fail, 0 skipped, 0 pending, of 2516 checks; 1 s | (only the abstract's and Table 1's checks and any failure are listed above; --verbose lists all)
+
+2516 numeric checks; 1174 differ between the runs; 542 differ at the precision the paper prints
+
+| Table or section | checks | Monte Carlo | differ at the printed precision | largest SD between runs | the same in units of the last printed digit |
+|---|---|---|---|---|---|
+| Abstract | 74 | 4 | 1 | 0.5774 | 0.58 |
+| Appendix A | 158 | 44 | 19 | 0.4467 | 10.46 |
+| Appendix B | 55 | 19 | 13 | 0.9819 | 1.50 |
+| Appendix C | 18 | 1 | 0 | 0.0001 | 0.01 |
+| Appendix D | 22 | 13 | 7 | 0.5774 | 0.74 |
+| Appendix E | 19 | 8 | 3 | 0.5774 | 0.58 |
+| Appendix F | 195 | 115 | 57 | 0.5774 | 1.93 |
+| Appendix G | 6 | 4 | 1 | 0.004165 | 0.42 |
+| Appendix H | 8 | 6 | 1 | 0.000763 | 0.08 |
+| Appendix I | 2 | 0 | 0 | 0 | 0.00 |
+| Section 1 | 42 | 0 | 0 | 0 | 0.00 |
+| Section 2 | 10 | 0 | 0 | 0 | 0.00 |
+| Section 3.1 | 53 | 23 | 4 | 0.05606 | 0.41 |
+| Section 3.2 | 39 | 22 | 5 | 1.155 | 1.15 |
+| Section 4.1 | 95 | 25 | 20 | 9.492 | 9.49 |
+| Section 4.2 | 42 | 22 | 11 | 0.06309 | 1.48 |
+| Section 5 | 62 | 50 | 24 | 0.5774 | 1.51 |
+| Section 6 | 25 | 10 | 4 | 1.033 | 1.03 |
+| Section 8 | 18 | 6 | 3 | 0.5774 | 0.58 |
+| Table 1 | 24 | 0 | 0 | 0 | 0.00 |
+| Table 2 | 88 | 43 | 4 | 0.00125 | 0.61 |
+| Table 3 | 48 | 23 | 0 | 0.002646 | 0.06 |
+| Table 4 | 61 | 60 | 17 | 0.002571 | 2.22 |
+| Table 5 | 63 | 61 | 23 | 0.002695 | 1.13 |
+| Table 6 | 67 | 65 | 38 | 0.1333 | 1.33 |
+| Table A1 | 49 | 1 | 0 | 0.09873 | 0.10 |
+| Table A2 | 43 | 1 | 1 | 1 | 1.00 |
+| Table A3 | 211 | 0 | 0 | 0 | 0.00 |
+| Table A4 | 96 | 0 | 0 | 0 | 0.00 |
+| Table A5 | 4 | 0 | 0 | 0 | 0.00 |
+| Table A6 | 2 | 0 | 0 | 0 | 0.00 |
+| Table B1 | 92 | 48 | 23 | 1.063 | 1.06 |
+| Table B2 | 38 | 24 | 4 | 0.3606 | 0.36 |
+| Table C1 | 45 | 22 | 4 | 0.02012 | 1.65 |
+| Table D1 | 40 | 29 | 25 | 0.5774 | 2.21 |
+| Table E1 | 54 | 42 | 13 | 0.03153 | 1.15 |
+| Table E2 | 18 | 18 | 8 | 0.000525 | 0.53 |
+| Table F1 | 80 | 78 | 69 | 0.2675 | 2.68 |
+| Table F2 | 100 | 90 | 59 | 0.2772 | 2.77 |
+| Table F3 | 20 | 20 | 10 | 0.0542 | 0.78 |
+| Table F4 | 120 | 118 | 30 | 0.0142 | 1.42 |
+| Table G1 | 126 | 48 | 40 | 1.528 | 1.77 |
+| Tables A3 and A4 | 2 | 0 | 0 | 0 | 0.00 |
+| other | 82 | 11 | 1 | 0.08156 | 0.41 |
+
+Checks that differ at the printed precision (id: paper | runs | label):
+  SA.mc.T4.value: 1.0154 | 1.01544, 1.01521, 1.01535 | Appendix A: median of Table 3 at best of 16 on 3, Risk-Aware ARLBench, all subsets pooled
+  T3.RL-2.k4n5.measured: 0.160 | 0.16045, 0.16051, 0.16088 | Table 2, best of 4 on 5, Risk-Aware ARLBench measured (median of the per-landscape values)
+  T3.RL-2.k4n5.formula: 0.176 | 0.17642, 0.17643, 0.17652 | Table 2, best of 4 on 5, Risk-Aware ARLBench formula (median of the per-landscape values)
+  T3.RL-2.k16n3.formula: 0.481 | 0.48135, 0.48139, 0.48163 | Table 2, best of 16 on 3, Risk-Aware ARLBench formula (median of the per-landscape values)
+  T3.RL-2.k64n3.measured: 0.838 | 0.83752, 0.83781, 0.83869 | Table 2, best of 64 on 3, Risk-Aware ARLBench measured (median of the per-landscape values)
+  S3.below1.lo: 5% | 5.47215, 5.4026, 5.51718 | Appendix B: ... more than one below, low
+  S3.RL-3.hi: 0.87 | 0.8654, 0.865, 0.8651 | Section 3.1 / abstract of Appendix C: HPO-RL-Bench inflation in own standard errors, six search sizes, high
+  S3.narrow.RL-1.quarter: 1.01 | 1.0059, 0.9999, 0.9959 | ... top quarter, ARLBench
+  S3.narrow.RL-2.quarter: 1.19 | 1.186, 1.1747, 1.1721 | ... top quarter, Risk-Aware ARLBench
+  S3.ratio12.hi: 1.43 | 1.4311, 1.4248, 1.4296 | Section 3.2: the ratio over all twelve search sizes, high
+  TB1.RL-1.k4.correlation: -0.32 | -0.3234, -0.3261, -0.336 | Table B1, best of 4 on 3, ARLBench: correlation
+  TB1.RL-1.k4.interval_low: -0.7 | -0.656, -0.644, -0.669 | Table B1, best of 4 on 3, ARLBench: interval low
+  TB1.RL-1.k4.interval_high: +0.1 | 0.055, 0.073, 0.049 | Table B1, best of 4 on 3, ARLBench: interval high
+  TB1.RL-1.k4.err_corrected: 30% | 30.4369, 30.6033, 30.547 | Table B1, best of 4 on 3, ARLBench: out-of-sample error, corrected by the ratio
+  TB1.RL-2.k4.correlation: -0.06 | -0.0561, -0.0491, -0.0667 | Table B1, best of 4 on 3, Risk-Aware ARLBench: correlation
+  TB1.RL-2.k4.interval_low: -0.5 | -0.52, -0.547, -0.567 | Table B1, best of 4 on 3, Risk-Aware ARLBench: interval low
+  TB1.RL-2.k4.interval_high: +0.4 | 0.412, 0.465, 0.452 | Table B1, best of 4 on 3, Risk-Aware ARLBench: interval high
+  TB1.RL-2.k4.err_formula: 24% | 24.2112, 22.5652, 24.5534 | Table B1, best of 4 on 3, Risk-Aware ARLBench: out-of-sample error, formula
+  TB1.RL-2.k4.err_corrected: 25% | 25.1056, 24.345, 24.6273 | Table B1, best of 4 on 3, Risk-Aware ARLBench: out-of-sample error, corrected by the ratio
+  TB1.RL-1.k8.correlation: -0.60 | -0.6026, -0.6007, -0.6052 | Table B1, best of 8 on 3, ARLBench: correlation
+  TB1.RL-2.k8.correlation: -0.59 | -0.586, -0.5772, -0.5982 | Table B1, best of 8 on 3, Risk-Aware ARLBench: correlation
+  TB1.RL-2.k8.interval_high: -0.1 | -0.094, -0.043, -0.031 | Table B1, best of 8 on 3, Risk-Aware ARLBench: interval high
+  TB1.RL-2.k8.err_corrected: 26% | 25.601, 25.1162, 25.1514 | Table B1, best of 8 on 3, Risk-Aware ARLBench: out-of-sample error, corrected by the ratio
+  TB1.RL-1.k16.err_corrected: 26% | 25.5682, 25.5303, 25.3078 | Table B1, best of 16 on 3, ARLBench: out-of-sample error, corrected by the ratio
+  TB1.RL-2.k16.correlation: -0.74 | -0.7439, -0.7298, -0.7263 | Table B1, best of 16 on 3, Risk-Aware ARLBench: correlation
+  TB1.RL-2.k16.interval_high: -0.4 | -0.426, -0.342, -0.315 | Table B1, best of 16 on 3, Risk-Aware ARLBench: interval high
+  TB1.RL-1.k64.correlation: -0.72 | -0.7195, -0.7195, -0.711 | Table B1, best of 64 on 3, ARLBench: correlation
+  SB.rho_all.RL-1: -0.65 | -0.6505, -0.6554, -0.6597 | Appendix B: correlation at best of 16 with the ratio from all seeds, ARLBench
+  SB.rho_all.RL-2: -0.68 | -0.6807, -0.6509, -0.6632 | ... Risk-Aware ARLBench
+  SB.cross.RL-1.formula: 38% | 38.0096, 37.6646, 37.3443 | Appendix B: line fitted on Risk-Aware ARLBench, applied to ARLBench, best of 16 on 3: formula error
+  SB.cross.RL-1.vr: 23% | 23.1729, 23.829, 21.898 | ... corrected
+  SB.cross.RL-2.formula: 30% | 29.9766, 31.1018, 30.9125 | Appendix B: line fitted on ARLBench, applied to Risk-Aware ARLBench: formula error
+  TB2.RL-2.vc.lo: 9% | 8.8, 8.1, 8.3 | Table B2, Risk-Aware ARLBench: variance-corrected (saved log), low
+  TB2.RL-2.floor.hi: 7% | 6.6, 6.5, 6.6 | Table B2, Risk-Aware ARLBench: two measurements (saved log), high
+  SB.fit.lo: 3.0% | 3, 3.1, 3.1 | Appendix B: plain version on the runs it was fitted to, Risk-Aware ARLBench (saved log), low
+  SB.fit.hi: 4.6% | 4.6, 4.4, 4.4 | Appendix B: plain version on the runs it was fitted to, Risk-Aware ARLBench (saved log), high
+  T5.paired.k4n3: -0.028 | -0.02752, -0.02724, -0.02709 | Table 4, best of 4 on 3: fresh minus search-time, paired (median of the per-landscape differences)
+  T5.paired7.k4n3: -0.028 | -0.02752, -0.02724, -0.02709 | ... the same as saved by rev7_hier.py
+  T5.paired.k4n5: -0.016 | -0.01564, -0.015, -0.01529 | Table 4, best of 4 on 5: fresh minus search-time, paired (median of the per-landscape differences)
+  T5.paired7.k4n5: -0.016 | -0.01564, -0.015, -0.01529 | ... the same as saved by rev7_hier.py
+  T5.normal.k8n3.pooled_RMSE: 0.48 | 0.4754, 0.4766, 0.4748 | Table 4, best of 8 on 3, normal simulations pooled RMSE
+  T5.paired.k8n3: -0.092 | -0.09242, -0.09267, -0.09181 | Table 4, best of 8 on 3: fresh minus search-time, paired (median of the per-landscape differences)
+  T5.paired7.k8n3: -0.092 | -0.09242, -0.09267, -0.09181 | ... the same as saved by rev7_hier.py
+  T5.real.k8n5.pooled_RMSE: 0.48 | 0.4751, 0.475, 0.4752 | Table 4, best of 8 on 5, Risk-Aware ARLBench pooled RMSE
+  T5.normal.k8n5.search-time_RMSE: 0.52 | 0.524, 0.525, 0.5235 | Table 4, best of 8 on 5, normal simulations search-time RMSE
+  T5.paired.k8n5: -0.045 | -0.04489, -0.04579, -0.04692 | Table 4, best of 8 on 5: fresh minus search-time, paired (median of the per-landscape differences)
+  T5.paired7.k8n5: -0.045 | -0.04489, -0.04579, -0.04692 | ... the same as saved by rev7_hier.py
+  S4.wins.k8n5: 16 | 16, 16, 17 | Section 4.1: fresh (m = n) beats the search-time score, best of 8 on 5, landscapes of 19
+  T5.normal.k16n3.pooled_RMSE: 0.49 | 0.4948, 0.4964, 0.4936 | Table 4, best of 16 on 3, normal simulations pooled RMSE
+  T5.paired.k16n3: -0.151 | -0.15065, -0.1468, -0.14682 | Table 4, best of 16 on 3: fresh minus search-time, paired (median of the per-landscape differences)
+  T5.paired7.k16n3: -0.151 | -0.15065, -0.1468, -0.14682 | ... the same as saved by rev7_hier.py
+  S4.wins.k16n3: 16 | 16, 17, 16 | Section 4.1: fresh (m = n) beats the search-time score, best of 16 on 3, landscapes of 19
+  T5.real.k16n5.search-time_RMSE: 0.81 | 0.8051, 0.8002, 0.8013 | Table 4, best of 16 on 5, Risk-Aware ARLBench search-time RMSE
+  T5.paired.k16n5: -0.083 | -0.08253, -0.08206, -0.08234 | Table 4, best of 16 on 5: fresh minus search-time, paired (median of the per-landscape differences)
+  T5.paired7.k16n5: -0.083 | -0.08253, -0.08206, -0.08234 | ... the same as saved by rev7_hier.py
+  S4.excess.hi: 46% | 45.9061, 44.8383, 45.6539 | Section 4.1: Risk-Aware ARLBench errors above the normal simulations' (ratios of the unrounded medians behind Table 4), high
+  S4.mixed.mu: -0.077 | -0.07711, -0.07862, -0.07775 | Section 4.1: mixed-model mean difference, best of 4 on 3
+  S4.mixed.lo: -0.141 | -0.14143, -0.14311, -0.14135 | ... interval low
+  S4.mixed.hi: -0.013 | -0.0128, -0.01414, -0.01415 | ... interval high
+  S4.holm.hi: 0.18 | 0.1766, 0.1648, 0.1631 | Section 4.1: Holm-adjusted p of fresh against search-time over the six search sizes (family of 30 fixed in advance; the family of 36 that the paper pr
+  TA2.Q1.algorithm_as_a_second_random_effect: 2 | 2, 0, 1 | Table A2, Q1: search sizes of 6 whose interval excludes zero, algorithm as a second random effect
+  SA.width: 1.5 | 1.507, 1.55, 1.453 | Appendix A: model interval width over the environment-resampled interval, median of the 30 quantities fixed in advance
+  SA.width.range.lo: 0.6 | 0.618, 0.674, 0.67 | Appendix A: its range (the upper end is printed as 'about 5'), low
+  SA.width.range.hi: 5 | 4.9655, 5.58706, 4.72057 | Appendix A: its range (the upper end is printed as 'about 5'), high
+  TG1.shrink.bias.lo: -0.06 | -0.061, -0.0668, -0.066 | Table G1, shrink: bias (median over landscapes), six search sizes, low
+  TG1.shrink.bias.hi: -0.02 | -0.0202, -0.0418, -0.023 | Table G1, shrink: bias (median over landscapes), six search sizes, high
+  TG1.shrink.vs_fresh.hi: 7 | 7, 6, 5 | Table G1, shrink: landscapes better than fresh seeds, high
+  TG1.shrink_top.bias.hi: -0.05 | -0.0486, -0.0394, -0.0383 | Table G1, shrink_top: bias (median over landscapes), six search sizes, high
+  TG1.shrink_top.vs_fresh.lo: 4 | 4, 6, 5 | Table G1, shrink_top: landscapes better than fresh seeds, low
+  TG1.formula.bias.lo: -0.05 | -0.0527, -0.0557, -0.0504 | Table G1, formula: bias (median over landscapes), six search sizes, low
+  TG1.formula.bias.hi: +0.07 | 0.0658, 0.069, 0.0543 | Table G1, formula: bias (median over landscapes), six search sizes, high
+  TG1.formula.vs_naive.hi: 15 | 15, 14, 14 | Table G1, formula: landscapes better than the search-time score, high
+  TG1.formula.vs_fresh.lo: 2 | 2, 4, 2 | Table G1, formula: landscapes better than fresh seeds, low
+  TG1.formula.vs_fresh.hi: 6 | 6, 7, 5 | Table G1, formula: landscapes better than fresh seeds, high
+  TG1.tt.bias.lo: -0.04 | -0.0435, -0.0367, -0.0332 | Table G1, tt: bias (median over landscapes), six search sizes, low
+  TG1.tt.vs_naive.hi: 10 | 10, 10, 9 | Table G1, tt: landscapes better than the search-time score, high
+  TG1.bbc.bias.lo: -0.12 | -0.1202, -0.1123, -0.1232 | Table G1, bbc: bias (median over landscapes), six search sizes, low
+  TG1.bbc.vs_naive.hi: 7 | 7, 5, 4 | Table G1, bbc: landscapes better than the search-time score, high
+  TG1.loso.bias.lo: -0.09 | -0.0863, -0.0728, -0.0869 | Table G1, loso: bias (median over landscapes), six search sizes, low
+  TG1.boot_max.bias.lo: +0.21 | 0.2057, 0.2087, 0.1982 | Table G1, boot_max: bias (median over landscapes), six search sizes, low
+  TG1.boot_max.bias.hi: +0.68 | 0.6817, 0.7169, 0.7022 | Table G1, boot_max: bias (median over landscapes), six search sizes, high
+  TG1.boot_max.vs_naive.hi: 1 | 1, 1, 0 | Table G1, boot_max: landscapes better than the search-time score, high
+  TG1.boot_max.vs_fresh.lo: 1 | 1, 1, 0 | Table G1, boot_max: landscapes better than fresh seeds, low
+  TG1.boot_max.vs_fresh.hi: 3 | 3, 4, 3 | Table G1, boot_max: landscapes better than fresh seeds, high
+  SG.ratio.k4n5: 1.00 | 0.9965, 0.9889, 0.9944 | ... best of 4 on 5
+  S4.est.three.hi: 15 | 15, 14, 14 | Section 4.1: three estimators (shrinkage, shrinkage within the better half, formula subtracted) have lower error than the search-time score in 10 to 1
+  S4.est.four: 10 | 10, 10, 9 | Section 4.1: the other four do so in at most 10
+  T6.k4n3.0: 0.823 | 0.82313, 0.82377, 0.82291 | Table 5, best of 4 on 3: Risk-Aware ARLBench with selection, median
+  T6.k4n3.8: +0.032 | 0.03171, 0.03132, 0.03157 | Table 5, best of 4 on 3: ... range high (exact bootstrap, rev13_ranges.json)
+  T6.k4n3.10: -0.050 | -0.04985, -0.04882, -0.04935 | Table E2, best of 4 on 3: ... interval low
+  T6.k4n5.3: 0.806 | 0.8056, 0.80652, 0.8063 | Table 5, best of 4 on 5: Risk-Aware ARLBench without selection, median
+  T6.k4n5.7: -0.035 | -0.03533, -0.03356, -0.03501 | Table 5, best of 4 on 5: ... range low (exact bootstrap, rev13_ranges.json)
+  T6.k4n5.10: -0.029 | -0.02882, -0.02819, -0.02856 | Table E2, best of 4 on 5: ... interval low
+  T6.k4n5.11: +0.051 | 0.0507, 0.05059, 0.05031 | Table E2, best of 4 on 5: ... interval high
+  T6.k8n3.3: 0.758 | 0.75803, 0.75811, 0.75698 | Table 5, best of 8 on 3: Risk-Aware ARLBench without selection, median
+  T6.k8n3.5: 0.94 | 0.9449, 0.9456, 0.9446 | Table 5, best of 8 on 3: ... highest landscape
+  T6.k8n3.6: -0.028 | -0.0285, -0.02963, -0.0289 | Table 5, best of 8 on 3: paired difference, median
+  T6.k8n3.7: -0.086 | -0.08606, -0.08454, -0.0858 | Table 5, best of 8 on 3: ... range low (exact bootstrap, rev13_ranges.json)
+  T6.k8n3.8: +0.010 | 0.00963, 0.00929, 0.00959 | Table 5, best of 8 on 3: ... range high (exact bootstrap, rev13_ranges.json)
+  T6.k8n3.10: -0.137 | -0.13706, -0.13601, -0.13654 | Table E2, best of 8 on 3: ... interval low
+  T6.k8n5.0: 0.860 | 0.86034, 0.86044, 0.86102 | Table 5, best of 8 on 5: Risk-Aware ARLBench with selection, median
+  T6.k8n5.3: 0.772 | 0.77249, 0.77263, 0.77219 | Table 5, best of 8 on 5: Risk-Aware ARLBench without selection, median
+  T6.k8n5.8: +0.008 | 0.00802, 0.00807, 0.00866 | Table 5, best of 8 on 5: ... range high (exact bootstrap, rev13_ranges.json)
+  T6.k8n5.10: -0.096 | -0.0958, -0.09495, -0.09524 | Table E2, best of 8 on 5: ... interval low
+  T6.k16n3.0: 0.712 | 0.7117, 0.71115, 0.71092 | Table 5, best of 16 on 3: Risk-Aware ARLBench with selection, median
+  T6.k16n3.3: 0.764 | 0.76441, 0.76431, 0.76275 | Table 5, best of 16 on 3: Risk-Aware ARLBench without selection, median
+  T6.k16n3.6: -0.048 | -0.04758, -0.04691, -0.04793 | Table 5, best of 16 on 3: paired difference, median
+  T6.k16n3.8: -0.001 | -0.00137, -0.00206, -0.00162 | Table 5, best of 16 on 3: ... range high (exact bootstrap, rev13_ranges.json)
+  T6.k16n3.10: -0.234 | -0.2339, -0.23321, -0.23352 | Table E2, best of 16 on 3: ... interval low
+  T6.k16n5.0: 0.756 | 0.75573, 0.7559, 0.75704 | Table 5, best of 16 on 5: Risk-Aware ARLBench with selection, median
+  T6.k16n5.3: 0.786 | 0.78567, 0.78742, 0.78531 | Table 5, best of 16 on 5: Risk-Aware ARLBench without selection, median
+  T6.k16n5.4: 0.64 | 0.6352, 0.6357, 0.6346 | Table 5, best of 16 on 5: ... lowest landscape
+  T6.k16n5.6: -0.034 | -0.03406, -0.03585, -0.03528 | Table 5, best of 16 on 5: paired difference, median
+  T6.k16n5.7: -0.129 | -0.12873, -0.12834, -0.12731 | Table 5, best of 16 on 5: ... range low (exact bootstrap, rev13_ranges.json)
+  T6.k16n5.8: +0.001 | 0.00106, 0.00142, 0.00206 | Table 5, best of 16 on 5: ... range high (exact bootstrap, rev13_ranges.json)
+  T6.k16n5.9: -0.064 | -0.06357, -0.06332, -0.06336 | Table E2, best of 16 on 5: paired difference, mixed model mean (7 d.f.)
+  T6.k16n5.10: -0.182 | -0.1821, -0.18116, -0.18128 | Table E2, best of 16 on 5: ... interval low
+  T6.k16n5.12: 0.912 | 0.9124, 0.91169, 0.91304 | Table 5, best of 16 on 5: normal simulations with selection
+  S42.unsel.lo: 0.758 | 0.75803, 0.75811, 0.75698 | Section 4.2 / Table 5: coverage on three or five fresh seeds at the median landscape, low
+  S42.unsel.hi: 0.806 | 0.8056, 0.80652, 0.8063 | Section 4.2 / Table 5: coverage on three or five fresh seeds at the median landscape, high
+  S42.m3.re.lo: 0.758 | 0.75803, 0.75811, 0.75698 | ... recomputed from the per-landscape values of rev6_reporting.json, low
+  S42.m5.re.lo: 0.772 | 0.77249, 0.77263, 0.77219 | ... recomputed from the per-landscape values of rev6_reporting.json, low
+  S42.m10.re.lo: 0.819 | 0.81871, 0.82038, 0.8188 | ... recomputed from the per-landscape values of rev6_reporting.json, low
+  S42.m10.re.hi: 0.861 | 0.86067, 0.86006, 0.86017 | ... recomputed from the per-landscape values of rev6_reporting.json, high
+  S42.m15.re.lo: 0.842 | 0.84196, 0.84172, 0.8444 | ... recomputed from the per-landscape values of rev6_reporting.json, low
+  S42.normal.lo: -2.6 | -2.587, -2.627, -2.521 | Section 4.2: selection lowers coverage on the normal simulations by 0.6 to 2.6 points (median paired difference), low
+  S42.dqn_xland_empty_random.without: 0.772 | 0.77249, 0.77263, 0.77219 | ... without
+  T7.rl1b.n3.naive_half: 9.0 | 8.976, 8.698, 8.737 | Table F1, ARLBench (seed split with fresh seeds), both best of 16 on 3 seeds: winners misordered by search-time scores, ties as half, median over envi
+  T7.rl1b.n3.naive_half.d11: 9.0 | 8.976, 8.698, 8.737 | ... the same in rev11_digest.json
+  T7.rl1b.n3.naive_strict: 9.0 | 8.976, 8.698, 8.737 | Table F1, note: this entry does not change with ties not charged (rev11_digest.json)
+  T7.rl1b.n3.fresh_half: 11.4 | 11.382, 11.212, 11.252 | Table F1, ARLBench (seed split with fresh seeds), both best of 16 on 3 seeds: winners misordered by fresh seeds, ties as half, median over environment
+  T7.rl1b.n3.fresh_half.d11: 11.4 | 11.382, 11.212, 11.252 | ... the same in rev11_digest.json
+  T7.rl1b.n3.fresh_strict: 11.4 | 11.382, 11.212, 11.252 | Table F1, note: this entry does not change with ties not charged (rev11_digest.json)
+  T7.rl1b.n3.pooled_half: 8.8 | 8.8, 8.703, 8.674 | Table F1, ARLBench (seed split with fresh seeds), both best of 16 on 3 seeds: winners misordered by pooled means, ties as half, median over environmen
+  T7.rl1b.n3.pooled_half.d11: 8.8 | 8.8, 8.703, 8.674 | ... the same in rev11_digest.json
+  T7.rl1b.n3.pooled_strict: 8.8 | 8.8, 8.703, 8.674 | Table F1, note: this entry does not change with ties not charged (rev11_digest.json)
+  T7.rl2.n3.naive_half: 14.4 | 14.38, 14.346, 14.421 | Table F1, Risk-Aware ARLBench, both best of 16 on 3 seeds: winners misordered by search-time scores, ties as half, median over environments (rev8_tabl
+  T7.rl2.n3.naive_half.d11: 14.4 | 14.38, 14.346, 14.421 | ... the same in rev11_digest.json
+  T7.rl2.n3.fresh_half: 13.4 | 13.417, 13.437, 13.53 | Table F1, Risk-Aware ARLBench, both best of 16 on 3 seeds: winners misordered by fresh seeds, ties as half, median over environments (rev8_tables.json
+  T7.rl2.n3.fresh_half.d11: 13.4 | 13.417, 13.437, 13.53 | ... the same in rev11_digest.json
+  T7.rl2.n3.fresh_strict: 13.4 | 13.416, 13.434, 13.53 | Table F1, note: this entry does not change with ties not charged (rev11_digest.json)
+  T7.rl2.n3.pooled_half: 10.1 | 10.108, 10.004, 10.194 | Table F1, Risk-Aware ARLBench, both best of 16 on 3 seeds: winners misordered by pooled means, ties as half, median over environments (rev8_tables.jso
+  T7.rl2.n3.pooled_half.d11: 10.1 | 10.108, 10.004, 10.194 | ... the same in rev11_digest.json
+  T7.rl2.n3.pooled_strict: 10.1 | 10.107, 10.003, 10.194 | Table F1, note: this entry does not change with ties not charged (rev11_digest.json)
+  T7.rl2.n5.fresh_half: 11.0 | 10.99, 10.784, 10.811 | Table F1, Risk-Aware ARLBench, both best of 16 on 5 seeds: winners misordered by fresh seeds, ties as half, median over environments (rev8_tables.json
+  T7.rl2.n5.fresh_half.d11: 11.0 | 10.99, 10.784, 10.811 | ... the same in rev11_digest.json
+  T7.rl2.n5.fresh_strict: 11.0 | 10.99, 10.784, 10.811 | Table F1, note: this entry does not change with ties not charged (rev11_digest.json)
+  T7.rl2.n5.pooled_half: 7.7 | 7.744, 7.769, 7.945 | Table F1, Risk-Aware ARLBench, both best of 16 on 5 seeds: winners misordered by pooled means, ties as half, median over environments (rev8_tables.jso
+  T7.rl2.n5.pooled_half.d11: 7.7 | 7.744, 7.769, 7.945 | ... the same in rev11_digest.json
+  T7.rl2.n5.pooled_strict: 7.7 | 7.698, 7.727, 7.891 | Table F1, note: this entry does not change with ties not charged (rev11_digest.json)
+  T7.rl1b.n5.naive_half: 7.5 | 7.487, 7.314, 7.325 | Table F1, ARLBench (seed split with fresh seeds), 5 seeds: winners misordered by search-time scores
+  T7.rl1b.n5.naive_strict: 7.5 | 7.487, 7.314, 7.325 | Table F1, note: unchanged with ties not charged
+  T7.RL-2.n3.st_strict: 14.1 | 14.139, 14.018, 13.857 | Table F1, note: Risk-Aware ARLBench, 3 seeds, the search-time entry with ties not charged
+  T7.RL-2.n3.fr_strict: 13.4 | 13.416, 13.434, 13.53 | ... the fresh-seed entry with ties not charged (rev9_rankings.json)
+  T7.RL-2.n3.st_half.r9: 14.4 | 14.38, 14.346, 14.421 | Table F1: the search-time entry in rev9_rankings.json
+  T7.RL-2.n3.fr_half.r9: 13.4 | 13.417, 13.437, 13.53 | ... the fresh-seed entry in rev9_rankings.json
+  T7.RL-2.n5.st_strict: 10.4 | 10.382, 10.294, 10.241 | Table F1, note: Risk-Aware ARLBench, 5 seeds, the search-time entry with ties not charged
+  T7.RL-2.n5.fr_strict: 11.0 | 10.99, 10.784, 10.811 | ... the fresh-seed entry with ties not charged (rev9_rankings.json)
+  T7.RL-2.n5.fr_half.r9: 11.0 | 10.99, 10.784, 10.811 | ... the fresh-seed entry in rev9_rankings.json
+  SF.RL-1.n3.st_half: 8.5 | 8.547, 8.596, 8.433 | Appendix F: ARLBench main seed split, both best of 16 on 3: winners misordered by search-time scores, ties as half
+  SF.RL-1.n3.st_strict: 8.5 | 8.547, 8.596, 8.433 | ... ties not charged
+  SF.RL-1.n5.st_half: 7.0 | 7.03, 6.992, 6.936 | Appendix F: ARLBench main seed split, both best of 16 on 5: winners misordered by search-time scores, ties as half
+  SF.RL-1.n5.st_strict: 7.0 | 7.03, 6.992, 6.936 | ... ties not charged
+  T7.RL-1b.fr_half.r9: 11.4 | 11.382, 11.212, 11.252 | Table F1, ARLBench: the fresh-seed entry in rev9_rankings.json
+  T7.RL-1b.st_half.r9: 9.0 | 8.976, 8.698, 8.737 | ... the search-time entry in rev9_rankings.json
+  T8.RL-1b.n3.falsewin_naive: 7.8 | 7.75, 7.733, 7.732 | Table 6, upper block, ARLBench (seed split with fresh seeds), best of 16 against best of 4 on 3: reported ahead but behind on held-out seeds (mean)
+  T8.RL-1b.n3.falsewin_fresh: 6.0 | 5.963, 5.944, 5.94 | Table 6, upper block, ARLBench (seed split with fresh seeds), best of 16 against best of 4 on 3: the same on fresh seeds (mean)
+  T8.RL-1b.n5.falsewin_naive: 6.6 | 6.553, 6.537, 6.535 | Table 6, upper block, ARLBench (seed split with fresh seeds), best of 16 against best of 4 on 5: reported ahead but behind on held-out seeds (mean)
+  T8.RL-2.n3.falsewin_naive: 11.1 | 11.089, 11.043, 11.092 | Table 6, upper block, Risk-Aware ARLBench, best of 16 against best of 4 on 3: reported ahead but behind on held-out seeds (mean)
+  T8.RL-2.n3.falsewin_fresh: 6.1 | 6.086, 6.048, 6.07 | Table 6, upper block, Risk-Aware ARLBench, best of 16 against best of 4 on 3: the same on fresh seeds (mean)
+  T8.RL-2.n3.win_fresh: 59.5 | 59.466, 59.472, 59.433 | Table 6, upper block, Risk-Aware ARLBench, best of 16 against best of 4 on 3: winner of the larger search reported ahead on fresh seeds (mean)
+  T8.RL-2.n5.win_naive: 66.0 | 65.966, 65.947, 65.96 | Table 6, upper block, Risk-Aware ARLBench, best of 16 against best of 4 on 5: winner of the larger search reported ahead (mean)
+  T8.RL-2.n5.win_true: 61.5 | 61.458, 61.47, 61.435 | Table 6, upper block, Risk-Aware ARLBench, best of 16 against best of 4 on 5: winner of the larger search ahead on held-out seeds (mean)
+  T8.RL-2.n5.falsewin_naive: 8.3 | 8.277, 8.23, 8.266 | Table 6, upper block, Risk-Aware ARLBench, best of 16 against best of 4 on 5: reported ahead but behind on held-out seeds (mean)
+  SF.RL-1.n5.falsewin_naive: 6.3 | 6.26, 6.24, 6.243 | Appendix F: ARLBench main seed split, best of 16 against best of 4 on 5: reported ahead but behind on held-out seeds (the seed split of the lower bloc
+  T8.RL-1.n3.null_win: 79.9 | 79.936, 79.967, 79.899 | Table 6, lower block, ARLBench, one algorithm, best of 16 against best of 4 on 3: larger search reported ahead
+  T8.RL-1.n3.null_true: 74.8 | 74.831, 74.572, 74.647 | ... ahead on held-out seeds
+  T8.RL-1.n5.null_win: 80.0 | 79.977, 79.994, 79.927 | Table 6, lower block, ARLBench, one algorithm, best of 16 against best of 4 on 5: larger search reported ahead
+  T8.RL-1.n5.null_true: 75.8 | 75.764, 75.528, 75.681 | ... ahead on held-out seeds
+  T8.RL-2.n3.null_win: 79.7 | 79.695, 79.766, 79.848 | Table 6, lower block, Risk-Aware ARLBench, one algorithm, best of 16 against best of 4 on 3: larger search reported ahead
+  T8.RL-2.n3.null_true: 71.8 | 71.81, 71.731, 71.907 | ... ahead on held-out seeds
+  T8.RL-2.n5.null_win: 79.8 | 79.772, 79.802, 79.918 | Table 6, lower block, Risk-Aware ARLBench, one algorithm, best of 16 against best of 4 on 5: larger search reported ahead
+  T8.RL-2.n5.null_true: 73.9 | 73.949, 74.016, 73.975 | ... ahead on held-out seeds
+  T8.RL-2.n5.null_share: 0.20 | 0.196, 0.193, 0.1922 | ... share of the reported gap that is inflation
+  S5.st.lo: 8.5% | 8.541, 8.597, 8.557 | Section 5: winners misordered by search-time scores at the median Risk-Aware ARLBench environment, six search sizes, ties as half, low
+  S5.st.hi: 14.4% | 14.38, 14.346, 14.421 | Section 5: winners misordered by search-time scores at the median Risk-Aware ARLBench environment, six search sizes, ties as half, high
+  S5.fr.lo: 8.4% | 8.394, 8.447, 8.266 | Section 5: by fresh seeds, low
+  S5.fr.hi: 13.4% | 13.417, 13.437, 13.53 | Section 5: by fresh seeds, high
+  S5.diff.hi: 1.0 | 0.963, 0.909, 0.891 | Appendix F: median paired difference, search-time minus fresh, in points, Risk-Aware ARLBench, six search sizes, high
+  S5.diff.ci.hi: 6.6 | 6.574, 6.364, 6.327 | ... high
+  S5.RL-1.lo: 7.0% | 7.03, 6.992, 6.936 | Appendix F: ARLBench main seed split, winners misordered by search-time scores, six search sizes, low
+  S5.RL-1.hi: 10.6% | 10.581, 10.793, 10.599 | Appendix F: ARLBench main seed split, winners misordered by search-time scores, six search sizes, high
+  S5.strict.better: 0 | 0, 0, 1 | ... never better by that much (most over search sizes)
+  SF.RL-1b.k4.fr: 11.3 | 11.332, 11.446, 11.535 | ... fresh seeds
+  S5.RL-1b.k8.worse: 0 | 0, 0, 1 | Appendix F: ARLBench seed split with fresh seeds, best of 8 on 3, ties as half: more than 3 points above (of 21)
+  SF.RL-1b.k8.st: 9.3 | 9.336, 9.202, 9.339 | Appendix F: median over 21 environments, search-time, best of 8 on 3
+  SF.RL-1b.k16.st: 9.0 | 8.976, 8.698, 8.737 | Appendix F: median over 21 environments, search-time, best of 16 on 3
+  SF.RL-1b.k16.fr: 11.4 | 11.382, 11.212, 11.252 | ... fresh seeds
+  S5.RL-1b.st.lo: 9.0% | 8.976, 8.698, 8.737 | Section 5: ARLBench, best of 4, 8 and 16 on three seeds, median rate by search-time scores, low
+  S5.RL-1b.fr.hi: 11.4% | 11.382, 11.446, 11.535 | ... by fresh seeds, high
+  S5.pooled.RL-2.lo: 6.1% | 6.144, 6.045, 6.134 | Section 5 / Appendix F: pooled means, median rate over the six search sizes, Risk-Aware ARLBench (rev8_tables.json), low
+  S5.pooled.RL-2.hi: 10.1% | 10.108, 10.004, 10.194 | Section 5 / Appendix F: pooled means, median rate over the six search sizes, Risk-Aware ARLBench (rev8_tables.json), high
+  S5.pooled.RL-1.lo: 8.8% | 8.8, 8.703, 8.674 | ... ARLBench, three search sizes, low
+  S5.pooled.RL-1.hi: 9.8% | 9.822, 9.917, 9.936 | ... ARLBench, three search sizes, high
+  SF.RL-1b.k4.pooled: 9.8 | 9.822, 9.917, 9.936 | Appendix F: ARLBench seed split with fresh seeds, pooled means, best of 4 on 3
+  SF.RL-1b.k8.pooled: 8.9 | 8.873, 8.766, 8.977 | Appendix F: ARLBench seed split with fresh seeds, pooled means, best of 8 on 3
+  SF.RL-1b.k16.pooled: 8.8 | 8.8, 8.703, 8.674 | Appendix F: ARLBench seed split with fresh seeds, pooled means, best of 16 on 3
+  S5.pooled.lowest: 9 | 9, 8, 9 | Section 5: search sizes with fresh seeds in which the pooled mean has the lowest median rate ('all six search sizes on Risk-Aware ARLBench and the thr
+  S5.pooled.lowest.d11: 9 | 9, 8, 9 | ... the same count in rev11_digest.json
+  S5.null.lo: 79.7 | 79.695, 79.766, 79.848 | Section 5: one algorithm against itself, larger search reported ahead, lowest of the four entries of Table 6 ('79.7% to 80.0%')
+  S5.null.hi: 80.0 | 79.977, 79.994, 79.927 | ... highest
+  S5.gapbias.rl2.lo: 0.60 | 0.6002, 0.6015, 0.6183 | Section 5: absolute bias of the reported gap over the mean of the two inflations, rl2, low
+  S5.gapbias.rl2.hi: 0.82 | 0.824, 0.8294, 0.8258 | Section 5: absolute bias of the reported gap over the mean of the two inflations, rl2, high
+  SF.welch.rl2.n5.hi: 24% | 23.632, 23.759, 23.429 | Appendix F: Welch test significant between two winners of one search, rl2, 5 seeds, high
+  SF.welch.rl1.n5.lo: 25% | 24.5305, 24.536, 24.38 | Appendix F: Welch test significant between two winners of one search, rl1, 5 seeds, low
+  SF.welch.rl1.n5.hi: 39% | 39.489, 39.541, 39.509 | Appendix F: Welch test significant between two winners of one search, rl1, 5 seeds, high
+  S5.welch.hi: 39% | 39.489, 39.541, 39.509 | Section 5: 'in up to 39% of comparisons at the median landscape'; the lowest rate over both datasets and seed counts is 5% ('5% to 13% on Risk-Aware A
+  TF1.brax_fast.0: 23.6 | 23.618, 23.541, 23.82 | Table F2, brax_fast: search-time wrong
+  TF1.brax_fast.1: 62.8 | 62.771, 62.87, 62.723 | Table F2, brax_fast: search-time tied
+  TF1.brax_fast.2: 24.6 | 24.602, 24.513, 24.522 | Table F2, brax_fast: fresh wrong
+  TF1.brax_fast.3: 8.8 | 8.82, 8.806, 8.94 | Table F2, brax_fast: fresh tied
+  TF1.brax_fast.4: 55.0 | 55.019, 54.89, 55.074 | Table F2, brax_fast: ties as half, search-time
+  TF1.brax_fast.5: 29.1 | 29.061, 28.918, 29.017 | Table F2, brax_fast: ties as half, fresh
+  TF1.brax_fast.6: 63.4 | 63.44, 63.402, 63.9 | Table F2, brax_fast: wrong among untied, search-time
+  TF1.brax_fast.7: 27.0 | 26.982, 26.88, 26.929 | Table F2, brax_fast: wrong among untied, fresh
+  TF1.brax_fast.src_wrong: 23.6 | 23.618, 23.541, 23.82 | Table F2, brax_fast: search-time wrong, read from rev8b_ties_rl2.json
+  TF1.brax_fast.src_tie: 62.8 | 62.771, 62.87, 62.723 | ... tied
+  TF1.cc_continuous_mountain_car.0: 36.7 | 36.721, 36.821, 37.072 | Table F2, cc_continuous_mountain_car: search-time wrong
+  TF1.cc_continuous_mountain_car.2: 32.1 | 32.096, 32.366, 32.16 | Table F2, cc_continuous_mountain_car: fresh wrong
+  TF1.cc_continuous_mountain_car.4: 36.7 | 36.729, 36.823, 37.077 | Table F2, cc_continuous_mountain_car: ties as half, search-time
+  TF1.cc_continuous_mountain_car.5: 32.1 | 32.096, 32.372, 32.166 | Table F2, cc_continuous_mountain_car: ties as half, fresh
+  TF1.cc_continuous_mountain_car.6: 36.7 | 36.725, 36.823, 37.075 | Table F2, cc_continuous_mountain_car: wrong among untied, search-time
+  TF1.cc_continuous_mountain_car.7: 32.1 | 32.097, 32.367, 32.162 | Table F2, cc_continuous_mountain_car: wrong among untied, fresh
+  TF1.cc_continuous_mountain_car.src_wrong: 36.7 | 36.721, 36.821, 37.072 | Table F2, cc_continuous_mountain_car: search-time wrong, read from rev8b_ties_rl2.json
+  TF1.cc_acrobot.gap: 0.74 | 0.7446, 0.7497, 0.7486 | Table F2, cc_acrobot: held-out gap, top-quarter seed SDs
+  TF1.cc_acrobot.0: 20.2 | 20.248, 19.81, 20.044 | Table F2, cc_acrobot: search-time wrong
+  TF1.cc_acrobot.2: 16.9 | 16.916, 16.738, 16.913 | Table F2, cc_acrobot: fresh wrong
+  TF1.cc_acrobot.4: 20.2 | 20.248, 19.813, 20.048 | Table F2, cc_acrobot: ties as half, search-time
+  TF1.cc_acrobot.5: 16.9 | 16.917, 16.739, 16.918 | Table F2, cc_acrobot: ties as half, fresh
+  TF1.cc_acrobot.6: 20.2 | 20.248, 19.811, 20.045 | Table F2, cc_acrobot: wrong among untied, search-time
+  TF1.cc_acrobot.7: 16.9 | 16.917, 16.739, 16.914 | Table F2, cc_acrobot: wrong among untied, fresh
+  TF1.cc_acrobot.src_wrong: 20.2 | 20.248, 19.81, 20.044 | Table F2, cc_acrobot: search-time wrong, read from rev8b_ties_rl2.json
+  TF1.cc_cartpole.0: 14.1 | 14.139, 14.018, 13.857 | Table F2, cc_cartpole: search-time wrong
+  TF1.cc_cartpole.1: 21.5 | 21.531, 21.323, 21.467 | Table F2, cc_cartpole: search-time tied
+  TF1.cc_cartpole.2: 16.8 | 16.782, 16.888, 16.881 | Table F2, cc_cartpole: fresh wrong
+  TF1.cc_cartpole.3: 3.1 | 3.065, 2.991, 2.968 | Table F2, cc_cartpole: fresh tied
+  TF1.cc_cartpole.4: 24.9 | 24.913, 24.755, 24.713 | Table F2, cc_cartpole: ties as half, search-time
+  TF1.cc_cartpole.5: 18.3 | 18.339, 18.391, 18.386 | Table F2, cc_cartpole: ties as half, fresh
+  TF1.cc_cartpole.6: 18.0 | 18.019, 17.817, 17.645 | Table F2, cc_cartpole: wrong among untied, search-time
+  TF1.cc_cartpole.7: 17.3 | 17.313, 17.409, 17.397 | Table F2, cc_cartpole: wrong among untied, fresh
+  TF1.cc_cartpole.src_wrong: 14.1 | 14.139, 14.018, 13.857 | Table F2, cc_cartpole: search-time wrong, read from rev8b_ties_rl2.json
+  TF1.cc_cartpole.src_tie: 21.5 | 21.531, 21.323, 21.467 | ... tied
+  TF1.xland_four_rooms.0: 14.4 | 14.378, 14.344, 14.42 | Table F2, xland_four_rooms: search-time wrong
+  TF1.xland_four_rooms.2: 13.4 | 13.416, 13.434, 13.53 | Table F2, xland_four_rooms: fresh wrong
+  TF1.xland_four_rooms.4: 14.4 | 14.38, 14.346, 14.421 | Table F2, xland_four_rooms: ties as half, search-time
+  TF1.xland_four_rooms.5: 13.4 | 13.417, 13.437, 13.53 | Table F2, xland_four_rooms: ties as half, fresh
+  TF1.xland_four_rooms.6: 14.4 | 14.378, 14.344, 14.42 | Table F2, xland_four_rooms: wrong among untied, search-time
+  TF1.xland_four_rooms.7: 13.4 | 13.416, 13.435, 13.53 | Table F2, xland_four_rooms: wrong among untied, fresh
+  TF1.xland_four_rooms.src_wrong: 14.4 | 14.378, 14.344, 14.42 | Table F2, xland_four_rooms: search-time wrong, read from rev8b_ties_rl2.json
+  TF1.cc_mountain_car.gap: 1.41 | 1.4055, 1.411, 1.4046 | Table F2, cc_mountain_car: held-out gap, top-quarter seed SDs
+  TF1.cc_mountain_car.0: 12.1 | 12.091, 11.849, 11.892 | Table F2, cc_mountain_car: search-time wrong
+  TF1.cc_mountain_car.1: 0.1 | 0.141, 0.165, 0.179 | Table F2, cc_mountain_car: search-time tied
+  TF1.cc_mountain_car.2: 10.8 | 10.784, 10.706, 10.725 | Table F2, cc_mountain_car: fresh wrong
+  TF1.cc_mountain_car.3: 4.6 | 4.611, 4.46, 4.603 | Table F2, cc_mountain_car: fresh tied
+  TF1.cc_mountain_car.4: 12.2 | 12.226, 12.01, 12.034 | Table F2, cc_mountain_car: ties as half, search-time
+  TF1.cc_mountain_car.5: 13.1 | 13.129, 13, 13.013 | Table F2, cc_mountain_car: ties as half, fresh
+  TF1.cc_mountain_car.6: 12.1 | 12.108, 11.869, 11.913 | Table F2, cc_mountain_car: wrong among untied, search-time
+  TF1.cc_mountain_car.7: 11.3 | 11.305, 11.206, 11.242 | Table F2, cc_mountain_car: wrong among untied, fresh
+  TF1.cc_mountain_car.src_wrong: 12.1 | 12.091, 11.849, 11.892 | Table F2, cc_mountain_car: search-time wrong, read from rev8b_ties_rl2.json
+  TF1.cc_mountain_car.src_tie: 0.1 | 0.141, 0.165, 0.179 | ... tied
+  TF1.xland_empty_random.gap: 6.72 | 6.7237, 6.7088, 6.7118 | Table F2, xland_empty_random: held-out gap, top-quarter seed SDs
+  TF1.brax_halfcheetah.gap: 6.89 | 6.8903, 6.8874, 6.8987 | Table F2, brax_halfcheetah: held-out gap, top-quarter seed SDs
+  TF1.cc_pendulum.gap: 9.56 | 9.5591, 9.543, 9.5494 | Table F2, cc_pendulum: held-out gap, top-quarter seed SDs
+  TF1.cc_pendulum.2: 0.1 | 0.054, 0.041, 0.055 | Table F2, cc_pendulum: fresh wrong
+  TF1.cc_pendulum.5: 0.1 | 0.054, 0.041, 0.055 | Table F2, cc_pendulum: ties as half, fresh
+  TF1.cc_pendulum.7: 0.1 | 0.054, 0.041, 0.055 | Table F2, cc_pendulum: wrong among untied, fresh
+  SF.tiemax.lo: 8.1% | 8.063, 8.144, 8.005 | Appendix F: largest tie share for search-time scores over the six search sizes, low
+  SF.tiemax.hi: 62.8% | 62.771, 62.87, 62.723 | Appendix F: largest tie share for search-time scores over the six search sizes, high
+  SF.mean.strict.st: 13.5 | 13.473, 13.383, 13.462 | Appendix F: mean over nine environments, ties not charged, search-time
+  SF.mean.half.st: 18.2 | 18.175, 18.078, 18.158 | ... ties as half, search-time
+  SF.RL-1.cartpole: 37.8 | 37.768, 37.894, 37.64 | Appendix F: ARLBench main seed split, CartPole, tie share at best of 16 on 3
+  SF.strict.mcse.worse.hi: 5 | 5, 5, 4 | Appendix F: beyond Monte Carlo error with ties not charged, worse, high
+  SF.strict.mcse.better.lo: 0 | 0, 1, 1 | ... better, low
+  TF2.RL-1.q75.n5: 0.12 | 0.1168, 0.1117, 0.1081 | Table F3, band q75, ARLBench, best of 16 on 5 (third_implementation/a6_default_RL-1_s1.json)
+  TF2.RL-2.q75.n3: 0.30 | 0.3041, 0.303, 0.3053 | Table F3, band q75, Risk-Aware ARLBench, best of 16 on 3 (third_implementation/a6_default_RL-2_s1.json)
+  TF2.RL-2.q75.n5: 0.22 | 0.2161, 0.2126, 0.2149 | Table F3, band q75, Risk-Aware ARLBench, best of 16 on 5 (third_implementation/a6_default_RL-2_s1.json)
+  TF2.RL-1.q80_90.n3: 0.30 | 0.2951, 0.2914, 0.2975 | Table F3, band q80_90, ARLBench, best of 16 on 3 (third_implementation/a6_default_RL-1_s1.json)
+  TF2.RL-1.q80_90.n5: 0.19 | 0.1856, 0.1863, 0.1839 | Table F3, band q80_90, ARLBench, best of 16 on 5 (third_implementation/a6_default_RL-1_s1.json)
+  TF2.RL-1.q90.n3: 0.50 | 0.4968, 0.5008, 0.4858 | Table F3, band q90, ARLBench, best of 16 on 3 (third_implementation/a6_default_RL-1_s1.json)
+  TF2.RL-2.q90.n3: 0.86 | 0.8631, 0.8684, 0.8703 | Table F3, band q90, Risk-Aware ARLBench, best of 16 on 3 (third_implementation/a6_default_RL-2_s1.json)
+  TF2.RL-2.q90.n5: 0.74 | 0.7353, 0.728, 0.7306 | Table F3, band q90, Risk-Aware ARLBench, best of 16 on 5 (third_implementation/a6_default_RL-2_s1.json)
+  TF2.RL-1.q90_100.n5: 3.9 | 3.882, 3.85, 3.823 | Table F3, band q90_100, ARLBench, best of 16 on 5 (third_implementation/a6_default_RL-1_s1.json)
+  TF2.RL-2.q90_100.n5: 2.0 | 2.033, 1.987, 1.925 | Table F3, band q90_100, Risk-Aware ARLBench, best of 16 on 5 (third_implementation/a6_default_RL-2_s1.json)
+  SF.F2.mc.last: 0.18 | 0.1778, 0.1655, 0.1579 | Appendix F: redraw standard deviation of the entries of the last row of Table F3, largest (rev13_f2_mc.json)
+  SF.winner.RL-2: 0.896 | 0.89649, 0.89651, 0.89638 | ... Risk-Aware ARLBench
+  T9.RL-2.n5.rank.median: -0.105 | -0.10499, -0.10379, -0.10568 | Table F4, Risk-Aware ARLBench, 5 seeds, percentile rank: median over landscapes (summary of rev7_seedcost.json)
+  T9.RL-2.n5.rank.median.re: -0.105 | -0.10499, -0.10379, -0.10568 | ... recomputed from the per-landscape values of rev7_seedcost.json
+  T9.RL-2.n5.rank.median.d11: -0.105 | -0.10499, -0.10379, -0.10568 | ... in rev11_digest.json
+  T9.RL-1.n2.sd.interval_low: -0.67 | -0.6704, -0.6817, -0.6679 | Table F4, ARLBench, 2 seeds, return (top-quarter seed SDs): interval low
+  T9.RL-1.n2.rank.interval_low: -0.049 | -0.04933, -0.04965, -0.04932 | Table F4, ARLBench, 2 seeds, percentile rank: interval low
+  T9.RL-1.n2.rank.bought_back: +0.022 | 0.02153, 0.02136, 0.02139 | Table F4, ARLBench, 2 seeds, percentile rank: bought back, smaller bound
+  T9.RL-1.n3.sd.cost_(mean): -0.91 | -0.9125, -0.9158, -0.9133 | Table F4, ARLBench, 3 seeds, return (top-quarter seed SDs): cost (mean)
+  T9.RL-1.n3.sd.interval_low: -1.13 | -1.1349, -1.1416, -1.1361 | Table F4, ARLBench, 3 seeds, return (top-quarter seed SDs): interval low
+  T9.RL-1.n3.rank.cost_(mean): -0.074 | -0.0735, -0.07375, -0.07373 | Table F4, ARLBench, 3 seeds, percentile rank: cost (mean)
+  T9.RL-1.n3.rank.interval_high: -0.061 | -0.06123, -0.0612, -0.06157 | Table F4, ARLBench, 3 seeds, percentile rank: interval high
+  T9.RL-1.n5.sd.cost_(mean): -1.88 | -1.8826, -1.8854, -1.8828 | Table F4, ARLBench, 5 seeds, return (top-quarter seed SDs): cost (mean)
+  T9.RL-1.n5.sd.interval_low: -2.51 | -2.5074, -2.5054, -2.516 | Table F4, ARLBench, 5 seeds, return (top-quarter seed SDs): interval low
+  T9.RL-1.n5.sd.interval_high: -1.37 | -1.3696, -1.3599, -1.3777 | Table F4, ARLBench, 5 seeds, return (top-quarter seed SDs): interval high
+  T9.RL-1.n5.sd.bought_back: +0.39 | 0.3858, 0.3825, 0.3856 | Table F4, ARLBench, 5 seeds, return (top-quarter seed SDs): bought back, smaller bound
+  T9.RL-1.n5.sd.bought_back_2: +0.44 | 0.4371, 0.4343, 0.4372 | Table F4, ARLBench, 5 seeds, return (top-quarter seed SDs): bought back, larger bound
+  T9.RL-1.n5.rank.interval_low: -0.158 | -0.1576, -0.15788, -0.15734 | Table F4, ARLBench, 5 seeds, percentile rank: interval low
+  T9.RL-2.n2.sd.interval_low: -0.59 | -0.594, -0.5955, -0.578 | Table F4, Risk-Aware ARLBench, 2 seeds, return (top-quarter seed SDs): interval low
+  T9.RL-2.n2.sd.interval_high: -0.02 | -0.0199, -0.0295, -0.0196 | Table F4, Risk-Aware ARLBench, 2 seeds, return (top-quarter seed SDs): interval high
+  T9.RL-2.n2.rank.interval_low: -0.041 | -0.04083, -0.0397, -0.04031 | Table F4, Risk-Aware ARLBench, 2 seeds, percentile rank: interval low
+  T9.RL-2.n2.rank.interval_high: +0.021 | 0.02141, 0.02196, 0.0236 | Table F4, Risk-Aware ARLBench, 2 seeds, percentile rank: interval high
+  T9.RL-2.n3.sd.interval_low: -1.06 | -1.0597, -1.0498, -1.0317 | Table F4, Risk-Aware ARLBench, 3 seeds, return (top-quarter seed SDs): interval low
+  T9.RL-2.n3.rank.interval_low: -0.072 | -0.07194, -0.07056, -0.07143 | Table F4, Risk-Aware ARLBench, 3 seeds, percentile rank: interval low
+  T9.RL-2.n3.rank.interval_high: +0.016 | 0.01571, 0.01628, 0.01792 | Table F4, Risk-Aware ARLBench, 3 seeds, percentile rank: interval high
+  T9.RL-2.n3.rank.bought_back: +0.076 | 0.0762, 0.07651, 0.07624 | Table F4, Risk-Aware ARLBench, 3 seeds, percentile rank: bought back, smaller bound
+  T9.RL-2.n5.sd.interval_low: -2.19 | -2.1926, -2.1692, -2.1759 | Table F4, Risk-Aware ARLBench, 5 seeds, return (top-quarter seed SDs): interval low
+  T9.RL-2.n5.sd.interval_high: -0.50 | -0.4988, -0.494, -0.4825 | Table F4, Risk-Aware ARLBench, 5 seeds, return (top-quarter seed SDs): interval high
+  T9.RL-2.n5.rank.cost_(mean): -0.090 | -0.08954, -0.08937, -0.08965 | Table F4, Risk-Aware ARLBench, 5 seeds, percentile rank: cost (mean)
+  T9.RL-2.n5.rank.interval_low: -0.143 | -0.1428, -0.14137, -0.14186 | Table F4, Risk-Aware ARLBench, 5 seeds, percentile rank: interval low
+  T9.RL-2.n5.rank.interval_high: -0.033 | -0.03268, -0.03203, -0.03005 | Table F4, Risk-Aware ARLBench, 5 seeds, percentile rank: interval high
+  T9.RL-2.n5.rank.bought_back: +0.097 | 0.0973, 0.0975, 0.09723 | Table F4, Risk-Aware ARLBench, 5 seeds, percentile rank: bought back, smaller bound
+  S6.cost5.RL-1: 1.88 | 1.8826, 1.8854, 1.8828 | Section 6: five seeds instead of one cost, top-quarter seed SDs, ARLBench
+  SF.better.RL-1.n2: 3 | 3, 2, 3 | Appendix F: ARLBench landscapes of 42 in which 2 seeds do better than one in return
+  SF.median.RL-2.third.other: 0.00 | 0.00553, 0.00475, 0.00558 | Appendix H (two implementations): the third implementation's median order-statistics part, other bound (third_implementation/a6_e.log) is within 0.015
+  S6.breakeven.RL-1: 55 | 55.14, 55.97, 56.038 | Section 6: budget at which the mean cost of a second seed in percentile rank crosses zero, ARLBench
+  S6.breakeven.RL-1.hi: 103 | 102.501, 104.259, 104.321 | ... interval high
+  S6.breakeven.RL-2.hi: 43 | 42.978, 41.654, 43.291 | ... interval high
+  TC1.main.own.hi: 0.87 | 0.8654, 0.865, 0.8651 | Table C1, variant main: inflation, own standard errors, six search sizes, high
+  TC1.main.sd.lo: 0.41 | 0.4083, 0.4082, 0.3859 | ... interval low
+  TC1.floor_min.sd.lo: 0.41 | 0.4082, 0.4082, 0.3948 | ... interval low
+  TC1.floor_min.sd.hi: 0.68 | 0.6775, 0.6489, 0.6775 | ... interval high
+  TD1.RL-1.rel.all: 0.73 | 0.73, 0.74, 0.74 | Table D1, ARLBench: reliability of one run, pool all (saved log)
+  TD1.RL-1.formula.all: 1.17 | 1.1693, 1.1583, 1.1582 | Table D1, ARLBench: formula over measured, pool all
+  TD1.RL-1.own.half: 0.82 | 0.8195, 0.8111, 0.8217 | Table D1, ARLBench: inflation in own standard errors, pool half
+  TD1.RL-1.share.half: 0.37 | 0.3745, 0.3746, 0.3763 | Table D1, ARLBench: share of the upper bound, pool half
+  TD1.RL-1.formula.half: 1.24 | 1.2419, 1.2561, 1.2447 | Table D1, ARLBench: formula over measured, pool half
+  TD1.RL-1.rel.quarter: 0.37 | 0.37, 0.39, 0.39 | Table D1, ARLBench: reliability of one run, pool quarter (saved log)
+  TD1.RL-1.own.quarter: 1.01 | 1.0059, 0.9999, 0.9959 | Table D1, ARLBench: inflation in own standard errors, pool quarter
+  TD1.RL-1.share.quarter: 0.46 | 0.4621, 0.4483, 0.4544 | Table D1, ARLBench: share of the upper bound, pool quarter
+  TD1.RL-1.formula.quarter: 1.29 | 1.29, 1.3001, 1.2927 | Table D1, ARLBench: formula over measured, pool quarter
+  TD1.RL-1.larger: 36 | 36, 36, 37 | Table D1, ARLBench: landscapes in which the top quarter has the larger inflation
+  TD1.RL-1.diff.difference: +0.38 | 0.3814, 0.3902, 0.3919 | Table D1, ARLBench: median paired difference
+  TD1.RL-1.diff.low: +0.16 | 0.1644, 0.1699, 0.1697 | Table D1, ARLBench: interval low
+  TD1.RL-1.diff.high: +0.62 | 0.6236, 0.588, 0.5856 | Table D1, ARLBench: interval high
+  TD1.RL-2.share.all: 0.47 | 0.4741, 0.4751, 0.4739 | Table D1, Risk-Aware ARLBench: share of the upper bound, pool all
+  TD1.RL-2.formula.all: 1.01 | 1.0078, 1.0063, 0.9888 | Table D1, Risk-Aware ARLBench: formula over measured, pool all
+  TD1.RL-2.rel.half: 0.36 | 0.36, 0.35, 0.36 | Table D1, Risk-Aware ARLBench: reliability of one run, pool half (saved log)
+  TD1.RL-2.share.half: 0.50 | 0.4976, 0.5052, 0.5013 | Table D1, Risk-Aware ARLBench: share of the upper bound, pool half
+  TD1.RL-2.formula.half: 1.22 | 1.2171, 1.2192, 1.2289 | Table D1, Risk-Aware ARLBench: formula over measured, pool half
+  TD1.RL-2.rel.quarter: 0.21 | 0.21, 0.21, 0.22 | Table D1, Risk-Aware ARLBench: reliability of one run, pool quarter (saved log)
+  TD1.RL-2.own.quarter: 1.19 | 1.186, 1.1747, 1.1721 | Table D1, Risk-Aware ARLBench: inflation in own standard errors, pool quarter
+  TD1.RL-2.share.quarter: 0.52 | 0.5167, 0.5016, 0.5109 | Table D1, Risk-Aware ARLBench: share of the upper bound, pool quarter
+  TD1.RL-2.formula.quarter: 1.45 | 1.4487, 1.481, 1.4388 | Table D1, Risk-Aware ARLBench: formula over measured, pool quarter
+  TD1.RL-2.diff.difference: +0.43 | 0.4327, 0.4577, 0.4576 | Table D1, Risk-Aware ARLBench: median paired difference
+  TD1.RL-2.diff.low: +0.14 | 0.1392, 0.1313, 0.1352 | Table D1, Risk-Aware ARLBench: interval low
+  TD1.RL-2.diff.high: +3.21 | 3.2061, 3.2029, 3.2416 | Table D1, Risk-Aware ARLBench: interval high
+  SD.nine.hi: 2.0 | 1.983, 1.92, 1.958 | Appendix D: top quarter's inflation in own standard errors over the full space's, high
+  SA.own_shared.lo: 0.998 | 0.99835, 0.9989, 0.99658 | Appendix A / Section 2: own seeds over shared seeds, median over landscapes of the per-landscape ratio, twelve search sizes, low
+  SA.own_shared.hi: 1.022 | 1.02154, 1.02466, 1.02509 | Appendix A / Section 2: own seeds over shared seeds, median over landscapes of the per-landscape ratio, twelve search sizes, high
+  SA.own_shared.medians.RL-1.hi: 1.08 | 1.0848, 1.0853, 1.0846 | Appendix A: ratio of the two dataset medians, ARLBench (two decimals), high
+  SA.own_shared.medians.RL-2.lo: 1.00 | 1, 1.0126, 1.0029 | Appendix A: ratio of the two dataset medians, Risk-Aware ARLBench (two decimals), low
+  SA.own_shared.medians.RL-2.hi: 1.09 | 1.0904, 1.0972, 1.1167 | Appendix A: ratio of the two dataset medians, Risk-Aware ARLBench (two decimals), high
+  SA.own_shared.bias: 0.011 | 0.01055, 0.02285, 0.03135 | Appendix A: Risk-Aware ARLBench medians of Section 4 change by at most 0.011 pooled seed SDs in search-time bias
+  SA.own_shared.cov: 1.6 | 1.58, 1.956, 1.365 | Appendix A: ... and by at most 1.6 points in coverage
+  SA.dep.RL-2.c: 15.0 | 15, 15.2, 15.1 | Appendix A: Risk-Aware ARLBench, Kish size from the intraclass correlation of the statistics of Section 4 (saved log)
+  SF.truth.30: 14.4 | 14.38, 14.346, 14.421 | Appendix F: ... 'where Table F1 has 14.4% against 30' (rev8_tables.json)
+  SF.truth.30.third: 0.0 | 0.22, 0.254, 0.179 | ... the third implementation's rate against 30 seeds, from the run that gives the 17.3 (a6_pairs_sum.log), is within 0.3 points of Table 5?'s (differe
+  SF.truth.null.30: 71.8 | 71.81, 71.731, 71.907 | Appendix F: ... 'where Table 6 has 71.8% against a 30-seed held-out mean' (rev8_tables.json)
+  SF.truth.null.30.third: 0.0 | 0.11, 0.031, 0.207 | ... the third implementation's rate against 30 seeds, from the run that gives the 67.9 (a6_nd_sum.log), is within 0.3 points of Table 5?'s (difference
+  SD.own_over_ek.lo: 0.66 | 0.6556, 0.6543, 0.6503 | Appendix D: top-quarter inflation in own standard errors as a share of e_k, nine search sizes, low
+  SD.half.RL-1.lo: 14 | 14, 13, 14 | Appendix D: landscapes in which the top quarter's share of the upper bound is above one half, ARLBench (rev7_narrow.json, the run behind Table D1), lo
+  SD.half.RL-1.hi: 17 | 17, 16, 17 | Appendix D: landscapes in which the top quarter's share of the upper bound is above one half, ARLBench (rev7_narrow.json, the run behind Table D1), hi
+  SD.half.RL-2.hi: 10 | 10, 11, 10 | Appendix D: landscapes in which the top quarter's share of the upper bound is above one half, Risk-Aware ARLBench (rev7_narrow.json, the run behind Ta
+  T7.src.rl2.n3.st_half: 14.4 | 14.38, 14.346, 14.421 | Table F1, Risk-Aware ARLBench, both best of 16 on 3: winners misordered by search-time scores, ties as half, from rev8_pairs_rl2.json
+  T7.src.rl2.n3.fr_half: 13.4 | 13.417, 13.437, 13.53 | ... fresh seeds, from the same file
+  T7.src.rl2.n3.po_half: 10.1 | 10.108, 10.004, 10.194 | ... pooled means, from the same file
+  T7.src.rl2.n5.fr_half: 11.0 | 10.99, 10.784, 10.811 | ... fresh seeds, from the same file
+  T7.src.rl2.n5.po_half: 7.7 | 7.744, 7.769, 7.945 | ... pooled means, from the same file
+  T7.src.rl1.n3.st_half: 8.5 | 8.547, 8.596, 8.433 | Appendix F, ARLBench main seed split, both best of 16 on 3: winners misordered by search-time scores, ties as half, from rev8_pairs_rl1.json
+  T7.src.rl1.n5.st_half: 7.0 | 7.03, 6.992, 6.936 | Appendix F, ARLBench main seed split, both best of 16 on 5: winners misordered by search-time scores, ties as half, from rev8_pairs_rl1.json
+  T7.src.rl1b.n3.st_half: 9.0 | 8.976, 8.698, 8.737 | Table F1, ARLBench (seed split with fresh seeds), both best of 16 on 3: winners misordered by search-time scores, ties as half, from rev8_pairs_rl1b.j
+  T7.src.rl1b.n3.fr_half: 11.4 | 11.382, 11.212, 11.252 | ... fresh seeds, from the same file
+  T7.src.rl1b.n3.po_half: 8.8 | 8.8, 8.703, 8.674 | ... pooled means, from the same file
+  T7.src.rl1b.n5.st_half: 7.5 | 7.487, 7.314, 7.325 | Table F1, ARLBench (seed split with fresh seeds), both best of 16 on 5: winners misordered by search-time scores, ties as half, from rev8_pairs_rl1b.j
+  T7.src.rl1b.n3.fresh_strict: 11.4 | 11.382, 11.212, 11.252 | Table F1, note: rl1b, 3 seeds, fresh entry with ties not charged, recomputed from the ties file
+  T7.src.rl1b.n3.pooled_strict: 8.8 | 8.8, 8.703, 8.674 | Table F1, note: rl1b, 3 seeds, pooled entry with ties not charged, recomputed from the ties file
+  T7.src.rl2.n3.fresh_strict: 13.4 | 13.416, 13.434, 13.53 | Table F1, note: rl2, 3 seeds, fresh entry with ties not charged, recomputed from the ties file
+  T7.src.rl2.n3.pooled_strict: 10.1 | 10.107, 10.003, 10.194 | Table F1, note: rl2, 3 seeds, pooled entry with ties not charged, recomputed from the ties file
+  T7.src.rl2.n5.fresh_strict: 11.0 | 10.99, 10.784, 10.811 | Table F1, note: rl2, 5 seeds, fresh entry with ties not charged, recomputed from the ties file
+  T7.src.rl2.n5.pooled_strict: 7.7 | 7.698, 7.727, 7.891 | Table F1, note: rl2, 5 seeds, pooled entry with ties not charged, recomputed from the ties file
+  T8.src.rl1b.n3.falsewin_naive: 7.8 | 7.75, 7.733, 7.732 | Table 6, upper block, rl1b, best of 16 against best of 4 on 3: falsewin_naive, mean over the 42 scenarios of rev8_pairs_rl1b.json
+  T8.src.rl1b.n3.falsewin_fresh: 6.0 | 5.963, 5.944, 5.94 | Table 6, upper block, rl1b, best of 16 against best of 4 on 3: falsewin_fresh, mean over the 42 scenarios of rev8_pairs_rl1b.json
+  T8.src.rl1b.n5.falsewin_naive: 6.6 | 6.553, 6.537, 6.535 | Table 6, upper block, rl1b, best of 16 against best of 4 on 5: falsewin_naive, mean over the 42 scenarios of rev8_pairs_rl1b.json
+  T8.src.rl2.n3.falsewin_naive: 11.1 | 11.089, 11.043, 11.092 | Table 6, upper block, rl2, best of 16 against best of 4 on 3: falsewin_naive, mean over the 18 scenarios of rev8_pairs_rl2.json
+  T8.src.rl2.n3.falsewin_fresh: 6.1 | 6.086, 6.048, 6.07 | Table 6, upper block, rl2, best of 16 against best of 4 on 3: falsewin_fresh, mean over the 18 scenarios of rev8_pairs_rl2.json
+  T8.src.rl2.n3.win_fresh: 59.5 | 59.466, 59.472, 59.433 | Table 6, upper block, rl2, best of 16 against best of 4 on 3: win_fresh, mean over the 18 scenarios of rev8_pairs_rl2.json
+  T8.src.rl2.n5.win_naive: 66.0 | 65.966, 65.947, 65.96 | Table 6, upper block, rl2, best of 16 against best of 4 on 5: win_naive, mean over the 18 scenarios of rev8_pairs_rl2.json
+  T8.src.rl2.n5.win_true: 61.5 | 61.458, 61.47, 61.435 | Table 6, upper block, rl2, best of 16 against best of 4 on 5: win_true, mean over the 18 scenarios of rev8_pairs_rl2.json
+  T8.src.rl2.n5.falsewin_naive: 8.3 | 8.277, 8.23, 8.266 | Table 6, upper block, rl2, best of 16 against best of 4 on 5: falsewin_naive, mean over the 18 scenarios of rev8_pairs_rl2.json
+  S5.src.gapbias.rl2.lo: 0.60 | 0.6002, 0.6015, 0.6183 | Section 5: absolute bias of the reported gap over the mean of the two inflations, from rev8_pairs_rl2.json, low
+  S5.src.gapbias.rl2.hi: 0.82 | 0.824, 0.8294, 0.8258 | Section 5: absolute bias of the reported gap over the mean of the two inflations, from rev8_pairs_rl2.json, high
+  T8.src.rl1.n3.null_win: 79.9 | 79.936, 79.967, 79.899 | Table 6, lower block, rl1, one algorithm, 16 against 4 on 3: larger search reported ahead, median over the landscapes of rev8_null_rl1.json
+  T8.src.rl1.n3.null_true: 74.8 | 74.831, 74.572, 74.647 | ... ahead on held-out seeds
+  T8.src.rl1.n5.null_win: 80.0 | 79.977, 79.994, 79.927 | Table 6, lower block, rl1, one algorithm, 16 against 4 on 5: larger search reported ahead, median over the landscapes of rev8_null_rl1.json
+  T8.src.rl1.n5.null_true: 75.8 | 75.764, 75.528, 75.681 | ... ahead on held-out seeds
+  T8.src.rl2.n3.null_win: 79.7 | 79.695, 79.766, 79.848 | Table 6, lower block, rl2, one algorithm, 16 against 4 on 3: larger search reported ahead, median over the landscapes of rev8_null_rl2.json
+  T8.src.rl2.n3.null_true: 71.8 | 71.81, 71.731, 71.907 | ... ahead on held-out seeds
+  T8.src.rl2.n5.null_win: 79.8 | 79.772, 79.802, 79.918 | Table 6, lower block, rl2, one algorithm, 16 against 4 on 5: larger search reported ahead, median over the landscapes of rev8_null_rl2.json
+  T8.src.rl2.n5.null_true: 73.9 | 73.949, 74.016, 73.975 | ... ahead on held-out seeds
+  T8.src.rl2.n5.null_share: 0.20 | 0.196, 0.193, 0.1922 | ... share of the reported gap that is inflation
+  SF.src.welch.rl2.n5.hi: 24% | 23.632, 23.759, 23.429 | Appendix F: Welch test significant between two winners of one search, rl2, 5 seeds, from rev8_null_rl2.json, high
+  SF.src.welch.rl1.n5.lo: 25% | 24.5305, 24.536, 24.38 | Appendix F: Welch test significant between two winners of one search, rl1, 5 seeds, from rev8_null_rl1.json, low
+  SF.src.welch.rl1.n5.hi: 39% | 39.489, 39.541, 39.509 | Appendix F: Welch test significant between two winners of one search, rl1, 5 seeds, from rev8_null_rl1.json, high
+  T7.src.rl1.n3.st_strict: 8.5 | 8.547, 8.596, 8.433 | Table F1, ARLBench, both best of 16 on 3: winners misordered, search-time, ties not charged, from rev8b_ties_rl1.json
+  T7.src.rl1.n5.st_strict: 7.0 | 7.03, 6.992, 6.936 | Table F1, ARLBench, both best of 16 on 5: winners misordered, search-time, ties not charged, from rev8b_ties_rl1.json
+  SF.src.RL-1.cartpole: 37.8 | 37.768, 37.894, 37.64 | Appendix F: ARLBench main seed split, CartPole, tie share at best of 16 on 3, from rev8b_ties_rl1.json
+  T7.src.rl1b.fr_strict: 11.4 | 11.382, 11.212, 11.252 | Table F1, ARLBench seed split with fresh seeds, both best of 16 on 3: fresh seeds, ties not charged, from rev9_ties_rl1b.json
+  T7.src.rl1b.st_strict: 9.0 | 8.976, 8.698, 8.737 | ... search-time
+  TG1.src.shrink.bias.lo: -0.06 | -0.061, -0.0668, -0.066 | Table G1, shrink: bias, from rev7_gap8_estimators.json, low
+  TG1.src.shrink.bias.hi: -0.02 | -0.0202, -0.0418, -0.023 | Table G1, shrink: bias, from rev7_gap8_estimators.json, high
+  TG1.src.shrink.vs_fresh.hi: 7 | 7, 6, 5 | ... than fresh seeds, high
+  TG1.src.shrink_top.bias.hi: -0.05 | -0.0486, -0.0394, -0.0383 | Table G1, shrink_top: bias, from rev7_gap8_estimators.json, high
+  TG1.src.shrink_top.vs_fresh.lo: 4 | 4, 6, 5 | ... than fresh seeds, low
+  TG1.src.formula.bias.lo: -0.05 | -0.0527, -0.0557, -0.0504 | Table G1, formula: bias, from rev7_gap8_estimators.json, low
+  TG1.src.formula.bias.hi: +0.07 | 0.0658, 0.069, 0.0543 | Table G1, formula: bias, from rev7_gap8_estimators.json, high
+  TG1.src.formula.vs_naive.hi: 15 | 15, 14, 14 | Table G1, formula: landscapes with lower error than the search-time score, from the per-landscape errors, high
+  TG1.src.formula.vs_fresh.lo: 2 | 2, 4, 2 | ... than fresh seeds, low
+  TG1.src.formula.vs_fresh.hi: 6 | 6, 7, 5 | ... than fresh seeds, high
+  TG1.src.tt.bias.lo: -0.04 | -0.0435, -0.0367, -0.0332 | Table G1, tt: bias, from rev7_gap8_estimators.json, low
+  TG1.src.tt.vs_naive.hi: 10 | 10, 10, 9 | Table G1, tt: landscapes with lower error than the search-time score, from the per-landscape errors, high
+  TG1.src.bbc.bias.lo: -0.12 | -0.1202, -0.1123, -0.1232 | Table G1, bbc: bias, from rev7_gap8_estimators.json, low
+  TG1.src.bbc.vs_naive.hi: 7 | 7, 5, 4 | Table G1, bbc: landscapes with lower error than the search-time score, from the per-landscape errors, high
+  TG1.src.loso.bias.lo: -0.09 | -0.0863, -0.0728, -0.0869 | Table G1, loso: bias, from rev7_gap8_estimators.json, low
+  TG1.src.boot_max.bias.lo: +0.21 | 0.2057, 0.2087, 0.1982 | Table G1, boot_max: bias, from rev7_gap8_estimators.json, low
+  TG1.src.boot_max.bias.hi: +0.68 | 0.6817, 0.7169, 0.7022 | Table G1, boot_max: bias, from rev7_gap8_estimators.json, high
+  TG1.src.boot_max.vs_naive.hi: 1 | 1, 1, 0 | Table G1, boot_max: landscapes with lower error than the search-time score, from the per-landscape errors, high
+  TG1.src.boot_max.vs_fresh.lo: 1 | 1, 1, 0 | ... than fresh seeds, low
+  TG1.src.boot_max.vs_fresh.hi: 3 | 3, 4, 3 | ... than fresh seeds, high
+  SF.splits.agree: 0.06 | 0.0631, 0.0249, 0.0485 | Appendix F: first two rows of Table 6's upper block, ARLBench: largest difference between the two seed splits, points
+  ABS.3.hi: 16 | 16, 17, 17 | Abstract / Claim 3: the mean of as many fresh seeds as the search used has lower error than the search-time score in 16 of 19 landscapes, each of the 
+  CL4.equal: 1.0 | 0.963, 0.909, 0.891 | Claim 4: under equal searches both scores misorder two winners 'about equally often at the median environment': largest |median paired difference| ove
+  S42.short.model.lo: 12.2 | 12.152, 12.153, 12.147 | Appendix A: in the mixed model, coverage on three or five fresh seeds is 12.2 to 16.1 points below the normal baseline (rev9_hier7.json), low
+  S3.atmin.RL-2.pooled.hi: 0.522 | 0.52241, 0.52223, 0.52275 | Section 3.1: medians over the six search sizes without the landscapes at their minimum, pooled seed SDs, Risk-Aware ARLBench, high
+  S3.atmin.RL-2.pooled.all.lo: 0.160 | 0.16045, 0.16051, 0.16088 | Section 3.1: 'where Table 2 has', Risk-Aware ARLBench, all landscapes, pooled seed SDs (per-landscape values of rev11_landscapes.json), low
+  S3.atmin.RL-2.pooled.t2.lo: 0.160 | 0.16045, 0.16051, 0.16088 | ... the same range from Table 2's medians (rev7_inflation_rl12.json), low
+  S41.mc.lower.hi: 16 | 16, 17, 17 | Section 4.1: fresh mean (m = n) has the lower error in 16 of 19 landscapes, six search sizes (recomputed from rev6_reporting.json), high
+  S41.mc.lower2.lo: 15 | 15, 16, 16 | Section 4.1: beyond Monte Carlo error the fresh mean is better in 15 or 16 landscapes (recomputed from the saved errors and their standard errors), lo
+  S41.mc.higher2.lo: 2 | 2, 2, 1 | ... and worse in 2 or 3, low
+  S41.mc.lower2.d11.lo: 15 | 15, 16, 16 | ... better, in rev11_digest.json, low
+  S41.mc.higher2.d11.lo: 2 | 2, 2, 1 | ... worse, in rev11_digest.json, low
+  S41.mc.mode.lo: 64% | 64.285, 64.89, 48.155 | Section 4.1: with each difference redrawn within its standard error the count is 16 in 64% to 100% of draws (rev11_digest.json, 20,000 draws per searc
+  S41.mc.mode16: 6 | 6, 5, 4 | ... the most frequent count is 16 in every search size (search sizes of 6)
+  S41.mc.loss.hi: 6 | 5.7765, 5.07904, 5.01064 | Section 4.1 / Appendix B: where the fresh mean loses, its error is at most 6% above the search-time score's (whole percent: 5.8, 5.1 and 5.0 in three 
+  S41.mc.loser.sac_cc_pendulum: 4 | 4, 3, 4 | Section 4.1: search sizes of six in which the fresh mean loses on sac_cc_pendulum
+  S41.mc.loser.ppo_brax_halfcheetah: 2 | 2, 2, 1 | Section 4.1: search sizes of six in which the fresh mean loses on ppo_brax_halfcheetah
+  S42.F36.p.lo: 0.031 | 0.03123, 0.03158, 0.03111 | Section 4.2 / Appendix A: adjusted p against the normal baseline, 0.031 to 0.066 (family of 36), low
+  S42.F36.p.hi: 0.066 | 0.06644, 0.06673, 0.06726 | Section 4.2 / Appendix A: adjusted p against the normal baseline, 0.031 to 0.066 (family of 36), high
+  S4.F36.holm.hi: 0.18 | 0.1766, 0.1648, 0.1631 | Section 4.1: adjusted p of fresh against search-time, 0.07 to 0.18, in the family of 36, high
+  S8.df.errors: 1 | 1, 2, 2 | Section 8: lowering the degrees of freedom from 9 to 7 moved adjusted p-values above 0.05: 'one comparison of errors' (rows 1 to 3 of Table A2, family
+  S8.df.six: 6 | 6, 7, 7 | ... 'moved six adjusted p-values above 0.05' (all 36 tests)
+  S8.df.h12: 6 | 6, 7, 7 | ... the same six from the counts of rev12_holm.json
+  SA.shortfall.lo: 12.2 | 12.152, 12.153, 12.147 | Appendix A: the model's mean shortfall against the baseline, 12.2 to 16.1 points over the six search sizes (rev9_hier7.json), low
+  S42.shortfall.lo: 12.2 | 12.152, 12.153, 12.147 | Appendix A: the same range, checked again where Section 4.2 of earlier versions quoted it in whole points, low
+  SA.shortfall.h12.lo: 12.2 | 12.152, 12.153, 12.147 | ... the same range in rev12_holm.json, low
+  T7.diff.rl1b.n3: +0.2 | 0.208, 0.259, 0.203 | Table F1, ARLBench (seed split with fresh seeds), 3 seeds: search-time minus fresh, mean over environments, points (recomputed from rev8_pairs_rl1b.js
+  T7.diff.rl1b.n3.t8: +0.2 | 0.208, 0.259, 0.203 | ... the same in rev8_tables.json
+  T7.diff.rl1b.n3.hi: +1.4 | 1.351, 1.355, 1.323 | ... high (saved bootstrap)
+  T7.diff.rl1b.n3.d12: +0.2 | 0.208, 0.259, 0.203 | ... the mean in rev12_digest.json
+  T7.diff.rl1b.n3.hi.d12: +1.4 | 1.351, 1.355, 1.323 | ... high, in rev12_digest.json
+  T7.diff.rl2.n3: +4.5 | 4.496, 4.411, 4.472 | Table F1, Risk-Aware ARLBench, 3 seeds: search-time minus fresh, mean over environments, points (recomputed from rev8_pairs_rl2.json)
+  T7.diff.rl2.n3.t8: +4.5 | 4.496, 4.411, 4.472 | ... the same in rev8_tables.json
+  T7.diff.rl2.n3.lo: +0.6 | 0.609, 0.569, 0.517 | ... environment-resampling range, low (saved bootstrap, rev8_tables.json)
+  T7.diff.rl2.n3.hi: +10.5 | 10.473, 10.058, 10.558 | ... high (saved bootstrap)
+  T7.diff.rl2.n3.d12: +4.5 | 4.496, 4.411, 4.472 | ... the mean in rev12_digest.json
+  T7.diff.rl2.n3.lo.d12: +0.6 | 0.609, 0.569, 0.517 | ... range, low, in rev12_digest.json
+  T7.diff.rl2.n3.hi.d12: +10.5 | 10.473, 10.058, 10.558 | ... high, in rev12_digest.json
+  T7.diff.rl2.n5.lo: -0.1 | -0.133, -0.043, -0.035 | ... environment-resampling range, low (saved bootstrap, rev8_tables.json)
+  T7.diff.rl2.n5.hi: +8.6 | 8.574, 8.382, 8.472 | ... high (saved bootstrap)
+  T7.diff.rl2.n5.lo.d12: -0.1 | -0.133, -0.043, -0.035 | ... range, low, in rev12_digest.json
+  T7.diff.rl2.n5.hi.d12: +8.6 | 8.574, 8.382, 8.472 | ... high, in rev12_digest.json
+  S5.mean.st: 18.2 | 18.175, 18.078, 18.158 | Section 5: Risk-Aware ARLBench, best of 16 on three seeds, mean over the nine environments of the rate by search-time scores (rev8_pairs_rl2.json)
+  S5.mean.st.t8: 18.2 | 18.175, 18.078, 18.158 | ... search-time, in rev8_tables.json
+  S5.meandiff.RL-2.hi: +4.5 | 4.496, 4.411, 4.472 | Appendix F (and, for +4.5, Section 5 and Table F1): mean difference search-time minus fresh over the six search sizes, Risk-Aware ARLBench, points, hi
+  S5.meandiff.RL-1.hi: +0.2 | 0.208, 0.259, 0.203 | Section 5 / Appendix F: the same on ARLBench at best of 4, 8 and 16 on three seeds, high
+  S5.env.RL-1.lo: -3.5 | -3.467, -3.301, -3.447 | Appendix F: ARLBench, best of 16 on three seeds, single environments differ by -3.5 to +6.9 points, low
+  S5.env.RL-1.hi: +6.9 | 6.897, 6.93, 6.995 | Appendix F: ARLBench, best of 16 on three seeds, single environments differ by -3.5 to +6.9 points, high
+  S5.unequal.RL-1.false: 7.8 | 7.75, 7.733, 7.732 | ... reported ahead while behind on held-out seeds, ARLBench
+  S5.unequal.RL-1.false.fresh: 6.0 | 5.963, 5.944, 5.94 | ... the same with fresh seeds, ARLBench
+  T8.RL-1b.n3.falsewin_naive.re: 7.8 | 7.75, 7.733, 7.732 | Table 6, upper block, ARLBench, three seeds: falsewin_naive, mean over the 42 combinations recomputed from rev8_pairs_rl1b.json
+  T8.RL-1b.n3.falsewin_fresh.re: 6.0 | 5.963, 5.944, 5.94 | Table 6, upper block, ARLBench, three seeds: falsewin_fresh, mean over the 42 combinations recomputed from rev8_pairs_rl1b.json
+  SF.unequal.median.RL-2.rep: 78.2 | 78.192, 78.168, 78.031 | Appendix F: median over the combinations, three seeds, winner of the larger search reported ahead, Risk-Aware ARLBench (rev8_pairs_rl2.json)
+  SF.unequal.median.RL-2.true: 58.3 | 58.291, 58.462, 58.343 | ... ahead on held-out seeds
+  SF.unequal.median.RL-2.rep.d12: 78.2 | 78.192, 78.168, 78.031 | ... reported ahead, in rev12_digest.json
+  SF.unequal.median.RL-2.true.d12: 58.3 | 58.291, 58.462, 58.343 | ... ahead on held-out seeds, in rev12_digest.json
+  SF.unequal.median.RL-1.rep: 79.0 | 78.995, 79.017, 78.919 | Appendix F: median over the combinations, three seeds, winner of the larger search reported ahead, ARLBench (rev8_pairs_rl1b.json)
+  SF.unequal.median.RL-1.true: 76.5 | 76.452, 76.372, 76.479 | ... ahead on held-out seeds
+  SF.unequal.median.RL-1.rep.d12: 79.0 | 78.995, 79.017, 78.919 | ... reported ahead, in rev12_digest.json
+  SF.unequal.median.RL-1.true.d12: 76.5 | 76.452, 76.372, 76.479 | ... ahead on held-out seeds, in rev12_digest.json
+  SF.truthtie.rl1.mean.lo: 0.4% | 0.351, 0.346, 0.342 | Appendix F: comparisons whose two held-out means are exactly equal, averaged over environments, six search sizes, ARLBench in its main seed split, low
+  SF.truthtie.rl1.k16: 6% | 5.637, 5.517, 5.481 | Appendix F: ... at best of 16
+  SF.truthtie.rl1.mean.d12.lo: 0.4% | 0.351, 0.346, 0.342 | ... the range of the means in rev12_digest.json, low
+  SF.truthtie.rl1.k16.d12: 6% | 5.637, 5.517, 5.481 | ... best of 16, in rev12_digest.json
+  SA.restored.ppo_cc_pendulum.released.own: 0.91 | 0.9149, 0.9151, 0.9156 | ... own standard errors
+  SA.restored.ppo_cc_pendulum.restored.own: 0.91 | 0.9113, 0.9156, 0.9132 | ... own standard errors
+  SA.restored.ppo_brax_halfcheetah.restored.pooled: 0.05 | 0.0451, 0.0451, 0.0449 | Appendix A: inflation at best of 16 on 3, pooled seed SDs, ppo_brax_halfcheetah, restored
+  TB2.RL-2.variance.direct.lo: 9% | 8.80074, 8.13009, 8.30154 | Table B2, Risk-Aware ARLBench: variance-corrected, recomputed from a5_half_RL-2.json, low
+  TB2.RL-2.two.direct.hi: 7% | 6.62677, 6.46203, 6.60416 | Table B2, Risk-Aware ARLBench: two measurements, recomputed from a5_half_RL-2.json, high
+  SB.fit.direct.lo: 3.0% | 3.006, 3.087, 3.056 | Appendix B: plain version on the runs it was fitted to, Risk-Aware ARLBench, recomputed from a5_half_RL-2.json, low
+  SB.fit.direct.hi: 4.6% | 4.6, 4.382, 4.407 | Appendix B: plain version on the runs it was fitted to, Risk-Aware ARLBench, recomputed from a5_half_RL-2.json, high
+  TB1.RL-1.k4.correlation.npz: -0.32 | -0.3234, -0.3261, -0.336 | Table B1, best of 4 on 3, ARLBench: correlation recomputed from the arrays of rev7_inflation_rl12.npz
+  TB1.RL-1.k8.correlation.npz: -0.60 | -0.6026, -0.6007, -0.6052 | Table B1, best of 8 on 3, ARLBench: correlation recomputed from the arrays of rev7_inflation_rl12.npz
+  TB1.RL-1.k64.correlation.npz: -0.72 | -0.7195, -0.7195, -0.711 | Table B1, best of 64 on 3, ARLBench: correlation recomputed from the arrays of rev7_inflation_rl12.npz
+  TB1.RL-2.k4.correlation.npz: -0.06 | -0.0561, -0.0491, -0.0667 | Table B1, best of 4 on 3, Risk-Aware ARLBench: correlation recomputed from the arrays of rev7_inflation_rl12.npz
+  TB1.RL-2.k8.correlation.npz: -0.59 | -0.586, -0.5772, -0.5982 | Table B1, best of 8 on 3, Risk-Aware ARLBench: correlation recomputed from the arrays of rev7_inflation_rl12.npz
+  TB1.RL-2.k16.correlation.npz: -0.74 | -0.7439, -0.7298, -0.7263 | Table B1, best of 16 on 3, Risk-Aware ARLBench: correlation recomputed from the arrays of rev7_inflation_rl12.npz
+  SB.cross.RL-1.formula.npz: 38% | 38.0096, 37.6646, 37.3443 | Appendix B: line fitted on one dataset and applied to the other, best of 16 on 3 (ARLBench.formula), recomputed from rev7_inflation_rl12.npz
+  SB.cross.RL-1.vr.npz: 23% | 23.1729, 23.829, 21.898 | Appendix B: line fitted on one dataset and applied to the other, best of 16 on 3 (ARLBench.vr), recomputed from rev7_inflation_rl12.npz
+  SB.cross.RL-2.formula.npz: 30% | 29.9766, 31.1018, 30.9125 | Appendix B: line fitted on one dataset and applied to the other, best of 16 on 3 (Risk-Aware ARLBench.formula), recomputed from rev7_inflation_rl12.np
+  TE1.k4n3.1: 0.709 | 0.70877, 0.70868, 0.70834 | Table E1, best of 4 on 3: ... median coverage on fresh seeds
+  TE1.k4n3.8: 4.7 | 4.659, 4.625, 4.688 | Table E1, best of 4 on 3: ... median below the normal baseline, points
+  TE1.k4n5.1: 0.782 | 0.78177, 0.78182, 0.78091 | Table E1, best of 4 on 5: ... median coverage on fresh seeds
+  TE1.k4n5.5: 0.886 | 0.88626, 0.88661, 0.88683 | Table E1, best of 4 on 5: ... median coverage on fresh seeds
+  TE1.k4n5.8: 5.2 | 5.179, 5.145, 5.123 | Table E1, best of 4 on 5: ... median below the normal baseline, points
+  TE1.k8n3.7: 0.94 | 0.9449, 0.9456, 0.9446 | Table E1, best of 8 on 3: ... highest landscape
+  TE1.k8n5.1: 0.754 | 0.75376, 0.75528, 0.75487 | Table E1, best of 8 on 5: ... median coverage on fresh seeds
+  TE1.k8n5.5: 0.847 | 0.84656, 0.84642, 0.84666 | Table E1, best of 8 on 5: ... median coverage on fresh seeds
+  TE1.k8n5.8: 9.1 | 9.149, 9.163, 9.139 | Table E1, best of 8 on 5: ... median below the normal baseline, points
+  TE1.k16n3.1: 0.672 | 0.67195, 0.67144, 0.67209 | Table E1, best of 16 on 3: ... median coverage on fresh seeds
+  TE1.k16n3.5: 0.800 | 0.80016, 0.80044, 0.80053 | Table E1, best of 16 on 3: ... median coverage on fresh seeds
+  TE1.k16n5.1: 0.722 | 0.72221, 0.71991, 0.72115 | Table E1, best of 16 on 5: ... median coverage on fresh seeds
+  TE1.k16n5.2: 0.64 | 0.6352, 0.6357, 0.6346 | Table E1, best of 16 on 5: ... lowest landscape
+  S42.split.rest.short.hi: 15 | 14.5247, 14.496, 14.4873 | Section 4.2 / Appendix E: the other landscapes are 5 to 15 points below the normal baseline, high
+  SE.split.rest.below.lo: 5 | 5, 5, 6 | Appendix E: 5 to 8 of the other landscapes have a coverage under 0.90, low
+  SE.split.own.medians: 0.003 | 0.002463, 0.001712, 0.001404 | Appendix E: ... and the same medians within 0.003 (largest difference of a group median)
+  S33.factor2.hi: 64% | 64.1667, 62.9271, 63.0625 | Section 3.2: one-search formula within a factor of two of the landscape's expected inflation, share of searches at the median landscape, high
+  S33.better.RL-1.lo: 12 | 12, 11, 12 | Section 3.2: subtracting the one-search formula lowers the error, landscapes of ARLBench, low
+  S33.better.RL-1.hi: 26 | 26, 26, 28 | Section 3.2: subtracting the one-search formula lowers the error, landscapes of ARLBench, high
+  S33.better.RL-2.hi: 14 | 14, 14, 15 | Section 3.2: subtracting the one-search formula lowers the error, landscapes of Risk-Aware ARLBench, high

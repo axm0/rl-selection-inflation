@@ -1,0 +1,56 @@
+
+42 landscapes, 21 environments, 5 domains; differences are from RS1 in percentile rank of the chosen configuration [95% CI, environments resampled]
+
+Budget 15: RS1 level 0.851; mean pilot correlation 0.14
+   RS2                          -0.041 [-0.048, -0.032]   better in 3/42
+   RS3                          -0.072 [-0.084, -0.059]   better in 3/42
+   RS5                          -0.144 [-0.159, -0.127]   better in 0/42
+   SH3                          +0.002 [-0.022, +0.021]   better in 27/42
+   HB                           +0.009 [-0.001, +0.018]   better in 32/42
+   LODO-FIX                     +0.004 [-0.003, +0.009]   better in 31/42   chosen ['FIX_1_7']
+   FIX, best per landscape*     +0.018 [+0.014, +0.023]
+   PILOT always SH3             +0.007 [-0.007, +0.018]   vs SH3 +0.004 [-0.004, +0.014]
+   PILOT tau=0.0                +0.010 [-0.000, +0.018]   vs SH3 +0.008 [-0.004, +0.022]
+   PILOT tau=0.2                +0.009 [+0.001, +0.016]   vs SH3 +0.007 [-0.006, +0.024]
+   PILOT tau=0.4                +0.007 [+0.001, +0.013]   vs SH3 +0.005 [-0.010, +0.024]
+   PILOT tau=0.6                +0.007 [+0.001, +0.012]   vs SH3 +0.005 [-0.011, +0.023]
+   PILOT tau=0.8                +0.003 [-0.000, +0.005]   vs SH3 +0.001 [-0.017, +0.022]
+   PILOT always RS (=RS1)       +0.000 [+0.000, +0.000]   vs SH3 -0.002 [-0.021, +0.020]
+   PILOT-LODO                   +0.006 [-0.005, +0.016]   vs SH3 +0.004 [-0.006, +0.017]   better than RS1 in 28, than SH3 in 15 of 42   chosen ['PILOT_-2.0', 'PILOT_0.0']
+   best of RS1/SH3 per landscape* +0.024 [+0.017, +0.032]   (* hindsight, not attainable)
+
+Budget 30: RS1 level 0.883; mean pilot correlation 0.20
+   RS2                          -0.012 [-0.019, -0.002]   better in 9/42
+   RS3                          -0.031 [-0.042, -0.018]   better in 6/42
+   RS5                          -0.075 [-0.089, -0.057]   better in 4/42
+   SH3                          -0.003 [-0.021, +0.013]   better in 27/42
+   HB                           +0.007 [-0.001, +0.014]   better in 31/42
+   LODO-FIX                     -0.003 [-0.008, +0.001]   better in 20/42   chosen ['FIX_1_7', 'FIX_1_8']
+   FIX, best per landscape*     +0.018 [+0.012, +0.025]
+   PILOT always SH3             +0.003 [-0.006, +0.012]   vs SH3 +0.006 [-0.002, +0.017]
+   PILOT tau=0.0                +0.007 [+0.001, +0.013]   vs SH3 +0.010 [-0.001, +0.023]
+   PILOT tau=0.2                +0.007 [+0.001, +0.012]   vs SH3 +0.010 [-0.002, +0.024]
+   PILOT tau=0.4                +0.006 [+0.002, +0.010]   vs SH3 +0.009 [-0.004, +0.024]
+   PILOT tau=0.6                +0.004 [+0.002, +0.007]   vs SH3 +0.007 [-0.007, +0.024]
+   PILOT tau=0.8                +0.002 [+0.001, +0.003]   vs SH3 +0.005 [-0.010, +0.022]
+   PILOT always RS (=RS1)       +0.000 [+0.000, +0.000]   vs SH3 +0.003 [-0.013, +0.021]
+   PILOT-LODO                   +0.007 [+0.000, +0.013]   vs SH3 +0.010 [-0.001, +0.023]   better than RS1 in 27, than SH3 in 16 of 42   chosen ['PILOT_0.0']
+   best of RS1/SH3 per landscape* +0.017 [+0.012, +0.022]   (* hindsight, not attainable)
+
+Budget 60: RS1 level 0.902; mean pilot correlation 0.23
+   RS2                          +0.000 [-0.007, +0.009]   better in 20/42
+   RS3                          -0.009 [-0.020, +0.004]   better in 14/42
+   RS5                          -0.029 [-0.044, -0.012]   better in 6/42
+   SH3                          +0.000 [-0.016, +0.014]   better in 30/42
+   HB                           +0.004 [-0.002, +0.010]   better in 27/42
+   LODO-FIX                     -0.000 [-0.008, +0.008]   better in 22/42   chosen ['FIX_2_7', 'FIX_2_8']
+   FIX, best per landscape*     +0.023 [+0.014, +0.034]
+   PILOT always SH3             +0.004 [-0.004, +0.011]   vs SH3 +0.003 [-0.005, +0.014]
+   PILOT tau=0.0                +0.007 [+0.002, +0.012]   vs SH3 +0.007 [-0.003, +0.019]
+   PILOT tau=0.2                +0.006 [+0.002, +0.011]   vs SH3 +0.006 [-0.004, +0.018]
+   PILOT tau=0.4                +0.005 [+0.002, +0.010]   vs SH3 +0.005 [-0.006, +0.018]
+   PILOT tau=0.6                +0.003 [+0.001, +0.006]   vs SH3 +0.003 [-0.009, +0.017]
+   PILOT tau=0.8                +0.001 [+0.000, +0.002]   vs SH3 +0.000 [-0.012, +0.017]
+   PILOT always RS (=RS1)       +0.000 [+0.000, +0.000]   vs SH3 -0.000 [-0.014, +0.015]
+   PILOT-LODO                   +0.007 [+0.002, +0.013]   vs SH3 +0.007 [-0.003, +0.019]   better than RS1 in 29, than SH3 in 14 of 42   chosen ['PILOT_0.0']
+   best of RS1/SH3 per landscape* +0.015 [+0.010, +0.021]   (* hindsight, not attainable)

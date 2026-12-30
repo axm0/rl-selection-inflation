@@ -1,0 +1,18 @@
+rev10_ratio_intervals.py  numpy 2.5.5; 10000 resamples of whole environments per cell; seed 1001; source pilots/out/rev7_inflation_rl12.json
+
+| Collection | Search | Seeds | formula median / measured median | 95% interval, environments resampled |
+|---|---|---|---|---|
+| RL-1 | best of 4 | 3 | 1.26 | [1.03, 1.55] |
+| RL-1 | best of 4 | 5 | 1.26 | [0.96, 1.57] |
+| RL-1 | best of 8 | 3 | 1.16 | [0.85, 1.61] |
+| RL-1 | best of 8 | 5 | 1.07 | [0.82, 1.61] |
+| RL-1 | best of 16 | 3 | 0.95 | [0.73, 1.31] |
+| RL-1 | best of 16 | 5 | 0.89 | [0.70, 1.26] |
+| RL-2 | best of 4 | 3 | 1.25 | [0.89, 1.43] |
+| RL-2 | best of 4 | 5 | 1.10 | [0.80, 1.42] |
+| RL-2 | best of 8 | 3 | 1.00 | [0.73, 1.17] |
+| RL-2 | best of 8 | 5 | 0.90 | [0.68, 1.16] |
+| RL-2 | best of 16 | 3 | 0.88 | [0.62, 1.27] |
+| RL-2 | best of 16 | 5 | 0.89 | [0.62, 1.25] |
+
+over the twelve cells: ratios 0.88 to 1.26; interval ends from 0.62 to 1.61

@@ -1,0 +1,75 @@
+## Part 1. What the material on disk states
+
+RL-1 (data/arlbench): 42 landscape CSVs; other files on disk: none; the hub's file listing cached at download time names ['.gitattributes', 'README.md', 'pbt/atari_battle_zone_dqn.csv', 'pbt/atari_battle_zone_ppo.csv', 'pbt/atari_double_dunk_dqn.csv', 'pbt/atari_double_dunk_ppo.csv', 'pbt/atari_phoenix_dqn.csv', 'pbt/atari_phoenix_ppo.csv', 'pbt/atari_qbert_dqn.csv', 'pbt/atari_qbert_ppo.csv', 'pbt/atari_this_game_dqn.csv', 'pbt/atari_this_game_ppo.csv', 'pbt/box2d_bipedal_walker_ppo.csv', 'pbt/box2d_bipedal_walker_sac.csv', 'pbt/box2d_continuous_lunar_lander_dqn.csv', 'pbt/box2d_continuous_lunar_lander_ppo.csv', 'pbt/box2d_lunar_lander_dqn.csv', 'pbt/box2d_lunar_lander_ppo.csv', 'pbt/brax_ant_ppo.csv', 'pbt/brax_ant_sac.csv', 'pbt/brax_halfcheetah_ppo.csv', 'pbt/brax_halfcheetah_sac.csv', 'pbt/brax_hopper_ppo.csv', 'pbt/brax_hopper_sac.csv', 'pbt/brax_humanoid_ppo.csv', 'pbt/brax_humanoid_sac.csv', 'pbt/cc_acrobot_dqn.csv', 'pbt/cc_acrobot_ppo.csv', 'pbt/cc_cartpole_dqn.csv', 'pbt/cc_cartpole_ppo.csv', 'pbt/cc_continuous_mountain_car_ppo.csv', 'pbt/cc_continuous_mountain_car_sac.csv', 'pbt/cc_mountain_car_dqn.csv', 'pbt/cc_mountain_car_ppo.csv', 'pbt/cc_pendulum_ppo.csv', 'pbt/cc_pendulum_sac.csv', 'pbt/minigrid_door_key_dqn.csv', 'pbt/minigrid_door_key_ppo.csv', 'pbt/minigrid_empty_random_dqn.csv', 'pbt/minigrid_empty_random_ppo.csv', 'pbt/minigrid_four_rooms_dqn.csv', 'pbt/minigrid_four_rooms_ppo.csv', 'pbt/minigrid_unlock_dqn.csv', 'pbt/minigrid_unlock_ppo.csv', 'rs/atari_battle_zone_dqn.csv', 'rs/atari_battle_zone_ppo.csv', 'rs/atari_double_dunk_dqn.csv', 'rs/atari_double_dunk_ppo.csv', 'rs/atari_phoenix_dqn.csv', 'rs/atari_phoenix_ppo.csv', 'rs/atari_qbert_dqn.csv', 'rs/atari_qbert_ppo.csv', 'rs/atari_this_game_dqn.csv', 'rs/atari_this_game_ppo.csv', 'rs/box2d_bipedal_walker_ppo.csv', 'rs/box2d_bipedal_walker_sac.csv', 'rs/box2d_continuous_lunar_lander_dqn.csv', 'rs/box2d_continuous_lunar_lander_ppo.csv', 'rs/box2d_lunar_lander_dqn.csv', 'rs/box2d_lunar_lander_ppo.csv', 'rs/brax_ant_ppo.csv', 'rs/brax_ant_sac.csv', 'rs/brax_halfcheetah_ppo.csv', 'rs/brax_halfcheetah_sac.csv', 'rs/brax_hopper_ppo.csv', 'rs/brax_hopper_sac.csv', 'rs/brax_humanoid_ppo.csv', 'rs/brax_humanoid_sac.csv', 'rs/cc_acrobot_dqn.csv', 'rs/cc_acrobot_ppo.csv', 'rs/cc_cartpole_dqn.csv', 'rs/cc_cartpole_ppo.csv', 'rs/cc_continuous_mountain_car_ppo.csv', 'rs/cc_continuous_mountain_car_sac.csv', 'rs/cc_mountain_car_dqn.csv', 'rs/cc_mountain_car_ppo.csv', 'rs/cc_pendulum_ppo.csv', 'rs/cc_pendulum_sac.csv', 'rs/minigrid_door_key_dqn.csv', 'rs/minigrid_door_key_ppo.csv', 'rs/minigrid_empty_random_dqn.csv', 'rs/minigrid_empty_random_ppo.csv', 'rs/minigrid_four_rooms_dqn.csv', 'rs/minigrid_four_rooms_ppo.csv', 'rs/minigrid_unlock_dqn.csv', 'rs/minigrid_unlock_ppo.csv', 'smac/atari_battle_zone_dqn.csv', 'smac/atari_battle_zone_ppo.csv', 'smac/atari_double_dunk_dqn.csv', 'smac/atari_double_dunk_ppo.csv', 'smac/atari_phoenix_dqn.csv', 'smac/atari_phoenix_ppo.csv', 'smac/atari_qbert_dqn.csv', 'smac/atari_qbert_ppo.csv', 'smac/atari_this_game_dqn.csv', 'smac/atari_this_game_ppo.csv', 'smac/box2d_bipedal_walker_ppo.csv', 'smac/box2d_bipedal_walker_sac.csv', 'smac/box2d_continuous_lunar_lander_dqn.csv', 'smac/box2d_continuous_lunar_lander_ppo.csv', 'smac/box2d_lunar_lander_dqn.csv', 'smac/box2d_lunar_lander_ppo.csv', 'smac/brax_ant_ppo.csv', 'smac/brax_ant_sac.csv', 'smac/brax_halfcheetah_ppo.csv', 'smac/brax_halfcheetah_sac.csv', 'smac/brax_hopper_ppo.csv', 'smac/brax_hopper_sac.csv', 'smac/brax_humanoid_ppo.csv', 'smac/brax_humanoid_sac.csv', 'smac/cc_acrobot_dqn.csv', 'smac/cc_acrobot_ppo.csv', 'smac/cc_cartpole_dqn.csv', 'smac/cc_cartpole_ppo.csv', 'smac/cc_continuous_mountain_car_ppo.csv', 'smac/cc_continuous_mountain_car_sac.csv', 'smac/cc_mountain_car_dqn.csv', 'smac/cc_mountain_car_ppo.csv', 'smac/cc_pendulum_ppo.csv', 'smac/cc_pendulum_sac.csv', 'smac/minigrid_door_key_dqn.csv', 'smac/minigrid_door_key_ppo.csv', 'smac/minigrid_empty_random_dqn.csv', 'smac/minigrid_empty_random_ppo.csv', 'smac/minigrid_four_rooms_dqn.csv', 'smac/minigrid_four_rooms_ppo.csv', 'smac/minigrid_unlock_dqn.csv', 'smac/minigrid_unlock_ppo.csv', 'smac_mf/atari_battle_zone_dqn.csv', 'smac_mf/atari_battle_zone_ppo.csv', 'smac_mf/atari_double_dunk_dqn.csv', 'smac_mf/atari_double_dunk_ppo.csv', 'smac_mf/atari_phoenix_dqn.csv', 'smac_mf/atari_phoenix_ppo.csv', 'smac_mf/atari_qbert_dqn.csv', 'smac_mf/atari_qbert_ppo.csv', 'smac_mf/atari_this_game_dqn.csv', 'smac_mf/atari_this_game_ppo.csv', 'smac_mf/box2d_bipedal_walker_ppo.csv', 'smac_mf/box2d_bipedal_walker_sac.csv', 'smac_mf/box2d_continuous_lunar_lander_dqn.csv', 'smac_mf/box2d_continuous_lunar_lander_ppo.csv', 'smac_mf/box2d_lunar_lander_dqn.csv', 'smac_mf/box2d_lunar_lander_ppo.csv', 'smac_mf/brax_ant_ppo.csv', 'smac_mf/brax_ant_sac.csv', 'smac_mf/brax_halfcheetah_ppo.csv', 'smac_mf/brax_halfcheetah_sac.csv', 'smac_mf/brax_hopper_ppo.csv', 'smac_mf/brax_hopper_sac.csv', 'smac_mf/brax_humanoid_ppo.csv', 'smac_mf/brax_humanoid_sac.csv', 'smac_mf/cc_acrobot_dqn.csv', 'smac_mf/cc_acrobot_ppo.csv', 'smac_mf/cc_cartpole_dqn.csv', 'smac_mf/cc_cartpole_ppo.csv', 'smac_mf/cc_continuous_mountain_car_ppo.csv', 'smac_mf/cc_continuous_mountain_car_sac.csv', 'smac_mf/cc_mountain_car_dqn.csv', 'smac_mf/cc_mountain_car_ppo.csv', 'smac_mf/cc_pendulum_ppo.csv', 'smac_mf/cc_pendulum_sac.csv', 'smac_mf/minigrid_door_key_dqn.csv', 'smac_mf/minigrid_door_key_ppo.csv', 'smac_mf/minigrid_empty_random_dqn.csv', 'smac_mf/minigrid_empty_random_ppo.csv', 'smac_mf/minigrid_four_rooms_dqn.csv', 'smac_mf/minigrid_four_rooms_ppo.csv', 'smac_mf/minigrid_unlock_dqn.csv', 'smac_mf/minigrid_unlock_ppo.csv'], which were NOT downloaded.
+   Every CSV has a `seed` column: 1,075,200 rows, 0 without a label; the set of labels of a configuration is [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]] for every configuration of every file (0 configurations with another count).
+   The files therefore LABEL ten seeds 0..9 identically for every configuration. No file on disk says what the label is (the value passed to the random-number generator, or a run counter): the dataset's README and the ARLBench code are not on disk.
+
+RL-2 (data/risk_arlbench): README.md lines that mention seeds, runs or the mapping:
+   | The data set is an extension of [ARLbench dataset](https://huggingface.co/datasets/autorl-org/arlbench), with a focus on reproducibility and reliability of reinforcement learning hyperparameters, in particular, it focuses on the variation of the policy return across random seeds.
+   | - **Landscape data:** 50 runs each for PPO, DQN, and SAC across:
+   | ### Dataset Mapping
+   | The dataset follows this mapping:
+   | $$\text{training steps, seed, hyperparameter configuration} \mapsto \text{training performance}$$
+   22 CSVs (and their _raw versions); columns other than hyperparameters: ['budget', 'config_id', 'mean_performance', 'performance']; columns with 'seed' in the name: none; `budget` empty in every file: True.
+   `performance` is one list per configuration; list lengths found: [50]. The files carry NO seed label. The README states that the data map (training steps, seed, configuration) to performance and that there are 50 runs each; it does not say that position j of a list is the same seed for every configuration. The code repository it points to is not on disk.
+
+RL-3 (data/hpo_rl_bench): the seed label is the `_seed<N>` part of each run's file name (pattern hporl_v3.NAME); the loader aligns runs by that label. Label sets over the 38 landscapes: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] in 38. No README or code of the benchmark is on disk; the meaning of the label is not documented there.
+
+RL-4 (Brax SAC sweep): every record has a `seed` hyperparameter; labels [0, 1, 2, 3, 4]. The return of the UNTRAINED policy (evaluation 0, at 0 environment steps) takes this many distinct values over the configurations of one seed label: ant: [1, 1, 1, 1, 1] of 486 configurations; fetch: [1, 1, 1, 1, 1] of 486 configurations; grasp: [1, 1, 1, 1, 1] of 486 configurations; halfcheetah: [1, 1, 1, 1, 1] of 486 configurations; humanoid: [1, 1, 1, 1, 1] of 486 configurations. Where that count is far below the number of configurations, configurations that share the network architecture start from the same initial policy and the same evaluation episodes under one seed label: for RL-4 the label is a random seed common to configurations, shown by the data themselves.
+
+## Part 2. Two-way decomposition (configuration x seed index) with the permutation test, RL-3 and RL-4
+
+| Landscape | C | S | F (seed index) | p (permutation) | Holm p | seed-index share of within-configuration variance | 95th percentile of that share under permutation |
+|---|---|---|---|---|---|---|---|
+| DQN_Acrobot-v1 | 1296 | 10 | 15.16 | 0.0002 | 0.009 | 1.1% | 0.1% |
+| DQN_Asteroids-v0 | 108 | 10 | 12.14 | 0.0002 | 0.009 | 9.4% | 0.8% |
+| DQN_BankHeist-v0 | 108 | 10 | 9.99 | 0.0002 | 0.009 | 7.7% | 0.8% |
+| DQN_BeamRider-v0 | 106 | 10 | 3.57 | 0.0005 | 0.009 | 2.4% | 0.8% |
+| DQN_Breakout-v0 | 108 | 10 | 28.81 | 0.0002 | 0.009 | 20.5% | 0.8% |
+| DQN_CartPole-v1 | 1296 | 10 | 3.17 | 0.0007 | 0.011 | 0.2% | 0.1% |
+| DQN_MountainCar-v0 | 1296 | 10 | 5.16 | 0.0002 | 0.009 | 0.3% | 0.1% |
+| DQN_Phoenix-v0 | 108 | 10 | 5.90 | 0.0002 | 0.009 | 4.3% | 0.8% |
+| DQN_Pong-v0 | 108 | 10 | 3.58 | 0.0002 | 0.009 | 2.3% | 0.8% |
+| DQN_Riverraid-v0 | 108 | 10 | 23.30 | 0.0002 | 0.009 | 17.1% | 0.8% |
+| DQN_Seaquest-v0 | 108 | 10 | 4.09 | 0.0002 | 0.009 | 2.8% | 0.8% |
+| DQN_SpaceInvaders-v0 | 108 | 10 | 13.32 | 0.0002 | 0.009 | 10.2% | 0.8% |
+| PPO_Acrobot-v1 | 1296 | 10 | 13.77 | 0.0002 | 0.009 | 1.0% | 0.1% |
+| PPO_Alien-v0 | 108 | 10 | 1.30 | 0.2322 | 1.000 | 0.3% | 0.8% |
+| PPO_Ant-v2 | 1295 | 10 | 4.07 | 0.0002 | 0.009 | 0.2% | 0.1% |
+| PPO_Asteroids-v0 | 108 | 10 | 1.38 | 0.2082 | 1.000 | 0.3% | 0.8% |
+| PPO_BankHeist-v0 | 108 | 10 | 1.28 | 0.2352 | 1.000 | 0.3% | 0.8% |
+| PPO_BeamRider-v0 | 108 | 10 | 7.48 | 0.0002 | 0.009 | 5.7% | 0.8% |
+| PPO_Bowling-v0 | 108 | 10 | 4.56 | 0.0002 | 0.009 | 3.2% | 0.8% |
+| PPO_Boxing-v0 | 108 | 10 | 1.13 | 0.3319 | 1.000 | 0.1% | 0.8% |
+| PPO_Breakout-v0 | 108 | 10 | 5.70 | 0.0002 | 0.009 | 4.2% | 0.8% |
+| PPO_CartPole-v1 | 1296 | 10 | 1.95 | 0.0445 | 0.534 | 0.1% | 0.1% |
+| PPO_Enduro-v0 | 108 | 10 | 1.92 | 0.0270 | 0.351 | 0.8% | 0.7% |
+| PPO_Hopper-v2 | 1295 | 10 | 1.43 | 0.1692 | 1.000 | 0.0% | 0.1% |
+| PPO_Humanoid-v2 | 1296 | 10 | 6.70 | 0.0002 | 0.009 | 0.4% | 0.1% |
+| PPO_MountainCar-v0 | 1296 | 10 | 4.84 | 0.0002 | 0.009 | 0.3% | 0.1% |
+| PPO_Pendulum-v0 | 1296 | 10 | 9.84 | 0.0002 | 0.009 | 0.7% | 0.1% |
+| PPO_Phoenix-v0 | 108 | 10 | 0.77 | 0.6466 | 1.000 | 0.0% | 0.8% |
+| PPO_Pong-v0 | 108 | 10 | 0.64 | 0.7728 | 1.000 | 0.0% | 0.8% |
+| PPO_Riverraid-v0 | 108 | 10 | 2.84 | 0.0010 | 0.014 | 1.7% | 0.8% |
+| PPO_Seaquest-v0 | 108 | 10 | 1.23 | 0.2679 | 1.000 | 0.2% | 0.8% |
+| PPO_Skiing-v0 | 108 | 10 | 7.28 | 0.0002 | 0.009 | 5.5% | 0.8% |
+| PPO_SpaceInvaders-v0 | 108 | 10 | 0.96 | 0.4696 | 1.000 | 0.0% | 0.8% |
+| PPO_Tennis-v0 | 108 | 10 | 1.92 | 0.0457 | 0.534 | 0.8% | 0.8% |
+| SAC_Ant-v2 | 1207 | 10 | 1.67 | 0.0950 | 0.950 | 0.1% | 0.1% |
+| SAC_Hopper-v2 | 2000 | 10 | 6.11 | 0.0002 | 0.009 | 0.3% | 0.0% |
+| SAC_Humanoid-v2 | 2057 | 10 | 26.20 | 0.0002 | 0.009 | 1.2% | 0.0% |
+| SAC_Pendulum-v0 | 1180 | 10 | 5.09 | 0.0002 | 0.009 | 0.3% | 0.1% |
+
+RL-3 (main variant): seed-index effect at p < 0.05 in 28 of 38 landscapes (25 after Holm); share of within-configuration variance: median 0.8%, above 2% in 13, largest 20.5% (DQN_Breakout-v0).
+
+| Landscape | C | S | F (seed index) | p (permutation) | Holm p | seed-index share of within-configuration variance | 95th percentile of that share under permutation |
+|---|---|---|---|---|---|---|---|
+| ant | 486 | 5 | 29.43 | 0.0002 | 0.001 | 5.5% | 0.3% |
+| fetch | 486 | 5 | 80.07 | 0.0002 | 0.001 | 14.0% | 0.3% |
+| grasp | 486 | 5 | 3.55 | 0.0065 | 0.006 | 0.5% | 0.3% |
+| halfcheetah | 486 | 5 | 32.43 | 0.0002 | 0.001 | 6.1% | 0.3% |
+| humanoid | 486 | 5 | 10.02 | 0.0002 | 0.001 | 1.8% | 0.3% |
+
+RL-4: seed-index effect at p < 0.05 in 5 of 5 landscapes (5 after Holm); share of within-configuration variance: median 5.5%, above 2% in 3, largest 14.0% (fetch).
+
+done in 17s

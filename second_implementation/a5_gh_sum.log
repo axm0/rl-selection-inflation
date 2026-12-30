@@ -1,0 +1,23 @@
+19 landscapes; 12 batches x 800 seed permutations; explicit loop: 30 random k-subsets per permutation
+
+(h) coverage of the 95% t-interval against the 30-seed truth, with selection (n selection seeds) and without (n further seeds of the winner)
+cell | MAIN: median with / without, landscapes lower with selection | HERE exact-k: median with / without, lower, within 2 MC s.e. of zero, median paired diff [env bootstrap], sign-test p | HERE explicit loop: lower, within 2 s.e. | max |here - main| per landscape (with, without) | NORMAL data here: with / without (exact value), lower
+k4_n3   | 0.823 / 0.779, 10 | 0.823 / 0.778, 10, 0, -0.002 [-0.068, +0.031], p=1.000 | 10, 1 | 0.0020, 0.0011 | 0.940 / 0.945 (0.945), 19; MC se of a landscape's coverage 0.0003
+k4_n5   | 0.864 / 0.806, 10 | 0.864 / 0.806, 10, 0, -0.005 [-0.035, +0.027], p=1.000 | 10, 0 | 0.0019, 0.0014 | 0.932 / 0.938 (0.938), 19; MC se of a landscape's coverage 0.0004
+k8_n3   | 0.800 / 0.758, 13 | 0.800 / 0.758, 13, 1, -0.029 [-0.085, +0.009], p=0.167 | 13, 2 | 0.0021, 0.0018 | 0.932 / 0.945 (0.945), 19; MC se of a landscape's coverage 0.0003
+k8_n5   | 0.860 / 0.772, 13 | 0.860 / 0.772, 13, 1, -0.024 [-0.036, +0.008], p=0.167 | 13, 3 | 0.0025, 0.0013 | 0.924 / 0.938 (0.938), 19; MC se of a landscape's coverage 0.0005
+k16_n3  | 0.712 / 0.764, 15 | 0.711 / 0.765, 15, 0, -0.047 [-0.189, -0.002], p=0.019 | 15, 2 | 0.0024, 0.0023 | 0.921 / 0.946 (0.945), 19; MC se of a landscape's coverage 0.0005
+k16_n5  | 0.756 / 0.786, 14 | 0.756 / 0.787, 14, 0, -0.035 [-0.129, +0.001], p=0.064 | 14, 0 | 0.0029, 0.0018 | 0.913 / 0.938 (0.938), 19; MC se of a landscape's coverage 0.0005
+   normal data without selection, mean over landscapes: n=3: 0.9454, n=5: 0.9380; exact 0.9456 and 0.9379; against the TRUE mean the same interval would give 0.950
+   landscapes where selection RAISES coverage by more than 2 points at best of 8 on 5: dqn_cc_acrobot 0.818/0.730, dqn_cc_mountain_car 0.917/0.806, dqn_xland_empty_random 0.948/0.772, ppo_cc_mountain_car 0.895/0.754
+
+(g) equal total runs; A = wider search (16 configurations), B = narrower (8). RMSE against the 30-seed truth in pooled seed SDs, A minus B per landscape
+43 runs: (16, 2, 11) vs (8, 4, 11), equal m                pooled report (n + m seeds)  | MAIN: A worse in 15 of 19, median +0.046 | HERE exact-k: A worse in 15 (within 2 MC s.e.: 0), median +0.046 [+0.022, +0.080], MC se median 0.0004 | HERE explicit loop: A worse in 15 (within 2 s.e.: 1), median +0.048 | max |here - main| 0.0016
+      A better in: dqn_cc_acrobot (-0.029, se 0.000), ppo_cc_acrobot (-0.011, se 0.000), ppo_xland_empty_random (-0.001, se 0.000), sac_cc_pendulum (-0.039, se 0.001)
+43 runs: (16, 2, 11) vs (8, 4, 11), equal m                fresh-only report (m seeds)  | MAIN: A worse in 14 of 19, median +0.017 | HERE exact-k: A worse in 14 (within 2 MC s.e.: 0), median +0.019 [-0.004, +0.045], MC se median 0.0006 | HERE explicit loop: A worse in 14 (within 2 s.e.: 1), median +0.018 | max |here - main| 0.0027
+55 runs: (16, 3, 7) vs (8, 6, 7), equal m                  pooled report (n + m seeds)  | MAIN: A worse in 15 of 19, median +0.076 | HERE exact-k: A worse in 15 (within 2 MC s.e.: 0), median +0.076 [+0.038, +0.142], MC se median 0.0005 | HERE explicit loop: A worse in 15 (within 2 s.e.: 0), median +0.079 | max |here - main| 0.0028
+      A better in: dqn_cc_acrobot (-0.011, se 0.000), ppo_cc_acrobot (-0.022, se 0.000), ppo_xland_empty_random (-0.010, se 0.000), sac_cc_pendulum (-0.052, se 0.001)
+55 runs: (16, 3, 7) vs (8, 6, 7), equal m                  fresh-only report (m seeds)  | MAIN: A worse in 14 of 19, median +0.019 | HERE exact-k: A worse in 14 (within 2 MC s.e.: 0), median +0.020 [-0.016, +0.056], MC se median 0.0008 | HERE explicit loop: A worse in 14 (within 2 s.e.: 0), median +0.019 | max |here - main| 0.0032
+43 runs: (16, 2, 11) vs (8, 5, 3), the draft's item 5      pooled report (n + m seeds)  | MAIN: A worse in 1 of 19, median -0.078 | HERE exact-k: A worse in 2 (within 2 MC s.e.: 1), median -0.076 [-0.085, -0.065], MC se median 0.0005 | HERE explicit loop: A worse in 2 (within 2 s.e.: 1), median -0.078 | max |here - main| 0.0022
+43 runs: (16, 2, 11) vs (8, 5, 3), the draft's item 5      fresh-only report (m seeds)  | MAIN: A worse in 0 of 19, median -0.333 | HERE exact-k: A worse in 0 (within 2 MC s.e.: 0), median -0.332 [-0.388, -0.214], MC se median 0.0010 | HERE explicit loop: A worse in 0 (within 2 s.e.: 0), median -0.329 | max |here - main| 0.0041
+   seeds averaged in the pooled report: (16,2,11) 13 vs (8,4,11) 15; (16,3,7) 10 vs (8,6,7) 13

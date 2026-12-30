@@ -1,0 +1,3953 @@
+{
+ "settings": {
+  "R_point": 2000,
+  "n_config_resamples": 300,
+  "R_inner": 120,
+  "n_cluster_resamples": 4000,
+  "seed": 20261224
+ },
+ "a": {
+  "RL-1": {
+   "groups": {},
+   "table_structure": {
+    "ppo": {
+     "distinct_configurations": 256,
+     "exact_table_classes": [
+      10,
+      7,
+      4
+     ],
+     "differing_columns_vs_first": {
+      "none": [
+       "atari_battle_zone_ppo",
+       "atari_double_dunk_ppo",
+       "atari_phoenix_ppo",
+       "atari_qbert_ppo",
+       "atari_this_game_ppo",
+       "cc_acrobot_ppo",
+       "cc_cartpole_ppo",
+       "cc_continuous_mountain_car_ppo",
+       "cc_mountain_car_ppo",
+       "cc_pendulum_ppo"
+      ],
+      "minibatch_size": [
+       "box2d_bipedal_walker_ppo",
+       "box2d_continuous_lunar_lander_ppo",
+       "box2d_lunar_lander_ppo",
+       "brax_ant_ppo",
+       "brax_halfcheetah_ppo",
+       "brax_hopper_ppo",
+       "brax_humanoid_ppo",
+       "minigrid_door_key_ppo",
+       "minigrid_empty_random_ppo",
+       "minigrid_four_rooms_ppo",
+       "minigrid_unlock_ppo"
+      ]
+     },
+     "pairwise_shared_min": 256
+    },
+    "dqn": {
+     "distinct_configurations": 256,
+     "exact_table_classes": [
+      5,
+      4,
+      4
+     ],
+     "differing_columns_vs_first": {
+      "none": [
+       "atari_battle_zone_dqn",
+       "atari_double_dunk_dqn",
+       "atari_phoenix_dqn",
+       "atari_qbert_dqn",
+       "atari_this_game_dqn"
+      ],
+      "buffer_batch_size, buffer_size, learning_starts, target_update_interval": [
+       "box2d_lunar_lander_dqn",
+       "cc_acrobot_dqn",
+       "cc_cartpole_dqn",
+       "cc_mountain_car_dqn"
+      ],
+      "buffer_batch_size, learning_starts, target_update_interval": [
+       "minigrid_door_key_dqn",
+       "minigrid_empty_random_dqn",
+       "minigrid_four_rooms_dqn",
+       "minigrid_unlock_dqn"
+      ]
+     },
+     "pairwise_shared_min": 256
+    },
+    "sac": {
+     "distinct_configurations": 256,
+     "exact_table_classes": [
+      4,
+      2,
+      2
+     ],
+     "differing_columns_vs_first": {
+      "none": [
+       "box2d_bipedal_walker_sac",
+       "box2d_continuous_lunar_lander_sac"
+      ],
+      "buffer_batch_size, buffer_size, learning_starts": [
+       "brax_ant_sac",
+       "brax_halfcheetah_sac",
+       "brax_hopper_sac",
+       "brax_humanoid_sac"
+      ],
+      "buffer_batch_size, buffer_size": [
+       "cc_continuous_mountain_car_sac",
+       "cc_pendulum_sac"
+      ]
+     },
+     "pairwise_shared_min": 256
+    }
+   },
+   "overall": {
+    "block_diagonal": {
+     "L": 42,
+     "participation_ratio": 9.942282794438944,
+     "entropy_rank": 17.360586493440785,
+     "kish_for_mean": 7.13177731460409,
+     "eigenvalues_above_1": 9,
+     "components_for_90pct": 21,
+     "mean_offdiag": 0.11924719718882233,
+     "mean_abs_offdiag": 0.15120350945309735,
+     "top_eigenvalue_share": 0.2301651275246307
+    },
+    "block_diagonal_disattenuated": {
+     "L": 42,
+     "participation_ratio": 8.602040883534766,
+     "entropy_rank": 14.618149827166107,
+     "kish_for_mean": 6.633670409338255,
+     "eigenvalues_above_1": 9,
+     "components_for_90pct": 17,
+     "mean_offdiag": 0.13003259906250522,
+     "mean_abs_offdiag": 0.167099134024623,
+     "top_eigenvalue_share": 0.24204117821672835
+    },
+    "sum_of_group_participation_ratios": 11.022370386970696,
+    "same_environment_set_to_1_participation_ratio": 8.039228445522657,
+    "same_environment_set_to_1_kish": 6.096556314162425,
+    "n_environments": 21,
+    "n_domains": 5
+   },
+   "per_algorithm": {
+    "ppo": {
+     "L": 21,
+     "participation_ratio": 3.8371692623673423,
+     "entropy_rank": 7.022544399221236,
+     "kish_for_mean": 2.488636284504008,
+     "eigenvalues_above_1": 4,
+     "components_for_90pct": 10,
+     "mean_offdiag": 0.37191782163509995,
+     "mean_abs_offdiag": 0.42340198339361124,
+     "top_eigenvalue_share": 0.46033025504926156,
+     "participation_ratio_pearson": 5.1447810899678466,
+     "participation_ratio_disattenuated": 3.462901313557068,
+     "kish_for_mean_disattenuated": 2.370606414265688,
+     "participation_ratio_null_shuffled": 19.463522303742153,
+     "participation_ratio_boot_ci": [
+      3.4784557585000373,
+      4.170735212571784
+     ],
+     "reliability_of_config_means_median": 0.9539160353041841,
+     "n_components_sharing_configs": 1,
+     "landscapes": [
+      "atari_battle_zone_ppo",
+      "atari_double_dunk_ppo",
+      "atari_phoenix_ppo",
+      "atari_qbert_ppo",
+      "atari_this_game_ppo",
+      "box2d_bipedal_walker_ppo",
+      "box2d_continuous_lunar_lander_ppo",
+      "box2d_lunar_lander_ppo",
+      "brax_ant_ppo",
+      "brax_halfcheetah_ppo",
+      "brax_hopper_ppo",
+      "brax_humanoid_ppo",
+      "cc_acrobot_ppo",
+      "cc_cartpole_ppo",
+      "cc_continuous_mountain_car_ppo",
+      "cc_mountain_car_ppo",
+      "cc_pendulum_ppo",
+      "minigrid_door_key_ppo",
+      "minigrid_empty_random_ppo",
+      "minigrid_four_rooms_ppo",
+      "minigrid_unlock_ppo"
+     ],
+     "corr_spearman": [
+      [
+       1.0,
+       0.635,
+       0.655,
+       0.623,
+       0.693,
+       0.648,
+       0.171,
+       -0.125,
+       0.611,
+       0.661,
+       0.301,
+       0.675,
+       0.138,
+       0.201,
+       0.582,
+       -0.357,
+       0.243,
+       0.563,
+       0.582,
+       0.747,
+       0.575
+      ],
+      [
+       0.635,
+       1.0,
+       0.591,
+       0.594,
+       0.661,
+       0.58,
+       0.202,
+       -0.043,
+       0.396,
+       0.486,
+       0.281,
+       0.504,
+       0.117,
+       0.132,
+       0.271,
+       -0.276,
+       0.216,
+       0.647,
+       0.594,
+       0.651,
+       0.507
+      ],
+      [
+       0.655,
+       0.591,
+       1.0,
+       0.911,
+       0.789,
+       0.371,
+       0.495,
+       0.331,
+       0.578,
+       0.527,
+       0.56,
+       0.685,
+       0.418,
+       0.584,
+       0.566,
+       -0.261,
+       0.38,
+       0.727,
+       0.744,
+       0.631,
+       0.433
+      ],
+      [
+       0.623,
+       0.594,
+       0.911,
+       1.0,
+       0.774,
+       0.411,
+       0.543,
+       0.371,
+       0.628,
+       0.533,
+       0.568,
+       0.701,
+       0.525,
+       0.604,
+       0.575,
+       -0.265,
+       0.483,
+       0.712,
+       0.759,
+       0.592,
+       0.359
+      ],
+      [
+       0.693,
+       0.661,
+       0.789,
+       0.774,
+       1.0,
+       0.555,
+       0.267,
+       0.076,
+       0.544,
+       0.592,
+       0.444,
+       0.652,
+       0.227,
+       0.347,
+       0.454,
+       -0.256,
+       0.289,
+       0.741,
+       0.73,
+       0.724,
+       0.547
+      ],
+      [
+       0.648,
+       0.58,
+       0.371,
+       0.411,
+       0.555,
+       1.0,
+       -0.063,
+       -0.392,
+       0.458,
+       0.625,
+       0.199,
+       0.537,
+       -0.075,
+       -0.085,
+       0.389,
+       -0.289,
+       0.133,
+       0.479,
+       0.553,
+       0.715,
+       0.609
+      ],
+      [
+       0.171,
+       0.202,
+       0.495,
+       0.543,
+       0.267,
+       -0.063,
+       1.0,
+       0.723,
+       0.339,
+       0.145,
+       0.53,
+       0.307,
+       0.483,
+       0.668,
+       0.308,
+       0.086,
+       0.552,
+       0.19,
+       0.31,
+       0.014,
+       -0.063
+      ],
+      [
+       -0.125,
+       -0.043,
+       0.331,
+       0.371,
+       0.076,
+       -0.392,
+       0.723,
+       1.0,
+       0.12,
+       -0.172,
+       0.528,
+       0.053,
+       0.615,
+       0.7,
+       0.165,
+       0.205,
+       0.441,
+       0.063,
+       0.116,
+       -0.274,
+       -0.296
+      ],
+      [
+       0.611,
+       0.396,
+       0.578,
+       0.628,
+       0.544,
+       0.458,
+       0.339,
+       0.12,
+       1.0,
+       0.746,
+       0.502,
+       0.806,
+       0.372,
+       0.337,
+       0.662,
+       -0.201,
+       0.337,
+       0.311,
+       0.391,
+       0.551,
+       0.306
+      ],
+      [
+       0.661,
+       0.486,
+       0.527,
+       0.533,
+       0.592,
+       0.625,
+       0.145,
+       -0.172,
+       0.746,
+       1.0,
+       0.402,
+       0.796,
+       0.134,
+       0.092,
+       0.549,
+       -0.191,
+       0.214,
+       0.407,
+       0.475,
+       0.694,
+       0.54
+      ],
+      [
+       0.301,
+       0.281,
+       0.56,
+       0.568,
+       0.444,
+       0.199,
+       0.53,
+       0.528,
+       0.502,
+       0.402,
+       1.0,
+       0.489,
+       0.571,
+       0.579,
+       0.485,
+       0.148,
+       0.504,
+       0.379,
+       0.473,
+       0.273,
+       0.159
+      ],
+      [
+       0.675,
+       0.504,
+       0.685,
+       0.701,
+       0.652,
+       0.537,
+       0.307,
+       0.053,
+       0.806,
+       0.796,
+       0.489,
+       1.0,
+       0.331,
+       0.3,
+       0.648,
+       -0.31,
+       0.324,
+       0.483,
+       0.566,
+       0.69,
+       0.45
+      ],
+      [
+       0.138,
+       0.117,
+       0.418,
+       0.525,
+       0.227,
+       -0.075,
+       0.483,
+       0.615,
+       0.372,
+       0.134,
+       0.571,
+       0.331,
+       1.0,
+       0.588,
+       0.444,
+       0.115,
+       0.515,
+       0.2,
+       0.347,
+       -0.026,
+       -0.176
+      ],
+      [
+       0.201,
+       0.132,
+       0.584,
+       0.604,
+       0.347,
+       -0.085,
+       0.668,
+       0.7,
+       0.337,
+       0.092,
+       0.579,
+       0.3,
+       0.588,
+       1.0,
+       0.439,
+       0.127,
+       0.547,
+       0.343,
+       0.469,
+       0.065,
+       -0.052
+      ],
+      [
+       0.582,
+       0.271,
+       0.566,
+       0.575,
+       0.454,
+       0.389,
+       0.308,
+       0.165,
+       0.662,
+       0.549,
+       0.485,
+       0.648,
+       0.444,
+       0.439,
+       1.0,
+       -0.187,
+       0.31,
+       0.298,
+       0.452,
+       0.43,
+       0.247
+      ],
+      [
+       -0.357,
+       -0.276,
+       -0.261,
+       -0.265,
+       -0.256,
+       -0.289,
+       0.086,
+       0.205,
+       -0.201,
+       -0.191,
+       0.148,
+       -0.31,
+       0.115,
+       0.127,
+       -0.187,
+       1.0,
+       0.151,
+       -0.217,
+       -0.16,
+       -0.362,
+       -0.231
+      ],
+      [
+       0.243,
+       0.216,
+       0.38,
+       0.483,
+       0.289,
+       0.133,
+       0.552,
+       0.441,
+       0.337,
+       0.214,
+       0.504,
+       0.324,
+       0.515,
+       0.547,
+       0.31,
+       0.151,
+       1.0,
+       0.239,
+       0.431,
+       0.097,
+       0.017
+      ],
+      [
+       0.563,
+       0.647,
+       0.727,
+       0.712,
+       0.741,
+       0.479,
+       0.19,
+       0.063,
+       0.311,
+       0.407,
+       0.379,
+       0.483,
+       0.2,
+       0.343,
+       0.298,
+       -0.217,
+       0.239,
+       1.0,
+       0.794,
+       0.682,
+       0.521
+      ],
+      [
+       0.582,
+       0.594,
+       0.744,
+       0.759,
+       0.73,
+       0.553,
+       0.31,
+       0.116,
+       0.391,
+       0.475,
+       0.473,
+       0.566,
+       0.347,
+       0.469,
+       0.452,
+       -0.16,
+       0.431,
+       0.794,
+       1.0,
+       0.669,
+       0.588
+      ],
+      [
+       0.747,
+       0.651,
+       0.631,
+       0.592,
+       0.724,
+       0.715,
+       0.014,
+       -0.274,
+       0.551,
+       0.694,
+       0.273,
+       0.69,
+       -0.026,
+       0.065,
+       0.43,
+       -0.362,
+       0.097,
+       0.682,
+       0.669,
+       1.0,
+       0.757
+      ],
+      [
+       0.575,
+       0.507,
+       0.433,
+       0.359,
+       0.547,
+       0.609,
+       -0.063,
+       -0.296,
+       0.306,
+       0.54,
+       0.159,
+       0.45,
+       -0.176,
+       -0.052,
+       0.247,
+       -0.231,
+       0.017,
+       0.521,
+       0.588,
+       0.757,
+       1.0
+      ]
+     ]
+    },
+    "dqn": {
+     "L": 13,
+     "participation_ratio": 3.9654186616936165,
+     "entropy_rank": 6.144953815310407,
+     "kish_for_mean": 4.382660398586709,
+     "eigenvalues_above_1": 3,
+     "components_for_90pct": 7,
+     "mean_offdiag": 0.16385290397647045,
+     "mean_abs_offdiag": 0.37799022308228347,
+     "top_eigenvalue_share": 0.441530219638942,
+     "participation_ratio_pearson": 4.556037118609314,
+     "participation_ratio_disattenuated": 2.995921743919028,
+     "kish_for_mean_disattenuated": 3.612851530759099,
+     "participation_ratio_null_shuffled": 12.415663921967298,
+     "participation_ratio_boot_ci": [
+      3.6287969501507074,
+      4.300491211811275
+     ],
+     "reliability_of_config_means_median": 0.8902867905586332,
+     "n_components_sharing_configs": 1,
+     "landscapes": [
+      "atari_battle_zone_dqn",
+      "atari_double_dunk_dqn",
+      "atari_phoenix_dqn",
+      "atari_qbert_dqn",
+      "atari_this_game_dqn",
+      "box2d_lunar_lander_dqn",
+      "cc_acrobot_dqn",
+      "cc_cartpole_dqn",
+      "cc_mountain_car_dqn",
+      "minigrid_door_key_dqn",
+      "minigrid_empty_random_dqn",
+      "minigrid_four_rooms_dqn",
+      "minigrid_unlock_dqn"
+     ],
+     "corr_spearman": [
+      [
+       1.0,
+       0.792,
+       0.796,
+       0.662,
+       0.638,
+       -0.392,
+       0.01,
+       -0.529,
+       -0.433,
+       0.356,
+       0.164,
+       0.343,
+       0.121
+      ],
+      [
+       0.792,
+       1.0,
+       0.839,
+       0.738,
+       0.725,
+       -0.383,
+       0.023,
+       -0.488,
+       -0.504,
+       0.466,
+       0.263,
+       0.475,
+       0.15
+      ],
+      [
+       0.796,
+       0.839,
+       1.0,
+       0.802,
+       0.743,
+       -0.379,
+       0.128,
+       -0.45,
+       -0.422,
+       0.353,
+       0.139,
+       0.407,
+       0.076
+      ],
+      [
+       0.662,
+       0.738,
+       0.802,
+       1.0,
+       0.779,
+       -0.238,
+       0.389,
+       -0.26,
+       -0.277,
+       0.458,
+       0.285,
+       0.535,
+       0.277
+      ],
+      [
+       0.638,
+       0.725,
+       0.743,
+       0.779,
+       1.0,
+       -0.322,
+       0.19,
+       -0.379,
+       -0.34,
+       0.476,
+       0.243,
+       0.516,
+       0.229
+      ],
+      [
+       -0.392,
+       -0.383,
+       -0.379,
+       -0.238,
+       -0.322,
+       1.0,
+       0.434,
+       0.702,
+       0.615,
+       -0.283,
+       -0.182,
+       -0.194,
+       -0.056
+      ],
+      [
+       0.01,
+       0.023,
+       0.128,
+       0.389,
+       0.19,
+       0.434,
+       1.0,
+       0.513,
+       0.622,
+       -0.006,
+       0.074,
+       0.064,
+       0.099
+      ],
+      [
+       -0.529,
+       -0.488,
+       -0.45,
+       -0.26,
+       -0.379,
+       0.702,
+       0.513,
+       1.0,
+       0.681,
+       -0.291,
+       -0.126,
+       -0.225,
+       -0.023
+      ],
+      [
+       -0.433,
+       -0.504,
+       -0.422,
+       -0.277,
+       -0.34,
+       0.615,
+       0.622,
+       0.681,
+       1.0,
+       -0.359,
+       -0.243,
+       -0.4,
+       -0.168
+      ],
+      [
+       0.356,
+       0.466,
+       0.353,
+       0.458,
+       0.476,
+       -0.283,
+       -0.006,
+       -0.291,
+       -0.359,
+       1.0,
+       0.592,
+       0.562,
+       0.437
+      ],
+      [
+       0.164,
+       0.263,
+       0.139,
+       0.285,
+       0.243,
+       -0.182,
+       0.074,
+       -0.126,
+       -0.243,
+       0.592,
+       1.0,
+       0.456,
+       0.356
+      ],
+      [
+       0.343,
+       0.475,
+       0.407,
+       0.535,
+       0.516,
+       -0.194,
+       0.064,
+       -0.225,
+       -0.4,
+       0.562,
+       0.456,
+       1.0,
+       0.343
+      ],
+      [
+       0.121,
+       0.15,
+       0.076,
+       0.277,
+       0.229,
+       -0.056,
+       0.099,
+       -0.023,
+       -0.168,
+       0.437,
+       0.356,
+       0.343,
+       1.0
+      ]
+     ]
+    },
+    "sac": {
+     "L": 8,
+     "participation_ratio": 3.219782462909738,
+     "entropy_rank": 4.638067477553008,
+     "kish_for_mean": 2.0267829581034063,
+     "eigenvalues_above_1": 2,
+     "components_for_90pct": 5,
+     "mean_offdiag": 0.42102027593001196,
+     "mean_abs_offdiag": 0.42102027593001196,
+     "top_eigenvalue_share": 0.5099361393433945,
+     "participation_ratio_pearson": 3.777800734223849,
+     "participation_ratio_disattenuated": 3.0036040676199196,
+     "kish_for_mean_disattenuated": 1.932931478734083,
+     "participation_ratio_null_shuffled": 7.785379601884247,
+     "participation_ratio_boot_ci": [
+      2.852867508614667,
+      3.611664573481158
+     ],
+     "reliability_of_config_means_median": 0.9418246228451744,
+     "n_components_sharing_configs": 1,
+     "landscapes": [
+      "box2d_bipedal_walker_sac",
+      "box2d_continuous_lunar_lander_sac",
+      "brax_ant_sac",
+      "brax_halfcheetah_sac",
+      "brax_hopper_sac",
+      "brax_humanoid_sac",
+      "cc_continuous_mountain_car_sac",
+      "cc_pendulum_sac"
+     ],
+     "corr_spearman": [
+      [
+       1.0,
+       0.863,
+       0.62,
+       0.505,
+       0.478,
+       0.602,
+       0.327,
+       0.264
+      ],
+      [
+       0.863,
+       1.0,
+       0.702,
+       0.563,
+       0.456,
+       0.581,
+       0.361,
+       0.216
+      ],
+      [
+       0.62,
+       0.702,
+       1.0,
+       0.711,
+       0.32,
+       0.474,
+       0.092,
+       0.096
+      ],
+      [
+       0.505,
+       0.563,
+       0.711,
+       1.0,
+       0.484,
+       0.497,
+       0.128,
+       0.331
+      ],
+      [
+       0.478,
+       0.456,
+       0.32,
+       0.484,
+       1.0,
+       0.335,
+       0.335,
+       0.484
+      ],
+      [
+       0.602,
+       0.581,
+       0.474,
+       0.497,
+       0.335,
+       1.0,
+       0.383,
+       0.182
+      ],
+      [
+       0.327,
+       0.361,
+       0.092,
+       0.128,
+       0.335,
+       0.383,
+       1.0,
+       0.398
+      ],
+      [
+       0.264,
+       0.216,
+       0.096,
+       0.331,
+       0.484,
+       0.182,
+       0.398,
+       1.0
+      ]
+     ]
+    }
+   }
+  },
+  "RL-2": {
+   "groups": {},
+   "table_structure": {
+    "ppo": {
+     "distinct_configurations": 512,
+     "exact_table_classes": [
+      4,
+      3,
+      1,
+      1,
+      1
+     ],
+     "differing_columns_vs_first": {
+      "none": [
+       "ppo_brax_fast",
+       "ppo_brax_halfcheetah",
+       "ppo_xland_door_key",
+       "ppo_xland_empty_random",
+       "ppo_xland_four_rooms"
+      ],
+      "minibatch_size": [
+       "ppo_cc_acrobot",
+       "ppo_cc_cartpole",
+       "ppo_cc_continuous_mountain_car",
+       "ppo_cc_mountain_car",
+       "ppo_cc_pendulum"
+      ]
+     },
+     "pairwise_shared_min": 318
+    },
+    "dqn": {
+     "distinct_configurations": 512,
+     "exact_table_classes": [
+      5
+     ],
+     "differing_columns_vs_first": {
+      "none": [
+       "dqn_cc_acrobot",
+       "dqn_cc_cartpole",
+       "dqn_cc_mountain_car",
+       "dqn_xland_empty_random",
+       "dqn_xland_four_rooms"
+      ]
+     },
+     "pairwise_shared_min": 512
+    },
+    "sac": {
+     "distinct_configurations": 1024,
+     "exact_table_classes": [
+      2,
+      1,
+      1
+     ],
+     "differing_columns_vs_first": {
+      "none": [
+       "sac_brax_fast",
+       "sac_brax_halfcheetah"
+      ],
+      "no shared configuration": [
+       "sac_cc_continuous_mountain_car",
+       "sac_cc_pendulum"
+      ]
+     },
+     "pairwise_shared_min": 0
+    }
+   },
+   "overall": {
+    "block_diagonal": {
+     "L": 19,
+     "participation_ratio": 12.132592644074293,
+     "entropy_rank": 14.76292532792477,
+     "kish_for_mean": 13.338202713230086,
+     "eigenvalues_above_1": 8,
+     "components_for_90pct": 14,
+     "mean_offdiag": 0.02358220972286207,
+     "mean_abs_offdiag": 0.08527831105246009,
+     "top_eigenvalue_share": 0.16123320465306082
+    },
+    "block_diagonal_disattenuated": {
+     "L": 19,
+     "participation_ratio": 11.781080191303074,
+     "entropy_rank": 14.454096715966273,
+     "kish_for_mean": 13.252334429959332,
+     "eigenvalues_above_1": 8,
+     "components_for_90pct": 13,
+     "mean_offdiag": 0.024094981573154286,
+     "mean_abs_offdiag": 0.08879352716072793,
+     "top_eigenvalue_share": 0.16528915649965426
+    },
+    "sum_of_group_participation_ratios": 12.551531032150375,
+    "same_environment_set_to_1_participation_ratio": 7.559486935907509,
+    "same_environment_set_to_1_kish": 8.010630710485035,
+    "n_environments": 10,
+    "n_domains": 3
+   },
+   "per_algorithm": {
+    "ppo": {
+     "L": 10,
+     "participation_ratio": 5.720427916720571,
+     "entropy_rank": 7.195419251390218,
+     "kish_for_mean": 5.8050707075584995,
+     "eigenvalues_above_1": 4,
+     "components_for_90pct": 7,
+     "mean_offdiag": 0.08029243366645507,
+     "mean_abs_offdiag": 0.24258145197287856,
+     "top_eigenvalue_share": 0.30634308884081524,
+     "participation_ratio_pearson": 6.373547220952973,
+     "participation_ratio_disattenuated": 5.547839119151511,
+     "kish_for_mean_disattenuated": 5.777173112140346,
+     "participation_ratio_null_shuffled": 9.802305430228115,
+     "participation_ratio_boot_ci": [
+      5.4049644490849555,
+      5.97079961942254
+     ],
+     "reliability_of_config_means_median": 0.9782033462017954,
+     "n_components_sharing_configs": 1,
+     "landscapes": [
+      "ppo_brax_fast",
+      "ppo_brax_halfcheetah",
+      "ppo_cc_acrobot",
+      "ppo_cc_cartpole",
+      "ppo_cc_continuous_mountain_car",
+      "ppo_cc_mountain_car",
+      "ppo_cc_pendulum",
+      "ppo_xland_door_key",
+      "ppo_xland_empty_random",
+      "ppo_xland_four_rooms"
+     ],
+     "corr_spearman": [
+      [
+       1.0,
+       -0.11,
+       0.272,
+       0.119,
+       -0.021,
+       0.011,
+       0.212,
+       -0.02,
+       0.183,
+       0.286
+      ],
+      [
+       -0.11,
+       1.0,
+       -0.068,
+       -0.159,
+       0.104,
+       -0.101,
+       -0.254,
+       -0.145,
+       -0.181,
+       0.048
+      ],
+      [
+       0.272,
+       -0.068,
+       1.0,
+       0.415,
+       -0.163,
+       -0.076,
+       0.097,
+       0.347,
+       0.419,
+       0.214
+      ],
+      [
+       0.119,
+       -0.159,
+       0.415,
+       1.0,
+       -0.356,
+       0.126,
+       0.233,
+       0.496,
+       0.304,
+       -0.226
+      ],
+      [
+       -0.021,
+       0.104,
+       -0.163,
+       -0.356,
+       1.0,
+       -0.257,
+       0.229,
+       0.037,
+       0.226,
+       0.404
+      ],
+      [
+       0.011,
+       -0.101,
+       -0.076,
+       0.126,
+       -0.257,
+       1.0,
+       -0.217,
+       -0.32,
+       -0.435,
+       -0.542
+      ],
+      [
+       0.212,
+       -0.254,
+       0.097,
+       0.233,
+       0.229,
+       -0.217,
+       1.0,
+       0.309,
+       0.379,
+       0.291
+      ],
+      [
+       -0.02,
+       -0.145,
+       0.347,
+       0.496,
+       0.037,
+       -0.32,
+       0.309,
+       1.0,
+       0.617,
+       0.22
+      ],
+      [
+       0.183,
+       -0.181,
+       0.419,
+       0.304,
+       0.226,
+       -0.435,
+       0.379,
+       0.617,
+       1.0,
+       0.669
+      ],
+      [
+       0.286,
+       0.048,
+       0.214,
+       -0.226,
+       0.404,
+       -0.542,
+       0.291,
+       0.22,
+       0.669,
+       1.0
+      ]
+     ]
+    },
+    "dqn": {
+     "L": 5,
+     "participation_ratio": 3.157272683683876,
+     "entropy_rank": 3.83885846874583,
+     "kish_for_mean": 5.308975195384572,
+     "eigenvalues_above_1": 2,
+     "components_for_90pct": 4,
+     "mean_offdiag": -0.014549662788648148,
+     "mean_abs_offdiag": 0.3101530875685724,
+     "top_eigenvalue_share": 0.48516767697506147,
+     "participation_ratio_pearson": 3.403288700620967,
+     "participation_ratio_disattenuated": 3.0406109720926864,
+     "kish_for_mean_disattenuated": 5.27453342960448,
+     "participation_ratio_null_shuffled": 4.962036153922176,
+     "participation_ratio_boot_ci": [
+      2.9900409244805912,
+      3.3174403214120827
+     ],
+     "reliability_of_config_means_median": 0.9463344596707997,
+     "n_components_sharing_configs": 1,
+     "landscapes": [
+      "dqn_cc_acrobot",
+      "dqn_cc_cartpole",
+      "dqn_cc_mountain_car",
+      "dqn_xland_empty_random",
+      "dqn_xland_four_rooms"
+     ],
+     "corr_spearman": [
+      [
+       1.0,
+       0.311,
+       0.42,
+       -0.021,
+       -0.171
+      ],
+      [
+       0.311,
+       1.0,
+       0.53,
+       -0.149,
+       -0.649
+      ],
+      [
+       0.42,
+       0.53,
+       1.0,
+       -0.013,
+       -0.62
+      ],
+      [
+       -0.021,
+       -0.149,
+       -0.013,
+       1.0,
+       0.217
+      ],
+      [
+       -0.171,
+       -0.649,
+       -0.62,
+       0.217,
+       1.0
+      ]
+     ]
+    },
+    "sac": {
+     "L": 4,
+     "participation_ratio": 3.6738304317459276,
+     "entropy_rank": 3.822689434854775,
+     "kish_for_mean": 3.1190360916916635,
+     "eigenvalues_above_1": 2,
+     "components_for_90pct": 4,
+     "mean_offdiag": 0.09414916258423604,
+     "mean_abs_offdiag": 0.09414916258423604,
+     "top_eigenvalue_share": 0.34433593079445185,
+     "participation_ratio_pearson": 3.6981905410385703,
+     "participation_ratio_disattenuated": 3.6402656013311794,
+     "kish_for_mean_disattenuated": 3.082124656612015,
+     "participation_ratio_null_shuffled": 3.957373065394803,
+     "participation_ratio_boot_ci": [
+      3.5465632992678082,
+      3.78318187482178
+     ],
+     "reliability_of_config_means_median": 0.9519955231444106,
+     "n_components_sharing_configs": 2,
+     "landscapes": [
+      "sac_brax_fast",
+      "sac_brax_halfcheetah",
+      "sac_cc_continuous_mountain_car",
+      "sac_cc_pendulum"
+     ],
+     "corr_spearman": [
+      [
+       1.0,
+       0.188,
+       0.0,
+       0.0
+      ],
+      [
+       0.188,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.377
+      ],
+      [
+       0.0,
+       0.0,
+       0.377,
+       1.0
+      ]
+     ]
+    }
+   }
+  },
+  "overlap": {
+   "rl2_environments": [
+    "brax_fast",
+    "brax_halfcheetah",
+    "cc_acrobot",
+    "cc_cartpole",
+    "cc_continuous_mountain_car",
+    "cc_mountain_car",
+    "cc_pendulum",
+    "xland_door_key",
+    "xland_empty_random",
+    "xland_four_rooms"
+   ],
+   "same_name_in_rl1": [
+    "brax_halfcheetah",
+    "cc_acrobot",
+    "cc_cartpole",
+    "cc_continuous_mountain_car",
+    "cc_mountain_car",
+    "cc_pendulum"
+   ],
+   "xland_reimplementation_of_rl1_minigrid": [
+    "xland_door_key",
+    "xland_empty_random",
+    "xland_four_rooms"
+   ],
+   "not_in_rl1": [
+    "brax_fast"
+   ],
+   "pairs_same_name": 12,
+   "pairs_reimplementation": 5,
+   "pairs_total": 19
+  }
+ },
+ "b_config_induced_correlation": {
+  "rank1|ppo": {
+   "mean_offdiag_raw": 0.07249254637355587,
+   "mean_offdiag_noise_corrected": 0.07397904790226299,
+   "landscapes_usable": 21,
+   "L": 21,
+   "inner_mc_share_of_variance_median": 0.01988894917673242
+  },
+  "rank1|dqn": {
+   "mean_offdiag_raw": 0.13862418953787475,
+   "mean_offdiag_noise_corrected": 0.141027401985267,
+   "landscapes_usable": 13,
+   "L": 13,
+   "inner_mc_share_of_variance_median": 0.019349485988219624
+  },
+  "rank1|sac": {
+   "mean_offdiag_raw": 0.09024923206048732,
+   "mean_offdiag_noise_corrected": 0.09308777615213104,
+   "landscapes_usable": 8,
+   "L": 8,
+   "inner_mc_share_of_variance_median": 0.02907405917598347
+  },
+  "infl64_n1|ppo": {
+   "mean_offdiag_raw": 0.017208447335598488,
+   "mean_offdiag_noise_corrected": 0.024120481034039958,
+   "landscapes_usable": 20,
+   "L": 21,
+   "inner_mc_share_of_variance_median": 0.27620879983571206
+  },
+  "infl64_n1|dqn": {
+   "mean_offdiag_raw": -0.0007179396623473638,
+   "mean_offdiag_noise_corrected": -0.0032938725601299877,
+   "landscapes_usable": 13,
+   "L": 13,
+   "inner_mc_share_of_variance_median": 0.2950367812783949
+  },
+  "infl64_n1|sac": {
+   "mean_offdiag_raw": 0.012580609875030652,
+   "mean_offdiag_noise_corrected": 0.014740015663177163,
+   "landscapes_usable": 8,
+   "L": 8,
+   "inner_mc_share_of_variance_median": 0.17011306879702343
+  },
+  "infl64_n3|ppo": {
+   "mean_offdiag_raw": 0.009701873108194528,
+   "mean_offdiag_noise_corrected": 0.027141141759173763,
+   "landscapes_usable": 18,
+   "L": 21,
+   "inner_mc_share_of_variance_median": 0.3520190858163679
+  },
+  "infl64_n3|dqn": {
+   "mean_offdiag_raw": 0.007405802372909713,
+   "mean_offdiag_noise_corrected": 0.010809831064240662,
+   "landscapes_usable": 13,
+   "L": 13,
+   "inner_mc_share_of_variance_median": 0.36799825045688994
+  },
+  "infl64_n3|sac": {
+   "mean_offdiag_raw": 0.013921655464691766,
+   "mean_offdiag_noise_corrected": 0.018007404818997097,
+   "landscapes_usable": 8,
+   "L": 8,
+   "inner_mc_share_of_variance_median": 0.21778413670324698
+  },
+  "infl64_n5|ppo": {
+   "mean_offdiag_raw": 0.0007809114590610049,
+   "mean_offdiag_noise_corrected": 0.016554254881000777,
+   "landscapes_usable": 14,
+   "L": 21,
+   "inner_mc_share_of_variance_median": 0.39970672646213473
+  },
+  "infl64_n5|dqn": {
+   "mean_offdiag_raw": 0.010070121437331317,
+   "mean_offdiag_noise_corrected": 0.009670198190500336,
+   "landscapes_usable": 11,
+   "L": 13,
+   "inner_mc_share_of_variance_median": 0.3901643611068923
+  },
+  "infl64_n5|sac": {
+   "mean_offdiag_raw": -0.00039504278186386306,
+   "mean_offdiag_noise_corrected": -0.002575915094963788,
+   "landscapes_usable": 8,
+   "L": 8,
+   "inner_mc_share_of_variance_median": 0.23576629369002455
+  },
+  "sh_15|ppo": {
+   "mean_offdiag_raw": 0.006946899340089564,
+   "mean_offdiag_noise_corrected": 0.010650525505016677,
+   "landscapes_usable": 9,
+   "L": 21,
+   "inner_mc_share_of_variance_median": 0.5184662730754306
+  },
+  "sh_15|dqn": {
+   "mean_offdiag_raw": 0.007769528978095182,
+   "mean_offdiag_noise_corrected": NaN,
+   "landscapes_usable": 1,
+   "L": 13,
+   "inner_mc_share_of_variance_median": 0.6359385554266851
+  },
+  "sh_15|sac": {
+   "mean_offdiag_raw": -0.003955669230069405,
+   "mean_offdiag_noise_corrected": -0.051085381897190286,
+   "landscapes_usable": 3,
+   "L": 8,
+   "inner_mc_share_of_variance_median": 0.5672397170404598
+  },
+  "n2_15|ppo": {
+   "mean_offdiag_raw": 0.00525188546685763,
+   "mean_offdiag_noise_corrected": NaN,
+   "landscapes_usable": 0,
+   "L": 21,
+   "inner_mc_share_of_variance_median": 0.8734220597642911
+  },
+  "n2_15|dqn": {
+   "mean_offdiag_raw": 0.0038590504976202967,
+   "mean_offdiag_noise_corrected": NaN,
+   "landscapes_usable": 0,
+   "L": 13,
+   "inner_mc_share_of_variance_median": 0.926443523718527
+  },
+  "n2_15|sac": {
+   "mean_offdiag_raw": 0.014165948723261466,
+   "mean_offdiag_noise_corrected": NaN,
+   "landscapes_usable": 0,
+   "L": 8,
+   "inner_mc_share_of_variance_median": 0.9442753458147839
+  }
+ },
+ "b": {
+  "rank1": {
+   "label": "one-run ranking vs truth (Spearman)",
+   "statistic": "median",
+   "point": 0.7656984693126103,
+   "mc_se": 0.00034951461246097195,
+   "ci": {
+    "i": [
+     0.6974698374473194,
+     0.8243745149080536
+    ],
+    "ii": [
+     0.6978738136724466,
+     0.833009993395738
+    ],
+    "iii": [
+     0.7070818490176043,
+     0.8624510565936416
+    ],
+    "iv_raw": [
+     0.699259497852883,
+     0.8646145616160427
+    ],
+    "iv": [
+     0.699259497852883,
+     0.8646145616160427
+    ],
+    "env_cfg_raw": [
+     0.6962224392333577,
+     0.8381746651199267
+    ],
+    "env_cfg": [
+     0.6963855973443397,
+     0.8380228302446914
+    ],
+    "cfg_only_raw": [
+     0.7452810610499003,
+     0.7905707732754974
+    ],
+    "cfg_only": [
+     0.7454092141481561,
+     0.7904551186125615
+    ],
+    "iv_recentred": [
+     0.6958711957786773,
+     0.861226259541837
+    ]
+   },
+   "width": {
+    "i": 0.1269046774607342,
+    "ii": 0.1351361797232914,
+    "iii": 0.15536920757603734,
+    "iv_raw": 0.16535506376315967,
+    "iv": 0.16535506376315967,
+    "env_cfg_raw": 0.14195222588656897,
+    "env_cfg": 0.14163723290035168,
+    "cfg_only_raw": 0.04528971222559708,
+    "cfg_only": 0.04504590446440537,
+    "iv_recentred": 0.16535506376315967
+   },
+   "width_ratio_to_ii": {
+    "i": 0.9390873541089274,
+    "ii": 1.0,
+    "iii": 1.1497232487567404,
+    "iv_raw": 1.2236180133384362,
+    "iv": 1.2236180133384362,
+    "env_cfg_raw": 1.0504383517221982,
+    "env_cfg": 1.0481074216421689,
+    "cfg_only_raw": 0.33514127984329256,
+    "cfg_only": 0.3333371163565717,
+    "iv_recentred": 1.2236180133384362
+   },
+   "config_resample_mean_minus_point": 0.003388302074205707,
+   "sd_configs_only_raw": 0.01143950078491226,
+   "sd_configs_only_mc_corrected": 0.011377918607890974,
+   "inner_mc_sd_of_mean": NaN,
+   "inner_mc_share_of_bootstrap_variance": {
+    "iv": 0.0,
+    "env_cfg": 0.004433090054455853,
+    "cfg_only": 0.010737604856179736
+   },
+   "leave_one_domain_out": {
+    "atari": 0.7480507010677893,
+    "box2d": 0.7605540440599172,
+    "brax": 0.7480507010677893,
+    "cc": 0.8067207924291221,
+    "minigrid": 0.7838346228901205
+   },
+   "excludes_zero": {
+    "i": true,
+    "ii": true,
+    "iii": true,
+    "iv_raw": true,
+    "iv": true,
+    "env_cfg_raw": true,
+    "env_cfg": true,
+    "cfg_only_raw": true,
+    "cfg_only": true,
+    "iv_recentred": true
+   },
+   "signs": {
+    "positive": 42,
+    "negative": 0,
+    "zero": 0,
+    "n": 42,
+    "sign_test_p": 4.547473508864641e-13
+   },
+   "per_landscape": {
+    "atari_battle_zone_dqn": 0.68679,
+    "atari_battle_zone_ppo": 0.805,
+    "atari_double_dunk_dqn": 0.76602,
+    "atari_double_dunk_ppo": 0.56492,
+    "atari_phoenix_dqn": 0.81887,
+    "atari_phoenix_ppo": 0.90897,
+    "atari_qbert_dqn": 0.88588,
+    "atari_qbert_ppo": 0.94079,
+    "atari_this_game_dqn": 0.69747,
+    "atari_this_game_ppo": 0.76538,
+    "box2d_bipedal_walker_ppo": 0.88537,
+    "box2d_bipedal_walker_sac": 0.66543,
+    "box2d_continuous_lunar_lander_ppo": 0.93976,
+    "box2d_continuous_lunar_lander_sac": 0.92253,
+    "box2d_lunar_lander_dqn": 0.51219,
+    "box2d_lunar_lander_ppo": 0.93324,
+    "brax_ant_ppo": 0.91558,
+    "brax_ant_sac": 0.88699,
+    "brax_halfcheetah_ppo": 0.62833,
+    "brax_halfcheetah_sac": 0.80165,
+    "brax_hopper_ppo": 0.89806,
+    "brax_hopper_sac": 0.69828,
+    "brax_humanoid_ppo": 0.9171,
+    "brax_humanoid_sac": 0.80844,
+    "cc_acrobot_dqn": 0.82988,
+    "cc_acrobot_ppo": 0.80473,
+    "cc_cartpole_dqn": 0.71591,
+    "cc_cartpole_ppo": 0.74037,
+    "cc_continuous_mountain_car_ppo": 0.72316,
+    "cc_continuous_mountain_car_sac": 0.65185,
+    "cc_mountain_car_dqn": 0.75573,
+    "cc_mountain_car_ppo": 0.41075,
+    "cc_pendulum_ppo": 0.63159,
+    "cc_pendulum_sac": 0.61557,
+    "minigrid_door_key_dqn": 0.46526,
+    "minigrid_door_key_ppo": 0.87775,
+    "minigrid_empty_random_dqn": 0.65745,
+    "minigrid_empty_random_ppo": 0.89554,
+    "minigrid_four_rooms_dqn": 0.50046,
+    "minigrid_four_rooms_ppo": 0.84715,
+    "minigrid_unlock_dqn": 0.08964,
+    "minigrid_unlock_ppo": 0.67634
+   },
+   "other_statistic": {
+    "name": "mean",
+    "value": 0.741479903919125
+   }
+  },
+  "infl64_n1": {
+   "label": "inflation, best of 64, 1 seed",
+   "statistic": "median",
+   "point": 0.4050605796796406,
+   "mc_se": 0.00605734452583749,
+   "ci": {
+    "i": [
+     0.3072393337136229,
+     0.5008254305782249
+    ],
+    "ii": [
+     0.3072393337136229,
+     0.4436115450817427
+    ],
+    "iii": [
+     0.36490604272364024,
+     0.4136615743236755
+    ],
+    "iv_raw": [
+     0.30488929483177474,
+     0.46674824738236487
+    ],
+    "iv": [
+     0.30819994150675556,
+     0.46282163575982643
+    ],
+    "env_cfg_raw": [
+     0.27390493068315847,
+     0.4859887553120236
+    ],
+    "env_cfg": [
+     0.2766499076653339,
+     0.48314342703554825
+    ],
+    "cfg_only_raw": [
+     0.33139586953073236,
+     0.4352263538218335
+    ],
+    "cfg_only": [
+     0.33385196178340865,
+     0.4321238777166431
+    ],
+    "iv_recentred": [
+     0.3359864269688896,
+     0.49060812122196046
+    ]
+   },
+   "width": {
+    "i": 0.19358609686460204,
+    "ii": 0.13637221136811983,
+    "iii": 0.04875553160003526,
+    "iv_raw": 0.16185895255059013,
+    "iv": 0.15462169425307087,
+    "env_cfg_raw": 0.21208382462886516,
+    "env_cfg": 0.20649351937021432,
+    "cfg_only_raw": 0.10383048429110114,
+    "cfg_only": 0.09827191593323448,
+    "iv_recentred": 0.15462169425307087
+   },
+   "width_ratio_to_ii": {
+    "i": 1.4195421114206357,
+    "ii": 1.0,
+    "iii": 0.35751808312637656,
+    "iv_raw": 1.1868910163352269,
+    "iv": 1.1338211260334323,
+    "env_cfg_raw": 1.555183585432748,
+    "env_cfg": 1.5141905913134366,
+    "cfg_only_raw": 0.7613756736027669,
+    "cfg_only": 0.7206154021214898,
+    "iv_recentred": 1.1338211260334323
+   },
+   "config_resample_mean_minus_point": -0.027786485462134025,
+   "sd_configs_only_raw": 0.026354259724455285,
+   "sd_configs_only_mc_corrected": 0.024943383571854015,
+   "inner_mc_sd_of_mean": NaN,
+   "inner_mc_share_of_bootstrap_variance": {
+    "iv": 0.08742744349844195,
+    "env_cfg": 0.05202309041646924,
+    "cfg_only": 0.10420406542013823
+   },
+   "leave_one_domain_out": {
+    "atari": 0.4050605796796406,
+    "box2d": 0.4058330509994694,
+    "brax": 0.4088072728960611,
+    "cc": 0.4012013941196393,
+    "minigrid": 0.4050605796796406
+   },
+   "excludes_zero": {
+    "i": true,
+    "ii": true,
+    "iii": true,
+    "iv_raw": true,
+    "iv": true,
+    "env_cfg_raw": true,
+    "env_cfg": true,
+    "cfg_only_raw": true,
+    "cfg_only": true,
+    "iv_recentred": true
+   },
+   "signs": {
+    "positive": 42,
+    "negative": 0,
+    "zero": 0,
+    "n": 42,
+    "sign_test_p": 4.547473508864641e-13
+   },
+   "per_landscape": {
+    "atari_battle_zone_dqn": 0.42312,
+    "atari_battle_zone_ppo": 0.73254,
+    "atari_double_dunk_dqn": 0.2928,
+    "atari_double_dunk_ppo": 0.53754,
+    "atari_phoenix_dqn": 0.56421,
+    "atari_phoenix_ppo": 0.41774,
+    "atari_qbert_dqn": 0.19464,
+    "atari_qbert_ppo": 0.23772,
+    "atari_this_game_dqn": 0.32821,
+    "atari_this_game_ppo": 0.40032,
+    "box2d_bipedal_walker_ppo": 0.54473,
+    "box2d_bipedal_walker_sac": 0.40803,
+    "box2d_continuous_lunar_lander_ppo": 0.11021,
+    "box2d_continuous_lunar_lander_sac": 0.02794,
+    "box2d_lunar_lander_dqn": 0.90538,
+    "box2d_lunar_lander_ppo": 0.13346,
+    "brax_ant_ppo": 0.06231,
+    "brax_ant_sac": 0.32167,
+    "brax_halfcheetah_ppo": 0.57237,
+    "brax_halfcheetah_sac": 0.23528,
+    "brax_hopper_ppo": 0.28549,
+    "brax_hopper_sac": 0.86196,
+    "brax_humanoid_ppo": 0.40209,
+    "brax_humanoid_sac": 0.57288,
+    "cc_acrobot_dqn": 0.0651,
+    "cc_acrobot_ppo": 0.40958,
+    "cc_cartpole_dqn": 0.72916,
+    "cc_cartpole_ppo": 0.46411,
+    "cc_continuous_mountain_car_ppo": 0.12739,
+    "cc_continuous_mountain_car_sac": 381.00927,
+    "cc_mountain_car_dqn": 0.36867,
+    "cc_mountain_car_ppo": 4.82234,
+    "cc_pendulum_ppo": 0.71497,
+    "cc_pendulum_sac": 0.13288,
+    "minigrid_door_key_dqn": 3.39789,
+    "minigrid_door_key_ppo": 0.01697,
+    "minigrid_empty_random_dqn": 0.45294,
+    "minigrid_empty_random_ppo": 0.10247,
+    "minigrid_four_rooms_dqn": 1.00371,
+    "minigrid_four_rooms_ppo": 0.32773,
+    "minigrid_unlock_dqn": 2569208826.0,
+    "minigrid_unlock_ppo": 0.27937
+   },
+   "other_statistic": {
+    "name": "mean",
+    "value": 61171648.33326626
+   }
+  },
+  "infl64_n3": {
+   "label": "inflation, best of 64, 3 seeds",
+   "statistic": "median",
+   "point": 0.1757254836032377,
+   "mc_se": 0.003872636354425928,
+   "ci": {
+    "i": [
+     0.11928247671294497,
+     0.2530660022733594
+    ],
+    "ii": [
+     0.11983819314215517,
+     0.2196691194782881
+    ],
+    "iii": [
+     0.15745936746297556,
+     0.1933653265567669
+    ],
+    "iv_raw": [
+     0.12100652900841803,
+     0.21823447279463007
+    ],
+    "iv": [
+     0.12502493036352663,
+     0.21343363253730924
+    ],
+    "env_cfg_raw": [
+     0.10436846871808907,
+     0.23356256161560163
+    ],
+    "env_cfg": [
+     0.10754592867166904,
+     0.22994505183066768
+    ],
+    "cfg_only_raw": [
+     0.13253789180807593,
+     0.19545318105762555
+    ],
+    "cfg_only": [
+     0.13435438495809204,
+     0.19361792955784934
+    ],
+    "iv_recentred": [
+     0.1369164697472502,
+     0.2253251719210328
+    ]
+   },
+   "width": {
+    "i": 0.13378352556041445,
+    "ii": 0.09983092633613293,
+    "iii": 0.03590595909379132,
+    "iv_raw": 0.09722794378621204,
+    "iv": 0.0884087021737826,
+    "env_cfg_raw": 0.12919409289751255,
+    "env_cfg": 0.12239912315899865,
+    "cfg_only_raw": 0.06291528924954962,
+    "cfg_only": 0.0592635445997573,
+    "iv_recentred": 0.0884087021737826
+   },
+   "width_ratio_to_ii": {
+    "i": 1.3401010134871671,
+    "ii": 1.0,
+    "iii": 0.35966769428638945,
+    "iv_raw": 0.9739260903864941,
+    "iv": 0.8855843115800465,
+    "env_cfg_raw": 1.29412896022334,
+    "env_cfg": 1.2260641832259285,
+    "cfg_only_raw": 0.6302184258784943,
+    "cfg_only": 0.5936391334306129,
+    "iv_recentred": 0.8855843115800465
+   },
+   "config_resample_mean_minus_point": -0.01189153938372356,
+   "sd_configs_only_raw": 0.01675329171849941,
+   "sd_configs_only_mc_corrected": 0.015780893051511192,
+   "inner_mc_sd_of_mean": NaN,
+   "inner_mc_share_of_bootstrap_variance": {
+    "iv": 0.17318598793048423,
+    "env_cfg": 0.10242386017085532,
+    "cfg_only": 0.11271558830212956
+   },
+   "leave_one_domain_out": {
+    "atari": 0.17383535903988567,
+    "box2d": 0.1757254836032377,
+    "brax": 0.18518405706062754,
+    "cc": 0.16386615006389219,
+    "minigrid": 0.1757254836032377
+   },
+   "excludes_zero": {
+    "i": true,
+    "ii": true,
+    "iii": true,
+    "iv_raw": true,
+    "iv": true,
+    "env_cfg_raw": true,
+    "env_cfg": true,
+    "cfg_only_raw": true,
+    "cfg_only": true,
+    "iv_recentred": true
+   },
+   "signs": {
+    "positive": 42,
+    "negative": 0,
+    "zero": 0,
+    "n": 42,
+    "sign_test_p": 4.547473508864641e-13
+   },
+   "per_landscape": {
+    "atari_battle_zone_dqn": 0.16922,
+    "atari_battle_zone_ppo": 0.31186,
+    "atari_double_dunk_dqn": 0.13272,
+    "atari_double_dunk_ppo": 0.26016,
+    "atari_phoenix_dqn": 0.24597,
+    "atari_phoenix_ppo": 0.18223,
+    "atari_qbert_dqn": 0.07731,
+    "atari_qbert_ppo": 0.08003,
+    "atari_this_game_dqn": 0.13161,
+    "atari_this_game_ppo": 0.19966,
+    "box2d_bipedal_walker_ppo": 0.37276,
+    "box2d_bipedal_walker_sac": 0.26549,
+    "box2d_continuous_lunar_lander_ppo": 0.04165,
+    "box2d_continuous_lunar_lander_sac": 0.0143,
+    "box2d_lunar_lander_dqn": 0.44772,
+    "box2d_lunar_lander_ppo": 0.04835,
+    "brax_ant_ppo": 0.02827,
+    "brax_ant_sac": 0.15851,
+    "brax_halfcheetah_ppo": 0.43588,
+    "brax_halfcheetah_sac": 0.09576,
+    "brax_hopper_ppo": 0.08675,
+    "brax_hopper_sac": 0.61874,
+    "brax_humanoid_ppo": 0.1564,
+    "brax_humanoid_sac": 0.29587,
+    "cc_acrobot_dqn": 0.022,
+    "cc_acrobot_ppo": 0.15954,
+    "cc_cartpole_dqn": 0.53934,
+    "cc_cartpole_ppo": 0.19423,
+    "cc_continuous_mountain_car_ppo": 0.00859,
+    "cc_continuous_mountain_car_sac": 316.26442,
+    "cc_mountain_car_dqn": 0.19337,
+    "cc_mountain_car_ppo": 1.95709,
+    "cc_pendulum_ppo": 0.27025,
+    "cc_pendulum_sac": 0.0755,
+    "minigrid_door_key_dqn": 1.63166,
+    "minigrid_door_key_ppo": 0.00705,
+    "minigrid_empty_random_dqn": 0.18813,
+    "minigrid_empty_random_ppo": 0.03979,
+    "minigrid_four_rooms_dqn": 0.35957,
+    "minigrid_four_rooms_ppo": 0.10695,
+    "minigrid_unlock_dqn": 1766839097.0,
+    "minigrid_unlock_ppo": 0.08876
+   },
+   "other_statistic": {
+    "name": "mean",
+    "value": 42067605.332464285
+   }
+  },
+  "infl64_n5": {
+   "label": "inflation, best of 64, 5 seeds",
+   "statistic": "median",
+   "point": 0.11313426785596836,
+   "mc_se": 0.0029547621023619684,
+   "ci": {
+    "i": [
+     0.07007804191111176,
+     0.15422590159899857
+    ],
+    "ii": [
+     0.07054207844525058,
+     0.1325715670784216
+    ],
+    "iii": [
+     0.1004757641553734,
+     0.1176392295470095
+    ],
+    "iv_raw": [
+     0.07611009518769078,
+     0.147594803069677
+    ],
+    "iv": [
+     0.08072709356263666,
+     0.14130559729291334
+    ],
+    "env_cfg_raw": [
+     0.06243801051565204,
+     0.15591135594321603
+    ],
+    "env_cfg": [
+     0.06629714633248453,
+     0.1515203406011769
+    ],
+    "cfg_only_raw": [
+     0.08441560750053449,
+     0.13109221735617477
+    ],
+    "cfg_only": [
+     0.08761436944688505,
+     0.1270556438669061
+    ],
+    "iv_recentred": [
+     0.08880989470747462,
+     0.1493883984377513
+    ]
+   },
+   "width": {
+    "i": 0.08414785968788681,
+    "ii": 0.06202948863317102,
+    "iii": 0.0171634653916361,
+    "iv_raw": 0.07148470788198623,
+    "iv": 0.06057850373027668,
+    "env_cfg_raw": 0.093473345427564,
+    "env_cfg": 0.08522319426869236,
+    "cfg_only_raw": 0.046676609855640275,
+    "cfg_only": 0.039441274420021044,
+    "iv_recentred": 0.06057850373027669
+   },
+   "width_ratio_to_ii": {
+    "i": 1.356578323344225,
+    "ii": 1.0,
+    "iii": 0.2766984827673999,
+    "iv_raw": 1.1524310365466872,
+    "iv": 0.9766081434029683,
+    "env_cfg_raw": 1.5069178786938764,
+    "env_cfg": 1.3739141841501208,
+    "cfg_only_raw": 0.7524906441140543,
+    "cfg_only": 0.6358471638105581,
+    "iv_recentred": 0.9766081434029685
+   },
+   "config_resample_mean_minus_point": -0.008082801144837962,
+   "sd_configs_only_raw": 0.012322788908575747,
+   "sd_configs_only_mc_corrected": 0.010412634946417336,
+   "inner_mc_sd_of_mean": NaN,
+   "inner_mc_share_of_bootstrap_variance": {
+    "iv": 0.28185723284531167,
+    "env_cfg": 0.16873395093231439,
+    "cfg_only": 0.2859916878006499
+   },
+   "leave_one_domain_out": {
+    "atari": 0.11313426785596836,
+    "box2d": 0.11313426785596836,
+    "brax": 0.11385450037145776,
+    "cc": 0.1054457040124136,
+    "minigrid": 0.11313426785596836
+   },
+   "excludes_zero": {
+    "i": true,
+    "ii": true,
+    "iii": true,
+    "iv_raw": true,
+    "iv": true,
+    "env_cfg_raw": true,
+    "env_cfg": true,
+    "cfg_only_raw": true,
+    "cfg_only": true,
+    "iv_recentred": true
+   },
+   "signs": {
+    "positive": 42,
+    "negative": 0,
+    "zero": 0,
+    "n": 42,
+    "sign_test_p": 4.547473508864641e-13
+   },
+   "per_landscape": {
+    "atari_battle_zone_dqn": 0.10614,
+    "atari_battle_zone_ppo": 0.19834,
+    "atari_double_dunk_dqn": 0.0909,
+    "atari_double_dunk_ppo": 0.13291,
+    "atari_phoenix_dqn": 0.17884,
+    "atari_phoenix_ppo": 0.12198,
+    "atari_qbert_dqn": 0.04403,
+    "atari_qbert_ppo": 0.04075,
+    "atari_this_game_dqn": 0.07054,
+    "atari_this_game_ppo": 0.13257,
+    "box2d_bipedal_walker_ppo": 0.27131,
+    "box2d_bipedal_walker_sac": 0.20551,
+    "box2d_continuous_lunar_lander_ppo": 0.0221,
+    "box2d_continuous_lunar_lander_sac": 0.00958,
+    "box2d_lunar_lander_dqn": 0.30791,
+    "box2d_lunar_lander_ppo": 0.03011,
+    "brax_ant_ppo": 0.01752,
+    "brax_ant_sac": 0.10475,
+    "brax_halfcheetah_ppo": 0.36316,
+    "brax_halfcheetah_sac": 0.05983,
+    "brax_hopper_ppo": 0.05654,
+    "brax_hopper_sac": 0.51448,
+    "brax_humanoid_ppo": 0.0962,
+    "brax_humanoid_sac": 0.20976,
+    "cc_acrobot_dqn": 0.01217,
+    "cc_acrobot_ppo": 0.11297,
+    "cc_cartpole_dqn": 0.41634,
+    "cc_cartpole_ppo": 0.1133,
+    "cc_continuous_mountain_car_ppo": 0.00326,
+    "cc_continuous_mountain_car_sac": 278.97306,
+    "cc_mountain_car_dqn": 0.1308,
+    "cc_mountain_car_ppo": 1.39878,
+    "cc_pendulum_ppo": 0.17554,
+    "cc_pendulum_sac": 0.05448,
+    "minigrid_door_key_dqn": 1.0494,
+    "minigrid_door_key_ppo": 0.00427,
+    "minigrid_empty_random_dqn": 0.11441,
+    "minigrid_empty_random_ppo": 0.02692,
+    "minigrid_four_rooms_dqn": 0.2137,
+    "minigrid_four_rooms_ppo": 0.06961,
+    "minigrid_unlock_dqn": 1276542903.0,
+    "minigrid_unlock_ppo": 0.06219
+   },
+   "other_statistic": {
+    "name": "mean",
+    "value": 30393885.459927995
+   }
+  },
+  "sh_15": {
+   "label": "successive halving minus RS1, budget 15",
+   "statistic": "mean",
+   "point": 0.004005905695611577,
+   "mc_se": 0.0006260606581836257,
+   "ci": {
+    "i": [
+     -0.016329602007469655,
+     0.02186759745564893
+    ],
+    "ii": [
+     -0.018483933823529412,
+     0.0222558776844071
+    ],
+    "iii": [
+     -0.021428039215686274,
+     0.031491568627450985
+    ],
+    "iv_raw": [
+     -0.02468703822108553,
+     0.029963557471599754
+    ],
+    "iv": [
+     -0.02374604849436102,
+     0.029024640744129717
+    ],
+    "env_cfg_raw": [
+     -0.023005368814192344,
+     0.022829666588857763
+    ],
+    "env_cfg": [
+     -0.02163306315526054,
+     0.021731132534071
+    ],
+    "cfg_only_raw": [
+     -0.004915596794273264,
+     0.010292435029567379
+    ],
+    "cfg_only": [
+     -0.00298865794163491,
+     0.008229046490240971
+    ],
+    "iv_recentred": [
+     -0.022168541750922907,
+     0.03060214748756783
+    ]
+   },
+   "width": {
+    "i": 0.038197199463118586,
+    "ii": 0.04073981150793651,
+    "iii": 0.05291960784313726,
+    "iv_raw": 0.05465059569268528,
+    "iv": 0.05277068923849074,
+    "env_cfg_raw": 0.0458350354030501,
+    "env_cfg": 0.043364195689331544,
+    "cfg_only_raw": 0.015208031823840642,
+    "cfg_only": 0.01121770443187588,
+    "iv_recentred": 0.05277068923849074
+   },
+   "width_ratio_to_ii": {
+    "i": 0.9375890081297357,
+    "ii": 1.0,
+    "iii": 1.2989654562547008,
+    "iv_raw": 1.3414543089390292,
+    "iv": 1.2953100980403527,
+    "env_cfg_raw": 1.1250674391098003,
+    "env_cfg": 1.064418171912351,
+    "cfg_only_raw": 0.3732965681708657,
+    "cfg_only": 0.27534993453984347,
+    "iv_recentred": 1.2953100980403527
+   },
+   "config_resample_mean_minus_point": -0.0015775067434381138,
+   "sd_configs_only_raw": 0.003972322779341228,
+   "sd_configs_only_mc_corrected": 0.002930053235212413,
+   "inner_mc_sd_of_mean": 0.0026821887148548084,
+   "inner_mc_share_of_bootstrap_variance": {
+    "iv": 0.0676140237141769,
+    "env_cfg": 0.10490846717633019,
+    "cfg_only": 0.45592100396434
+   },
+   "leave_one_domain_out": {
+    "atari": -0.005985416666666666,
+    "box2d": -0.000780310457516338,
+    "brax": 0.0006125432525951565,
+    "cc": 0.013889338235294119,
+    "minigrid": 0.012568569780853517
+   },
+   "excludes_zero": {
+    "i": false,
+    "ii": false,
+    "iii": false,
+    "iv_raw": false,
+    "iv": false,
+    "env_cfg_raw": false,
+    "env_cfg": false,
+    "cfg_only_raw": false,
+    "cfg_only": false,
+    "iv_recentred": false
+   },
+   "signs": {
+    "positive": 29,
+    "negative": 13,
+    "zero": 0,
+    "n": 42,
+    "sign_test_p": 0.019520472782460274
+   },
+   "per_landscape": {
+    "atari_battle_zone_dqn": 0.0286,
+    "atari_battle_zone_ppo": 0.02655,
+    "atari_double_dunk_dqn": 0.03332,
+    "atari_double_dunk_ppo": 0.05612,
+    "atari_phoenix_dqn": 0.04649,
+    "atari_phoenix_ppo": 0.04142,
+    "atari_qbert_dqn": 0.05108,
+    "atari_qbert_ppo": 0.0429,
+    "atari_this_game_dqn": 0.00347,
+    "atari_this_game_ppo": 0.02983,
+    "box2d_bipedal_walker_ppo": 0.03378,
+    "box2d_bipedal_walker_sac": 0.00197,
+    "box2d_continuous_lunar_lander_ppo": 0.0503,
+    "box2d_continuous_lunar_lander_sac": 0.02785,
+    "box2d_lunar_lander_dqn": 0.06638,
+    "box2d_lunar_lander_ppo": 0.01606,
+    "brax_ant_ppo": 0.0504,
+    "brax_ant_sac": -0.02827,
+    "brax_halfcheetah_ppo": 0.02964,
+    "brax_halfcheetah_sac": 0.05077,
+    "brax_hopper_ppo": -0.06726,
+    "brax_hopper_sac": 0.07272,
+    "brax_humanoid_ppo": 0.036,
+    "brax_humanoid_sac": 0.00342,
+    "cc_acrobot_dqn": 0.05059,
+    "cc_acrobot_ppo": 0.06513,
+    "cc_cartpole_dqn": 0.0568,
+    "cc_cartpole_ppo": -0.01223,
+    "cc_continuous_mountain_car_ppo": -0.2327,
+    "cc_continuous_mountain_car_sac": -0.05807,
+    "cc_mountain_car_dqn": 0.0198,
+    "cc_mountain_car_ppo": -0.03695,
+    "cc_pendulum_ppo": -0.00494,
+    "cc_pendulum_sac": -0.12364,
+    "minigrid_door_key_dqn": -0.09199,
+    "minigrid_door_key_ppo": -0.00518,
+    "minigrid_empty_random_dqn": -0.16725,
+    "minigrid_empty_random_ppo": 0.0295,
+    "minigrid_four_rooms_dqn": -0.02914,
+    "minigrid_four_rooms_ppo": 0.0455,
+    "minigrid_unlock_dqn": 0.00203,
+    "minigrid_unlock_ppo": -0.04254
+   },
+   "other_statistic": {
+    "name": "median",
+    "value": 0.028228431372549018
+   },
+   "cluster_robust_t": {
+    "environments_20df": [
+     -0.018592183534287043,
+     0.026603994925510195
+    ],
+    "domains_4df": [
+     -0.03845171006189952,
+     0.04646352145312268
+    ]
+   }
+  },
+  "n2_15": {
+   "label": "2 seeds minus 1, budget 15",
+   "statistic": "mean",
+   "point": -0.04164729225023343,
+   "mc_se": 0.0006030043067921529,
+   "ci": {
+    "i": [
+     -0.050084680205415504,
+     -0.03285223330999067
+    ],
+    "ii": [
+     -0.04936549428104574,
+     -0.032603331582633045
+    ],
+    "iii": [
+     -0.05177313258636788,
+     -0.030927876051112125
+    ],
+    "iv_raw": [
+     -0.05367841295014738,
+     -0.027369469246031744
+    ],
+    "iv": [
+     -0.051844493899808344,
+     -0.029366135323176727
+    ],
+    "env_cfg_raw": [
+     -0.05153612278244631,
+     -0.028940777699968875
+    ],
+    "env_cfg": [
+     -0.04924405253857344,
+     -0.03166455714785192
+    ],
+    "cfg_only_raw": [
+     -0.04675842281356987,
+     -0.035736529333955804
+    ],
+    "cfg_only": [
+     -0.043466980815804176,
+     -0.0389525787974849
+    ],
+    "iv_recentred": [
+     -0.05230815714288335,
+     -0.029829798566251734
+    ]
+   },
+   "width": {
+    "i": 0.017232446895424837,
+    "ii": 0.016762162698412693,
+    "iii": 0.020845256535255752,
+    "iv_raw": 0.026308943704115635,
+    "iv": 0.022478358576631618,
+    "env_cfg_raw": 0.022595345082477437,
+    "env_cfg": 0.017579495390721518,
+    "cfg_only_raw": 0.011021893479614069,
+    "cfg_only": 0.004514402018319277,
+    "iv_recentred": 0.022478358576631618
+   },
+   "width_ratio_to_ii": {
+    "i": 1.028056295925148,
+    "ii": 1.0,
+    "iii": 1.2435899179781682,
+    "iv_raw": 1.569543511626157,
+    "iv": 1.3410178018830603,
+    "env_cfg_raw": 1.3479970030727075,
+    "env_cfg": 1.0487605750531357,
+    "cfg_only_raw": 0.657546026602987,
+    "cfg_only": 0.2693209760305436,
+    "iv_recentred": 1.3410178018830603
+   },
+   "config_resample_mean_minus_point": 0.0004636632430750076,
+   "sd_configs_only_raw": 0.0028432308871779157,
+   "sd_configs_only_mc_corrected": 0.0011645446655208591,
+   "inner_mc_sd_of_mean": 0.0025937998380386696,
+   "inner_mc_share_of_bootstrap_variance": {
+    "iv": 0.2700008299282814,
+    "env_cfg": 0.39469417574366195,
+    "cfg_only": 0.8322401443137757
+   },
+   "leave_one_domain_out": {
+    "atari": -0.037891390931372546,
+    "box2d": -0.04129784858387799,
+    "brax": -0.042789590542099194,
+    "cc": -0.047275245098039216,
+    "minigrid": -0.039113062283737024
+   },
+   "excludes_zero": {
+    "i": true,
+    "ii": true,
+    "iii": true,
+    "iv_raw": true,
+    "iv": true,
+    "env_cfg_raw": true,
+    "env_cfg": true,
+    "cfg_only_raw": true,
+    "cfg_only": true,
+    "iv_recentred": true
+   },
+   "signs": {
+    "positive": 4,
+    "negative": 38,
+    "zero": 0,
+    "n": 42,
+    "sign_test_p": 5.65314621780999e-08
+   },
+   "per_landscape": {
+    "atari_battle_zone_dqn": -0.05907,
+    "atari_battle_zone_ppo": -0.00946,
+    "atari_double_dunk_dqn": -0.05809,
+    "atari_double_dunk_ppo": -0.08315,
+    "atari_phoenix_dqn": -0.0473,
+    "atari_phoenix_ppo": -0.05316,
+    "atari_qbert_dqn": -0.05336,
+    "atari_qbert_ppo": -0.05699,
+    "atari_this_game_dqn": -0.06064,
+    "atari_this_game_ppo": -0.05543,
+    "box2d_bipedal_walker_ppo": -0.02922,
+    "box2d_bipedal_walker_sac": -0.05303,
+    "box2d_continuous_lunar_lander_ppo": -0.04794,
+    "box2d_continuous_lunar_lander_sac": -0.04367,
+    "box2d_lunar_lander_dqn": -0.04717,
+    "box2d_lunar_lander_ppo": -0.04142,
+    "brax_ant_ppo": -0.05496,
+    "brax_ant_sac": -0.0405,
+    "brax_halfcheetah_ppo": -0.03204,
+    "brax_halfcheetah_sac": -0.04285,
+    "brax_hopper_ppo": -0.03816,
+    "brax_hopper_sac": -0.01473,
+    "brax_humanoid_ppo": -0.0267,
+    "brax_humanoid_sac": -0.04441,
+    "cc_acrobot_dqn": -0.04145,
+    "cc_acrobot_ppo": -0.05368,
+    "cc_cartpole_dqn": 0.00901,
+    "cc_cartpole_ppo": 0.03774,
+    "cc_continuous_mountain_car_ppo": -0.03786,
+    "cc_continuous_mountain_car_sac": 0.03527,
+    "cc_mountain_car_dqn": -0.04934,
+    "cc_mountain_car_ppo": -0.04302,
+    "cc_pendulum_ppo": -0.02818,
+    "cc_pendulum_sac": -0.06488,
+    "minigrid_door_key_dqn": -0.05644,
+    "minigrid_door_key_ppo": -0.05954,
+    "minigrid_empty_random_dqn": -0.08831,
+    "minigrid_empty_random_ppo": 0.00825,
+    "minigrid_four_rooms_dqn": -0.05416,
+    "minigrid_four_rooms_ppo": -0.05236,
+    "minigrid_unlock_dqn": -0.00023,
+    "minigrid_unlock_ppo": -0.11655
+   },
+   "other_statistic": {
+    "name": "median",
+    "value": -0.04723676470588235
+   },
+   "cluster_robust_t": {
+    "environments_20df": [
+     -0.05096929829579398,
+     -0.03232528620467287
+    ],
+    "domains_4df": [
+     -0.059132605135399585,
+     -0.024161979365067268
+    ]
+   }
+  },
+  "sh_30": {
+   "label": "successive halving minus RS1, budget 30",
+   "statistic": "mean",
+   "point": -0.0019053454715219416,
+   "mc_se": 0.0005630944885421451,
+   "ci": {
+    "i": [
+     -0.019526908846872085,
+     0.013010202497665737
+    ],
+    "ii": [
+     -0.02034956465919701,
+     0.012851647992530345
+    ],
+    "iii": [
+     -0.021315730837789662,
+     0.01843796568627451
+    ],
+    "iv_raw": [
+     -0.028567913907987436,
+     0.017790815631808284
+    ],
+    "iv": [
+     -0.02762110212350336,
+     0.016956568659752792
+    ],
+    "env_cfg_raw": [
+     -0.027221113445378153,
+     0.014030355197634613
+    ],
+    "env_cfg": [
+     -0.026030388080472682,
+     0.01309088529067579
+    ],
+    "cfg_only_raw": [
+     -0.011525910364145657,
+     0.0035075280112044777
+    ],
+    "cfg_only": [
+     -0.01000015239081464,
+     0.001894177015969828
+    ],
+    "iv_recentred": [
+     -0.0253075115020696,
+     0.01927015928118655
+    ]
+   },
+   "width": {
+    "i": 0.03253711134453782,
+    "ii": 0.03320121265172735,
+    "iii": 0.03975369652406417,
+    "iv_raw": 0.04635872953979572,
+    "iv": 0.044577670783256154,
+    "env_cfg_raw": 0.04125146864301277,
+    "env_cfg": 0.03912127337114847,
+    "cfg_only_raw": 0.015033438375350134,
+    "cfg_only": 0.011894329406784468,
+    "iv_recentred": 0.044577670783256154
+   },
+   "width_ratio_to_ii": {
+    "i": 0.979997679176487,
+    "ii": 1.0,
+    "iii": 1.1973567634733941,
+    "iv_raw": 1.3962962746598302,
+    "iv": 1.3426518859676928,
+    "env_cfg_raw": 1.2424687337697764,
+    "env_cfg": 1.1783085690730972,
+    "cfg_only_raw": 0.4527978701575526,
+    "cfg_only": 0.3582498486291176,
+    "iv_recentred": 1.3426518859676928
+   },
+   "config_resample_mean_minus_point": -0.0023135906214337585,
+   "sd_configs_only_raw": 0.003910817669514826,
+   "sd_configs_only_mc_corrected": 0.0030942058928684108,
+   "inner_mc_sd_of_mean": 0.002391732580521446,
+   "inner_mc_share_of_bootstrap_variance": {
+    "iv": 0.0753620935398747,
+    "env_cfg": 0.10061190485992162,
+    "cfg_only": 0.37401593154945173
+   },
+   "leave_one_domain_out": {
+    "atari": -0.008927665441176472,
+    "box2d": -0.00569959150326797,
+    "brax": -0.0045852941176470555,
+    "cc": 0.006504411764705883,
+    "minigrid": 0.0034862168396770465
+   },
+   "excludes_zero": {
+    "i": false,
+    "ii": false,
+    "iii": false,
+    "iv_raw": false,
+    "iv": false,
+    "env_cfg_raw": false,
+    "env_cfg": false,
+    "cfg_only_raw": false,
+    "cfg_only": false,
+    "iv_recentred": false
+   },
+   "signs": {
+    "positive": 29,
+    "negative": 13,
+    "zero": 0,
+    "n": 42,
+    "sign_test_p": 0.019520472782460274
+   },
+   "per_landscape": {
+    "atari_battle_zone_dqn": 0.01828,
+    "atari_battle_zone_ppo": 0.01915,
+    "atari_double_dunk_dqn": 0.02549,
+    "atari_double_dunk_ppo": 0.02338,
+    "atari_phoenix_dqn": 0.02104,
+    "atari_phoenix_ppo": 0.03333,
+    "atari_qbert_dqn": 0.02627,
+    "atari_qbert_ppo": 0.01951,
+    "atari_this_game_dqn": -0.00054,
+    "atari_this_game_ppo": 0.01973,
+    "box2d_bipedal_walker_ppo": 0.02579,
+    "box2d_bipedal_walker_sac": 0.00603,
+    "box2d_continuous_lunar_lander_ppo": 0.04464,
+    "box2d_continuous_lunar_lander_sac": 0.01394,
+    "box2d_lunar_lander_dqn": 0.03018,
+    "box2d_lunar_lander_ppo": 0.00458,
+    "brax_ant_ppo": 0.03446,
+    "brax_ant_sac": -0.04659,
+    "brax_halfcheetah_ppo": 0.03857,
+    "brax_halfcheetah_sac": 0.0288,
+    "brax_hopper_ppo": -0.06081,
+    "brax_hopper_sac": 0.05325,
+    "brax_humanoid_ppo": 0.02265,
+    "brax_humanoid_sac": 0.00556,
+    "cc_acrobot_dqn": 0.02129,
+    "cc_acrobot_ppo": 0.04674,
+    "cc_cartpole_dqn": 0.05914,
+    "cc_cartpole_ppo": -0.0204,
+    "cc_continuous_mountain_car_ppo": -0.22912,
+    "cc_continuous_mountain_car_sac": -0.05196,
+    "cc_mountain_car_dqn": 0.01804,
+    "cc_mountain_car_ppo": -0.03784,
+    "cc_pendulum_ppo": 0.03166,
+    "cc_pendulum_sac": -0.12572,
+    "minigrid_door_key_dqn": -0.09923,
+    "minigrid_door_key_ppo": -0.01703,
+    "minigrid_empty_random_dqn": -0.10164,
+    "minigrid_empty_random_ppo": 0.01389,
+    "minigrid_four_rooms_dqn": -0.00471,
+    "minigrid_four_rooms_ppo": 0.02401,
+    "minigrid_unlock_dqn": 0.00347,
+    "minigrid_unlock_ppo": -0.01732
+   },
+   "other_statistic": {
+    "name": "median",
+    "value": 0.018718627450980387
+   },
+   "cluster_robust_t": {
+    "environments_20df": [
+     -0.020690931635850316,
+     0.01688024069280643
+    ],
+    "domains_4df": [
+     -0.03356390981392506,
+     0.029753218870881178
+    ]
+   }
+  },
+  "sh_60": {
+   "label": "successive halving minus RS1, budget 60",
+   "statistic": "mean",
+   "point": 0.0010962651727357607,
+   "mc_se": 0.0005192300810510334,
+   "ci": {
+    "i": [
+     -0.01316251342203548,
+     0.013430322712418305
+    ],
+    "ii": [
+     -0.014384931139122316,
+     0.013957425887021483
+    ],
+    "iii": [
+     -0.015861572890025575,
+     0.017453070175438595
+    ],
+    "iv_raw": [
+     -0.028115337659685085,
+     0.012761744281045762
+    ],
+    "iv": [
+     -0.027217299914795663,
+     0.012058124901036114
+    ],
+    "env_cfg_raw": [
+     -0.02714131069094304,
+     0.011136330921257391
+    ],
+    "env_cfg": [
+     -0.026086037690189127,
+     0.01031924409477191
+    ],
+    "cfg_only_raw": [
+     -0.013365507314036726,
+     0.003589091192032358
+    ],
+    "cfg_only": [
+     -0.012389214713695739,
+     0.0024639732933809813
+    ],
+    "iv_recentred": [
+     -0.020632450604701254,
+     0.018642974211130522
+    ]
+   },
+   "width": {
+    "i": 0.026592836134453783,
+    "ii": 0.0283423570261438,
+    "iii": 0.03331464306546417,
+    "iv_raw": 0.04087708194073085,
+    "iv": 0.03927542481583178,
+    "env_cfg_raw": 0.03827764161220043,
+    "env_cfg": 0.03640528178496104,
+    "cfg_only_raw": 0.016954598506069084,
+    "cfg_only": 0.014853188007076721,
+    "iv_recentred": 0.03927542481583178
+   },
+   "width_ratio_to_ii": {
+    "i": 0.9382718632019134,
+    "ii": 1.0,
+    "iii": 1.1754365748315776,
+    "iv_raw": 1.4422612030123203,
+    "iv": 1.385750125848849,
+    "env_cfg_raw": 1.3505454601708686,
+    "env_cfg": 1.2844832118718907,
+    "cfg_only_raw": 0.5982070753829569,
+    "cfg_only": 0.5240632595720855,
+    "iv_recentred": 1.385750125848849
+   },
+   "config_resample_mean_minus_point": -0.006584849310094408,
+   "sd_configs_only_raw": 0.004469269525091326,
+   "sd_configs_only_mc_corrected": 0.003915333087169093,
+   "inner_mc_sd_of_mean": 0.002155118768056412,
+   "inner_mc_share_of_bootstrap_variance": {
+    "iv": 0.07682930210411264,
+    "env_cfg": 0.09543776941382114,
+    "cfg_only": 0.23252482476231887
+   },
+   "leave_one_domain_out": {
+    "atari": -0.002237591911764707,
+    "box2d": -0.0022758169934640527,
+    "brax": -0.002904988465974624,
+    "cc": 0.009720986519607844,
+    "minigrid": 0.003688321799307959
+   },
+   "excludes_zero": {
+    "i": false,
+    "ii": false,
+    "iii": false,
+    "iv_raw": false,
+    "iv": false,
+    "env_cfg_raw": false,
+    "env_cfg": false,
+    "cfg_only_raw": false,
+    "cfg_only": false,
+    "iv_recentred": false
+   },
+   "signs": {
+    "positive": 29,
+    "negative": 13,
+    "zero": 0,
+    "n": 42,
+    "sign_test_p": 0.019520472782460274
+   },
+   "per_landscape": {
+    "atari_battle_zone_dqn": 0.01493,
+    "atari_battle_zone_ppo": -0.01194,
+    "atari_double_dunk_dqn": 0.023,
+    "atari_double_dunk_ppo": 0.01117,
+    "atari_phoenix_dqn": 0.01745,
+    "atari_phoenix_ppo": 0.02258,
+    "atari_qbert_dqn": 0.01021,
+    "atari_qbert_ppo": 0.01238,
+    "atari_this_game_dqn": 0.00457,
+    "atari_this_game_ppo": 0.01329,
+    "box2d_bipedal_walker_ppo": -0.001,
+    "box2d_bipedal_walker_sac": 0.00808,
+    "box2d_continuous_lunar_lander_ppo": 0.04168,
+    "box2d_continuous_lunar_lander_sac": 0.02053,
+    "box2d_lunar_lander_dqn": 0.03802,
+    "box2d_lunar_lander_ppo": 0.02067,
+    "brax_ant_ppo": 0.01486,
+    "brax_ant_sac": -0.04259,
+    "brax_halfcheetah_ppo": 0.09399,
+    "brax_halfcheetah_sac": 0.01973,
+    "brax_hopper_ppo": -0.02852,
+    "brax_hopper_sac": 0.05846,
+    "brax_humanoid_ppo": 0.01326,
+    "brax_humanoid_sac": 0.01561,
+    "cc_acrobot_dqn": 0.01708,
+    "cc_acrobot_ppo": 0.03143,
+    "cc_cartpole_dqn": 0.02395,
+    "cc_cartpole_ppo": -0.02043,
+    "cc_continuous_mountain_car_ppo": -0.17407,
+    "cc_continuous_mountain_car_sac": -0.05043,
+    "cc_mountain_car_dqn": 0.01972,
+    "cc_mountain_car_ppo": -0.05068,
+    "cc_pendulum_ppo": 0.04286,
+    "cc_pendulum_sac": -0.10447,
+    "minigrid_door_key_dqn": -0.07669,
+    "minigrid_door_key_ppo": -0.01659,
+    "minigrid_empty_random_dqn": -0.0331,
+    "minigrid_empty_random_ppo": 0.02154,
+    "minigrid_four_rooms_dqn": 0.01154,
+    "minigrid_four_rooms_ppo": 0.01149,
+    "minigrid_unlock_dqn": 0.00856,
+    "minigrid_unlock_ppo": -0.0061
+   },
+   "other_statistic": {
+    "name": "median",
+    "value": 0.012822549019607849
+   },
+   "cluster_robust_t": {
+    "environments_20df": [
+     -0.014439997996817864,
+     0.016632528342289385
+    ],
+    "domains_4df": [
+     -0.02540422446690013,
+     0.027596754812371654
+    ]
+   }
+  },
+  "n2_30": {
+   "label": "2 seeds minus 1, budget 30",
+   "statistic": "mean",
+   "point": -0.012090966386554623,
+   "mc_se": 0.0005107630171750675,
+   "ci": {
+    "i": [
+     -0.0189500525210084,
+     -0.004696967203548085
+    ],
+    "ii": [
+     -0.019767631302521012,
+     -0.003574267623716153
+    ],
+    "iii": [
+     -0.01747591036414566,
+     -0.006704357142857136
+    ],
+    "iv_raw": [
+     -0.019660593593498008,
+     -0.001782279752178649
+    ],
+    "iv": [
+     -0.017612233276952834,
+     -0.004134959490199611
+    ],
+    "env_cfg_raw": [
+     -0.0209640231092437,
+     -0.0007024393090569517
+    ],
+    "env_cfg": [
+     -0.01913182048269447,
+     -0.002749965508862918
+    ],
+    "cfg_only_raw": [
+     -0.016428367180205416,
+     -0.006994242141300969
+    ],
+    "cfg_only": [
+     -0.013477775639901504,
+     -0.009592852933938606
+    ],
+    "iv_recentred": [
+     -0.018291093895274238,
+     -0.004813820108521013
+    ]
+   },
+   "width": {
+    "i": 0.014253085317460317,
+    "ii": 0.01619336367880486,
+    "iii": 0.010771553221288522,
+    "iv_raw": 0.017878313841319358,
+    "iv": 0.013477273786753223,
+    "env_cfg_raw": 0.020261583800186746,
+    "env_cfg": 0.01638185497383155,
+    "cfg_only_raw": 0.009434125038904447,
+    "cfg_only": 0.0038849227059628982,
+    "iv_recentred": 0.013477273786753225
+   },
+   "width_ratio_to_ii": {
+    "i": 0.8801806468483055,
+    "ii": 1.0,
+    "iii": 0.6651831846021697,
+    "iv_raw": 1.1040518940928805,
+    "iv": 0.8322714201987159,
+    "env_cfg_raw": 1.251227614106308,
+    "env_cfg": 1.0116400334584843,
+    "cfg_only_raw": 0.5825920559823262,
+    "cfg_only": 0.23990832189162706,
+    "iv_recentred": 0.832271420198716
+   },
+   "config_resample_mean_minus_point": 0.0006788606183214026,
+   "sd_configs_only_raw": 0.002391454028232713,
+   "sd_configs_only_mc_corrected": 0.000984788098126224,
+   "inner_mc_sd_of_mean": 0.002179276203453661,
+   "inner_mc_share_of_bootstrap_variance": {
+    "iv": 0.43173489492448547,
+    "env_cfg": 0.3462986626006926,
+    "cfg_only": 0.8304251236721715
+   },
+   "leave_one_domain_out": {
+    "atari": -0.010219944852941178,
+    "box2d": -0.012312336601307192,
+    "brax": -0.012855276816608998,
+    "cc": -0.014688235294117648,
+    "minigrid": -0.010408737024221454
+   },
+   "excludes_zero": {
+    "i": true,
+    "ii": true,
+    "iii": true,
+    "iv_raw": true,
+    "iv": true,
+    "env_cfg_raw": true,
+    "env_cfg": true,
+    "cfg_only_raw": true,
+    "cfg_only": true,
+    "iv_recentred": true
+   },
+   "signs": {
+    "positive": 7,
+    "negative": 35,
+    "zero": 0,
+    "n": 42,
+    "sign_test_p": 1.5097200957825409e-05
+   },
+   "per_landscape": {
+    "atari_battle_zone_dqn": -0.00752,
+    "atari_battle_zone_ppo": 0.00695,
+    "atari_double_dunk_dqn": -0.02035,
+    "atari_double_dunk_ppo": -0.03532,
+    "atari_phoenix_dqn": -0.01406,
+    "atari_phoenix_ppo": -0.02058,
+    "atari_qbert_dqn": -0.02712,
+    "atari_qbert_ppo": -0.02799,
+    "atari_this_game_dqn": -0.02019,
+    "atari_this_game_ppo": -0.01459,
+    "box2d_bipedal_walker_ppo": -0.00078,
+    "box2d_bipedal_walker_sac": -0.01174,
+    "box2d_continuous_lunar_lander_ppo": -0.01821,
+    "box2d_continuous_lunar_lander_sac": -0.01692,
+    "box2d_lunar_lander_dqn": -0.01206,
+    "box2d_lunar_lander_ppo": -0.00487,
+    "brax_ant_ppo": -0.02716,
+    "brax_ant_sac": -0.01591,
+    "brax_halfcheetah_ppo": -0.00195,
+    "brax_halfcheetah_sac": -0.01137,
+    "brax_hopper_ppo": 0.0031,
+    "brax_hopper_sac": -0.00619,
+    "brax_humanoid_ppo": -0.01115,
+    "brax_humanoid_sac": -0.00011,
+    "cc_acrobot_dqn": -0.00714,
+    "cc_acrobot_ppo": -0.04117,
+    "cc_cartpole_dqn": 0.04155,
+    "cc_cartpole_ppo": 0.06553,
+    "cc_continuous_mountain_car_ppo": 0.00572,
+    "cc_continuous_mountain_car_sac": 0.02976,
+    "cc_mountain_car_dqn": -0.00977,
+    "cc_mountain_car_ppo": -0.04782,
+    "cc_pendulum_ppo": -0.01712,
+    "cc_pendulum_sac": -0.05734,
+    "minigrid_door_key_dqn": -0.04047,
+    "minigrid_door_key_ppo": -0.00277,
+    "minigrid_empty_random_dqn": -0.03959,
+    "minigrid_empty_random_ppo": 0.03574,
+    "minigrid_four_rooms_dqn": -0.02216,
+    "minigrid_four_rooms_ppo": -0.02554,
+    "minigrid_unlock_dqn": -0.00254,
+    "minigrid_unlock_ppo": -0.0566
+   },
+   "other_statistic": {
+    "name": "median",
+    "value": -0.013060784313725489
+   },
+   "cluster_robust_t": {
+    "environments_20df": [
+     -0.021150640525236387,
+     -0.003031292247872861
+    ],
+    "domains_4df": [
+     -0.020991539248212544,
+     -0.0031903935248967005
+    ]
+   }
+  },
+  "n2_60": {
+   "label": "2 seeds minus 1, budget 60",
+   "statistic": "mean",
+   "point": 0.0017437208216619965,
+   "mc_se": 0.0004660256094034425,
+   "ci": {
+    "i": [
+     -0.00442263772175537,
+     0.008538943160597574
+    ],
+    "ii": [
+     -0.005806029995331467,
+     0.010100106792717086
+    ],
+    "iii": [
+     -0.0031827578857630016,
+     0.006512278244631187
+    ],
+    "iv_raw": [
+     -0.004796160130718954,
+     0.010604203802733213
+    ],
+    "iv": [
+     -0.003104190757354994,
+     0.008388240952020802
+    ],
+    "env_cfg_raw": [
+     -0.0072666802832244,
+     0.01193370681605976
+    ],
+    "env_cfg": [
+     -0.005736101691745012,
+     0.010255149699988728
+    ],
+    "cfg_only_raw": [
+     -0.0023057598039215696,
+     0.006939202069716771
+    ],
+    "cfg_only": [
+     -0.0003358860108717529,
+     0.00452734540457625
+    ],
+    "iv_recentred": [
+     -0.0032109238209508035,
+     0.008281507888424994
+    ]
+   },
+   "width": {
+    "i": 0.012961580882352945,
+    "ii": 0.01590613678804855,
+    "iii": 0.009695036130394189,
+    "iv_raw": 0.015400363933452167,
+    "iv": 0.011492431709375797,
+    "env_cfg_raw": 0.01920038709928416,
+    "env_cfg": 0.01599125139173374,
+    "cfg_only_raw": 0.00924496187363834,
+    "cfg_only": 0.004863231415448003,
+    "iv_recentred": 0.011492431709375797
+   },
+   "width_ratio_to_ii": {
+    "i": 0.8148792541562909,
+    "ii": 1.0,
+    "iii": 0.6095154505196247,
+    "iv_raw": 0.9682026590531769,
+    "iv": 0.7225155839229865,
+    "env_cfg_raw": 1.2071056193676657,
+    "env_cfg": 1.005351054427568,
+    "cfg_only_raw": 0.5812198145174231,
+    "cfg_only": 0.30574560499832404,
+    "iv_recentred": 0.7225155839229865
+   },
+   "config_resample_mean_minus_point": 0.00010673306359580952,
+   "sd_configs_only_raw": 0.002284359583015839,
+   "sd_configs_only_mc_corrected": 0.001201667398973302,
+   "inner_mc_sd_of_mean": 0.0019427542733863787,
+   "inner_mc_share_of_bootstrap_variance": {
+    "iv": 0.4431196476415701,
+    "env_cfg": 0.30634274624731,
+    "cfg_only": 0.7232805901843998
+   },
+   "leave_one_domain_out": {
+    "atari": 0.004110232843137254,
+    "box2d": 0.0015236111111111093,
+    "brax": 0.0008925317185697792,
+    "cc": -0.0003574448529411776,
+    "minigrid": 0.002578229527104959
+   },
+   "excludes_zero": {
+    "i": false,
+    "ii": false,
+    "iii": false,
+    "iv_raw": false,
+    "iv": false,
+    "env_cfg_raw": false,
+    "env_cfg": false,
+    "cfg_only_raw": false,
+    "cfg_only": false,
+    "iv_recentred": false
+   },
+   "signs": {
+    "positive": 20,
+    "negative": 22,
+    "zero": 0,
+    "n": 42,
+    "sign_test_p": 0.8776143287523154
+   },
+   "per_landscape": {
+    "atari_battle_zone_dqn": 0.00447,
+    "atari_battle_zone_ppo": 0.00927,
+    "atari_double_dunk_dqn": -0.01027,
+    "atari_double_dunk_ppo": -0.01441,
+    "atari_phoenix_dqn": 0.00573,
+    "atari_phoenix_ppo": -0.01406,
+    "atari_qbert_dqn": -0.01363,
+    "atari_qbert_ppo": -0.01197,
+    "atari_this_game_dqn": -0.00826,
+    "atari_this_game_ppo": -0.00517,
+    "box2d_bipedal_walker_ppo": 0.00218,
+    "box2d_bipedal_walker_sac": 0.00618,
+    "box2d_continuous_lunar_lander_ppo": -0.00658,
+    "box2d_continuous_lunar_lander_sac": -0.01321,
+    "box2d_lunar_lander_dqn": 0.01663,
+    "box2d_lunar_lander_ppo": 0.01319,
+    "brax_ant_ppo": -0.01607,
+    "brax_ant_sac": -0.00506,
+    "brax_halfcheetah_ppo": 0.01576,
+    "brax_halfcheetah_sac": 0.00097,
+    "brax_hopper_ppo": 0.03292,
+    "brax_hopper_sac": 0.00423,
+    "brax_humanoid_ppo": -0.00319,
+    "brax_humanoid_sac": 0.01333,
+    "cc_acrobot_dqn": 0.00633,
+    "cc_acrobot_ppo": -0.02031,
+    "cc_cartpole_dqn": 0.05509,
+    "cc_cartpole_ppo": 0.06992,
+    "cc_continuous_mountain_car_ppo": 0.03544,
+    "cc_continuous_mountain_car_sac": 0.02602,
+    "cc_mountain_car_dqn": 0.00509,
+    "cc_mountain_car_ppo": -0.0515,
+    "cc_pendulum_ppo": -0.0145,
+    "cc_pendulum_sac": -0.0269,
+    "minigrid_door_key_dqn": -0.02033,
+    "minigrid_door_key_ppo": 0.00983,
+    "minigrid_empty_random_dqn": -0.00514,
+    "minigrid_empty_random_ppo": 0.03515,
+    "minigrid_four_rooms_dqn": -0.00158,
+    "minigrid_four_rooms_ppo": -0.01143,
+    "minigrid_unlock_dqn": -0.00115,
+    "minigrid_unlock_ppo": -0.01978
+   },
+   "other_statistic": {
+    "name": "median",
+    "value": -0.0013661764705882361
+   },
+   "cluster_robust_t": {
+    "environments_20df": [
+     -0.007084548864637951,
+     0.010571990507961943
+    ],
+    "domains_4df": [
+     -0.006339398582505025,
+     0.009826840225829017
+    ]
+   }
+  },
+  "n5_15": {
+   "label": "5 seeds minus 1, budget 15",
+   "statistic": "mean",
+   "point": -0.14316358543417365,
+   "mc_se": 0.0008179002046741273,
+   "ci": {
+    "i": [
+     -0.15908997140522876,
+     -0.12643880777310926
+    ],
+    "ii": [
+     -0.15765599906629318,
+     -0.12762139880952383
+    ],
+    "iii": [
+     -0.1665132139812447,
+     -0.11668277919863598
+    ],
+    "iv_raw": [
+     -0.168419061942959,
+     -0.11453392565359477
+    ],
+    "iv": [
+     -0.16686712803189946,
+     -0.11617076888030654
+    ],
+    "env_cfg_raw": [
+     -0.16025407524120758,
+     -0.12289356714908184
+    ],
+    "env_cfg": [
+     -0.15764656300847577,
+     -0.12572751879210892
+    ],
+    "cfg_only_raw": [
+     -0.14977432500778087,
+     -0.13470580454403985
+    ],
+    "cfg_only": [
+     -0.14608044719018942,
+     -0.13853330194849658
+    ],
+    "iv_recentred": [
+     -0.16765680019706178,
+     -0.11696044104546886
+    ]
+   },
+   "width": {
+    "i": 0.032651163632119506,
+    "ii": 0.03003460025676935,
+    "iii": 0.04983043478260871,
+    "iv_raw": 0.05388513628936423,
+    "iv": 0.050696359151592915,
+    "env_cfg_raw": 0.03736050809212574,
+    "env_cfg": 0.03191904421636685,
+    "cfg_only_raw": 0.01506852046374102,
+    "cfg_only": 0.0075471452416928375,
+    "iv_recentred": 0.050696359151592915
+   },
+   "width_ratio_to_ii": {
+    "i": 1.087118301991065,
+    "ii": 1.0,
+    "iii": 1.6591009820874068,
+    "iv_raw": 1.7941019966536536,
+    "iv": 1.687931875842653,
+    "env_cfg_raw": 1.2439156097542945,
+    "env_cfg": 1.0627424351743378,
+    "cfg_only_raw": 0.501705377628417,
+    "cfg_only": 0.2512816943515612,
+    "iv_recentred": 1.687931875842653
+   },
+   "config_resample_mean_minus_point": 0.0007896721651623195,
+   "sd_configs_only_raw": 0.004012639049668231,
+   "sd_configs_only_mc_corrected": 0.0020097507106424865,
+   "inner_mc_sd_of_mean": 0.0034730640973057755,
+   "inner_mc_share_of_bootstrap_variance": {
+    "iv": 0.11485265631484783,
+    "env_cfg": 0.2700817725127721,
+    "cfg_only": 0.7491441742568492
+   },
+   "leave_one_domain_out": {
+    "atari": -0.13197150735294116,
+    "box2d": -0.14182663398692807,
+    "brax": -0.14573979238754323,
+    "cc": -0.1558485906862745,
+    "minigrid": -0.14059786620530562
+   },
+   "excludes_zero": {
+    "i": true,
+    "ii": true,
+    "iii": true,
+    "iv_raw": true,
+    "iv": true,
+    "env_cfg_raw": true,
+    "env_cfg": true,
+    "cfg_only_raw": true,
+    "cfg_only": true,
+    "iv_recentred": true
+   },
+   "signs": {
+    "positive": 1,
+    "negative": 41,
+    "zero": 0,
+    "n": 42,
+    "sign_test_p": 1.9554136088117957e-11
+   },
+   "per_landscape": {
+    "atari_battle_zone_dqn": -0.19178,
+    "atari_battle_zone_ppo": -0.10604,
+    "atari_double_dunk_dqn": -0.18713,
+    "atari_double_dunk_ppo": -0.23125,
+    "atari_phoenix_dqn": -0.16045,
+    "atari_phoenix_ppo": -0.17397,
+    "atari_qbert_dqn": -0.18507,
+    "atari_qbert_ppo": -0.18221,
+    "atari_this_game_dqn": -0.18723,
+    "atari_this_game_ppo": -0.18465,
+    "box2d_bipedal_walker_ppo": -0.11782,
+    "box2d_bipedal_walker_sac": -0.16059,
+    "box2d_continuous_lunar_lander_ppo": -0.16061,
+    "box2d_continuous_lunar_lander_sac": -0.15706,
+    "box2d_lunar_lander_dqn": -0.1513,
+    "box2d_lunar_lander_ppo": -0.15973,
+    "brax_ant_ppo": -0.1754,
+    "brax_ant_sac": -0.14034,
+    "brax_halfcheetah_ppo": -0.09725,
+    "brax_halfcheetah_sac": -0.15402,
+    "brax_hopper_ppo": -0.14722,
+    "brax_hopper_sac": -0.07294,
+    "brax_humanoid_ppo": -0.13449,
+    "brax_humanoid_sac": -0.13606,
+    "cc_acrobot_dqn": -0.13939,
+    "cc_acrobot_ppo": -0.1331,
+    "cc_cartpole_dqn": -0.0603,
+    "cc_cartpole_ppo": -0.02651,
+    "cc_continuous_mountain_car_ppo": -0.15044,
+    "cc_continuous_mountain_car_sac": 0.00155,
+    "cc_mountain_car_dqn": -0.17174,
+    "cc_mountain_car_ppo": -0.07954,
+    "cc_pendulum_ppo": -0.11493,
+    "cc_pendulum_sac": -0.15132,
+    "minigrid_door_key_dqn": -0.11167,
+    "minigrid_door_key_ppo": -0.21532,
+    "minigrid_empty_random_dqn": -0.22353,
+    "minigrid_empty_random_ppo": -0.09167,
+    "minigrid_four_rooms_dqn": -0.16947,
+    "minigrid_four_rooms_ppo": -0.16977,
+    "minigrid_unlock_dqn": -0.00327,
+    "minigrid_unlock_ppo": -0.24783
+   },
+   "other_statistic": {
+    "name": "median",
+    "value": -0.15267009803921566
+   },
+   "cluster_robust_t": {
+    "environments_20df": [
+     -0.15997966721243453,
+     -0.12634750365591277
+    ],
+    "domains_4df": [
+     -0.1843565034964098,
+     -0.10197066737193751
+    ]
+   }
+  },
+  "n5_60": {
+   "label": "5 seeds minus 1, budget 60",
+   "statistic": "mean",
+   "point": -0.028983286647992528,
+   "mc_se": 0.0005494569941964992,
+   "ci": {
+    "i": [
+     -0.04232158496732026,
+     -0.015569774159663867
+    ],
+    "ii": [
+     -0.04371338527077498,
+     -0.013340914449112975
+    ],
+    "iii": [
+     -0.03838492063492063,
+     -0.019581652661064423
+    ],
+    "iv_raw": [
+     -0.041097309757236224,
+     -0.014167926198257075
+    ],
+    "iv": [
+     -0.0396429906811161,
+     -0.015736564144018018
+    ],
+    "env_cfg_raw": [
+     -0.04450197440087146,
+     -0.010809650248988473
+    ],
+    "env_cfg": [
+     -0.043304468036948325,
+     -0.012100338097869342
+    ],
+    "cfg_only_raw": [
+     -0.034568355119825714,
+     -0.02232215802987862
+    ],
+    "cfg_only": [
+     -0.03258280987862708,
+     -0.024221253014807733
+    ],
+    "iv_recentred": [
+     -0.040317286510558985,
+     -0.016410859973460905
+    ]
+   },
+   "width": {
+    "i": 0.026751810807656394,
+    "ii": 0.030372470821662004,
+    "iii": 0.01880326797385621,
+    "iv_raw": 0.02692938355897915,
+    "iv": 0.02390642653709808,
+    "env_cfg_raw": 0.03369232415188299,
+    "env_cfg": 0.031204129939078985,
+    "cfg_only_raw": 0.012246197089947095,
+    "cfg_only": 0.008361556863819345,
+    "iv_recentred": 0.02390642653709808
+   },
+   "width_ratio_to_ii": {
+    "i": 0.8807913904909142,
+    "ii": 1.0,
+    "iii": 0.6190891773100494,
+    "iv_raw": 0.8866378938052282,
+    "iv": 0.7871083876405516,
+    "env_cfg_raw": 1.109304684156721,
+    "env_cfg": 1.027382003996324,
+    "cfg_only_raw": 0.40320055493190116,
+    "cfg_only": 0.275300515157818,
+    "iv_recentred": 0.7871083876405516
+   },
+   "config_resample_mean_minus_point": 0.0006742958294428877,
+   "sd_configs_only_raw": 0.0032000420180815026,
+   "sd_configs_only_mc_corrected": 0.0021849504057683987,
+   "inner_mc_sd_of_mean": 0.0023380035589835283,
+   "inner_mc_share_of_bootstrap_variance": {
+    "iv": 0.21190875368971152,
+    "env_cfg": 0.14224706120898975,
+    "cfg_only": 0.533800497415161
+   },
+   "leave_one_domain_out": {
+    "atari": -0.02546295955882353,
+    "box2d": -0.03018758169934641,
+    "brax": -0.031137745098039217,
+    "cc": -0.03218658088235295,
+    "minigrid": -0.02585207612456748
+   },
+   "excludes_zero": {
+    "i": true,
+    "ii": true,
+    "iii": true,
+    "iv_raw": true,
+    "iv": true,
+    "env_cfg_raw": true,
+    "env_cfg": true,
+    "cfg_only_raw": true,
+    "cfg_only": true,
+    "iv_recentred": true
+   },
+   "signs": {
+    "positive": 8,
+    "negative": 34,
+    "zero": 0,
+    "n": 42,
+    "sign_test_p": 6.87711149112147e-05
+   },
+   "per_landscape": {
+    "atari_battle_zone_dqn": -0.02361,
+    "atari_battle_zone_ppo": 0.00238,
+    "atari_double_dunk_dqn": -0.04503,
+    "atari_double_dunk_ppo": -0.06423,
+    "atari_phoenix_dqn": -0.02804,
+    "atari_phoenix_ppo": -0.05404,
+    "atari_qbert_dqn": -0.05696,
+    "atari_qbert_ppo": -0.05474,
+    "atari_this_game_dqn": -0.04297,
+    "atari_this_game_ppo": -0.03524,
+    "box2d_bipedal_walker_ppo": 0.00089,
+    "box2d_bipedal_walker_sac": -0.02195,
+    "box2d_continuous_lunar_lander_ppo": -0.04027,
+    "box2d_continuous_lunar_lander_sac": -0.04096,
+    "box2d_lunar_lander_dqn": -0.01312,
+    "box2d_lunar_lander_ppo": -0.01514,
+    "brax_ant_ppo": -0.05871,
+    "brax_ant_sac": -0.03759,
+    "brax_halfcheetah_ppo": 0.0024,
+    "brax_halfcheetah_sac": -0.0325,
+    "brax_hopper_ppo": 0.00697,
+    "brax_hopper_sac": -0.00997,
+    "brax_humanoid_ppo": -0.02296,
+    "brax_humanoid_sac": -0.00624,
+    "cc_acrobot_dqn": -0.01266,
+    "cc_acrobot_ppo": -0.08076,
+    "cc_cartpole_dqn": 0.06415,
+    "cc_cartpole_ppo": 0.1038,
+    "cc_continuous_mountain_car_ppo": -0.00516,
+    "cc_continuous_mountain_car_sac": 0.05596,
+    "cc_mountain_car_dqn": -0.0241,
+    "cc_mountain_car_ppo": -0.12524,
+    "cc_pendulum_ppo": -0.06037,
+    "cc_pendulum_sac": -0.10295,
+    "minigrid_door_key_dqn": -0.0983,
+    "minigrid_door_key_ppo": -0.0067,
+    "minigrid_empty_random_dqn": -0.06455,
+    "minigrid_empty_random_ppo": 0.04968,
+    "minigrid_four_rooms_dqn": -0.06006,
+    "minigrid_four_rooms_ppo": -0.0517,
+    "minigrid_unlock_dqn": -0.00575,
+    "minigrid_unlock_ppo": -0.10095
+   },
+   "other_statistic": {
+    "name": "median",
+    "value": -0.03027156862745098
+   },
+   "cluster_robust_t": {
+    "environments_20df": [
+     -0.04583592296251103,
+     -0.01213065033347403
+    ],
+    "domains_4df": [
+     -0.04408975102540875,
+     -0.01387682227057631
+    ]
+   }
+  },
+  "stop7_15": {
+   "label": "stop at 70% minus RS1, budget 15",
+   "statistic": "mean",
+   "point": 0.005632539682539683,
+   "mc_se": 0.000589806314310937,
+   "ci": {
+    "i": [
+     0.0012678256302521014,
+     0.009805962885154063
+    ],
+    "ii": [
+     0.0003695331465919708,
+     0.010127956932773111
+    ],
+    "iii": [
+     0.0003148926237161536,
+     0.010950186741363211
+    ],
+    "iv_raw": [
+     -0.004217890719089568,
+     0.014357964925100473
+    ],
+    "iv": [
+     -0.001156180942154384,
+     0.011751951148596758
+    ],
+    "env_cfg_raw": [
+     -0.003859292328042329,
+     0.014761924214130102
+    ],
+    "env_cfg": [
+     -0.0007023141830445467,
+     0.011816109189725846
+    ],
+    "cfg_only_raw": [
+     0.000377061935885465,
+     0.011032514394646748
+    ],
+    "cfg_only": [
+     0.0035630210859970567,
+     0.00799563993706876
+    ],
+    "iv_recentred": [
+     -0.0013560694160624648,
+     0.011552062674688678
+    ]
+   },
+   "width": {
+    "i": 0.008538137254901962,
+    "ii": 0.00975842378618114,
+    "iii": 0.010635294117647057,
+    "iv_raw": 0.01857585564419004,
+    "iv": 0.012908132090751142,
+    "env_cfg_raw": 0.01862121654217243,
+    "env_cfg": 0.012518423372770393,
+    "cfg_only_raw": 0.010655452458761283,
+    "cfg_only": 0.004432618851071704,
+    "iv_recentred": 0.012908132090751144
+   },
+   "width_ratio_to_ii": {
+    "i": 0.874950447119624,
+    "ii": 1.0,
+    "iii": 1.0898577834575753,
+    "iv_raw": 1.9035713196320934,
+    "iv": 1.3227681410014485,
+    "env_cfg_raw": 1.9082197033235893,
+    "env_cfg": 1.2828325195814592,
+    "cfg_only_raw": 1.0919235208713134,
+    "cfg_only": 0.45423512528208865,
+    "iv_recentred": 1.3227681410014487
+   },
+   "config_resample_mean_minus_point": 0.0001998884739080808,
+   "sd_configs_only_raw": 0.0027555875430532186,
+   "sd_configs_only_mc_corrected": 0.0011463116499640421,
+   "inner_mc_sd_of_mean": 0.00250583964143494,
+   "inner_mc_share_of_bootstrap_variance": {
+    "iv": 0.5171311976134908,
+    "env_cfg": 0.5480575145428943,
+    "cfg_only": 0.8269478550297629
+   },
+   "leave_one_domain_out": {
+    "atari": 0.0037320159313725494,
+    "box2d": 0.005214978213507624,
+    "brax": 0.006780795847750866,
+    "cc": 0.008137101715686275,
+    "minigrid": 0.004357900807381777
+   },
+   "excludes_zero": {
+    "i": true,
+    "ii": true,
+    "iii": true,
+    "iv_raw": false,
+    "iv": false,
+    "env_cfg_raw": false,
+    "env_cfg": false,
+    "cfg_only_raw": true,
+    "cfg_only": true,
+    "iv_recentred": false
+   },
+   "signs": {
+    "positive": 34,
+    "negative": 8,
+    "zero": 0,
+    "n": 42,
+    "sign_test_p": 6.87711149112147e-05
+   },
+   "per_landscape": {
+    "atari_battle_zone_dqn": 0.00535,
+    "atari_battle_zone_ppo": 0.0156,
+    "atari_double_dunk_dqn": 0.00066,
+    "atari_double_dunk_ppo": 0.02146,
+    "atari_phoenix_dqn": 0.01477,
+    "atari_phoenix_ppo": 0.00888,
+    "atari_qbert_dqn": 0.01061,
+    "atari_qbert_ppo": 0.01655,
+    "atari_this_game_dqn": 0.0128,
+    "atari_this_game_ppo": 0.01045,
+    "box2d_bipedal_walker_ppo": 0.00528,
+    "box2d_bipedal_walker_sac": 0.01465,
+    "box2d_continuous_lunar_lander_ppo": 0.01143,
+    "box2d_continuous_lunar_lander_sac": 0.00849,
+    "box2d_lunar_lander_dqn": 0.00479,
+    "box2d_lunar_lander_ppo": 0.00418,
+    "brax_ant_ppo": 0.01077,
+    "brax_ant_sac": -0.00029,
+    "brax_halfcheetah_ppo": 0.0199,
+    "brax_halfcheetah_sac": 0.0163,
+    "brax_hopper_ppo": -0.03229,
+    "brax_hopper_sac": -0.02582,
+    "brax_humanoid_ppo": 0.00761,
+    "brax_humanoid_sac": 0.00984,
+    "cc_acrobot_dqn": 0.01291,
+    "cc_acrobot_ppo": 0.00511,
+    "cc_cartpole_dqn": -0.01572,
+    "cc_cartpole_ppo": -0.02008,
+    "cc_continuous_mountain_car_ppo": 0.0099,
+    "cc_continuous_mountain_car_sac": -0.03407,
+    "cc_mountain_car_dqn": 0.01332,
+    "cc_mountain_car_ppo": -0.01166,
+    "cc_pendulum_ppo": 0.01115,
+    "cc_pendulum_sac": 0.00533,
+    "minigrid_door_key_dqn": 0.01308,
+    "minigrid_door_key_ppo": 0.00542,
+    "minigrid_empty_random_dqn": 0.01166,
+    "minigrid_empty_random_ppo": 0.02211,
+    "minigrid_four_rooms_dqn": -0.01364,
+    "minigrid_four_rooms_ppo": 0.01944,
+    "minigrid_unlock_dqn": 0.00064,
+    "minigrid_unlock_ppo": 0.02971
+   },
+   "other_statistic": {
+    "name": "median",
+    "value": 0.009866666666666666
+   },
+   "cluster_robust_t": {
+    "environments_20df": [
+     0.00029977072074088753,
+     0.010965308644338478
+    ],
+    "domains_4df": [
+     -0.0030341218936410595,
+     0.014299201258720426
+    ]
+   }
+  }
+ },
+ "c": {
+  "rl1_sh15_by_repetitions": [
+   {
+    "R": 50,
+    "clearly_positive": 15,
+    "clearly_negative": 6,
+    "unclear": 21,
+    "plain_positive": 28,
+    "plain_negative": 14
+   },
+   {
+    "R": 100,
+    "clearly_positive": 18,
+    "clearly_negative": 8,
+    "unclear": 16,
+    "plain_positive": 30,
+    "plain_negative": 12
+   },
+   {
+    "R": 200,
+    "clearly_positive": 23,
+    "clearly_negative": 8,
+    "unclear": 11,
+    "plain_positive": 29,
+    "plain_negative": 13
+   },
+   {
+    "R": 500,
+    "clearly_positive": 27,
+    "clearly_negative": 8,
+    "unclear": 7,
+    "plain_positive": 29,
+    "plain_negative": 13
+   },
+   {
+    "R": 1000,
+    "clearly_positive": 26,
+    "clearly_negative": 10,
+    "unclear": 6,
+    "plain_positive": 29,
+    "plain_negative": 13
+   },
+   {
+    "R": 2000,
+    "clearly_positive": 25,
+    "clearly_negative": 10,
+    "unclear": 7,
+    "plain_positive": 29,
+    "plain_negative": 13
+   },
+   {
+    "R": 4000,
+    "clearly_positive": 26,
+    "clearly_negative": 11,
+    "unclear": 5,
+    "plain_positive": 28,
+    "plain_negative": 14
+   },
+   {
+    "R": 8000,
+    "clearly_positive": 27,
+    "clearly_negative": 12,
+    "unclear": 3,
+    "plain_positive": 28,
+    "plain_negative": 14
+   }
+  ],
+  "rl1_sh15_config_resampling_se": {
+   "clearly_positive": 22,
+   "clearly_negative": 7,
+   "unclear": 13,
+   "median_se_config": 0.011557255968261678,
+   "median_se_mc_2000": 0.0034224321092740195
+  },
+  "sign_counts": {
+   "RL-1|sh_15": {
+    "landscapes": {
+     "positive": 29,
+     "negative": 13,
+     "zero": 0,
+     "n": 42,
+     "sign_test_p": 0.019520472782460274
+    },
+    "environments": {
+     "positive": 15,
+     "negative": 6,
+     "zero": 0,
+     "n": 21,
+     "sign_test_p": 0.0783538818359375
+    },
+    "domains": {
+     "positive": 3,
+     "negative": 2,
+     "zero": 0,
+     "n": 5,
+     "sign_test_p": 1.0
+    }
+   },
+   "RL-1|sh_30": {
+    "landscapes": {
+     "positive": 29,
+     "negative": 13,
+     "zero": 0,
+     "n": 42,
+     "sign_test_p": 0.019520472782460274
+    },
+    "environments": {
+     "positive": 13,
+     "negative": 8,
+     "zero": 0,
+     "n": 21,
+     "sign_test_p": 0.38331031799316406
+    },
+    "domains": {
+     "positive": 3,
+     "negative": 2,
+     "zero": 0,
+     "n": 5,
+     "sign_test_p": 1.0
+    }
+   },
+   "RL-1|sh_60": {
+    "landscapes": {
+     "positive": 29,
+     "negative": 13,
+     "zero": 0,
+     "n": 42,
+     "sign_test_p": 0.019520472782460274
+    },
+    "environments": {
+     "positive": 15,
+     "negative": 6,
+     "zero": 0,
+     "n": 21,
+     "sign_test_p": 0.0783538818359375
+    },
+    "domains": {
+     "positive": 3,
+     "negative": 2,
+     "zero": 0,
+     "n": 5,
+     "sign_test_p": 1.0
+    }
+   },
+   "RL-1|n2_15": {
+    "landscapes": {
+     "positive": 4,
+     "negative": 38,
+     "zero": 0,
+     "n": 42,
+     "sign_test_p": 5.65314621780999e-08
+    },
+    "environments": {
+     "positive": 1,
+     "negative": 20,
+     "zero": 0,
+     "n": 21,
+     "sign_test_p": 2.09808349609375e-05
+    },
+    "domains": {
+     "positive": 0,
+     "negative": 5,
+     "zero": 0,
+     "n": 5,
+     "sign_test_p": 0.0625
+    }
+   },
+   "RL-1|n2_30": {
+    "landscapes": {
+     "positive": 7,
+     "negative": 35,
+     "zero": 0,
+     "n": 42,
+     "sign_test_p": 1.5097200957825409e-05
+    },
+    "environments": {
+     "positive": 2,
+     "negative": 19,
+     "zero": 0,
+     "n": 21,
+     "sign_test_p": 0.00022125244140625
+    },
+    "domains": {
+     "positive": 0,
+     "negative": 5,
+     "zero": 0,
+     "n": 5,
+     "sign_test_p": 0.0625
+    }
+   },
+   "RL-1|n2_60": {
+    "landscapes": {
+     "positive": 20,
+     "negative": 22,
+     "zero": 0,
+     "n": 42,
+     "sign_test_p": 0.8776143287523154
+    },
+    "environments": {
+     "positive": 9,
+     "negative": 12,
+     "zero": 0,
+     "n": 21,
+     "sign_test_p": 0.6636238098144531
+    },
+    "domains": {
+     "positive": 3,
+     "negative": 2,
+     "zero": 0,
+     "n": 5,
+     "sign_test_p": 1.0
+    }
+   },
+   "RL-1|stop7_15": {
+    "landscapes": {
+     "positive": 34,
+     "negative": 8,
+     "zero": 0,
+     "n": 42,
+     "sign_test_p": 6.87711149112147e-05
+    },
+    "environments": {
+     "positive": 18,
+     "negative": 3,
+     "zero": 0,
+     "n": 21,
+     "sign_test_p": 0.0014896392822265625
+    },
+    "domains": {
+     "positive": 4,
+     "negative": 1,
+     "zero": 0,
+     "n": 5,
+     "sign_test_p": 0.375
+    }
+   },
+   "RL-3|sh_15": {
+    "landscapes": {
+     "positive": 19,
+     "negative": 8,
+     "zero": 0,
+     "n": 27,
+     "sign_test_p": 0.052238985896110535
+    },
+    "environments": {
+     "positive": 15,
+     "negative": 6,
+     "zero": 0,
+     "n": 21,
+     "sign_test_p": 0.0783538818359375
+    },
+    "beyond_1.96_mc_se": {
+     "positive": 19,
+     "negative": 6,
+     "unclear": 2
+    }
+   },
+   "RL-3|sh_30": {
+    "landscapes": {
+     "positive": 15,
+     "negative": 9,
+     "zero": 0,
+     "n": 24,
+     "sign_test_p": 0.30745625495910645
+    },
+    "environments": {
+     "positive": 12,
+     "negative": 7,
+     "zero": 0,
+     "n": 19,
+     "sign_test_p": 0.359283447265625
+    },
+    "beyond_1.96_mc_se": {
+     "positive": 15,
+     "negative": 8,
+     "unclear": 1
+    }
+   },
+   "RL-3|sh_60": {
+    "landscapes": {
+     "positive": 9,
+     "negative": 3,
+     "zero": 0,
+     "n": 12,
+     "sign_test_p": 0.14599609375
+    },
+    "environments": {
+     "positive": 6,
+     "negative": 1,
+     "zero": 0,
+     "n": 7,
+     "sign_test_p": 0.125
+    },
+    "beyond_1.96_mc_se": {
+     "positive": 9,
+     "negative": 3,
+     "unclear": 0
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,37 @@
+rev13_precise.py  numpy 2.5.5; RL-2, 300000 random selection subsets per landscape and n, formula from 20000 random halvings; ties at random, seeded
+
+19 landscapes; more than half of the final returns at the minimum: 5 (dqn_cc_acrobot, dqn_cc_mountain_car, dqn_xland_empty_random, ppo_cc_mountain_car, ppo_xland_door_key)
+
+## Table 3, Risk-Aware ARLBench columns: measured median [environment-resampling range]; formula median; ratio of medians; median of the landscapes' ratios; median relative error; within 20%; within a factor of two; measured median without the landscapes at their minimum
+
+| Search | Seeds | measured | formula | ratio of medians | median of ratios | median relative error | within 20% | within a factor of two | measured, without landscapes at their minimum |
+|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | 0.2256 [0.1762, 0.2991] | 0.2806 | 1.244 | 1.190 | 23.3% | 9 | 17 | 0.2212 |
+| best of 4 | 5 | 0.1605 [0.1109, 0.1971] | 0.1764 | 1.099 | 1.173 | 23.9% | 9 | 18 | 0.1547 |
+| best of 8 | 3 | 0.3904 [0.2778, 0.4771] | 0.3880 | 0.994 | 0.931 | 22.2% | 9 | 16 | 0.3715 |
+| best of 8 | 5 | 0.2703 [0.1730, 0.2961] | 0.2440 | 0.902 | 0.921 | 23.1% | 8 | 16 | 0.2438 |
+| best of 16 | 3 | 0.5466 [0.3717, 0.6992] | 0.4814 | 0.881 | 0.843 | 30.7% | 6 | 14 | 0.5224 |
+| best of 16 | 5 | 0.3397 [0.2409, 0.4322] | 0.3027 | 0.891 | 0.809 | 32.3% | 4 | 14 | 0.3272 |
+| best of 16 | 1 | 1.0350 [0.8468, 1.4697] | 1.2006 | 1.160 | 0.954 | 35.7% | 4 | 15 | 0.9654 |
+| best of 64 | 3 | 0.8375 [0.3415, 1.1915] | 0.6388 | 0.763 | 0.647 | 46.1% | 3 | 11 | 0.7362 |
+
+## Table 4, Risk-Aware ARLBench columns: inflation in the winner's own standard error: median (quartiles); zero-error-bar landscapes; median without them; median without the landscapes at their minimum; median landscape (its Monte Carlo s.e.)
+
+| Search | Seeds | own standard error: median (quartiles) | zero-error-bar landscapes | median without them | median without landscapes at their minimum | median landscape (Monte Carlo s.e.) |
+|---|---|---|---|---|---|---|
+| best of 4 | 3 | 0.4889 (0.3311 to 0.8975) | 9 of 19 | 0.5595 | 0.7574 | dqn_cc_cartpole (0.0001) |
+| best of 4 | 5 | 0.3818 (0.2503 to 0.7064) | 7 of 19 | 0.4164 | 0.5702 | dqn_cc_cartpole (0.0002) |
+| best of 8 | 3 | 0.7507 (0.4468 to 2.0360) | 7 of 19 | 0.7316 | 0.8986 | sac_cc_pendulum (0.0006) |
+| best of 8 | 5 | 0.5855 (0.3558 to 1.3541) | 5 of 19 | 0.5739 | 0.7591 | dqn_cc_acrobot (0.0001) |
+| best of 16 | 3 | 1.0153 (0.6125 to 4.9862) | 5 of 19 | 0.8989 | 1.3260 | dqn_cc_acrobot (0.0004) |
+| best of 16 | 5 | 0.8232 (0.4771 to 2.8221) | 5 of 19 | 0.7498 | 1.0164 | sac_cc_continuous_mountain_car (0.0002) |
+
+Top-up at best of 16 on 3: median landscape dqn_cc_acrobot; main pass 1.01533 (0.00037); 4000000 further subsets 1.01545 (0.00010); pooled 1.01544 (0.00009)
+
+Top-up at best of 8 on 5: median landscape dqn_cc_acrobot; main pass 0.58549 (0.00014); 4000000 further subsets 0.58574 (0.00006); pooled 0.58573 (0.00006)
+
+Search sizes (of six) with a zero error bar, per landscape: dqn_cc_acrobot 1, dqn_cc_cartpole 4, dqn_cc_mountain_car 3, dqn_xland_empty_random 2, dqn_xland_four_rooms 0, ppo_brax_fast 6, ppo_brax_halfcheetah 0, ppo_cc_acrobot 0, ppo_cc_cartpole 6, ppo_cc_continuous_mountain_car 0, ppo_cc_mountain_car 6, ppo_cc_pendulum 0, ppo_xland_door_key 4, ppo_xland_empty_random 0, ppo_xland_four_rooms 0, sac_brax_fast 6, sac_brax_halfcheetah 0, sac_cc_continuous_mountain_car 0, sac_cc_pendulum 0
+
+Combinations of landscape and search size (six sizes) with the formula within a factor of two: 83.3%
+
+done in 995s

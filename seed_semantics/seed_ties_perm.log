@@ -1,0 +1,131 @@
+RL-1: landscape | checkpoint | observed same-seed ties | null mean | null max | p
+atari_battle_zone_dqn                first     5266     4696.5     5004 0.0020
+atari_battle_zone_dqn                final     4436     4343.6     4565 0.0719
+atari_battle_zone_ppo                first     5617     5221.9     5458 0.0020
+atari_battle_zone_ppo                final     5035     5042.9     5220 0.5250
+atari_double_dunk_dqn                first     2007     2038.8     2156 0.7944
+atari_double_dunk_dqn                final     2352     2251.8     2416 0.0220
+atari_double_dunk_ppo                first     4129     4018.9     4231 0.0399
+atari_double_dunk_ppo                final     2943     2888.3     3081 0.1457
+atari_phoenix_dqn                    first     8575     1463.7     1596 0.0020
+atari_phoenix_dqn                    final     6711     1468.3     1624 0.0020
+atari_phoenix_ppo                    first    17932     2988.0     3151 0.0020
+atari_phoenix_ppo                    final     9111     1665.1     1812 0.0020
+atari_qbert_dqn                      first     4419     4392.7     4609 0.2615
+atari_qbert_dqn                      final     5515     5546.9     5747 0.6647
+atari_qbert_ppo                      first    12579    12583.6    12868 0.4631
+atari_qbert_ppo                      final     3406     3272.7     3443 0.0120
+atari_this_game_dqn                  first     5484     5455.2     5714 0.3054
+atari_this_game_dqn                  final     8684     8563.9     8895 0.0878
+atari_this_game_ppo                  first     7996     7765.0     8036 0.0060
+atari_this_game_ppo                  final     8499     8477.2     8699 0.3333
+box2d_bipedal_walker_ppo             first       91        9.1       18 0.0020
+box2d_bipedal_walker_ppo             final      528       62.0       87 0.0020
+box2d_bipedal_walker_sac             first        0        0.0        0 1.0000
+box2d_bipedal_walker_sac             final        0        0.0        0 1.0000
+box2d_continuous_lunar_lander_ppo    first      952       95.1      137 0.0020
+box2d_continuous_lunar_lander_ppo    final      898       90.1      128 0.0020
+box2d_continuous_lunar_lander_sac    first        0        0.0        0 1.0000
+box2d_continuous_lunar_lander_sac    final        0        0.0        0 1.0000
+box2d_lunar_lander_dqn               first       95        9.4       19 0.0020
+box2d_lunar_lander_dqn               final        0        0.0        0 1.0000
+box2d_lunar_lander_ppo               first      574       57.7       86 0.0020
+box2d_lunar_lander_ppo               final      265       26.6       48 0.0020
+brax_ant_ppo                         first        0        0.0        0 1.0000
+brax_ant_ppo                         final        0        0.0        0 1.0000
+brax_ant_sac                         first        0        0.0        0 1.0000
+brax_ant_sac                         final        0        0.0        0 1.0000
+brax_halfcheetah_ppo                 first        0        0.0        0 1.0000
+brax_halfcheetah_ppo                 final        0        0.0        0 1.0000
+brax_halfcheetah_sac                 first        0        0.0        0 1.0000
+brax_halfcheetah_sac                 final        0        0.0        0 1.0000
+brax_hopper_ppo                      first        0        0.0        0 1.0000
+brax_hopper_ppo                      final        0        0.0        0 1.0000
+brax_hopper_sac                      first        0        0.0        0 1.0000
+brax_hopper_sac                      final        0        0.0        0 1.0000
+brax_humanoid_ppo                    first        0        0.0        0 1.0000
+brax_humanoid_ppo                    final        0        0.0        0 1.0000
+brax_humanoid_sac                    first        0        0.0        0 1.0000
+brax_humanoid_sac                    final        0        0.0        0 1.0000
+cc_acrobot_dqn                       first        4        2.3        8 0.2056
+cc_acrobot_dqn                       final       22       19.6       35 0.2934
+cc_acrobot_ppo                       first       33       24.9       40 0.0639
+cc_acrobot_ppo                       final      100       82.6      109 0.0339
+cc_cartpole_dqn                      first      561      175.8      227 0.0020
+cc_cartpole_dqn                      final      272       52.0       73 0.0020
+cc_cartpole_ppo                      first       48       14.1       27 0.0020
+cc_cartpole_ppo                      final     1179      190.5      240 0.0020
+cc_continuous_mountain_car_ppo       first        1        0.1        1 0.1058
+cc_continuous_mountain_car_ppo       final        0        0.0        0 1.0000
+cc_continuous_mountain_car_sac       first    41904     4191.8     4400 0.0020
+cc_continuous_mountain_car_sac       final        0        0.0        0 1.0000
+cc_mountain_car_dqn                  first        0        0.0        0 1.0000
+cc_mountain_car_dqn                  final        4        2.1        7 0.1517
+cc_mountain_car_ppo                  first        0        0.0        0 1.0000
+cc_mountain_car_ppo                  final        0        0.0        0 1.0000
+cc_pendulum_ppo                      first        8        0.8        5 0.0020
+cc_pendulum_ppo                      final        4        0.4        3 0.0020
+cc_pendulum_sac                      first   184527    18444.2    18887 0.0020
+cc_pendulum_sac                      final        0        0.0        0 1.0000
+minigrid_door_key_dqn                first        0        0.0        0 1.0000
+minigrid_door_key_dqn                final        3        1.0        5 0.0679
+minigrid_door_key_ppo                first      128       16.5       27 0.0020
+minigrid_door_key_ppo                final     5057      652.7      729 0.0020
+minigrid_empty_random_dqn            first      106       20.9       39 0.0020
+minigrid_empty_random_dqn            final        6        2.4        7 0.0220
+minigrid_empty_random_ppo            first    14808     1535.4     1655 0.0020
+minigrid_empty_random_ppo            final     6067      909.6     1007 0.0020
+minigrid_four_rooms_dqn              first      190      174.8      225 0.1277
+minigrid_four_rooms_dqn              final      854      848.0      958 0.3693
+minigrid_four_rooms_ppo              first     7369     2097.7     2280 0.0020
+minigrid_four_rooms_ppo              final     3068      778.0      877 0.0020
+minigrid_unlock_dqn                  first        0        0.0        0 1.0000
+minigrid_unlock_dqn                  final        2        1.1        5 0.2934
+minigrid_unlock_ppo                  first        1        1.9       10 0.9122
+minigrid_unlock_ppo                  final      193       80.7      107 0.0020
+RL-2: landscape | observed same-position ties | null mean | null max | p
+dqn_cc_acrobot                             30       29.9       44 0.5075
+dqn_cc_cartpole                          7597     2739.8     2884 0.0050
+dqn_cc_mountain_car                        18       16.9       32 0.4080
+dqn_minigrid_door_key                       0        0.0        0 1.0000
+dqn_xland_door_key                          0        0.0        0 1.0000
+dqn_xland_empty_random                   4713     1625.1     1776 0.0050
+dqn_xland_four_rooms                    16361    15760.7    16242 0.0050
+ppo_brax_fast                            2082     1362.4     1473 0.0050
+ppo_brax_halfcheetah                        0        0.0        0 1.0000
+ppo_cc_acrobot                            425      401.7      447 0.1095
+ppo_cc_cartpole                          5672      500.8      575 0.0050
+ppo_cc_continuous_mountain_car             48       55.7       72 0.9453
+ppo_cc_mountain_car                         1        1.2        5 0.7214
+ppo_cc_pendulum                            59        3.4        9 0.0050
+ppo_minigrid_door_key                    9590      326.2      385 0.0050
+ppo_xland_door_key                       9590      327.5      389 0.0050
+ppo_xland_empty_random                 143352    11356.5    11695 0.0050
+ppo_xland_four_rooms                    35833     6521.7     6746 0.0050
+sac_brax_fast                             271      272.5      325 0.5522
+sac_brax_halfcheetah                        0        0.0        1 1.0000
+sac_cc_continuous_mountain_car             28       25.1       37 0.2886
+sac_cc_pendulum                             1        1.1        4 0.6866
+RL-2 raw vs processed
+dqn_cc_acrobot                     raw rows 512 lens {50} rows-with-NaN-run 0 NaN-mean 0 |mean|>1e5 0 processed rows 512 processed NaN runs 0 budget [nan]
+dqn_cc_cartpole                    raw rows 512 lens {50} rows-with-NaN-run 0 NaN-mean 0 |mean|>1e5 0 processed rows 512 processed NaN runs 0 budget [nan]
+dqn_cc_mountain_car                raw rows 512 lens {50} rows-with-NaN-run 0 NaN-mean 0 |mean|>1e5 0 processed rows 512 processed NaN runs 0 budget [nan]
+dqn_minigrid_door_key              raw rows 512 lens {50} rows-with-NaN-run 0 NaN-mean 0 |mean|>1e5 0 processed rows 512 processed NaN runs 0 budget [nan]
+dqn_xland_door_key                 raw rows 448 lens {50} rows-with-NaN-run 0 NaN-mean 0 |mean|>1e5 0 processed rows 448 processed NaN runs 0 budget [nan]
+dqn_xland_empty_random             raw rows 512 lens {50} rows-with-NaN-run 0 NaN-mean 0 |mean|>1e5 0 processed rows 512 processed NaN runs 0 budget [nan]
+dqn_xland_four_rooms               raw rows 512 lens {50} rows-with-NaN-run 0 NaN-mean 0 |mean|>1e5 0 processed rows 512 processed NaN runs 0 budget [nan]
+ppo_brax_fast                      raw rows 512 lens {50} rows-with-NaN-run 0 NaN-mean 0 |mean|>1e5 0 processed rows 512 processed NaN runs 0 budget [nan]
+ppo_brax_halfcheetah               raw rows 512 lens {50} rows-with-NaN-run 182 NaN-mean 182 |mean|>1e5 12 processed rows 318 processed NaN runs 0 budget [nan]
+ppo_cc_acrobot                     raw rows 512 lens {50} rows-with-NaN-run 0 NaN-mean 0 |mean|>1e5 0 processed rows 512 processed NaN runs 0 budget [nan]
+ppo_cc_cartpole                    raw rows 512 lens {50} rows-with-NaN-run 0 NaN-mean 0 |mean|>1e5 0 processed rows 512 processed NaN runs 0 budget [nan]
+ppo_cc_continuous_mountain_car     raw rows 512 lens {50} rows-with-NaN-run 48 NaN-mean 48 |mean|>1e5 0 processed rows 464 processed NaN runs 0 budget [nan]
+ppo_cc_mountain_car                raw rows 512 lens {50} rows-with-NaN-run 0 NaN-mean 0 |mean|>1e5 0 processed rows 512 processed NaN runs 0 budget [nan]
+ppo_cc_pendulum                    raw rows 512 lens {50} rows-with-NaN-run 18 NaN-mean 18 |mean|>1e5 0 processed rows 494 processed NaN runs 0 budget [nan]
+ppo_minigrid_door_key              raw rows 512 lens {50} rows-with-NaN-run 0 NaN-mean 0 |mean|>1e5 0 processed rows 512 processed NaN runs 0 budget [nan]
+ppo_xland_door_key                 raw rows 512 lens {50} rows-with-NaN-run 0 NaN-mean 0 |mean|>1e5 0 processed rows 512 processed NaN runs 0 budget [nan]
+ppo_xland_empty_random             raw rows 512 lens {50} rows-with-NaN-run 0 NaN-mean 0 |mean|>1e5 0 processed rows 512 processed NaN runs 0 budget [nan]
+ppo_xland_four_rooms               raw rows 512 lens {50} rows-with-NaN-run 0 NaN-mean 0 |mean|>1e5 0 processed rows 512 processed NaN runs 0 budget [nan]
+sac_brax_fast                      raw rows 512 lens {50} rows-with-NaN-run 0 NaN-mean 0 |mean|>1e5 0 processed rows 512 processed NaN runs 0 budget [nan]
+sac_brax_halfcheetah               raw rows 510 lens {50} rows-with-NaN-run 0 NaN-mean 0 |mean|>1e5 0 processed rows 510 processed NaN runs 0 budget [nan]
+sac_cc_continuous_mountain_car     raw rows 512 lens {50} rows-with-NaN-run 0 NaN-mean 0 |mean|>1e5 0 processed rows 512 processed NaN runs 0 budget [nan]
+sac_cc_pendulum                    raw rows 512 lens {50} rows-with-NaN-run 0 NaN-mean 0 |mean|>1e5 0 processed rows 512 processed NaN runs 0 budget [nan]

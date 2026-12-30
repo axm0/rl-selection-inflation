@@ -1,0 +1,20 @@
+ 0 dqn_cc_acrobot                       t=14s  m16_3 halves mean 0.393 sd-between-halves 0.012
+ 1 dqn_cc_cartpole                      t=33s  m16_3 halves mean 0.832 sd-between-halves 0.022
+ 2 dqn_cc_mountain_car                  t=46s  m16_3 halves mean 0.698 sd-between-halves 0.032
+ 3 dqn_xland_empty_random               t=61s  m16_3 halves mean 0.784 sd-between-halves 0.093
+ 4 dqn_xland_four_rooms                 t=78s  m16_3 halves mean 0.547 sd-between-halves 0.021
+ 5 ppo_brax_fast                        t=88s  m16_3 halves mean 0.608 sd-between-halves 0.023
+ 6 ppo_brax_halfcheetah                 t=93s  m16_3 halves mean 0.051 sd-between-halves 0.004
+ 7 ppo_cc_acrobot                       t=104s  m16_3 halves mean 0.140 sd-between-halves 0.010
+ 8 ppo_cc_cartpole                      t=115s  m16_3 halves mean 0.429 sd-between-halves 0.018
+ 9 ppo_cc_continuous_mountain_car       t=125s  m16_3 halves mean 0.497 sd-between-halves 0.028
+10 ppo_cc_mountain_car                  t=135s  m16_3 halves mean 0.747 sd-between-halves 0.059
+11 ppo_cc_pendulum                      t=145s  m16_3 halves mean 0.643 sd-between-halves 0.021
+12 ppo_xland_door_key                   t=154s  m16_3 halves mean 0.351 sd-between-halves 0.028
+13 ppo_xland_empty_random               t=165s  m16_3 halves mean 0.034 sd-between-halves 0.004
+14 ppo_xland_four_rooms                 t=174s  m16_3 halves mean 0.341 sd-between-halves 0.028
+15 sac_brax_fast                        t=182s  m16_3 halves mean 0.749 sd-between-halves 0.022
+16 sac_brax_halfcheetah                 t=191s  m16_3 halves mean 0.811 sd-between-halves 0.021
+17 sac_cc_continuous_mountain_car       t=200s  m16_3 halves mean 0.889 sd-between-halves 0.161
+18 sac_cc_pendulum                      t=212s  m16_3 halves mean 0.054 sd-between-halves 0.003
+done 212 s

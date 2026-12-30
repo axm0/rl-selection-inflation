@@ -1,0 +1,112 @@
+## A. Coverage of the nominal 95% t-interval on m fresh seeds against the 30-seed truth: normal baseline (exact), RL-2 median over 19 landscapes, shortfall in points
+normal baseline, exact: m = 3: 0.9454, m = 5: 0.9381, m = 7: 0.9302, m = 10: 0.9182, m = 11: 0.9142, m = 15: 0.8982; against an exact truth: 0.9500
+| Search | Seeds n | m = 3: RL-2 / normal / shortfall | m = 5: RL-2 / normal / shortfall | m = 7: RL-2 / normal / shortfall | m = 10: RL-2 / normal / shortfall | m = 11: RL-2 / normal / shortfall | m = 15: RL-2 / normal / shortfall |
+|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | 0.779 / 0.945 / 16.7 | 0.820 / 0.938 / 11.8 | 0.836 / 0.930 / 9.5 | 0.861 / 0.918 / 5.8 | 0.860 / 0.914 / 5.4 | 0.861 / 0.898 / 3.7 |
+| best of 4 | 5 | 0.768 / 0.945 / 17.8 | 0.806 / 0.938 / 13.2 | 0.828 / 0.930 / 10.2 | 0.852 / 0.918 / 6.6 | 0.853 / 0.914 / 6.2 | 0.855 / 0.898 / 4.3 |
+| best of 8 | 3 | 0.758 / 0.945 / 18.7 | 0.785 / 0.938 / 15.3 | 0.813 / 0.930 / 11.7 | 0.842 / 0.918 / 7.7 | 0.846 / 0.914 / 6.9 | 0.854 / 0.898 / 4.4 |
+| best of 8 | 5 | 0.761 / 0.945 / 18.4 | 0.772 / 0.938 / 16.6 | 0.798 / 0.930 / 13.2 | 0.821 / 0.918 / 9.7 | 0.826 / 0.914 / 8.9 | 0.844 / 0.898 / 5.4 |
+| best of 16 | 3 | 0.764 / 0.945 / 18.1 | 0.794 / 0.938 / 14.4 | 0.821 / 0.930 / 10.9 | 0.842 / 0.918 / 7.6 | 0.842 / 0.914 / 7.2 | 0.848 / 0.898 / 5.0 |
+| best of 16 | 5 | 0.767 / 0.945 / 17.8 | 0.786 / 0.938 / 15.2 | 0.802 / 0.930 / 12.9 | 0.819 / 0.918 / 10.0 | 0.823 / 0.914 / 9.1 | 0.842 / 0.898 / 5.6 |
+   m = 3: RL-2 median coverage over the six cells 0.758 to 0.779; normal baseline 0.945; shortfall 16.7 to 18.7 points
+   m = 5: RL-2 median coverage over the six cells 0.772 to 0.820; normal baseline 0.938; shortfall 11.8 to 16.6 points
+   m = 7: RL-2 median coverage over the six cells 0.798 to 0.836; normal baseline 0.930; shortfall 9.5 to 13.2 points
+   m = 10: RL-2 median coverage over the six cells 0.819 to 0.861; normal baseline 0.918; shortfall 5.8 to 10.0 points
+   m = 11: RL-2 median coverage over the six cells 0.823 to 0.860; normal baseline 0.914; shortfall 5.4 to 9.1 points
+   m = 15: RL-2 median coverage over the six cells 0.842 to 0.861; normal baseline 0.898; shortfall 3.7 to 5.6 points
+   'without selection' column of Table 5, n = 3: 0.758 to 0.779; baseline 0.945; shortfall 16.7 to 18.7 points
+   'without selection' column of Table 5, n = 5: 0.772 to 0.806; baseline 0.938; shortfall 13.2 to 16.6 points
+   Table 5, all six cells: shortfall against the normal baseline 13.2 to 18.7 points
+
+## B. No-selection baselines for the two rates under Table 2 (normal data; truth = mean of T held-out seeds)
+| Seeds n | Truth seeds T | P(score more than one own s.e. above the truth) = P(more than one below) | P(truth below the own 95% interval) = P(truth above it) |
+|---|---|---|---|
+| 3 | 5 (RL-1 layout) | 0.256 | 0.0383 |
+| 3 | 25 (RL-2 layout) | 0.222 | 0.0278 |
+| 3 | exact truth | 0.211 | 0.0250 |
+| 5 | 5 (RL-1 layout) | 0.259 | 0.0606 |
+| 5 | 25 (RL-2 layout) | 0.206 | 0.0322 |
+| 5 | exact truth | 0.187 | 0.0250 |
+   over the two layouts and n = 3, 5: one-s.e. rate 0.206 to 0.259; one-sided interval miss 0.0278 to 0.0606
+measured, medians over landscapes (rev6_units.json): score > 1 own s.e. above / below the truth; truth below / above the own 95% interval; normal no-selection baseline for that layout in brackets
+   RL-1 best of  4 on 3: above 34.8%, below 17.1% [25.6% each]; truth below interval 8.9%, above 2.7% [3.8% each]
+   RL-1 best of  4 on 5: above 32.1%, below 20.0% [25.9% each]; truth below interval 10.3%, above 3.8% [6.1% each]
+   RL-1 best of  8 on 3: above 39.2%, below 14.5% [25.6% each]; truth below interval 11.1%, above 1.7% [3.8% each]
+   RL-1 best of  8 on 5: above 35.8%, below 18.0% [25.9% each]; truth below interval 13.3%, above 2.9% [6.1% each]
+   RL-1 best of 16 on 3: above 42.9%, below 12.0% [25.6% each]; truth below interval 12.6%, above 1.2% [3.8% each]
+   RL-1 best of 16 on 5: above 38.0%, below 15.7% [25.9% each]; truth below interval 15.8%, above 2.3% [6.1% each]
+   RL-2 best of  4 on 3: above 33.0%, below 12.0% [22.2% each]; truth below interval 10.7%, above 2.5% [2.8% each]
+   RL-2 best of  4 on 5: above 29.3%, below 12.0% [20.6% each]; truth below interval 9.7%, above 3.0% [3.2% each]
+   RL-2 best of  8 on 3: above 42.3%, below 7.9% [22.2% each]; truth below interval 18.5%, above 1.3% [2.8% each]
+   RL-2 best of  8 on 5: above 38.6%, below 9.1% [20.6% each]; truth below interval 13.4%, above 1.3% [3.2% each]
+   RL-2 best of 16 on 3: above 54.9%, below 5.5% [22.2% each]; truth below interval 28.1%, above 0.8% [2.8% each]
+   RL-2 best of 16 on 5: above 48.6%, below 6.9% [20.6% each]; truth below interval 24.4%, above 0.8% [3.2% each]
+   ranges over both collections and the six cells: above1 29.3% to 54.9%; below1 5.5% to 20.0%; tbelow 8.9% to 28.1%; tabove 0.8% to 3.8%
+
+## C. Fresh against pooled under the normal model
+   k =  2: e_k = E[Zmax] = 0.5642; E[Zmax^2] = 1.0000
+   k =  3: e_k = E[Zmax] = 0.8463; E[Zmax^2] = 1.2757
+   k =  4: e_k = E[Zmax] = 1.0294; E[Zmax^2] = 1.5513
+   k =  8: e_k = E[Zmax] = 1.4236; E[Zmax^2] = 2.3995
+   k = 16: e_k = E[Zmax] = 1.7660; E[Zmax^2] = 3.4137
+   k = 64: e_k = E[Zmax] = 2.3437; E[Zmax^2] = 5.6966
+pooled beats fresh iff R_n + (1 - R_n) E[Zmax^2] <= 2 + n / m. Single-run reliability r below which pooling LOSES to fresh seeds ('never' = pooling wins at every r):
+| Search | Seeds n | m = 3 | m = 5 | m = 10 | m = 15 |
+|---|---|---|---|---|---|
+| best of 4 | 3 | never | never | never | never |
+| best of 4 | 5 | never | never | never | never |
+| best of 8 | 3 | never | never | 0.025 | 0.053 |
+| best of 8 | 5 | never | never | never | 0.010 |
+| best of 16 | 3 | 0.065 | 0.145 | 0.222 | 0.252 |
+| best of 16 | 5 | never | 0.040 | 0.109 | 0.139 |
+pooled beats fresh, landscapes of 19: RL-2 / normal twins; then the landscapes where pooling loses (reliability; model verdict at that reliability)
+   best of  4 on 3, m =  3: 18 / 19; RL-2 losers: sac_cc_continuous_mountain_car (r = 0.06); normal-twin losers: none; model predicts a loss at: none
+   best of  4 on 3, m =  5: 18 / 19; RL-2 losers: sac_cc_continuous_mountain_car (r = 0.06); normal-twin losers: none; model predicts a loss at: none
+   best of  4 on 3, m = 10: 18 / 19; RL-2 losers: sac_cc_continuous_mountain_car (r = 0.06); normal-twin losers: none; model predicts a loss at: none
+   best of  4 on 3, m = 15: 18 / 19; RL-2 losers: sac_cc_continuous_mountain_car (r = 0.06); normal-twin losers: none; model predicts a loss at: none
+   best of  4 on 5, m =  3: 19 / 19; RL-2 losers: none; normal-twin losers: none; model predicts a loss at: none
+   best of  4 on 5, m =  5: 19 / 19; RL-2 losers: none; normal-twin losers: none; model predicts a loss at: none
+   best of  4 on 5, m = 10: 19 / 19; RL-2 losers: none; normal-twin losers: none; model predicts a loss at: none
+   best of  4 on 5, m = 15: 18 / 19; RL-2 losers: sac_cc_continuous_mountain_car (r = 0.06); normal-twin losers: none; model predicts a loss at: none
+   best of  8 on 3, m =  3: 18 / 19; RL-2 losers: sac_cc_continuous_mountain_car (r = 0.06); normal-twin losers: none; model predicts a loss at: none
+   best of  8 on 3, m =  5: 18 / 19; RL-2 losers: sac_cc_continuous_mountain_car (r = 0.06); normal-twin losers: none; model predicts a loss at: none
+   best of  8 on 3, m = 10: 17 / 19; RL-2 losers: sac_brax_fast (r = 0.23), sac_cc_continuous_mountain_car (r = 0.06); normal-twin losers: none; model predicts a loss at: none
+   best of  8 on 3, m = 15: 17 / 18; RL-2 losers: sac_brax_fast (r = 0.23), sac_cc_continuous_mountain_car (r = 0.06); normal-twin losers: sac_cc_continuous_mountain_car (r = 0.06); model predicts a loss at: none
+   best of  8 on 5, m =  3: 19 / 19; RL-2 losers: none; normal-twin losers: none; model predicts a loss at: none
+   best of  8 on 5, m =  5: 18 / 19; RL-2 losers: sac_cc_continuous_mountain_car (r = 0.06); normal-twin losers: none; model predicts a loss at: none
+   best of  8 on 5, m = 10: 17 / 19; RL-2 losers: sac_brax_fast (r = 0.23), sac_cc_continuous_mountain_car (r = 0.06); normal-twin losers: none; model predicts a loss at: none
+   best of  8 on 5, m = 15: 17 / 19; RL-2 losers: sac_brax_fast (r = 0.23), sac_cc_continuous_mountain_car (r = 0.06); normal-twin losers: none; model predicts a loss at: none
+   best of 16 on 3, m =  3: 18 / 18; RL-2 losers: sac_cc_continuous_mountain_car (r = 0.06); normal-twin losers: sac_cc_continuous_mountain_car (r = 0.06); model predicts a loss at: sac_cc_continuous_mountain_car
+   best of 16 on 3, m =  5: 17 / 18; RL-2 losers: sac_brax_fast (r = 0.23), sac_cc_continuous_mountain_car (r = 0.06); normal-twin losers: sac_cc_continuous_mountain_car (r = 0.06); model predicts a loss at: sac_cc_continuous_mountain_car
+   best of 16 on 3, m = 10: 17 / 18; RL-2 losers: sac_brax_fast (r = 0.23), sac_cc_continuous_mountain_car (r = 0.06); normal-twin losers: sac_cc_continuous_mountain_car (r = 0.06); model predicts a loss at: sac_cc_continuous_mountain_car
+   best of 16 on 3, m = 15: 17 / 17; RL-2 losers: sac_brax_fast (r = 0.23), sac_cc_continuous_mountain_car (r = 0.06); normal-twin losers: sac_brax_fast (r = 0.23), sac_cc_continuous_mountain_car (r = 0.06); model predicts a loss at: sac_brax_fast, sac_cc_continuous_mountain_car
+   best of 16 on 5, m =  3: 19 / 19; RL-2 losers: none; normal-twin losers: none; model predicts a loss at: none
+   best of 16 on 5, m =  5: 17 / 19; RL-2 losers: sac_brax_fast (r = 0.23), sac_cc_continuous_mountain_car (r = 0.06); normal-twin losers: none; model predicts a loss at: none
+   best of 16 on 5, m = 10: 17 / 18; RL-2 losers: sac_brax_fast (r = 0.23), sac_cc_continuous_mountain_car (r = 0.06); normal-twin losers: sac_cc_continuous_mountain_car (r = 0.06); model predicts a loss at: sac_cc_continuous_mountain_car
+   best of 16 on 5, m = 15: 17 / 18; RL-2 losers: sac_brax_fast (r = 0.23), sac_cc_continuous_mountain_car (r = 0.06); normal-twin losers: sac_cc_continuous_mountain_car (r = 0.06); model predicts a loss at: sac_cc_continuous_mountain_car
+   over the 24 combinations: RL-2 17 to 19 of 19; normal twins 17 to 19 of 19; pooled beats search-time on RL-2 in 19 to 19 of 19
+   landscapes where pooling ever loses on RL-2: [('sac_brax_fast', 0.23), ('sac_cc_continuous_mountain_car', 0.06)]; on the normal twins: [('sac_brax_fast', 0.23), ('sac_cc_continuous_mountain_car', 0.06)]; RL-2 losers that the twins or the model also give: ['sac_brax_fast', 'sac_cc_continuous_mountain_car']
+
+## D. Fresh seeds against the search-time score: landscapes of 19 (RL-2 / normal twins) in which the fresh mean has the lower RMSE
+   best of  4 on 3: m = 3: 16 / 19; m = 5: 19 / 19; m = 7: 19 / 19; m = 10: 19 / 19; m = 11: 19 / 19; m = 15: 19 / 19   [m = n + 2 = 5: 19 of 19]
+   best of  4 on 5: m = 3: 1 / 0; m = 5: 16 / 19; m = 7: 19 / 19; m = 10: 19 / 19; m = 11: 19 / 19; m = 15: 19 / 19   [m = n + 2 = 7: 19 of 19]
+   best of  8 on 3: m = 3: 16 / 19; m = 5: 19 / 19; m = 7: 19 / 19; m = 10: 19 / 19; m = 11: 19 / 19; m = 15: 19 / 19   [m = n + 2 = 5: 19 of 19]
+   best of  8 on 5: m = 3: 2 / 1; m = 5: 16 / 19; m = 7: 19 / 19; m = 10: 19 / 19; m = 11: 19 / 19; m = 15: 19 / 19   [m = n + 2 = 7: 19 of 19]
+   best of 16 on 3: m = 3: 16 / 19; m = 5: 19 / 19; m = 7: 19 / 19; m = 10: 19 / 19; m = 11: 19 / 19; m = 15: 19 / 19   [m = n + 2 = 5: 19 of 19]
+   best of 16 on 5: m = 3: 3 / 2; m = 5: 16 / 19; m = 7: 19 / 19; m = 10: 19 / 19; m = 11: 19 / 19; m = 15: 19 / 19   [m = n + 2 = 7: 19 of 19]
+
+## E. RL-3 (main variant): inflation in own standard errors, median over landscapes, six small-search cells
+   landscapes with 25% or more of the final returns imputed: 10: PPO_Tennis-v0 34.7%, DQN_BeamRider-v0 57.5%, DQN_Pong-v0 60.6%, DQN_Phoenix-v0 67.5%, DQN_SpaceInvaders-v0 74.7%, DQN_BankHeist-v0 75.3%, DQN_Seaquest-v0 77.5%, DQN_Breakout-v0 81.4%, DQN_Asteroids-v0 83.6%, DQN_Riverraid-v0 90.0%
+   all 38: 0.453, 0.346, 0.639, 0.517, 0.865, 0.724   (cells best of 4, 8, 16 on 3 and 5 seeds in the order (4,3), (4,5), (8,3), (8,5), (16,3), (16,5)); range 0.35 to 0.87
+   the 28 with under 25% imputed: 0.338, 0.276, 0.508, 0.398, 0.767, 0.613   (cells best of 4, 8, 16 on 3 and 5 seeds in the order (4,3), (4,5), (8,3), (8,5), (16,3), (16,5)); range 0.28 to 0.77
+   the 10 with 25% or more: 0.617, 0.518, 0.809, 0.646, 1.066, 0.773   (cells best of 4, 8, 16 on 3 and 5 seeds in the order (4,3), (4,5), (8,3), (8,5), (16,3), (16,5)); range 0.52 to 1.07
+
+## F. Seeds per configuration at 15 runs under the normal model, at each landscape's own single-run reliability: percentile rank, n seeds minus one seed
+| Collection | Seeds n | Configurations | normal model: cost, mean over landscapes | order-statistics part k/(k+1) | normal model: bought back | measured cost (Table 7) | measured bought back (Table 7) | at the median reliability only |
+|---|---|---|---|---|---|---|---|---|
+| RL-1 | 2 | 7 | -0.038 | -0.0625 | +0.024 | -0.042 | +0.022 to +0.027 | -0.043 (r = 0.74) |
+| RL-1 | 3 | 5 | -0.068 | -0.1042 | +0.036 | -0.074 | +0.030 to +0.039 | -0.075 (r = 0.74) |
+| RL-1 | 5 | 3 | -0.136 | -0.1875 | +0.051 | -0.143 | +0.037 to +0.053 | -0.149 (r = 0.74) |
+| RL-2 | 2 | 7 | -0.029 | -0.0625 | +0.033 | -0.010 | +0.053 to +0.056 | -0.025 (r = 0.54) |
+| RL-2 | 3 | 5 | -0.053 | -0.1042 | +0.051 | -0.029 | +0.076 to +0.081 | -0.048 (r = 0.54) |
+| RL-2 | 5 | 3 | -0.116 | -0.1875 | +0.071 | -0.090 | +0.097 to +0.107 | -0.111 (r = 0.54) |

@@ -1,0 +1,243 @@
+RL-3 rerun summary from pilots/out/hporl_v4.json
+main variant: 38 landscapes; by algorithm {'DQN': 12, 'PPO': 22, 'SAC': 4}
+seeds per configuration: {10: 38}; selection seeds: {5: 38}
+budgets available: {'[15, 30, 60]': 14, '[15]': 24}
+configurations per landscape: min 106, max 2057
+
+skipped by main (6):
+  DQN|Alien-v0: ragged run lengths: no length shared by a quarter of the runs (median 39 of max 100 evaluations)
+  DQN|Bowling-v0: only 36 distinct configurations after removing 72 exact duplicates
+  DQN|Boxing-v0: only 36 distinct configurations after removing 72 exact duplicates
+  DQN|Enduro-v0: only 36 distinct configurations after removing 72 exact duplicates
+  DQN|Skiing-v0: no layout with at least 4 shared seeds and 100 configurations
+  DQN|Tennis-v0: no layout with at least 4 shared seeds and 100 configurations
+admitted by missing_failed only (not in any summary below): ['DQN|Skiing-v0', 'DQN|Tennis-v0']
+
+=== variant main: 38 landscapes (filled with main where identical); own entries 38, of which in main 38
+  configurations 21992, runs 219920, failed before the end 11252 (5.1%), of which missing seed files 0; duplicates removed 2
+  landscapes with any failed run 29, over 10% failed 10, over 50% failed 9
+  icc_all              n=38 median +0.664 mean +0.585 min +0.045 max +0.954 positive 38
+  icc_topq             n=38 median +0.173 mean +0.238 min +0.000 max +0.868 positive 27
+  icc_topq_crossfit    n=38 median +0.255 mean +0.303 min +0.012 max +0.879 positive 38
+  rank_t1              n=38 median +0.442 mean +0.378 min -0.308 max +0.822 positive 32
+  rank_t10             n=38 median +0.742 mean +0.671 min +0.108 max +0.975 positive 38
+  obs_early_final      n=38 median +0.470 mean +0.445 min -0.071 max +0.823 positive 36
+  infl_k8_n1           n=38 median +0.371 mean +0.459 min +0.025 max +1.691 positive 38
+  infl_k8_n3           n=38 median +0.139 mean +0.239 min +0.010 max +1.299 positive 38
+  infl_k8_n5           n=38 median +0.082 mean +0.163 min +0.008 max +1.032 positive 38
+  infl_k16_n1          n=38 median +0.420 mean +0.634 min +0.041 max +2.651 positive 38
+  infl_k16_n3          n=38 median +0.158 mean +0.326 min +0.019 max +1.523 positive 38
+  infl_k16_n5          n=38 median +0.106 mean +0.222 min +0.013 max +1.323 positive 38
+  infl_k64_n1          n=38 median +0.550 mean +0.978 min +0.056 max +4.598 positive 38
+  infl_k64_n3          n=38 median +0.275 mean +0.484 min +0.028 max +1.897 positive 38
+  infl_k64_n5          n=38 median +0.183 mean +0.343 min +0.020 max +1.674 positive 38
+  SHmRS1_B15           n=38 median +0.024 mean -0.003 min -0.339 max +0.097 positive 26 negative 12
+  n2m1_B15             n=38 median -0.024 mean -0.016 min -0.086 max +0.147 positive 13 negative 25
+  n3m1_B15             n=38 median -0.055 mean -0.038 min -0.136 max +0.173 positive 13 negative 25
+  n5m1_B15             n=38 median -0.127 mean -0.100 min -0.209 max +0.145 positive 6 negative 32
+  SHmRS1_B30           n=14 median +0.036 mean +0.013 min -0.132 max +0.064 positive 11 negative 3
+  n2m1_B30             n=14 median +0.002 mean +0.003 min -0.031 max +0.057 positive 7 negative 7
+  n3m1_B30             n=14 median -0.010 mean -0.014 min -0.079 max +0.073 positive 6 negative 8
+  n5m1_B30             n=14 median -0.047 mean -0.050 min -0.157 max +0.064 positive 3 negative 11
+  SHmRS1_B60           n=14 median +0.024 mean +0.006 min -0.140 max +0.051 positive 11 negative 3
+  n2m1_B60             n=14 median +0.013 mean +0.013 min -0.019 max +0.062 positive 8 negative 6
+  n3m1_B60             n=14 median +0.009 mean +0.012 min -0.032 max +0.069 positive 7 negative 7
+  n5m1_B60             n=14 median -0.010 mean -0.006 min -0.063 max +0.077 positive 7 negative 7
+  PPO (n=22): medians icc_all 0.789 crossfit 0.367 infl_k64_n1 0.374 infl_k64_n3 0.168 SHmRS1_B15 +0.024 (positive 17) frac_failed 0.000
+  DQN (n=12): medians icc_all 0.223 crossfit 0.089 infl_k64_n1 1.623 infl_k64_n3 0.745 SHmRS1_B15 +0.005 (positive 6) frac_failed 0.711
+  SAC (n=4): medians icc_all 0.592 crossfit 0.152 infl_k64_n1 1.206 infl_k64_n3 0.613 SHmRS1_B15 +0.049 (positive 3) frac_failed 0.046
+
+=== variant floor_min: 38 landscapes (filled with main where identical); own entries 29, of which in main 29
+  configurations 21992, runs 219920, failed before the end 11252 (5.1%), of which missing seed files 0; duplicates removed 2
+  landscapes with any failed run 29, over 10% failed 10, over 50% failed 9
+  icc_all              n=38 median +0.677 mean +0.569 min +0.000 max +0.963 positive 36
+  icc_topq             n=38 median +0.173 mean +0.247 min +0.000 max +0.907 positive 28
+  icc_topq_crossfit    n=38 median +0.250 mean +0.299 min +0.005 max +0.912 positive 38
+  rank_t1              n=38 median +0.457 mean +0.391 min -0.266 max +0.822 positive 33
+  rank_t10             n=38 median +0.742 mean +0.640 min +0.065 max +0.975 positive 38
+  obs_early_final      n=38 median +0.474 mean +0.452 min -0.056 max +0.823 positive 36
+  infl_k8_n1           n=38 median +0.363 mean +0.494 min +0.022 max +1.789 positive 38
+  infl_k8_n3           n=38 median +0.135 mean +0.299 min +0.008 max +1.486 positive 38
+  infl_k8_n5           n=38 median +0.082 mean +0.229 min +0.007 max +1.310 positive 38
+  infl_k16_n1          n=38 median +0.418 mean +0.722 min +0.036 max +2.753 positive 38
+  infl_k16_n3          n=38 median +0.158 mean +0.437 min +0.016 max +2.141 positive 38
+  infl_k16_n5          n=38 median +0.105 mean +0.334 min +0.012 max +1.862 positive 38
+  infl_k64_n1          n=38 median +0.552 mean +1.207 min +0.057 max +5.482 positive 38
+  infl_k64_n3          n=38 median +0.275 mean +0.689 min +0.028 max +3.455 positive 38
+  infl_k64_n5          n=38 median +0.192 mean +0.527 min +0.021 max +2.772 positive 38
+  SHmRS1_B15           n=38 median +0.024 mean +0.007 min -0.270 max +0.110 positive 27 negative 11
+  n2m1_B15             n=38 median -0.024 mean -0.024 min -0.086 max +0.049 positive 11 negative 27
+  n3m1_B15             n=38 median -0.055 mean -0.047 min -0.136 max +0.057 positive 11 negative 27
+  n5m1_B15             n=38 median -0.127 mean -0.106 min -0.209 max +0.018 positive 5 negative 33
+  SHmRS1_B30           n=14 median +0.036 mean +0.013 min -0.132 max +0.064 positive 11 negative 3
+  n2m1_B30             n=14 median +0.002 mean +0.003 min -0.031 max +0.056 positive 7 negative 7
+  n3m1_B30             n=14 median -0.010 mean -0.014 min -0.079 max +0.073 positive 6 negative 8
+  n5m1_B30             n=14 median -0.047 mean -0.050 min -0.157 max +0.064 positive 3 negative 11
+  SHmRS1_B60           n=14 median +0.024 mean +0.006 min -0.140 max +0.051 positive 11 negative 3
+  n2m1_B60             n=14 median +0.013 mean +0.013 min -0.019 max +0.062 positive 8 negative 6
+  n3m1_B60             n=14 median +0.010 mean +0.012 min -0.032 max +0.069 positive 7 negative 7
+  n5m1_B60             n=14 median -0.010 mean -0.006 min -0.063 max +0.077 positive 7 negative 7
+  changes from main on the 29 affected landscapes (variant minus main):
+    icc_all              n=29 median +0.000 mean -0.021 largest -0.246 (DQN|Seaquest-v0) moved by more than 0.05: 10; lower 12, higher 13
+    icc_topq             n=29 median +0.000 mean +0.012 largest +0.144 (PPO|Phoenix-v0) moved by more than 0.05: 2; lower 4, higher 7
+    icc_topq_crossfit    n=29 median +0.000 mean -0.005 largest -0.234 (DQN|Seaquest-v0) moved by more than 0.05: 5; lower 7, higher 15
+    rank_t10             n=29 median +0.000 mean -0.040 largest -0.320 (DQN|Seaquest-v0) moved by more than 0.05: 6; lower 9, higher 15
+    infl_k64_n1          n=29 median +0.000 mean +0.300 largest +3.359 (DQN|BankHeist-v0) moved by more than 0.05: 8; lower 10, higher 12
+    infl_k64_n3          n=29 median +0.000 mean +0.269 largest +2.363 (DQN|Seaquest-v0) moved by more than 0.05: 8; lower 9, higher 13
+    infl_k16_n3          n=29 median +0.000 mean +0.146 largest +1.429 (DQN|Riverraid-v0) moved by more than 0.05: 7; lower 11, higher 10
+    SHmRS1_B15           n=29 median +0.000 mean +0.013 largest +0.134 (DQN|Seaquest-v0) moved by more than 0.05: 4; lower 8, higher 14
+    n2m1_B15             n=29 median +0.000 mean -0.011 largest -0.153 (DQN|BeamRider-v0) moved by more than 0.05: 2; lower 14, higher 10
+
+=== variant missing_failed: 38 landscapes (filled with main where identical); own entries 23, of which in main 21
+  configurations 24039, runs 240390, failed before the end 26262 (10.9%), of which missing seed files 12933; duplicates removed 2
+  landscapes with any failed run 38, over 10% failed 28, over 50% failed 9
+  icc_all              n=38 median +0.531 mean +0.496 min +0.075 max +0.954 positive 38
+  icc_topq             n=38 median +0.195 mean +0.261 min +0.000 max +0.852 positive 28
+  icc_topq_crossfit    n=38 median +0.309 mean +0.327 min +0.013 max +0.803 positive 38
+  rank_t1              n=38 median +0.451 mean +0.396 min -0.308 max +0.806 positive 32
+  rank_t10             n=38 median +0.706 mean +0.640 min +0.166 max +0.930 positive 38
+  obs_early_final      n=38 median +0.615 mean +0.515 min -0.071 max +0.900 positive 36
+  infl_k8_n1           n=38 median +0.408 mean +0.494 min +0.097 max +1.655 positive 38
+  infl_k8_n3           n=38 median +0.140 mean +0.230 min +0.017 max +0.856 positive 38
+  infl_k8_n5           n=38 median +0.074 mean +0.149 min +0.005 max +0.650 positive 38
+  infl_k16_n1          n=38 median +0.478 mean +0.666 min +0.120 max +2.651 positive 38
+  infl_k16_n3          n=38 median +0.156 mean +0.312 min +0.030 max +1.248 positive 38
+  infl_k16_n5          n=38 median +0.106 mean +0.200 min +0.016 max +0.826 positive 38
+  infl_k64_n1          n=38 median +0.705 mean +0.997 min +0.056 max +4.598 positive 38
+  infl_k64_n3          n=38 median +0.284 mean +0.464 min +0.028 max +1.897 positive 38
+  infl_k64_n5          n=38 median +0.170 mean +0.309 min +0.020 max +1.376 positive 38
+  SHmRS1_B15           n=38 median +0.026 mean +0.000 min -0.339 max +0.097 positive 24 negative 14
+  n2m1_B15             n=38 median -0.004 mean -0.004 min -0.086 max +0.147 positive 18 negative 20
+  n3m1_B15             n=38 median -0.022 mean -0.023 min -0.136 max +0.173 positive 13 negative 25
+  n5m1_B15             n=38 median -0.089 mean -0.082 min -0.209 max +0.145 positive 6 negative 32
+  SHmRS1_B30           n=29 median +0.029 mean +0.016 min -0.128 max +0.083 positive 18 negative 11
+  n2m1_B30             n=29 median +0.013 mean +0.015 min -0.031 max +0.083 positive 18 negative 11
+  n3m1_B30             n=29 median +0.006 mean +0.005 min -0.079 max +0.120 positive 17 negative 12
+  n5m1_B30             n=29 median -0.023 mean -0.034 min -0.157 max +0.112 positive 9 negative 20
+  SHmRS1_B60           n=14 median +0.024 mean +0.008 min -0.136 max +0.059 positive 11 negative 3
+  n2m1_B60             n=14 median +0.020 mean +0.017 min -0.016 max +0.062 positive 9 negative 5
+  n3m1_B60             n=14 median +0.022 mean +0.015 min -0.031 max +0.069 positive 8 negative 6
+  n5m1_B60             n=14 median +0.016 mean -0.003 min -0.064 max +0.077 positive 8 negative 6
+  changes from main on the 21 affected landscapes (variant minus main):
+    icc_all              n=21 median -0.189 mean -0.161 largest -0.453 (PPO|Asteroids-v0) moved by more than 0.05: 15; lower 16, higher 5
+    icc_topq             n=21 median +0.020 mean +0.041 largest +0.326 (PPO|Boxing-v0) moved by more than 0.05: 11; lower 3, higher 16
+    icc_topq_crossfit    n=21 median +0.015 mean +0.043 largest +0.264 (PPO|Boxing-v0) moved by more than 0.05: 11; lower 7, higher 14
+    rank_t10             n=21 median -0.060 mean -0.055 largest -0.173 (PPO|BankHeist-v0) moved by more than 0.05: 15; lower 16, higher 5
+    infl_k64_n1          n=21 median +0.032 mean +0.034 largest -0.595 (PPO|Tennis-v0) moved by more than 0.05: 15; lower 9, higher 12
+    infl_k64_n3          n=21 median -0.011 mean -0.037 largest -0.546 (PPO|Tennis-v0) moved by more than 0.05: 10; lower 12, higher 9
+    infl_k16_n3          n=21 median +0.008 mean -0.024 largest -0.486 (PPO|Tennis-v0) moved by more than 0.05: 6; lower 8, higher 13
+    SHmRS1_B15           n=21 median +0.010 mean +0.006 largest -0.061 (PPO|BankHeist-v0) moved by more than 0.05: 1; lower 8, higher 13
+    n2m1_B15             n=21 median +0.019 mean +0.022 largest +0.063 (PPO|Bowling-v0) moved by more than 0.05: 3; lower 2, higher 19
+    landscapes whose configuration count changes: 21
+      PPO|Alien-v0           configurations 108 -> 144; failed share 0.0% -> 12.6%
+      PPO|Ant-v2             configurations 1295 -> 1296; failed share 0.9% -> 0.9%
+      PPO|Asteroids-v0       configurations 108 -> 144; failed share 0.0% -> 12.5%
+      PPO|BankHeist-v0       configurations 108 -> 144; failed share 0.0% -> 12.6%
+      PPO|BeamRider-v0       configurations 108 -> 144; failed share 0.2% -> 12.6%
+      PPO|Bowling-v0         configurations 108 -> 144; failed share 0.9% -> 13.3%
+      PPO|Boxing-v0          configurations 108 -> 144; failed share 0.0% -> 12.5%
+      PPO|Breakout-v0        configurations 108 -> 144; failed share 0.0% -> 12.5%
+      PPO|Enduro-v0          configurations 108 -> 144; failed share 0.1% -> 12.6%
+      PPO|Hopper-v2          configurations 1295 -> 1296; failed share 0.8% -> 0.8%
+      PPO|Phoenix-v0         configurations 108 -> 144; failed share 5.3% -> 16.9%
+      PPO|Pong-v0            configurations 108 -> 144; failed share 0.0% -> 17.5%
+      PPO|Riverraid-v0       configurations 108 -> 144; failed share 0.1% -> 12.6%
+      PPO|Seaquest-v0        configurations 108 -> 144; failed share 0.0% -> 12.5%
+      PPO|Skiing-v0          configurations 108 -> 144; failed share 0.0% -> 12.5%
+      PPO|SpaceInvaders-v0   configurations 108 -> 144; failed share 0.0% -> 12.5%
+      PPO|Tennis-v0          configurations 108 -> 144; failed share 34.7% -> 40.8%
+      SAC|Ant-v2             configurations 1207 -> 1673; failed share 4.1% -> 24.0%
+      SAC|Hopper-v2          configurations 2000 -> 2520; failed share 3.9% -> 20.1%
+      SAC|Humanoid-v2        configurations 2057 -> 2501; failed share 5.1% -> 18.8%
+      SAC|Pendulum-v0        configurations 1180 -> 1255; failed share 8.0% -> 13.1%
+
+per landscape, main variant: C, S, failed share, icc_all, icc_topq, crossfit, infl_k64_n1, infl_k64_n3, SHmRS1_B15
+  DQN|Acrobot-v1         1296 10   0.4% 0.609 0.237 0.403 +0.056 +0.028 +0.051
+  DQN|Asteroids-v0        108 10  83.6% 0.339 0.000 0.096 +1.160 +0.553 -0.339
+  DQN|BankHeist-v0        108 10  75.3% 0.188 0.000 0.120 +2.123 +1.152 -0.031
+  DQN|BeamRider-v0        106 10  57.5% 0.170 0.000 0.056 +2.547 +1.178 +0.097
+  DQN|Breakout-v0         108 10  81.4% 0.199 0.000 0.013 +1.355 +0.673 +0.055
+  DQN|CartPole-v1        1296 10   0.1% 0.590 0.019 0.120 +0.798 +0.516 +0.020
+  DQN|MountainCar-v0     1296 10   0.0% 0.353 0.148 0.248 +1.571 +0.656 +0.065
+  DQN|Phoenix-v0          108 10  67.5% 0.116 0.000 0.049 +4.598 +1.897 -0.067
+  DQN|Pong-v0             108 10  60.6% 0.101 0.016 0.082 +3.449 +1.572 +0.048
+  DQN|Riverraid-v0        108 10  90.0% 0.153 0.000 0.064 +1.674 +0.910 -0.135
+  DQN|Seaquest-v0         108 10  77.5% 0.246 0.000 0.293 +1.874 +0.816 -0.251
+  DQN|SpaceInvaders-v0    108 10  74.7% 0.374 0.000 0.018 +0.728 +0.478 -0.009
+  PPO|Acrobot-v1         1296 10   0.0% 0.833 0.268 0.170 +0.244 +0.134 +0.049
+  PPO|Alien-v0            108 10   0.0% 0.903 0.594 0.614 +0.369 +0.185 +0.002
+  PPO|Ant-v2             1295 10   0.9% 0.685 0.566 0.536 +0.352 +0.144 -0.105
+  PPO|Asteroids-v0        108 10   0.0% 0.887 0.149 0.246 +0.494 +0.175 -0.051
+  PPO|BankHeist-v0        108 10   0.0% 0.906 0.390 0.406 +0.358 +0.181 +0.041
+  PPO|BeamRider-v0        108 10   0.2% 0.797 0.599 0.615 +0.494 +0.255 -0.083
+  PPO|Bowling-v0          108 10   0.9% 0.447 0.313 0.352 +0.503 +0.232 +0.048
+  PPO|Boxing-v0           108 10   0.0% 0.924 0.200 0.259 +0.211 +0.117 +0.002
+  PPO|Breakout-v0         108 10   0.0% 0.832 0.184 0.287 +0.295 +0.136 +0.041
+  PPO|CartPole-v1        1296 10   0.0% 0.782 0.003 0.116 +0.423 +0.160 +0.055
+  PPO|Enduro-v0           108 10   0.1% 0.951 0.868 0.879 +0.094 +0.052 +0.024
+  PPO|Hopper-v2          1295 10   0.8% 0.746 0.642 0.663 +0.597 +0.247 +0.069
+  PPO|Humanoid-v2        1296 10   0.3% 0.652 0.162 0.320 +0.864 +0.295 -0.044
+  PPO|MountainCar-v0     1296 10   0.0% 0.625 0.407 0.489 +0.493 +0.300 +0.074
+  PPO|Pendulum-v0        1296 10   0.1% 0.691 0.221 0.339 +0.235 +0.086 +0.065
+  PPO|Phoenix-v0          108 10   5.3% 0.702 0.350 0.382 +0.218 +0.102 +0.017
+  PPO|Pong-v0             108 10   0.0% 0.933 0.539 0.568 +0.298 +0.159 +0.025
+  PPO|Riverraid-v0        108 10   0.1% 0.835 0.530 0.565 +0.400 +0.196 +0.020
+  PPO|Seaquest-v0         108 10   0.0% 0.920 0.837 0.846 +0.116 +0.073 +0.034
+  PPO|Skiing-v0           108 10   0.0% 0.320 0.000 0.215 +0.632 +0.394 -0.014
+  PPO|SpaceInvaders-v0    108 10   0.0% 0.771 0.208 0.251 +0.379 +0.160 +0.018
+  PPO|Tennis-v0           108 10  34.7% 0.045 0.000 0.012 +2.204 +1.752 +0.047
+  SAC|Ant-v2             1207 10   4.1% 0.676 0.467 0.459 +0.928 +0.377 -0.111
+  SAC|Hopper-v2          2000 10   3.9% 0.479 0.085 0.186 +1.466 +0.731 +0.058
+  SAC|Humanoid-v2        2057 10   5.1% 0.508 0.039 0.117 +1.630 +0.839 +0.068
+  SAC|Pendulum-v0        1180 10   8.0% 0.954 0.000 0.048 +0.945 +0.495 +0.040
+
+distinct environments in the main variant: 22
+evals_used: {100: 38}
+landscapes with longer runs truncated to the common length: PPO|Acrobot-v1 3240, PPO|CartPole-v1 3234, PPO|MountainCar-v0 3239, PPO|Pendulum-v0 3235
+landscapes with more than half of the runs failed before the end (9): DQN|BeamRider-v0 57.5%, DQN|Pong-v0 60.6%, DQN|Phoenix-v0 67.5%, DQN|SpaceInvaders-v0 74.7%, DQN|BankHeist-v0 75.3%, DQN|Seaquest-v0 77.5%, DQN|Breakout-v0 81.4%, DQN|Asteroids-v0 83.6%, DQN|Riverraid-v0 90.0%
+between 10% and 50% (1): PPO|Tennis-v0 34.7%
+same-seeds top-quarter reliability zero in 11 of 38 landscapes (main)
+
+TABLE L1
+| Quantity (median over the 38 landscapes unless marked) | Main | Failed runs at the lowest finite return | Missing seed files counted as failed |
+|---|---|---|---|
+| Landscapes in which the variant can differ from the main one | n/a | 29 of 38 | 21 of 38 |
+| Configurations; runs; runs failed before the last evaluation | 21,992; 219,920; 11,252 (5.1%) | 21,992; 219,920; 11,252 (5.1%) | 24,039; 240,390; 26,262 (10.9%) |
+| Landscapes with any failed run; with more than 10%; with more than 50% | 29; 10; 9 | 29; 10; 9 | 38; 28; 9 |
+| Reliability of one run, all configurations | 0.664 | 0.677 | 0.531 |
+| Reliability, top quarter, same seeds | 0.173 | 0.173 | 0.195 |
+| Reliability, top quarter, cross-fitted | 0.255 | 0.250 | 0.309 |
+| One-seed ranking against truth (Spearman), at 10% of the evaluations | 0.442 | 0.457 | 0.451 |
+| One-seed ranking against truth (Spearman), at the last evaluation | 0.742 | 0.742 | 0.706 |
+| Inflation, best of 8, on 1 / 3 / 5 seeds (gaps) | 0.371 / 0.139 / 0.082 | 0.363 / 0.135 / 0.082 | 0.408 / 0.140 / 0.074 |
+| Inflation, best of 16, on 1 / 3 / 5 seeds (gaps) | 0.420 / 0.158 / 0.106 | 0.418 / 0.158 / 0.105 | 0.478 / 0.156 / 0.106 |
+| Inflation, best of 64, on 1 / 3 / 5 seeds (gaps) | 0.550 / 0.275 / 0.183 | 0.552 / 0.275 / 0.192 | 0.705 / 0.284 / 0.170 |
+| Inflation, best of 64, on 1 / 3 / 5 seeds: mean over landscapes (gaps) | 0.978 / 0.484 / 0.343 | 1.207 / 0.689 / 0.527 | 0.997 / 0.464 / 0.309 |
+| Landscapes with positive inflation, fewest over the nine search sizes | 38 of 38 | 38 of 38 | 38 of 38 |
+| Successive halving minus one-seed random search at 15 runs: median; mean; landscapes positive | +0.024; -0.003; 26 of 38 | +0.024; +0.007; 27 of 38 | +0.026; +0.000; 24 of 38 |
+| Successive halving minus one-seed random search at 30 runs: median; mean; landscapes positive | +0.036; +0.013; 11 of 14 | +0.036; +0.013; 11 of 14 | +0.029; +0.016; 18 of 29 |
+| Successive halving minus one-seed random search at 60 runs: median; mean; landscapes positive | +0.024; +0.006; 11 of 14 | +0.024; +0.006; 11 of 14 | +0.024; +0.008; 11 of 14 |
+| 2 seeds minus one seed at 15 runs: median; mean; landscapes negative | -0.024; -0.016; 25 of 38 | -0.024; -0.024; 27 of 38 | -0.004; -0.004; 20 of 38 |
+| 3 seeds minus one seed at 15 runs: median; mean; landscapes negative | -0.055; -0.038; 25 of 38 | -0.055; -0.047; 27 of 38 | -0.022; -0.023; 25 of 38 |
+| 5 seeds minus one seed at 15 runs: median; mean; landscapes negative | -0.127; -0.100; 32 of 38 | -0.127; -0.106; 33 of 38 | -0.089; -0.082; 32 of 38 |
+
+TABLE L2
+| Quantity | Failed runs at the lowest finite return: median change; largest change (landscape); landscapes moving by more than 0.05 | Missing seed files counted as failed: median change; largest change (landscape); landscapes moving by more than 0.05 |
+|---|---|---|
+| Reliability, all configurations | +0.000; -0.246 (DQN on Seaquest); 10 of 29 | -0.189; -0.453 (PPO on Asteroids); 15 of 21 |
+| Reliability, top quarter, cross-fitted | +0.000; -0.234 (DQN on Seaquest); 5 of 29 | +0.015; +0.264 (PPO on Boxing); 11 of 21 |
+| One-seed ranking against truth, last evaluation | +0.000; -0.320 (DQN on Seaquest); 6 of 29 | -0.060; -0.173 (PPO on BankHeist); 15 of 21 |
+| Inflation, best of 16 on 3 seeds (gaps) | +0.000; +1.429 (DQN on Riverraid); 7 of 29 | +0.008; -0.486 (PPO on Tennis); 6 of 21 |
+| Inflation, best of 64 on 1 seed (gaps) | +0.000; +3.359 (DQN on BankHeist); 8 of 29 | +0.032; -0.595 (PPO on Tennis); 15 of 21 |
+| Inflation, best of 64 on 3 seeds (gaps) | +0.000; +2.363 (DQN on Seaquest); 8 of 29 | -0.011; -0.546 (PPO on Tennis); 10 of 21 |
+| Successive halving minus random search at 15 runs | +0.000; +0.134 (DQN on Seaquest); 4 of 29 | +0.010; -0.061 (PPO on BankHeist); 1 of 21 |
+| 2 seeds minus one seed at 15 runs | +0.000; -0.153 (DQN on BeamRider); 2 of 29 | +0.019; +0.063 (PPO on Bowling); 3 of 21 |
+
+TABLE L3
+| Algorithm | Landscapes | Reliability, all configurations | Reliability, top quarter, cross-fitted | Inflation, best of 64 on 1 seed (gaps) | Inflation, best of 64 on 3 seeds (gaps) | Successive halving minus random search at 15 runs: median; landscapes positive | Median share of runs failed before the last evaluation |
+|---|---|---|---|---|---|---|---|
+| PPO | 22 | 0.789 | 0.367 | 0.374 | 0.168 | +0.024; 17 of 22 | 0.0% |
+| DQN | 12 | 0.223 | 0.089 | 1.623 | 0.745 | +0.005; 6 of 12 | 71.1% |
+| SAC | 4 | 0.592 | 0.152 | 1.206 | 0.613 | +0.049; 3 of 4 | 4.6% |
+
+two-decimal renderings, main variant medians: icc_all 0.66, icc_topq 0.17, icc_topq_crossfit 0.26, rank_t1 0.44, rank_t10 0.74, infl_k64_n1 0.55, infl_k64_n3 0.27

@@ -1,0 +1,63 @@
+
+## C. Fresh mean at m = n against the search-time score, RL-2: landscapes of 19 with the lower root-mean-square error
+
+| Search | Seeds | fresh lower | lower beyond 2 MCSE | higher beyond 2 MCSE | within 2 MCSE | landscapes where fresh is not lower (error ratio fresh / search-time, difference in MCSE) | count of wins when each difference is redrawn within its MCSE | at m = n + 2 |
+|---|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | 16 of 19 | 15 | 3 | 1 | ppo_xland_door_key (ratio 1.014, +8.9 MCSE); sac_brax_halfcheetah (ratio 1.009, +11.3 MCSE); sac_cc_pendulum (ratio 1.024, +12.8 MCSE) | 15: 6.0%, 16: 94.0% | 19 of 19 (19 beyond) |
+| best of 4 | 5 | 16 of 19 | 15 | 2 | 2 | ppo_xland_door_key (ratio 1.010, +5.2 MCSE); sac_brax_halfcheetah (ratio 1.003, +3.3 MCSE); sac_cc_pendulum (ratio 1.002, +0.9 MCSE) | 15: 3.2%, 16: 79.3%, 17: 17.5%, 18: 0.0% | 19 of 19 (19 beyond) |
+| best of 8 | 3 | 16 of 19 | 16 | 3 | 0 | ppo_xland_door_key (ratio 1.028, +15.8 MCSE); ppo_xland_empty_random (ratio 1.020, +6.6 MCSE); sac_cc_pendulum (ratio 1.017, +5.7 MCSE) | 15: 0.0%, 16: 100.0% | 19 of 19 (19 beyond) |
+| best of 8 | 5 | 16 of 19 | 16 | 2 | 1 | ppo_brax_halfcheetah (ratio 1.004, +1.4 MCSE); ppo_xland_door_key (ratio 1.018, +9.1 MCSE); ppo_xland_empty_random (ratio 1.015, +5.7 MCSE) | 16: 92.2%, 17: 7.8% | 19 of 19 (19 beyond) |
+| best of 16 | 3 | 16 of 19 | 16 | 2 | 1 | ppo_xland_door_key (ratio 1.058, +24.3 MCSE); ppo_xland_empty_random (ratio 1.034, +3.6 MCSE); sac_cc_pendulum (ratio 1.003, +0.4 MCSE) | 15: 0.5%, 16: 64.3%, 17: 35.2%, 18: 0.0% | 19 of 19 (19 beyond) |
+| best of 16 | 5 | 16 of 19 | 16 | 3 | 0 | ppo_brax_halfcheetah (ratio 1.005, +2.1 MCSE); ppo_xland_door_key (ratio 1.037, +15.6 MCSE); ppo_xland_empty_random (ratio 1.051, +6.2 MCSE) | 16: 98.5%, 17: 1.5% | 19 of 19 (19 beyond) |
+
+summary: {"fresh_lower": [16, 16, 16, 16, 16, 16], "fresh_lower_2mcse": [15, 15, 16, 16, 16, 16], "fresh_higher_2mcse": [3, 2, 3, 2, 2, 3], "losing_union": ["ppo_brax_halfcheetah", "ppo_xland_door_key", "ppo_xland_empty_random", "sac_brax_halfcheetah", "sac_cc_pendulum"], "losing_all_six": ["ppo_xland_door_key"], "losing_ratio_range": [1.0016223873170527, 1.0577650260268132], "count_mode_share": [0.94, 0.79275, 0.9999, 0.9223, 0.64285, 0.9849], "count_range": [15, 18], "largest_rel_mcse_of_diff": 0.009338974876949346, "plus2_fresh_lower": [19, 19, 19, 19, 19, 19], "plus2_fresh_lower_2mcse": [19, 19, 19, 19, 19, 19]}
+
+## D. Table 7: n seeds minus one seed at 15 runs, mean and median over landscapes
+
+| Collection | Seeds | return: mean | return: median | order-statistics part, medians | percentile rank: mean | percentile rank: median | order-statistics part, medians |
+|---|---|---|---|---|---|---|---|
+| RL-1 | 2 | -0.52 | -0.42 | -0.73 to -0.68 | -0.042 | -0.047 | -0.063 to -0.062 |
+| RL-1 | 3 | -0.91 | -0.77 | -1.12 to -1.02 | -0.074 | -0.078 | -0.105 to -0.105 |
+| RL-1 | 5 | -1.88 | -1.27 | -1.64 to -1.50 | -0.143 | -0.154 | -0.189 to -0.185 |
+| RL-2 | 2 | -0.28 | -0.14 | -0.44 to -0.41 | -0.010 | -0.028 | -0.063 to -0.063 |
+| RL-2 | 3 | -0.56 | -0.28 | -0.59 to -0.58 | -0.029 | -0.057 | -0.106 to -0.105 |
+| RL-2 | 5 | -1.30 | -0.57 | -0.91 to -0.88 | -0.090 | -0.105 | -0.188 to -0.188 |
+
+## E. RL-2: two tuned winners under equal searches, wrong order in % of comparisons, over 9 environments (half = an exact tie charged as half; strict = not charged)
+
+| Search | Seeds | Ties | search-time, median | fresh, median | pooled, median | search-time, mean | fresh, mean | pooled, mean | search-time worse / better than fresh, > 2 MCSE | same, > 3 points | search-time worse / better than pooled, > 2 MCSE | fresh worse / better than pooled, > 2 MCSE |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | half | 10.6 | 10.3 | 7.8 | 13.7 | 12.4 | 9.8 | 5 / 1 | 1 / 1 | 9 / 0 | 9 / 0 |
+| best of 4 | 3 | strict | 9.7 | 9.6 | 7.4 | 11.7 | 10.2 | 8.7 | 5 / 0 | 1 / 0 | 9 / 0 | 7 / 1 |
+| best of 4 | 5 | half | 8.5 | 8.4 | 6.1 | 10.7 | 10.3 | 8.1 | 2 / 3 | 1 / 1 | 9 / 0 | 9 / 0 |
+| best of 4 | 5 | strict | 7.8 | 8.0 | 6.1 | 9.8 | 8.9 | 7.4 | 3 / 2 | 1 / 0 | 9 / 0 | 8 / 1 |
+| best of 8 | 3 | half | 12.7 | 12.4 | 10.1 | 15.8 | 12.7 | 10.4 | 5 / 2 | 2 / 0 | 8 / 0 | 8 / 0 |
+| best of 8 | 3 | strict | 12.7 | 12.2 | 9.2 | 13.3 | 11.4 | 9.9 | 5 / 2 | 2 / 0 | 8 / 0 | 7 / 2 |
+| best of 8 | 5 | half | 10.0 | 10.5 | 7.5 | 12.3 | 10.7 | 8.6 | 2 / 3 | 1 / 0 | 8 / 0 | 9 / 0 |
+| best of 8 | 5 | strict | 9.9 | 9.9 | 7.5 | 11.6 | 10.1 | 8.5 | 3 / 2 | 1 / 0 | 8 / 0 | 9 / 0 |
+| best of 16 | 3 | half | 14.4 | 13.4 | 10.1 | 18.2 | 13.7 | 11.6 | 5 / 3 | 4 / 0 | 6 / 1 | 8 / 1 |
+| best of 16 | 3 | strict | 14.1 | 13.4 | 10.1 | 13.5 | 12.7 | 11.1 | 4 / 4 | 2 / 0 | 5 / 2 | 8 / 1 |
+| best of 16 | 5 | half | 11.1 | 11.0 | 7.7 | 15.0 | 12.0 | 10.0 | 3 / 2 | 1 / 0 | 6 / 0 | 7 / 0 |
+| best of 16 | 5 | strict | 10.4 | 11.0 | 7.7 | 13.5 | 11.7 | 9.9 | 3 / 2 | 1 / 0 | 6 / 0 | 7 / 1 |
+
+## E. RL-1b: two tuned winners under equal searches, wrong order in % of comparisons, over 21 environments (half = an exact tie charged as half; strict = not charged)
+
+| Search | Seeds | Ties | search-time, median | fresh, median | pooled, median | search-time, mean | fresh, mean | pooled, mean | search-time worse / better than fresh, > 2 MCSE | same, > 3 points | search-time worse / better than pooled, > 2 MCSE | fresh worse / better than pooled, > 2 MCSE |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | half | 11.3 | 11.3 | 9.8 | 12.8 | 13.0 | 11.1 | 3 / 7 | 0 / 0 | 21 / 0 | 21 / 0 |
+| best of 4 | 3 | strict | 9.1 | 9.2 | 8.7 | 10.7 | 10.7 | 9.3 | 5 / 4 | 0 / 0 | 20 / 0 | 18 / 2 |
+| best of 8 | 3 | half | 9.3 | 10.7 | 8.9 | 12.9 | 13.0 | 11.0 | 4 / 9 | 0 / 1 | 20 / 0 | 21 / 0 |
+| best of 8 | 3 | strict | 9.1 | 10.3 | 8.6 | 11.8 | 11.8 | 10.3 | 5 / 7 | 0 / 0 | 19 / 1 | 19 / 2 |
+| best of 16 | 3 | half | 9.0 | 11.4 | 8.8 | 13.2 | 13.0 | 11.1 | 5 / 9 | 3 / 1 | 15 / 1 | 21 / 0 |
+| best of 16 | 3 | strict | 9.0 | 11.4 | 8.8 | 12.1 | 12.4 | 10.8 | 6 / 9 | 2 / 2 | 15 / 2 | 19 / 1 |
+
+check: medians and means equal rev8_tables.json, and the search-time against fresh counts equal rev9_rankings.json, in every cell
+RL-2: pooled has the lowest median in 6 of 6 cells with ties as half and in 6 with ties not charged
+RL-1b: pooled has the lowest median in 3 of 3 cells with ties as half and in 3 with ties not charged
+
+## F. Coverage without selection (Section 4.2), mixed model
+
+against_normal_baseline: Holm-adjusted p of the six cells (family of 30, 7 df): 0.0258, 0.0288, 0.0408, 0.0444, 0.0619, 0.0664; below 0.05: 4 of 6
+against_nominal_0.95: Holm-adjusted p of the six cells (family of 30, 7 df): 0.0187, 0.0219, 0.0303, 0.0349, 0.0449, 0.0496; below 0.05: 6 of 6
+
+wrote pilots/out/rev11_digest.json

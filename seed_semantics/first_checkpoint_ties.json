@@ -1,0 +1,81 @@
+{
+ "landscape": "cc_pendulum_sac",
+ "first_checkpoint_steps": 2000.0,
+ "configurations": 256,
+ "seeds": {
+  "0": {
+   "modal_return": -1222.19174196,
+   "configurations_with_it": 203,
+   "second_largest_group": 1,
+   "configurations_with_learning_starts_above_the_checkpoint": 203,
+   "tied_set_equals_that_set": true
+  },
+  "1": {
+   "modal_return": -1164.23532901,
+   "configurations_with_it": 203,
+   "second_largest_group": 1,
+   "configurations_with_learning_starts_above_the_checkpoint": 203,
+   "tied_set_equals_that_set": true
+  },
+  "2": {
+   "modal_return": -1268.05212076,
+   "configurations_with_it": 203,
+   "second_largest_group": 1,
+   "configurations_with_learning_starts_above_the_checkpoint": 203,
+   "tied_set_equals_that_set": true
+  },
+  "3": {
+   "modal_return": -1251.53986125,
+   "configurations_with_it": 203,
+   "second_largest_group": 1,
+   "configurations_with_learning_starts_above_the_checkpoint": 203,
+   "tied_set_equals_that_set": true
+  },
+  "4": {
+   "modal_return": -1212.6794324,
+   "configurations_with_it": 203,
+   "second_largest_group": 1,
+   "configurations_with_learning_starts_above_the_checkpoint": 203,
+   "tied_set_equals_that_set": true
+  },
+  "5": {
+   "modal_return": -1231.10171158,
+   "configurations_with_it": 203,
+   "second_largest_group": 1,
+   "configurations_with_learning_starts_above_the_checkpoint": 203,
+   "tied_set_equals_that_set": true
+  },
+  "6": {
+   "modal_return": -1225.55870786,
+   "configurations_with_it": 203,
+   "second_largest_group": 1,
+   "configurations_with_learning_starts_above_the_checkpoint": 203,
+   "tied_set_equals_that_set": true
+  },
+  "7": {
+   "modal_return": -1230.99647715,
+   "configurations_with_it": 203,
+   "second_largest_group": 1,
+   "configurations_with_learning_starts_above_the_checkpoint": 203,
+   "tied_set_equals_that_set": true
+  },
+  "8": {
+   "modal_return": -1164.09010852,
+   "configurations_with_it": 203,
+   "second_largest_group": 1,
+   "configurations_with_learning_starts_above_the_checkpoint": 203,
+   "tied_set_equals_that_set": true
+  },
+  "9": {
+   "modal_return": -1169.09292432,
+   "configurations_with_it": 203,
+   "second_largest_group": 1,
+   "configurations_with_learning_starts_above_the_checkpoint": 203,
+   "tied_set_equals_that_set": true
+  }
+ },
+ "counts_over_seeds": [
+  203
+ ],
+ "distinct_modal_returns_over_seeds": 10
+}

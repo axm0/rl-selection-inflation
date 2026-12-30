@@ -1,0 +1,1421 @@
+{
+ "RL-1|atari_battle_zone_dqn": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   1000000,
+   10000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -10398.4375,
+  "clipped_all": 0,
+  "floor_final": -17113.28125,
+  "clipped_final": 0
+ },
+ "RL-1|atari_battle_zone_ppo": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   1000000,
+   10000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -26328.125,
+  "clipped_all": 0,
+  "floor_final": -37601.5625,
+  "clipped_final": 0
+ },
+ "RL-1|atari_double_dunk_dqn": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   1000000,
+   10000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -36.359375,
+  "clipped_all": 0,
+  "floor_final": -38.38671875,
+  "clipped_final": 0
+ },
+ "RL-1|atari_double_dunk_ppo": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   1000000,
+   10000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -19.703125,
+  "clipped_all": 0,
+  "floor_final": -19.96875,
+  "clipped_final": 0
+ },
+ "RL-1|atari_phoenix_dqn": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   1000000,
+   10000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -2361.718675,
+  "clipped_all": 0,
+  "floor_final": -5479.51185,
+  "clipped_final": 0
+ },
+ "RL-1|atari_phoenix_ppo": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   1000000,
+   10000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -6720.683575000001,
+  "clipped_all": 0,
+  "floor_final": -13417.734300000002,
+  "clipped_final": 0
+ },
+ "RL-1|atari_qbert_dqn": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   1000000,
+   10000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -2281.787055,
+  "clipped_all": 0,
+  "floor_final": -9538.427800000001,
+  "clipped_final": 0
+ },
+ "RL-1|atari_qbert_ppo": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   1000000,
+   10000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -1495.8984,
+  "clipped_all": 0,
+  "floor_final": -1935.3515549999997,
+  "clipped_final": 0
+ },
+ "RL-1|atari_this_game_dqn": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   1000000,
+   10000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -4907.148474999999,
+  "clipped_all": 0,
+  "floor_final": -7452.871149999999,
+  "clipped_final": 0
+ },
+ "RL-1|atari_this_game_ppo": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   1000000,
+   10000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -5233.750075,
+  "clipped_all": 0,
+  "floor_final": -9253.456750000001,
+  "clipped_final": 0
+ },
+ "RL-1|box2d_bipedal_walker_ppo": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   100000,
+   1000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 483,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -413.22801400000003,
+  "clipped_all": 0,
+  "floor_final": -693.9429379999999,
+  "clipped_final": 0
+ },
+ "RL-1|box2d_bipedal_walker_sac": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   50000,
+   500000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -273.55236125,
+  "clipped_all": 0,
+  "floor_final": -352.89221499999996,
+  "clipped_final": 0
+ },
+ "RL-1|box2d_continuous_lunar_lander_ppo": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   100000,
+   1000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -639.9920187499999,
+  "clipped_all": 176,
+  "floor_final": -952.0690537500001,
+  "clipped_final": 95
+ },
+ "RL-1|box2d_continuous_lunar_lander_sac": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   50000,
+   500000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -1769.3807550000001,
+  "clipped_all": 1,
+  "floor_final": -1857.9357025,
+  "clipped_final": 1
+ },
+ "RL-1|box2d_lunar_lander_dqn": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   10000,
+   100000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -697.3673075000002,
+  "clipped_all": 77,
+  "floor_final": -599.2748075,
+  "clipped_final": 114
+ },
+ "RL-1|box2d_lunar_lander_ppo": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   100000,
+   1000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -3457.2164675,
+  "clipped_all": 22,
+  "floor_final": -3429.9992415,
+  "clipped_final": 23
+ },
+ "RL-1|brax_ant_ppo": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   5000000,
+   50000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 2,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -3676.5013,
+  "clipped_all": 586,
+  "floor_final": -5347.188039999999,
+  "clipped_final": 580
+ },
+ "RL-1|brax_ant_sac": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   500000,
+   5000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -4022.427785,
+  "clipped_all": 0,
+  "floor_final": -5972.250209999999,
+  "clipped_final": 0
+ },
+ "RL-1|brax_halfcheetah_ppo": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   5000000,
+   50000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 771,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -28474.268299999996,
+  "clipped_all": 385,
+  "floor_final": -22265.424799999997,
+  "clipped_final": 393
+ },
+ "RL-1|brax_halfcheetah_sac": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   500000,
+   5000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 18,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -14944.056137279998,
+  "clipped_all": 0,
+  "floor_final": -18370.230368139997,
+  "clipped_final": 0
+ },
+ "RL-1|brax_hopper_ppo": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   5000000,
+   50000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -4209.7902540000005,
+  "clipped_all": 170,
+  "floor_final": -4135.044435000001,
+  "clipped_final": 170
+ },
+ "RL-1|brax_hopper_sac": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   500000,
+   5000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -4727.3252999999995,
+  "clipped_all": 0,
+  "floor_final": -4132.771349999999,
+  "clipped_final": 0
+ },
+ "RL-1|brax_humanoid_ppo": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   5000000,
+   50000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -301304.88632499997,
+  "clipped_all": 604,
+  "floor_final": -403988.1315,
+  "clipped_final": 601
+ },
+ "RL-1|brax_humanoid_sac": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   500000,
+   5000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 97,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -11598.992405,
+  "clipped_all": 0,
+  "floor_final": -12265.82994,
+  "clipped_final": 0
+ },
+ "RL-1|cc_acrobot_dqn": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   10000,
+   100000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -1726.46093,
+  "clipped_all": 0,
+  "floor_final": -1739.12304125,
+  "clipped_final": 0
+ },
+ "RL-1|cc_acrobot_ppo": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   100000,
+   1000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -1059.15623,
+  "clipped_all": 0,
+  "floor_final": -372.3495975,
+  "clipped_final": 491
+ },
+ "RL-1|cc_cartpole_dqn": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   5000,
+   50000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -424.5097615,
+  "clipped_all": 0,
+  "floor_final": -649.2831725000001,
+  "clipped_final": 0
+ },
+ "RL-1|cc_cartpole_ppo": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   10000,
+   100000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -978.2656350000002,
+  "clipped_all": 0,
+  "floor_final": -968.2031400000002,
+  "clipped_final": 0
+ },
+ "RL-1|cc_continuous_mountain_car_ppo": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   2000,
+   20000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 117,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -266.09974402000006,
+  "clipped_all": 0,
+  "floor_final": -268.96538181,
+  "clipped_final": 0
+ },
+ "RL-1|cc_continuous_mountain_car_sac": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   5000,
+   50000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 481,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -0.21834079,
+  "clipped_all": 252,
+  "floor_final": -0.21244235500000003,
+  "clipped_final": 257
+ },
+ "RL-1|cc_mountain_car_dqn": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   12000,
+   120000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -200.0,
+  "clipped_all": 0,
+  "floor_final": -253.37303750000007,
+  "clipped_final": 0
+ },
+ "RL-1|cc_mountain_car_ppo": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   100000,
+   1000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -200.0,
+  "clipped_all": 0,
+  "floor_final": -200.0,
+  "clipped_final": 0
+ },
+ "RL-1|cc_pendulum_ppo": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   10000,
+   100000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -1697.1209865425003,
+  "clipped_all": 10,
+  "floor_final": -1739.3688804325002,
+  "clipped_final": 7
+ },
+ "RL-1|cc_pendulum_sac": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   2000,
+   20000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 299,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -1483.1006993799997,
+  "clipped_all": 104,
+  "floor_final": -1553.59076845,
+  "clipped_final": 40
+ },
+ "RL-1|minigrid_door_key_dqn": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   100000,
+   1000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": 0.0,
+  "clipped_all": 0,
+  "floor_final": 0.0,
+  "clipped_final": 0
+ },
+ "RL-1|minigrid_door_key_ppo": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   100000,
+   1000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": 0.0,
+  "clipped_all": 0,
+  "floor_final": -0.8140499999999999,
+  "clipped_final": 0
+ },
+ "RL-1|minigrid_empty_random_dqn": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   10000,
+   100000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": 0.0,
+  "clipped_all": 0,
+  "floor_final": 0.0,
+  "clipped_final": 0
+ },
+ "RL-1|minigrid_empty_random_ppo": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   10000,
+   100000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -2.3782012125,
+  "clipped_all": 0,
+  "floor_final": -2.3154767100000004,
+  "clipped_final": 0
+ },
+ "RL-1|minigrid_four_rooms_dqn": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   100000,
+   1000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": 0.0,
+  "clipped_all": 0,
+  "floor_final": -0.02301564,
+  "clipped_final": 0
+ },
+ "RL-1|minigrid_four_rooms_ppo": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   100000,
+   1000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": -0.09079689,
+  "clipped_all": 0,
+  "floor_final": -0.13746093,
+  "clipped_final": 0
+ },
+ "RL-1|minigrid_unlock_dqn": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   100000,
+   1000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": 0.0,
+  "clipped_all": 0,
+  "floor_final": 0.0,
+  "clipped_final": 0
+ },
+ "RL-1|minigrid_unlock_ppo": {
+  "n_cfg": 256,
+  "n_seed": 10,
+  "n_step": 10,
+  "steps": [
+   100000,
+   1000000
+  ],
+  "dup": 0,
+  "missing": 0,
+  "nonfinite_final": 0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "floor_all": 0.0,
+  "clipped_all": 0,
+  "floor_final": 0.0,
+  "clipped_final": 0
+ },
+ "RL-2|dqn_cc_acrobot": {
+  "shape": [
+   512,
+   50
+  ],
+  "nonfinite": 0,
+  "sha": "4a81802f1748",
+  "floor": -539.404295,
+  "clipped": 0,
+  "constant": false
+ },
+ "RL-2|dqn_cc_cartpole": {
+  "shape": [
+   512,
+   50
+  ],
+  "nonfinite": 0,
+  "sha": "8c416c50b04b",
+  "floor": -515.6855525000001,
+  "clipped": 0,
+  "constant": false
+ },
+ "RL-2|dqn_cc_mountain_car": {
+  "shape": [
+   512,
+   50
+  ],
+  "nonfinite": 0,
+  "sha": "689c211988a9",
+  "floor": -200.0,
+  "clipped": 0,
+  "constant": false
+ },
+ "RL-2|dqn_minigrid_door_key": {
+  "shape": [
+   512,
+   50
+  ],
+  "nonfinite": 0,
+  "sha": "98c2cd4ce6a2",
+  "floor": 0.0,
+  "clipped": 0,
+  "constant": true
+ },
+ "RL-2|dqn_xland_door_key": {
+  "shape": [
+   448,
+   50
+  ],
+  "nonfinite": 0,
+  "sha": "56e3bb7a0a16",
+  "floor": 0.0,
+  "clipped": 0,
+  "constant": true
+ },
+ "RL-2|dqn_xland_empty_random": {
+  "shape": [
+   512,
+   50
+  ],
+  "nonfinite": 0,
+  "sha": "f7dcbb2a6969",
+  "floor": 0.0,
+  "clipped": 0,
+  "constant": false
+ },
+ "RL-2|dqn_xland_four_rooms": {
+  "shape": [
+   512,
+   50
+  ],
+  "nonfinite": 0,
+  "sha": "47db489983e6",
+  "floor": -0.11360157000000001,
+  "clipped": 0,
+  "constant": false
+ },
+ "RL-2|ppo_brax_fast": {
+  "shape": [
+   512,
+   50
+  ],
+  "nonfinite": 0,
+  "sha": "c659a1481995",
+  "floor": -200601.16499999998,
+  "clipped": 0,
+  "constant": false
+ },
+ "RL-2|ppo_brax_halfcheetah": {
+  "shape": [
+   318,
+   50
+  ],
+  "nonfinite": 0,
+  "sha": "9923eefbdf4f",
+  "floor": -5972.60291,
+  "clipped": 560,
+  "constant": false
+ },
+ "RL-2|ppo_cc_acrobot": {
+  "shape": [
+   512,
+   50
+  ],
+  "nonfinite": 0,
+  "sha": "61c9132317e5",
+  "floor": -1731.171875,
+  "clipped": 0,
+  "constant": false
+ },
+ "RL-2|ppo_cc_cartpole": {
+  "shape": [
+   512,
+   50
+  ],
+  "nonfinite": 0,
+  "sha": "69075ba1530f",
+  "floor": -944.3730799999998,
+  "clipped": 0,
+  "constant": false
+ },
+ "RL-2|ppo_cc_continuous_mountain_car": {
+  "shape": [
+   464,
+   50
+  ],
+  "nonfinite": 0,
+  "sha": "6256f8339d89",
+  "floor": -399.55981471525,
+  "clipped": 0,
+  "constant": false
+ },
+ "RL-2|ppo_cc_mountain_car": {
+  "shape": [
+   512,
+   50
+  ],
+  "nonfinite": 0,
+  "sha": "f1f2087fd035",
+  "floor": -200.0,
+  "clipped": 0,
+  "constant": false
+ },
+ "RL-2|ppo_cc_pendulum": {
+  "shape": [
+   494,
+   50
+  ],
+  "nonfinite": 0,
+  "sha": "1f7f6ce83f64",
+  "floor": -1706.0686249999999,
+  "clipped": 62,
+  "constant": false
+ },
+ "RL-2|ppo_minigrid_door_key": {
+  "shape": [
+   512,
+   50
+  ],
+  "nonfinite": 0,
+  "sha": "dd9201c9cb80",
+  "floor": 0.0,
+  "clipped": 0,
+  "constant": false
+ },
+ "RL-2|ppo_xland_door_key": {
+  "shape": [
+   512,
+   50
+  ],
+  "nonfinite": 0,
+  "sha": "dd9201c9cb80",
+  "duplicate_of": "ppo_minigrid_door_key",
+  "floor": 0.0,
+  "clipped": 0,
+  "constant": false
+ },
+ "RL-2|ppo_xland_empty_random": {
+  "shape": [
+   512,
+   50
+  ],
+  "nonfinite": 0,
+  "sha": "4e8e6c0bf66b",
+  "floor": -2.10642977,
+  "clipped": 0,
+  "constant": false
+ },
+ "RL-2|ppo_xland_four_rooms": {
+  "shape": [
+   512,
+   50
+  ],
+  "nonfinite": 0,
+  "sha": "3dcf79df72dd",
+  "floor": -0.26985936,
+  "clipped": 0,
+  "constant": false
+ },
+ "RL-2|sac_brax_fast": {
+  "shape": [
+   512,
+   50
+  ],
+  "nonfinite": 0,
+  "sha": "e83166debe8e",
+  "floor": -148649.38999999998,
+  "clipped": 0,
+  "constant": false
+ },
+ "RL-2|sac_brax_halfcheetah": {
+  "shape": [
+   510,
+   50
+  ],
+  "nonfinite": 0,
+  "sha": "e35498a46fe7",
+  "floor": -1936.0595675,
+  "clipped": 0,
+  "constant": false
+ },
+ "RL-2|sac_cc_continuous_mountain_car": {
+  "shape": [
+   512,
+   50
+  ],
+  "nonfinite": 0,
+  "sha": "da660269fd56",
+  "floor": -0.705894002,
+  "clipped": 4905,
+  "constant": false
+ },
+ "RL-2|sac_cc_pendulum": {
+  "shape": [
+   512,
+   50
+  ],
+  "nonfinite": 0,
+  "sha": "37eadbb79a55",
+  "floor": -4497.863897499999,
+  "clipped": 0,
+  "constant": false
+ }
+}

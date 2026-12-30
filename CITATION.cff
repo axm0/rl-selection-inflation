@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code or these result files, please cite the paper below."
+title: "Code and result files for: Selection inflation in tuned deep-RL scores: measurements on public multi-seed sweeps"
+type: software
+authors:
+  - family-names: "Mohammed"
+    given-names: "Abdul Aziz"
+    affiliation: "The University of Texas at Dallas"
+    orcid: "https://orcid.org/0009-0003-7340-1948"
+license: MIT
+repository-code: "https://github.com/axm0/rl-selection-inflation"
+version: "1.0.0"
+preferred-citation:
+  type: article
+  title: "Selection inflation in tuned deep-RL scores: measurements on public multi-seed sweeps"
+  authors:
+    - family-names: "Mohammed"
+      given-names: "Abdul Aziz"
+  year: 2026
+  journal: "arXiv preprint"

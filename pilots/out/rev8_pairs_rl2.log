@@ -1,0 +1,12 @@
+RL-2: 19 landscapes, 10 environments, 9 with two algorithms; R = 100000; non-truth seeds 20, truth seeds 30
+single-algorithm environments: ['xland_door_key']
+  brax_fast                      ppo vs sac  16v16 n=3: infl A 0.608 B 0.749 pooled SDs; flip naive 0.550 (0.002) defl 0.461 fresh 0.291 pooled 0.296 floor 0.181; sig naive 0.007 wrong 0.0044   [4s]
+  brax_halfcheetah               ppo vs sac  16v16 n=3: infl A 0.051 B 0.810 pooled SDs; flip naive 0.000 (0.000) defl 0.000 fresh 0.001 pooled 0.000 floor 0.000; sig naive 0.931 wrong 0.0001   [6s]
+  cc_acrobot                     dqn vs ppo  16v16 n=3: infl A 0.388 B 0.141 pooled SDs; flip naive 0.202 (0.001) defl 0.224 fresh 0.169 pooled 0.154 floor 0.126; sig naive 0.118 wrong 0.0231   [10s]
+  cc_cartpole                    dqn vs ppo  16v16 n=3: infl A 0.834 B 0.431 pooled SDs; flip naive 0.249 (0.002) defl 0.055 fresh 0.183 pooled 0.126 floor 0.080; sig naive 0.011 wrong 0.0021   [13s]
+  cc_continuous_mountain_car     ppo vs sac  16v16 n=3: infl A 0.497 B 0.888 pooled SDs; flip naive 0.367 (0.002) defl 0.580 fresh 0.321 pooled 0.272 floor 0.234; sig naive 0.056 wrong 0.0230   [16s]
+  cc_mountain_car                dqn vs ppo  16v16 n=3: infl A 0.696 B 0.754 pooled SDs; flip naive 0.122 (0.001) defl 0.132 fresh 0.131 pooled 0.094 floor 0.080; sig naive 0.213 wrong 0.0019   [19s]
+  cc_pendulum                    ppo vs sac  16v16 n=3: infl A 0.645 B 0.055 pooled SDs; flip naive 0.000 (0.000) defl 0.000 fresh 0.001 pooled 0.000 floor 0.000; sig naive 0.858 wrong 0.0000   [22s]
+  xland_empty_random             dqn vs ppo  16v16 n=3: infl A 0.781 B 0.034 pooled SDs; flip naive 0.000 (0.000) defl 0.000 fresh 0.000 pooled 0.000 floor 0.000; sig naive 0.647 wrong 0.0000   [25s]
+  xland_four_rooms               dqn vs ppo  16v16 n=3: infl A 0.544 B 0.338 pooled SDs; flip naive 0.144 (0.001) defl 0.137 fresh 0.134 pooled 0.101 floor 0.080; sig naive 0.179 wrong 0.0025   [29s]
+wrote pilots/out/rev8_pairs_rl2.json in 29s

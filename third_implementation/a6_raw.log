@@ -1,0 +1,36 @@
+
+ RL-1
+atari_battle_zone            dqn: floor -1.04e+04, min 0, max 3.33e+04, non-finite 0.0%, below floor 0.0%, at exact max 0.0% | ppo: floor -2.633e+04, min 0, max 4.587e+04, non-finite 0.0%, below floor 0.0%, at exact max 0.0%
+atari_double_dunk            dqn: floor -36.36, min -24, max -1.016, non-finite 0.0%, below floor 0.0%, at exact max 0.0% | ppo: floor -19.7, min -19.11, max -1.031, non-finite 0.0%, below floor 0.0%, at exact max 0.0%
+atari_phoenix                dqn: floor -2362, min 16.09, max 1.64e+04, non-finite 0.0%, below floor 0.0%, at exact max 0.0% | ppo: floor -6721, min 16.25, max 1.826e+04, non-finite 0.0%, below floor 0.0%, at exact max 0.0%
+atari_qbert                  dqn: floor -2282, min 0, max 1.864e+04, non-finite 0.0%, below floor 0.0%, at exact max 0.0% | ppo: floor -1496, min 0, max 1.757e+04, non-finite 0.0%, below floor 0.0%, at exact max 0.0%
+atari_this_game              dqn: floor -4907, min 0, max 1.276e+04, non-finite 0.0%, below floor 0.0%, at exact max 0.0% | ppo: floor -5234, min 0, max 1.225e+04, non-finite 0.0%, below floor 0.0%, at exact max 0.0%
+box2d_bipedal_walker         ppo: floor -413.2, min -197.7, max 273.9, non-finite 18.9%, below floor 0.0%, at exact max 0.0% | sac: floor -273.6, min -177.4, max 324, non-finite 0.0%, below floor 0.0%, at exact max 0.0%
+box2d_continuous_lunar_lander ppo: floor -640, min -6489, max 267.2, non-finite 0.0%, below floor 6.9%, at exact max 0.0% | sac: floor -1769, min -2912, max 289.8, non-finite 0.0%, below floor 0.0%, at exact max 0.0%
+box2d_lunar_lander           dqn: floor -697.4, min -1695, max 247.6, non-finite 0.0%, below floor 3.0%, at exact max 0.0% | ppo: floor -3457, min -6758, max 251.7, non-finite 0.0%, below floor 0.9%, at exact max 0.0%
+brax_ant                     ppo: floor -3677, min -8.627e+16, max 6758, non-finite 0.1%, below floor 22.9%, at exact max 0.0% | sac: floor -4022, min -2622, max 5707, non-finite 0.0%, below floor 0.0%, at exact max 0.0%
+brax_halfcheetah             ppo: floor -2.847e+04, min -2.423e+21, max 1.248e+04, non-finite 30.1%, below floor 21.5%, at exact max 0.1% | sac: floor -1.494e+04, min -1358, max 1.222e+04, non-finite 0.7%, below floor 0.0%, at exact max 0.0%
+brax_hopper                  ppo: floor -4210, min -8.969e+11, max 3696, non-finite 0.0%, below floor 6.6%, at exact max 0.0% | sac: floor -4727, min -1.041, max 4089, non-finite 0.0%, below floor 0.0%, at exact max 0.0%
+brax_humanoid                ppo: floor -3.013e+05, min -5.703e+19, max 1.071e+04, non-finite 0.0%, below floor 23.6%, at exact max 0.0% | sac: floor -1.16e+04, min 47.42, max 8684, non-finite 3.8%, below floor 0.0%, at exact max 0.0%
+cc_acrobot                   dqn: floor -1726, min -500, max -67.05, non-finite 0.0%, below floor 0.0%, at exact max 0.0% | ppo: floor -1059, min -500, max -64.84, non-finite 0.0%, below floor 0.0%, at exact max 0.0%
+cc_cartpole                  dqn: floor -424.5, min 9.109, max 500, non-finite 0.0%, below floor 0.0%, at exact max 15.9% | ppo: floor -978.3, min 9.227, max 500, non-finite 0.0%, below floor 0.0%, at exact max 27.9%
+cc_continuous_mountain_car   ppo: floor -266.1, min -99.9, max 99.1, non-finite 4.6%, below floor 0.0%, at exact max 0.0% | sac: floor -0.2183, min -99.9, max 93.67, non-finite 18.8%, below floor 12.1%, at exact max 0.0%
+cc_mountain_car              dqn: floor -200, min -200, max -99.53, non-finite 0.0%, below floor 0.0%, at exact max 0.0% | ppo: floor -200, min -200, max -103.4, non-finite 0.0%, below floor 0.0%, at exact max 0.0%
+cc_pendulum                  ppo: floor -1697, min -1861, max -167.4, non-finite 0.0%, below floor 0.4%, at exact max 0.0% | sac: floor -1483, min -1754, max -131.6, non-finite 11.7%, below floor 4.6%, at exact max 0.0%
+minigrid_door_key            dqn: floor 0, min 0, max 0.5368, non-finite 0.0%, below floor 0.0%, at exact max 0.0% | ppo: floor 0, min 0, max 0.9652, non-finite 0.0%, below floor 0.0%, at exact max 0.0%
+minigrid_empty_random        dqn: floor 0, min 0, max 0.9699, non-finite 0.0%, below floor 0.0%, at exact max 0.0% | ppo: floor -2.378, min 0, max 0.97, non-finite 0.0%, below floor 0.0%, at exact max 0.1%
+minigrid_four_rooms          dqn: floor 0, min 0, max 0.1313, non-finite 0.0%, below floor 0.0%, at exact max 0.0% | ppo: floor -0.0908, min 0, max 0.1938, non-finite 0.0%, below floor 0.0%, at exact max 0.0%
+minigrid_unlock              dqn: floor 0, min 0, max 0.02288, non-finite 0.0%, below floor 0.0%, at exact max 0.0% | ppo: floor 0, min 0, max 0.7956, non-finite 0.0%, below floor 0.0%, at exact max 0.0%
+
+ RL-2
+brax_fast                    ppo: floor -2.006e+05, min 0, max 6.687e+04, non-finite 0.0%, below floor 0.0%, at exact max 44.0% | sac: floor -1.486e+05, min 0, max 6.687e+04, non-finite 0.0%, below floor 0.0%, at exact max 30.2%
+brax_halfcheetah             ppo: floor -5973, min -9.9e+05, max 5154, non-finite 0.0%, below floor 3.5%, at exact max 0.0% | sac: floor -1936, min -1216, max 2453, non-finite 0.0%, below floor 0.0%, at exact max 0.0%
+cc_acrobot                   dqn: floor -539.4, min -500, max -73.58, non-finite 0.0%, below floor 0.0%, at exact max 0.0% | ppo: floor -1731, min -500, max -73.73, non-finite 0.0%, below floor 0.0%, at exact max 0.0%
+cc_cartpole                  dqn: floor -515.7, min 8.922, max 500, non-finite 0.0%, below floor 0.0%, at exact max 12.6% | ppo: floor -944.4, min 8.836, max 500, non-finite 0.0%, below floor 0.0%, at exact max 21.1%
+cc_continuous_mountain_car   ppo: floor -399.6, min -99.9, max 97.51, non-finite 0.0%, below floor 0.0%, at exact max 0.0% | sac: floor -0.7059, min -99.9, max 95.82, non-finite 0.0%, below floor 19.2%, at exact max 0.0%
+cc_mountain_car              dqn: floor -200, min -200, max -97.19, non-finite 0.0%, below floor 0.0%, at exact max 0.0% | ppo: floor -200, min -200, max -101, non-finite 0.0%, below floor 0.0%, at exact max 0.0%
+cc_pendulum                  ppo: floor -1706, min -1861, max -173.7, non-finite 0.0%, below floor 0.3%, at exact max 0.0% | sac: floor -4498, min -1850, max -122.9, non-finite 0.0%, below floor 0.0%, at exact max 0.0%
+minigrid_door_key            dqn: floor 0, min 0, max 0, non-finite 0.0%, below floor 0.0%, at exact max 100.0% | ppo: floor 0, min 0, max 0.9658, non-finite 0.0%, below floor 0.0%, at exact max 0.1%
+xland_door_key               dqn: floor 0, min 0, max 0, non-finite 0.0%, below floor 0.0%, at exact max 100.0% | ppo: floor 0, min 0, max 0.9658, non-finite 0.0%, below floor 0.0%, at exact max 0.1%
+xland_empty_random           dqn: floor 0, min 0, max 0.9686, non-finite 0.0%, below floor 0.0%, at exact max 0.0% | ppo: floor -2.106, min 0, max 0.971, non-finite 0.0%, below floor 0.0%, at exact max 0.0%
+xland_four_rooms             dqn: floor -0.1136, min 0, max 0.2789, non-finite 0.0%, below floor 0.0%, at exact max 0.0% | ppo: floor -0.2699, min 0, max 0.2548, non-finite 0.0%, below floor 0.0%, at exact max 0.0%

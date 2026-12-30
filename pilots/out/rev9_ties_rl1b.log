@@ -1,0 +1,26 @@
+RL-1b: 42 landscapes, 21 environments, 21 with two algorithms; R = 100000; non-truth seeds 6, truth seeds 4
+  atari_battle_zone            dqn v ppo  16 v 16, n = 3, % (mcse): search-time wrong  34.5 (0.13) tie   0.0 (0.00) right  65.5 (0.13) | fresh wrong  30.7 (0.15) tie   0.0 (0.00) right  69.3 (0.15) | truth tie   0.0 (0.00)   [2s]
+  atari_double_dunk            dqn v ppo  16 v 16, n = 3, % (mcse): search-time wrong  12.4 (0.13) tie   0.0 (0.01) right  87.5 (0.13) | fresh wrong  12.3 (0.10) tie   0.0 (0.01) right  87.6 (0.10) | truth tie   0.0 (0.01)   [4s]
+  atari_phoenix                dqn v ppo  16 v 16, n = 3, % (mcse): search-time wrong  18.4 (0.11) tie   0.0 (0.00) right  81.6 (0.11) | fresh wrong  17.3 (0.14) tie   0.0 (0.00) right  82.7 (0.14) | truth tie   0.0 (0.00)   [5s]
+  atari_qbert                  dqn v ppo  16 v 16, n = 3, % (mcse): search-time wrong  12.4 (0.12) tie   0.0 (0.00) right  87.6 (0.12) | fresh wrong  12.4 (0.11) tie   0.0 (0.00) right  87.6 (0.11) | truth tie   0.0 (0.00)   [6s]
+  atari_this_game              dqn v ppo  16 v 16, n = 3, % (mcse): search-time wrong  26.5 (0.13) tie   0.0 (0.00) right  73.5 (0.13) | fresh wrong  25.8 (0.15) tie   0.0 (0.00) right  74.2 (0.15) | truth tie   0.0 (0.00)   [7s]
+  box2d_bipedal_walker         ppo v sac  16 v 16, n = 3, % (mcse): search-time wrong  22.6 (0.13) tie   0.0 (0.00) right  77.4 (0.13) | fresh wrong  24.5 (0.14) tie   0.0 (0.00) right  75.5 (0.14) | truth tie   0.0 (0.00)   [9s]
+  box2d_continuous_lunar_lander ppo v sac  16 v 16, n = 3, % (mcse): search-time wrong   3.1 (0.06) tie   0.0 (0.00) right  96.9 (0.06) | fresh wrong   4.2 (0.05) tie   0.0 (0.00) right  95.8 (0.05) | truth tie   0.0 (0.00)   [10s]
+  box2d_lunar_lander           dqn v ppo  16 v 16, n = 3, % (mcse): search-time wrong   3.5 (0.07) tie   0.0 (0.00) right  96.5 (0.07) | fresh wrong   4.2 (0.05) tie   0.0 (0.00) right  95.8 (0.05) | truth tie   0.0 (0.00)   [11s]
+  brax_ant                     ppo v sac  16 v 16, n = 3, % (mcse): search-time wrong   9.0 (0.10) tie   0.0 (0.00) right  91.0 (0.10) | fresh wrong   8.8 (0.09) tie   0.0 (0.00) right  91.2 (0.09) | truth tie   0.0 (0.00)   [12s]
+  brax_halfcheetah             ppo v sac  16 v 16, n = 3, % (mcse): search-time wrong   7.9 (0.08) tie   0.0 (0.00) right  92.1 (0.08) | fresh wrong  10.4 (0.09) tie   0.0 (0.00) right  89.6 (0.09) | truth tie   0.0 (0.00)   [13s]
+  brax_hopper                  ppo v sac  16 v 16, n = 3, % (mcse): search-time wrong  31.7 (0.14) tie   0.0 (0.00) right  68.3 (0.14) | fresh wrong  26.4 (0.13) tie   0.0 (0.00) right  73.6 (0.13) | truth tie   0.0 (0.00)   [15s]
+  brax_humanoid                ppo v sac  16 v 16, n = 3, % (mcse): search-time wrong   7.9 (0.11) tie   0.0 (0.00) right  92.1 (0.11) | fresh wrong  11.4 (0.12) tie   0.0 (0.00) right  88.6 (0.12) | truth tie   0.0 (0.00)   [16s]
+  cc_acrobot                   dqn v ppo  16 v 16, n = 3, % (mcse): search-time wrong  23.5 (0.11) tie   0.0 (0.00) right  76.5 (0.11) | fresh wrong  23.7 (0.19) tie   0.0 (0.00) right  76.3 (0.19) | truth tie   0.0 (0.00)   [17s]
+  cc_cartpole                  dqn v ppo  16 v 16, n = 3, % (mcse): search-time wrong  10.4 (0.10) tie  37.6 (0.17) right  50.0 (0.13) | fresh wrong  17.7 (0.12) tie   7.8 (0.07) right  70.9 (0.12) | truth tie   4.0 (0.06)   [18s]
+  cc_continuous_mountain_car   ppo v sac  16 v 16, n = 3, % (mcse): search-time wrong   0.6 (0.02) tie   0.0 (0.00) right  99.4 (0.02) | fresh wrong   0.9 (0.03) tie   0.0 (0.00) right  99.1 (0.03) | truth tie   0.0 (0.00)   [20s]
+  cc_mountain_car              dqn v ppo  16 v 16, n = 3, % (mcse): search-time wrong   5.6 (0.06) tie   0.0 (0.00) right  94.1 (0.07) | fresh wrong   6.4 (0.07) tie   0.4 (0.02) right  93.0 (0.07) | truth tie   0.3 (0.01)   [21s]
+  cc_pendulum                  ppo v sac  16 v 16, n = 3, % (mcse): search-time wrong  13.6 (0.13) tie   0.0 (0.00) right  86.4 (0.13) | fresh wrong  13.9 (0.13) tie   0.0 (0.00) right  86.1 (0.13) | truth tie   0.0 (0.00)   [22s]
+  minigrid_door_key            dqn v ppo  16 v 16, n = 3, % (mcse): search-time wrong   0.3 (0.02) tie   0.0 (0.00) right  99.6 (0.02) | fresh wrong   0.2 (0.01) tie   0.2 (0.01) right  99.6 (0.02) | truth tie   0.1 (0.01)   [23s]
+  minigrid_empty_random        dqn v ppo  16 v 16, n = 3, % (mcse): search-time wrong   1.4 (0.04) tie   0.0 (0.00) right  98.6 (0.04) | fresh wrong   1.9 (0.04) tie   0.0 (0.00) right  98.1 (0.04) | truth tie   0.0 (0.00)   [24s]
+  minigrid_four_rooms          dqn v ppo  16 v 16, n = 3, % (mcse): search-time wrong   7.7 (0.08) tie   0.0 (0.00) right  92.3 (0.08) | fresh wrong   8.0 (0.08) tie   0.0 (0.00) right  92.0 (0.08) | truth tie   0.0 (0.00)   [26s]
+  minigrid_unlock              dqn v ppo  16 v 16, n = 3, % (mcse): search-time wrong   0.7 (0.03) tie   1.6 (0.04) right  92.2 (0.11) | fresh wrong   0.4 (0.02) tie   8.3 (0.09) right  88.5 (0.11) | truth tie   6.8 (0.09)   [27s]
+wrote pilots/out/rev9_ties_rl1b.json in 27s
+check, 1323 report-cells: largest |tie rate - saved tie rate| = 0.00e+00 (expected 0: same repetitions)
+check: largest |saved coin-flip rate - (wrong + ties / 2)| in units of the coin's standard error = 2.84
+largest Monte Carlo standard error of a wrong, tie or right share: 0.20 points

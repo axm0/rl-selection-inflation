@@ -1,0 +1,61 @@
+ 0 atari_battle_zone_dqn                F    0.40 p 0.9295 share  0.00% null95F 1.90 | rank F   0.74 p 0.6642 | k16n3 shared 0.460 own 0.461 (se diff 0.001)  t=2s
+ 1 atari_battle_zone_ppo                F    1.60 p 0.1134 share  0.23% null95F 1.91 | rank F   1.60 p 0.1039 | k16n3 shared 0.762 own 0.761 (se diff 0.001)  t=4s
+ 2 atari_double_dunk_dqn                F    0.71 p 0.7001 share  0.00% null95F 1.81 | rank F   0.82 p 0.5872 | k16n3 shared 0.426 own 0.432 (se diff 0.001)  t=7s
+ 3 atari_double_dunk_ppo                F    1.69 p 0.0695 share  0.27% null95F 1.79 | rank F   1.60 p 0.1039 | k16n3 shared 0.150 own 0.149 (se diff 0.002)  t=9s
+ 4 atari_phoenix_dqn                    F    2.32 p 0.0160 share  0.51% null95F 1.88 | rank F   2.38 p 0.0085 | k16n3 shared 0.541 own 0.542 (se diff 0.001)  t=11s
+ 5 atari_phoenix_ppo                    F    0.59 p 0.8041 share  0.00% null95F 1.86 | rank F   4.21 p 0.0005 | k16n3 shared 0.333 own 0.328 (se diff 0.002)  t=13s
+ 6 atari_qbert_dqn                      F    4.03 p 0.0005 share  1.17% null95F 1.84 | rank F   1.89 p 0.0575 | k16n3 shared 0.303 own 0.309 (se diff 0.001)  t=14s
+ 7 atari_qbert_ppo                      F    0.66 p 0.7526 share  0.00% null95F 1.87 | rank F   1.10 p 0.3463 | k16n3 shared 0.283 own 0.280 (se diff 0.002)  t=16s
+ 8 atari_this_game_dqn                  F    1.41 p 0.1844 share  0.16% null95F 1.91 | rank F   1.23 p 0.2749 | k16n3 shared 0.335 own 0.335 (se diff 0.001)  t=17s
+ 9 atari_this_game_ppo                  F    1.48 p 0.1479 share  0.19% null95F 1.86 | rank F   1.48 p 0.1609 | k16n3 shared 0.373 own 0.372 (se diff 0.001)  t=19s
+10 box2d_bipedal_walker_ppo             F    0.92 p 0.5177 share  0.00% null95F 1.83 | rank F   4.08 p 0.0005 | k16n3 shared 0.679 own 0.679 (se diff 0.001)  t=21s
+11 box2d_bipedal_walker_sac             F    1.45 p 0.1594 share  0.18% null95F 1.85 | rank F   1.00 p 0.4393 | k16n3 shared 0.676 own 0.680 (se diff 0.001)  t=23s
+12 box2d_continuous_lunar_lander_ppo    F    1.55 p 0.1244 share  0.21% null95F 1.89 | rank F   0.95 p 0.4668 | k16n3 shared 0.112 own 0.112 (se diff 0.001)  t=25s
+13 box2d_continuous_lunar_lander_sac    F    1.28 p 0.2334 share  0.11% null95F 1.87 | rank F   2.28 p 0.0205 | k16n3 shared 0.051 own 0.051 (se diff 0.000)  t=26s
+14 box2d_lunar_lander_dqn               F    1.02 p 0.3943 share  0.01% null95F 1.84 | rank F   1.09 p 0.3578 | k16n3 shared 0.379 own 0.380 (se diff 0.001)  t=28s
+15 box2d_lunar_lander_ppo               F    6.12 p 0.0005 share  1.96% null95F 1.88 | rank F   2.44 p 0.0100 | k16n3 shared 0.055 own 0.056 (se diff 0.000)  t=29s
+16 brax_ant_ppo                         F    0.71 p 0.7051 share  0.00% null95F 1.82 | rank F   8.22 p 0.0005 | k16n3 shared 0.116 own 0.117 (se diff 0.001)  t=31s
+17 brax_ant_sac                         F    1.14 p 0.3353 share  0.05% null95F 1.84 | rank F   1.09 p 0.3603 | k16n3 shared 0.412 own 0.411 (se diff 0.001)  t=32s
+18 brax_halfcheetah_ppo                 F    0.67 p 0.7361 share  0.00% null95F 1.93 | rank F   1.41 p 0.1779 | k16n3 shared 0.484 own 0.484 (se diff 0.001)  t=34s
+19 brax_halfcheetah_sac                 F    2.42 p 0.0105 share  0.55% null95F 1.91 | rank F   3.27 p 0.0005 | k16n3 shared 0.273 own 0.276 (se diff 0.000)  t=36s
+20 brax_hopper_ppo                      F    1.23 p 0.2654 share  0.09% null95F 1.84 | rank F   2.26 p 0.0125 | k16n3 shared 0.207 own 0.207 (se diff 0.000)  t=38s
+21 brax_hopper_sac                      F    0.69 p 0.7266 share  0.00% null95F 1.88 | rank F   1.00 p 0.4273 | k16n3 shared 0.796 own 0.793 (se diff 0.001)  t=40s
+22 brax_humanoid_ppo                    F    2.63 p 0.0080 share  0.63% null95F 1.83 | rank F   2.21 p 0.0180 | k16n3 shared 0.027 own 0.027 (se diff 0.000)  t=41s
+23 brax_humanoid_sac                    F    1.41 p 0.1704 share  0.16% null95F 1.90 | rank F   1.80 p 0.0600 | k16n3 shared 0.225 own 0.226 (se diff 0.000)  t=43s
+24 cc_acrobot_dqn                       F    3.34 p 0.0005 share  0.90% null95F 1.86 | rank F   2.56 p 0.0065 | k16n3 shared 0.046 own 0.046 (se diff 0.000)  t=44s
+25 cc_acrobot_ppo                       F    3.16 p 0.0005 share  0.84% null95F 1.84 | rank F   1.67 p 0.0910 | k16n3 shared 0.021 own 0.020 (se diff 0.000)  t=46s
+26 cc_cartpole_dqn                      F    5.33 p 0.0005 share  1.66% null95F 1.93 | rank F  10.72 p 0.0005 | k16n3 shared 0.793 own 0.794 (se diff 0.001)  t=47s
+27 cc_cartpole_ppo                      F    2.62 p 0.0055 share  0.63% null95F 1.94 | rank F   5.80 p 0.0005 | k16n3 shared 0.289 own 0.288 (se diff 0.001)  t=49s
+28 cc_continuous_mountain_car_ppo       F    4.37 p 0.0005 share  1.30% null95F 1.91 | rank F   4.92 p 0.0005 | k16n3 shared 0.060 own 0.062 (se diff 0.000)  t=50s
+29 cc_continuous_mountain_car_sac       F    1.35 p 0.1869 share  0.14% null95F 1.79 | rank F   5.40 p 0.0005 | k16n3 shared 0.839 own 0.838 (se diff 0.003)  t=52s
+30 cc_mountain_car_dqn                  F    0.96 p 0.4813 share  0.00% null95F 1.93 | rank F   1.64 p 0.0990 | k16n3 shared 0.608 own 0.610 (se diff 0.001)  t=53s
+31 cc_mountain_car_ppo                  F    1.10 p 0.3683 share  0.04% null95F 1.83 | rank F   1.86 p 0.0540 | k16n3 shared 0.792 own 0.798 (se diff 0.002)  t=54s
+32 cc_pendulum_ppo                      F   13.29 p 0.0005 share  4.58% null95F 1.87 | rank F  61.55 p 0.0005 | k16n3 shared 0.507 own 0.517 (se diff 0.001)  t=55s
+33 cc_pendulum_sac                      F    2.88 p 0.0020 share  0.73% null95F 1.87 | rank F   2.18 p 0.0190 | k16n3 shared 0.408 own 0.412 (se diff 0.001)  t=57s
+34 minigrid_door_key_dqn                F    0.54 p 0.8426 share  0.00% null95F 1.89 | rank F   0.50 p 0.8761 | k16n3 shared 0.872 own 0.867 (se diff 0.003)  t=58s
+35 minigrid_door_key_ppo                F    1.58 p 0.1139 share  0.22% null95F 1.88 | rank F  12.72 p 0.0005 | k16n3 shared 0.096 own 0.097 (se diff 0.000)  t=59s
+36 minigrid_empty_random_dqn            F    1.54 p 0.1354 share  0.21% null95F 1.94 | rank F   1.26 p 0.2404 | k16n3 shared 0.538 own 0.538 (se diff 0.001)  t=60s
+37 minigrid_empty_random_ppo            F    3.63 p 0.0005 share  1.01% null95F 1.92 | rank F  13.88 p 0.0005 | k16n3 shared 0.043 own 0.041 (se diff 0.000)  t=62s
+38 minigrid_four_rooms_dqn              F    2.16 p 0.0205 share  0.45% null95F 1.87 | rank F   3.04 p 0.0005 | k16n3 shared 0.539 own 0.543 (se diff 0.001)  t=63s
+39 minigrid_four_rooms_ppo              F   61.67 p 0.0005 share 19.16% null95F 1.90 | rank F  54.08 p 0.0005 | k16n3 shared 0.284 own 0.357 (se diff 0.001)  t=65s
+40 minigrid_unlock_dqn                  F    1.25 p 0.2364 share  0.10% null95F 1.77 | rank F   1.40 p 0.1724 | k16n3 shared 0.817 own 0.823 (se diff 0.003)  t=66s
+41 minigrid_unlock_ppo                  F    6.46 p 0.0005 share  2.09% null95F 1.85 | rank F  14.82 p 0.0005 | k16n3 shared 0.107 own 0.125 (se diff 0.002)  t=67s
+
+RL-1: F median 1.51 (q 1.04 to 2.81; max 61.7); share F>2 38%; share median 0.20% max 19.2%
+RL-1: permutation p < 0.05 in 16 of 42; Holm 10; at minimum p 10.  Rank version: p < 0.05 in 21; Holm 14
+RL-1: not significant: atari_battle_zone_dqn (p=0.930), atari_battle_zone_ppo (p=0.113), atari_double_dunk_dqn (p=0.700), atari_double_dunk_ppo (p=0.069), atari_phoenix_ppo (p=0.804), atari_qbert_ppo (p=0.753), atari_this_game_dqn (p=0.184), atari_this_game_ppo (p=0.148), box2d_bipedal_walker_ppo (p=0.518), box2d_bipedal_walker_sac (p=0.159), box2d_continuous_lunar_lander_ppo (p=0.124), box2d_continuous_lunar_lander_sac (p=0.233), box2d_lunar_lander_dqn (p=0.394), brax_ant_ppo (p=0.705), brax_ant_sac (p=0.335), brax_halfcheetah_ppo (p=0.736), brax_hopper_ppo (p=0.265), brax_hopper_sac (p=0.727), brax_humanoid_sac (p=0.170), cc_continuous_mountain_car_sac (p=0.187), cc_mountain_car_dqn (p=0.481), cc_mountain_car_ppo (p=0.368), minigrid_door_key_dqn (p=0.843), minigrid_door_key_ppo (p=0.114), minigrid_empty_random_dqn (p=0.135), minigrid_unlock_dqn (p=0.236)
+
+RL-1 inflation, shared vs own: cell | collection median shared, own, ratio of medians | median of per-landscape own/shared, max | landscapes differing by > 3 se and > 5%
+k4_n1    | 0.370 0.388 1.047 | 1.004 1.44 | 3
+k4_n3    | 0.155 0.161 1.040 | 1.005 1.20 | 2
+k4_n5    | 0.095 0.095 1.000 | 1.000 1.00 | 0
+k8_n1    | 0.592 0.594 1.002 | 1.002 1.46 | 3
+k8_n3    | 0.233 0.253 1.085 | 1.002 1.23 | 2
+k8_n5    | 0.154 0.154 1.000 | 1.000 1.00 | 0
+k16_n1   | 0.855 0.875 1.024 | 1.004 1.42 | 5
+k16_n3   | 0.354 0.365 1.030 | 1.001 1.26 | 3
+k16_n5   | 0.229 0.229 1.000 | 1.000 1.00 | 0
+k64_n1   | 1.366 1.478 1.082 | 1.004 1.31 | 11
+k64_n3   | 0.612 0.624 1.020 | 0.998 1.24 | 5
+k64_n5   | 0.349 0.349 1.000 | 1.000 1.02 | 0
+done 67 s

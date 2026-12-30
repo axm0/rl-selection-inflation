@@ -1,0 +1,9 @@
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+
+Summary (deed):    https://creativecommons.org/licenses/by-sa/4.0/
+Full legal text:   https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+The Risk-Aware ARLBench Performance Dataset (https://huggingface.co/datasets/autorl-org/Risk-aware_ARLbench) is
+distributed under this licence. The result files of this repository that are derived from it are adapted material
+and are offered under the same licence; see ../LICENSE and ../THIRD_PARTY.md. The text of the licence is not
+copied here; the two addresses above are its authoritative source.

@@ -1,0 +1,66 @@
+
+RL-2: 19 landscapes; median over landscapes of bias / RMSE; (w) = landscapes where RMSE is below naive
+  best of  4, 2 seeds: naive +0.20/0.46 | loso -0.04/0.56 (1) | tt +0.11/0.48 (6) | shrink -0.02/0.46 (10) | shrink_top -0.01/0.44 (11) | fresh3 -0.00/0.37 (18) | pooled +0.07/0.29 (19) | shrink_fresh -0.01/0.29 (19)  coverage: shrink 0.56
+  best of  4, 3 seeds: naive +0.14/0.38 | loso -0.02/0.45 (1) | tt +0.05/0.39 (4) | shrink -0.02/0.38 (9) | shrink_top -0.01/0.37 (12) | fresh3 -0.00/0.37 (13) | pooled +0.06/0.27 (19) | shrink_fresh -0.01/0.28 (19)  coverage: shrink 0.63, naive-t 0.83 (zero-width 0.01), same config on 3 seeds not used for selection 0.80 (zero-width 0.06)
+  best of  4, 5 seeds: naive +0.10/0.28 | loso -0.00/0.34 (2) | tt -0.01/0.33 (3) | shrink -0.02/0.30 (12) | shrink_top -0.01/0.30 (10) | fresh3 -0.00/0.37 (2) | pooled +0.06/0.24 (19) | shrink_fresh -0.01/0.25 (19)  coverage: shrink 0.67, naive-t 0.87 (zero-width 0.00), same config on 5 seeds not used for selection 0.82 (zero-width 0.02)
+  best of  8, 2 seeds: naive +0.23/0.49 | loso -0.07/0.57 (1) | tt +0.15/0.48 (8) | shrink -0.01/0.47 (13) | shrink_top -0.01/0.44 (13) | fresh3 +0.00/0.35 (19) | pooled +0.09/0.30 (19) | shrink_fresh -0.01/0.31 (19)  coverage: shrink 0.57
+  best of  8, 3 seeds: naive +0.16/0.40 | loso -0.03/0.44 (2) | tt +0.05/0.40 (8) | shrink -0.01/0.39 (13) | shrink_top -0.01/0.37 (13) | fresh3 +0.00/0.35 (16) | pooled +0.08/0.28 (19) | shrink_fresh -0.01/0.28 (19)  coverage: shrink 0.68, naive-t 0.78 (zero-width 0.00), same config on 3 seeds not used for selection 0.76 (zero-width 0.02)
+  best of  8, 5 seeds: naive +0.11/0.33 | loso -0.01/0.36 (1) | tt -0.00/0.35 (1) | shrink -0.01/0.30 (13) | shrink_top -0.01/0.30 (12) | fresh3 -0.00/0.36 (2) | pooled +0.07/0.26 (19) | shrink_fresh -0.01/0.25 (19)  coverage: shrink 0.75, naive-t 0.86 (zero-width 0.00), same config on 5 seeds not used for selection 0.78 (zero-width 0.00)
+  best of 16, 2 seeds: naive +0.36/0.54 | loso -0.10/0.61 (2) | tt +0.22/0.53 (14) | shrink -0.01/0.43 (13) | shrink_top -0.01/0.39 (12) | fresh3 -0.00/0.39 (19) | pooled +0.15/0.34 (19) | shrink_fresh -0.01/0.29 (19)  coverage: shrink 0.67
+  best of 16, 3 seeds: naive +0.28/0.44 | loso -0.04/0.51 (2) | tt +0.04/0.45 (13) | shrink -0.01/0.36 (13) | shrink_top -0.01/0.34 (12) | fresh3 -0.00/0.40 (18) | pooled +0.15/0.31 (19) | shrink_fresh -0.00/0.27 (18)  coverage: shrink 0.75, naive-t 0.71 (zero-width 0.00), same config on 3 seeds not used for selection 0.76 (zero-width 0.02)
+  best of 16, 5 seeds: naive +0.19/0.35 | loso -0.02/0.41 (1) | tt -0.00/0.40 (7) | shrink -0.01/0.30 (13) | shrink_top -0.04/0.29 (12) | fresh3 +0.00/0.40 (4) | pooled +0.12/0.28 (19) | shrink_fresh -0.01/0.25 (17)  coverage: shrink 0.76, naive-t 0.76 (zero-width 0.00), same config on 5 seeds not used for selection 0.79 (zero-width 0.00)
+  best of 64, 2 seeds: naive +0.53/0.66 | loso -0.12/0.63 (7) | tt +0.32/0.58 (13) | shrink -0.01/0.36 (14) | shrink_top -0.05/0.39 (14) | fresh3 +0.00/0.42 (19) | pooled +0.20/0.39 (19) | shrink_fresh +0.00/0.32 (18)  coverage: shrink 0.72
+  best of 64, 3 seeds: naive +0.40/0.52 | loso -0.05/0.54 (5) | tt +0.06/0.45 (17) | shrink -0.01/0.35 (14) | shrink_top -0.03/0.32 (14) | fresh3 -0.00/0.41 (15) | pooled +0.19/0.35 (19) | shrink_fresh -0.00/0.29 (18)  coverage: shrink 0.73, naive-t 0.79 (zero-width 0.00), same config on 3 seeds not used for selection 0.77 (zero-width 0.00)
+  best of 64, 5 seeds: naive +0.28/0.39 | loso -0.02/0.44 (2) | tt -0.00/0.40 (9) | shrink +0.00/0.32 (14) | shrink_top -0.06/0.27 (13) | fresh3 +0.00/0.40 (7) | pooled +0.17/0.31 (19) | shrink_fresh +0.01/0.27 (16)  coverage: shrink 0.74, naive-t 0.78 (zero-width 0.00), same config on 5 seeds not used for selection 0.84 (zero-width 0.00)
+
+RL-2 per landscape, best of 8 on 5 seeds and best of 64 on 3 seeds: naive bias, shrink bias, RMSE shrink/naive; then landscape properties
+  dqn_cc_acrobot                               k8n5 +0.08 -0.04 ratio 0.93 | k64n3 +0.04 -0.20 ratio 2.44 | icc 0.52 skew +2.23 below-mid 0.90 corr(mean,var) +0.77 topvar/pooled 1.37
+  dqn_cc_cartpole                              k8n5 +0.19 +0.05 ratio 0.89 | k64n3 +0.55 +0.22 ratio 0.58 | icc 0.51 skew +0.48 below-mid 0.69 corr(mean,var) +0.84 topvar/pooled 1.77
+  dqn_cc_mountain_car                          k8n5 +0.09 -0.06 ratio 1.00 | k64n3 +0.38 -0.01 ratio 0.75 | icc 0.54 skew +2.76 below-mid 0.95 corr(mean,var) +0.99 topvar/pooled 4.55
+  dqn_xland_empty_random                       k8n5 +0.17 -0.12 ratio 0.97 | k64n3 +0.78 -0.18 ratio 0.83 | icc 0.46 skew +5.32 below-mid 0.99 corr(mean,var) +0.99 topvar/pooled 6.24
+  dqn_xland_four_rooms                         k8n5 +0.04 -0.01 ratio 0.98 | k64n3 +0.19 +0.04 ratio 0.81 | icc 0.73 skew +1.65 below-mid 0.94 corr(mean,var) +0.95 topvar/pooled 3.24
+  ppo_brax_fast                                k8n5 +0.44 +0.09 ratio 0.85 | k64n3 +0.76 +0.17 ratio 0.68 | icc 0.39 skew -0.84 below-mid 0.28 corr(mean,var) +0.05 topvar/pooled 0.50
+  ppo_brax_halfcheetah                         k8n5 +0.00 -0.01 ratio 1.23 | k64n3 +0.02 -0.01 ratio 1.04 | icc 0.94 skew -1.25 below-mid 0.10 corr(mean,var) -0.06 topvar/pooled 0.35
+  ppo_cc_acrobot                               k8n5 +0.09 -0.10 ratio 1.09 | k64n3 +0.07 -0.20 ratio 1.60 | icc 0.49 skew +0.09 below-mid 0.50 corr(mean,var) -0.16 topvar/pooled 0.01
+  ppo_cc_cartpole                              k8n5 +0.26 +0.11 ratio 0.91 | k64n3 +0.40 +0.17 ratio 0.76 | icc 0.70 skew -0.56 below-mid 0.33 corr(mean,var) +0.12 topvar/pooled 0.19
+  ppo_cc_continuous_mountain_car               k8n5 +0.68 +0.09 ratio 0.93 | k64n3 +5.88 +4.50 ratio 0.84 | icc 0.66 skew -0.84 below-mid 0.31 corr(mean,var) -0.64 topvar/pooled 1.08
+  ppo_cc_mountain_car                          k8n5 +0.25 -0.18 ratio 0.95 | k64n3 +1.48 -0.45 ratio 0.86 | icc 0.35 skew +5.45 below-mid 0.98 corr(mean,var) +1.00 topvar/pooled 8.83
+  ppo_cc_pendulum                              k8n5 +0.31 -0.07 ratio 0.93 | k64n3 +0.95 -0.19 ratio 0.82 | icc 0.38 skew +0.62 below-mid 0.98 corr(mean,var) -0.32 topvar/pooled 1.83
+  ppo_xland_door_key                           k8n5 +0.02 -0.01 ratio 1.07 | k64n3 +0.06 +0.01 ratio 0.87 | icc 0.87 skew +1.99 below-mid 0.86 corr(mean,var) +0.98 topvar/pooled 2.82
+  ppo_xland_empty_random                       k8n5 +0.04 -0.06 ratio 1.14 | k64n3 +0.04 -0.09 ratio 1.26 | icc 0.87 skew -0.73 below-mid 0.30 corr(mean,var) -0.65 topvar/pooled 0.00
+  ppo_xland_four_rooms                         k8n5 +0.02 -0.02 ratio 1.01 | k64n3 +0.13 +0.04 ratio 0.92 | icc 0.82 skew +0.50 below-mid 0.76 corr(mean,var) +0.93 topvar/pooled 2.09
+  sac_brax_fast                                k8n5 +0.30 -0.10 ratio 0.97 | k64n3 +0.99 +0.37 ratio 0.64 | icc 0.23 skew -0.15 below-mid 0.28 corr(mean,var) -0.42 topvar/pooled 0.11
+  sac_brax_halfcheetah                         k8n5 +0.11 +0.03 ratio 0.95 | k64n3 +0.41 +0.20 ratio 0.67 | icc 0.64 skew +0.80 below-mid 0.70 corr(mean,var) +0.54 topvar/pooled 2.42
+  sac_cc_continuous_mountain_car               k8n5 +0.79 -0.01 ratio 0.46 | k64n3 +4.36 -0.13 ratio 0.43 | icc 0.06 skew +5.78 below-mid 0.99 corr(mean,var) -0.21 topvar/pooled 9.26
+  sac_cc_pendulum                              k8n5 +0.00 -0.01 ratio 1.10 | k64n3 +0.01 -0.01 ratio 1.22 | icc 0.94 skew +0.36 below-mid 0.58 corr(mean,var) -0.37 topvar/pooled 0.00
+
+Spearman between RMSE ratio (shrink / naive; above 1 = shrinkage worse) and landscape properties, 19 landscapes
+  icc                    k64n3 +0.52   k8n5 +0.66
+  skew_cfg_means         k64n3 -0.17   k8n5 -0.20
+  frac_cfg_below_mid     k64n3 -0.14   k8n5 -0.22
+  corr_mean_var          k64n3 -0.08   k8n5 -0.04
+  top_var_over_pooled    k64n3 -0.39   k8n5 -0.31
+
+RL-3, landscapes with 5 seeds (truth from 2 seeds: RMSE includes truth noise, equal for every estimator): 26 landscapes; median over landscapes of bias / RMSE; (w) = landscapes where RMSE is below naive
+  best of  4, 2 seeds: naive +0.05/0.30 | loso -0.02/0.34 (0) | tt +0.04/0.30 (6) | shrink -0.01/0.30 (12) | shrink_top -0.01/0.30 (15)  coverage: shrink 0.53
+  best of  4, 3 seeds: naive +0.04/0.27 | loso -0.01/0.29 (1) | tt +0.01/0.28 (7) | shrink -0.01/0.27 (11) | shrink_top -0.01/0.27 (13)  coverage: shrink 0.55, naive-t 0.87 (zero-width 0.01)
+  best of  8, 2 seeds: naive +0.10/0.29 | loso -0.03/0.35 (2) | tt +0.06/0.29 (11) | shrink -0.01/0.29 (13) | shrink_top -0.01/0.29 (12)  coverage: shrink 0.61
+  best of  8, 3 seeds: naive +0.06/0.27 | loso -0.01/0.29 (1) | tt +0.01/0.28 (6) | shrink -0.01/0.26 (15) | shrink_top -0.01/0.26 (13)  coverage: shrink 0.60, naive-t 0.88 (zero-width 0.00)
+  best of 16, 2 seeds: naive +0.16/0.34 | loso -0.03/0.36 (6) | tt +0.09/0.33 (17) | shrink +0.02/0.31 (20) | shrink_top +0.01/0.29 (21)  coverage: shrink 0.59
+  best of 16, 3 seeds: naive +0.12/0.31 | loso -0.01/0.31 (4) | tt +0.03/0.31 (13) | shrink +0.01/0.30 (23) | shrink_top +0.00/0.27 (20)  coverage: shrink 0.55, naive-t 0.86 (zero-width 0.00)
+  best of 64, 2 seeds: naive +0.29/0.46 | loso -0.05/0.40 (16) | tt +0.21/0.42 (22) | shrink +0.10/0.40 (25) | shrink_top +0.07/0.34 (24)  coverage: shrink 0.55
+  best of 64, 3 seeds: naive +0.21/0.40 | loso -0.02/0.39 (14) | tt +0.06/0.38 (20) | shrink +0.09/0.36 (26) | shrink_top +0.05/0.34 (24)  coverage: shrink 0.51, naive-t 0.85 (zero-width 0.00)
+
+RL-3, landscapes with 10 seeds (truth from 5): 1 landscapes; median over landscapes of bias / RMSE; (w) = landscapes where RMSE is below naive
+  best of  4, 2 seeds: naive +0.27/1.44 | loso -0.30/2.11 (0) | tt +0.22/1.44 (1) | shrink -0.29/1.74 (0) | shrink_top -0.30/1.73 (0)  coverage: shrink 0.70
+  best of  4, 3 seeds: naive +0.15/1.02 | loso -0.18/1.48 (0) | tt +0.09/1.03 (0) | shrink -0.25/1.27 (0) | shrink_top -0.29/1.28 (0)  coverage: shrink 0.80, naive-t 0.78 (zero-width 0.01)
+  best of  4, 5 seeds: naive +0.09/0.82 | loso -0.08/1.02 (0) | tt -0.01/0.88 (0) | shrink -0.18/0.93 (0) | shrink_top -0.22/0.96 (0)  coverage: shrink 0.82, naive-t 0.76 (zero-width 0.00)
+  best of  8, 2 seeds: naive +0.26/0.85 | loso -0.14/1.58 (0) | tt +0.23/0.84 (1) | shrink -0.23/1.08 (0) | shrink_top -0.05/1.01 (0)  coverage: shrink 0.88
+  best of  8, 3 seeds: naive +0.18/0.69 | loso -0.07/1.09 (0) | tt +0.14/0.68 (1) | shrink -0.15/0.77 (0) | shrink_top -0.08/0.79 (0)  coverage: shrink 0.92, naive-t 0.79 (zero-width 0.00)
+  best of  8, 5 seeds: naive +0.13/0.54 | loso +0.00/0.68 (0) | tt +0.06/0.54 (1) | shrink -0.08/0.58 (0) | shrink_top -0.09/0.62 (0)  coverage: shrink 0.94, naive-t 0.75 (zero-width 0.00)
+  best of 16, 2 seeds: naive +0.20/0.62 | loso -0.15/1.38 (0) | tt +0.17/0.61 (1) | shrink -0.24/0.78 (0) | shrink_top -0.12/0.76 (0)  coverage: shrink 0.97
+  best of 16, 3 seeds: naive +0.15/0.51 | loso -0.05/0.90 (0) | tt +0.11/0.50 (1) | shrink -0.15/0.57 (0) | shrink_top -0.14/0.65 (0)  coverage: shrink 0.97, naive-t 0.79 (zero-width 0.00)
+  best of 16, 5 seeds: naive +0.11/0.38 | loso -0.02/0.58 (0) | tt +0.05/0.37 (1) | shrink -0.08/0.40 (0) | shrink_top -0.14/0.48 (0)  coverage: shrink 0.98, naive-t 0.74 (zero-width 0.00)
+  best of 64, 2 seeds: naive +0.17/0.45 | loso -0.04/0.88 (0) | tt +0.14/0.44 (1) | shrink -0.27/0.54 (0) | shrink_top -0.11/0.48 (0)  coverage: shrink 0.99
+  best of 64, 3 seeds: naive +0.16/0.49 | loso +0.01/0.70 (0) | tt +0.12/0.48 (1) | shrink -0.14/0.50 (0) | shrink_top -0.11/0.52 (0)  coverage: shrink 0.99, naive-t 0.72 (zero-width 0.00)
+  best of 64, 5 seeds: naive +0.12/0.44 | loso +0.02/0.55 (0) | tt +0.06/0.42 (1) | shrink -0.06/0.42 (1) | shrink_top -0.14/0.47 (0)  coverage: shrink 0.98, naive-t 0.72 (zero-width 0.00)

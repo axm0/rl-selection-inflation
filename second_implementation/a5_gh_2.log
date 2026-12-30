@@ -1,0 +1,6 @@
+ 2 dqn_cc_mountain_car                cov k8n5 with 0.917 without 0.806 | normal 0.923 0.938 | pooled rmse (16,2,11) 0.658 (8,4,11) 0.581  t=7s
+ 6 ppo_brax_halfcheetah               cov k8n5 with 0.929 without 0.930 | normal 0.937 0.938 | pooled rmse (16,2,11) 0.210 (8,4,11) 0.191  t=12s
+10 ppo_cc_mountain_car                cov k8n5 with 0.895 without 0.754 | normal 0.912 0.938 | pooled rmse (16,2,11) 0.874 (8,4,11) 0.705  t=18s
+14 ppo_xland_four_rooms               cov k8n5 with 0.940 without 0.938 | normal 0.934 0.938 | pooled rmse (16,2,11) 0.485 (8,4,11) 0.449  t=24s
+18 sac_cc_pendulum                    cov k8n5 with 0.875 without 0.902 | normal 0.937 0.938 | pooled rmse (16,2,11) 0.161 (8,4,11) 0.201  t=31s
+done 31 s

@@ -1,0 +1,56 @@
+
+## 7 degrees of freedom: cells of six with a Holm-adjusted p below 0.05, by family (adjusted p, smallest to largest)
+
+| Difference | interval excludes zero | family of 30, Q4 against 0.95 | family of 30, Q4 against the baseline | family of 36: every test run |
+|---|---|---|---|---|
+| Q1 error: fresh at m = n against search-time | 6 | 0 of 6 (0.0687, 0.0802, 0.1027, 0.1048, 0.1605, 0.1766) | 0 of 6 (0.0687, 0.0802, 0.1027, 0.1048, 0.1605, 0.1766) | 0 of 6 (0.0687, 0.0802, 0.1027, 0.1048, 0.1605, 0.1766) |
+| Q2 error: pooled against search-time | 6 | 6 of 6 (0.0001, 0.0002, 0.0012, 0.0013, 0.0051, 0.0052) | 6 of 6 (0.0001, 0.0002, 0.0012, 0.0013, 0.0051, 0.0052) | 6 of 6 (0.0002, 0.0002, 0.0015, 0.0016, 0.0064, 0.0066) |
+| Q3 error: pooled against fresh | 6 | 6 of 6 (0.0004, 0.0010, 0.0051, 0.0103, 0.0219, 0.0355) | 6 of 6 (0.0004, 0.0010, 0.0051, 0.0103, 0.0239, 0.0402) | 6 of 6 (0.0005, 0.0012, 0.0064, 0.0133, 0.0288, 0.0449) |
+| Q4 coverage without selection against the nominal 0.95 | 6 | 6 of 6 (0.0187, 0.0219, 0.0303, 0.0349, 0.0449, 0.0496) | not in this family | 4 of 6 (0.0243, 0.0288, 0.0375, 0.0436, 0.0514, 0.0573) |
+| Q4b coverage without selection against the normal baseline | 6 | not in this family | 4 of 6 (0.0258, 0.0288, 0.0408, 0.0444, 0.0619, 0.0664) | 3 of 6 (0.0312, 0.0352, 0.0459, 0.0503, 0.0619, 0.0664) |
+| Q5 coverage with against without selection | 0 | 0 of 6 (1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000) | 0 of 6 (1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000) | 0 of 6 (1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000) |
+
+## 7 degrees of freedom: the model's mean coverage without selection and its shortfall against the normal baseline (the tested quantity)
+
+| Search | Seeds | model mean coverage | normal baseline | shortfall, points [95% interval] | raw p | Holm p in the family of 36 |
+|---|---|---|---|---|---|---|
+| best of 4 | 3 | 0.787 | 0.9454 | 15.9 [8.6, 23.2] | 0.0014 | 0.0312 |
+| best of 4 | 5 | 0.817 | 0.9381 | 12.2 [6.4, 17.9] | 0.0016 | 0.0352 |
+| best of 8 | 3 | 0.786 | 0.9454 | 15.9 [7.7, 24.2] | 0.0025 | 0.0459 |
+| best of 8 | 5 | 0.814 | 0.9381 | 12.4 [5.8, 18.9] | 0.0030 | 0.0503 |
+| best of 16 | 3 | 0.784 | 0.9454 | 16.1 [6.9, 25.4] | 0.0044 | 0.0619 |
+| best of 16 | 5 | 0.810 | 0.9381 | 12.8 [5.3, 20.4] | 0.0051 | 0.0664 |
+
+shortfall of the model mean against the baseline: 12.2 to 16.1 points; model mean coverage 0.784 to 0.817
+
+## 9 degrees of freedom: cells of six with a Holm-adjusted p below 0.05, by family (adjusted p, smallest to largest)
+
+| Difference | interval excludes zero | family of 30, Q4 against 0.95 | family of 30, Q4 against the baseline | family of 36: every test run |
+|---|---|---|---|---|
+| Q1 error: fresh at m = n against search-time | 6 | 1 of 6 (0.0419, 0.0511, 0.0694, 0.0723, 0.1205, 0.1369) | 1 of 6 (0.0419, 0.0511, 0.0694, 0.0723, 0.1205, 0.1369) | 1 of 6 (0.0419, 0.0511, 0.0694, 0.0723, 0.1205, 0.1369) |
+| Q2 error: pooled against search-time | 6 | 6 of 6 (0.0000, 0.0000, 0.0002, 0.0003, 0.0015, 0.0016) | 6 of 6 (0.0000, 0.0000, 0.0002, 0.0003, 0.0015, 0.0016) | 6 of 6 (0.0000, 0.0000, 0.0003, 0.0003, 0.0019, 0.0020) |
+| Q3 error: pooled against fresh | 6 | 6 of 6 (0.0001, 0.0002, 0.0015, 0.0038, 0.0097, 0.0182) | 6 of 6 (0.0001, 0.0002, 0.0015, 0.0038, 0.0107, 0.0207) | 6 of 6 (0.0001, 0.0002, 0.0019, 0.0048, 0.0128, 0.0231) |
+| Q4 coverage without selection against the nominal 0.95 | 6 | 6 of 6 (0.0079, 0.0097, 0.0147, 0.0177, 0.0246, 0.0281) | not in this family | 6 of 6 (0.0103, 0.0127, 0.0182, 0.0221, 0.0281, 0.0324) |
+| Q4b coverage without selection against the normal baseline | 6 | not in this family | 6 of 6 (0.0118, 0.0137, 0.0213, 0.0239, 0.0360, 0.0397) | 6 of 6 (0.0143, 0.0167, 0.0239, 0.0270, 0.0360, 0.0397) |
+| Q5 coverage with against without selection | 0 | 0 of 6 (1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000) | 0 of 6 (1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000) | 0 of 6 (1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000) |
+
+## Table A2, the two columns that are not the 7-d.f. model: cells of six whose interval excludes zero
+
+| Difference | environment bootstrap of the median | algorithm as a second random effect (bootstrap-t) |
+|---|---|---|
+| Q1 error: fresh at m = n against search-time | 6 | 2 |
+| Q2 error: pooled against search-time | 6 | 6 |
+| Q3 error: pooled against fresh | 6 | 5 |
+| Q4 coverage without selection against the nominal 0.95 | 6 | 6 |
+| Q4b coverage without selection against the normal baseline | 6 | 6 |
+| Q5 coverage with against without selection | 1 | 0 |
+
+## What paper_v9 prints: the family of 36 on 7 degrees of freedom
+
+Q1 error: fresh at m = n against search-time: 0 of 6 below 0.05; adjusted p 0.0687 to 0.1766; cells in that order: 16|5, 16|3, 8|5, 8|3, 4|5, 4|3
+Q2 error: pooled against search-time: 6 of 6 below 0.05; adjusted p 0.0002 to 0.0066; cells in that order: 4|5, 4|3, 8|5, 8|3, 16|5, 16|3
+Q3 error: pooled against fresh: 6 of 6 below 0.05; adjusted p 0.0005 to 0.0449; cells in that order: 4|5, 4|3, 8|5, 8|3, 16|5, 16|3
+Q4b coverage without selection against the normal baseline: 3 of 6 below 0.05; adjusted p 0.0312 to 0.0664; cells in that order: 4|3, 4|5, 8|3, 8|5, 16|3, 16|5
+Q4 coverage without selection against the nominal 0.95: 4 of 6 below 0.05; adjusted p 0.0243 to 0.0573; cells in that order: 4|5, 4|3, 8|5, 8|3, 16|5, 16|3
+Q5 coverage with against without selection: 0 of 6 below 0.05; adjusted p 1.0000 to 1.0000; cells in that order: 4|3, 4|5, 8|3, 8|5, 16|3, 16|5
+on 9 degrees of freedom, family of 36: Q1 1 of 6 (0.0419 to 0.1369); Q2 6 of 6 (0.0000 to 0.0020); Q3 6 of 6 (0.0001 to 0.0231); Q4b 6 of 6 (0.0143 to 0.0397); Q4 6 of 6 (0.0103 to 0.0324); Q5 0 of 6 (1.0000 to 1.0000)

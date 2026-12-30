@@ -1,0 +1,306 @@
+rev6_reporting.py  numpy 2.5.5; RL-2; 40 x 250 = 10000 seed permutations per landscape; truth = 30 seeds everywhere; ties uniformly random, seeded; draw of k integrated out
+computed at 249s
+
+## D1. RL-2: bias of the naive report, and root-mean-square error of the naive, fresh and pooled reports, in gaps (per-repetition 95th percentile - median of the truth means; the draft's Table 4 unit). Median over 19 landscapes.
+
+| Search | Seeds | naive bias | naive RMSE (quartiles) | fresh m=3 | fresh m=5 | fresh m=10 | fresh m=15 | pooled m=3 | pooled m=5 | pooled m=10 | pooled m=15 | truth noise (RMS) | largest |median fresh bias| | pooled bias, m=3 / m=15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | +0.143 | 0.385 (0.217 to 0.741) | 0.371 | 0.296 | 0.224 | 0.194 | 0.279 | 0.247 | 0.205 | 0.184 | 0.112 | 0.000 | +0.071 / +0.024 |
+| best of 4 | 5 | +0.095 | 0.305 (0.171 to 0.548) | 0.375 | 0.299 | 0.226 | 0.196 | 0.249 | 0.228 | 0.196 | 0.179 | 0.113 | 0.000 | +0.059 / +0.023 |
+| best of 8 | 3 | +0.170 | 0.392 (0.231 to 0.855) | 0.361 | 0.288 | 0.218 | 0.188 | 0.277 | 0.244 | 0.201 | 0.180 | 0.109 | 0.000 | +0.085 / +0.028 |
+| best of 8 | 5 | +0.115 | 0.308 (0.181 to 0.621) | 0.367 | 0.293 | 0.221 | 0.192 | 0.248 | 0.226 | 0.194 | 0.177 | 0.111 | 0.000 | +0.072 / +0.029 |
+| best of 16 | 3 | +0.270 | 0.443 (0.212 to 0.976) | 0.396 | 0.316 | 0.239 | 0.207 | 0.309 | 0.271 | 0.222 | 0.198 | 0.119 | 0.000 | +0.135 / +0.045 |
+| best of 16 | 5 | +0.185 | 0.342 (0.154 to 0.700) | 0.401 | 0.320 | 0.241 | 0.209 | 0.274 | 0.249 | 0.213 | 0.194 | 0.121 | 0.000 | +0.116 / +0.046 |
+
+## D1. RL-2: bias of the naive report, and root-mean-square error of the naive, fresh and pooled reports, in pooled seed SDs (the draft's Table 3b unit). Median over 19 landscapes.
+
+| Search | Seeds | naive bias | naive RMSE (quartiles) | fresh m=3 | fresh m=5 | fresh m=10 | fresh m=15 | pooled m=3 | pooled m=5 | pooled m=10 | pooled m=15 | truth noise (RMS) | largest |median fresh bias| | pooled bias, m=3 / m=15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | +0.226 | 0.800 (0.604 to 0.941) | 0.638 | 0.509 | 0.385 | 0.333 | 0.568 | 0.497 | 0.402 | 0.345 | 0.192 | 0.000 | +0.112 / +0.037 |
+| best of 4 | 5 | +0.161 | 0.634 (0.449 to 0.754) | 0.698 | 0.558 | 0.423 | 0.366 | 0.511 | 0.464 | 0.396 | 0.359 | 0.211 | 0.000 | +0.100 / +0.040 |
+| best of 8 | 3 | +0.390 | 0.881 (0.650 to 1.064) | 0.741 | 0.588 | 0.447 | 0.388 | 0.606 | 0.526 | 0.425 | 0.376 | 0.222 | 0.000 | +0.195 / +0.065 |
+| best of 8 | 5 | +0.270 | 0.673 (0.490 to 0.846) | 0.747 | 0.596 | 0.450 | 0.390 | 0.527 | 0.475 | 0.403 | 0.364 | 0.225 | 0.000 | +0.169 / +0.067 |
+| best of 16 | 3 | +0.548 | 1.020 (0.674 to 1.157) | 0.864 | 0.690 | 0.520 | 0.450 | 0.696 | 0.600 | 0.485 | 0.434 | 0.260 | 0.000 | +0.274 / +0.092 |
+| best of 16 | 5 | +0.340 | 0.805 (0.516 to 0.889) | 0.835 | 0.666 | 0.503 | 0.436 | 0.616 | 0.551 | 0.461 | 0.414 | 0.252 | 0.001 | +0.213 / +0.086 |
+
+## D1. RL-2: bias of the naive report, and root-mean-square error of the naive, fresh and pooled reports, in unit (i): the winner's own seed SD on the truth seeds. Median over 19 landscapes.
+
+| Search | Seeds | naive bias | naive RMSE (quartiles) | fresh m=3 | fresh m=5 | fresh m=10 | fresh m=15 | pooled m=3 | pooled m=5 | pooled m=10 | pooled m=15 | truth noise (RMS) | largest |median fresh bias| | pooled bias, m=3 / m=15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | +0.251 | 0.840 (0.692 to 1.018) | 0.743 | 0.593 | 0.448 | 0.388 | 0.585 | 0.512 | 0.418 | 0.372 | 0.224 | 0.000 | +0.125 / +0.042 |
+| best of 4 | 5 | +0.164 | 0.646 (0.561 to 0.814) | 0.752 | 0.599 | 0.453 | 0.392 | 0.522 | 0.475 | 0.402 | 0.364 | 0.226 | 0.000 | +0.102 / +0.041 |
+| best of 8 | 3 | +0.390 | 0.819 (0.719 to 1.057) | 0.722 | 0.576 | 0.435 | 0.377 | 0.571 | 0.496 | 0.406 | 0.364 | 0.218 | 0.000 | +0.195 / +0.065 |
+| best of 8 | 5 | +0.279 | 0.637 (0.562 to 0.843) | 0.719 | 0.574 | 0.434 | 0.376 | 0.502 | 0.454 | 0.387 | 0.351 | 0.217 | 0.001 | +0.174 / +0.070 |
+| best of 16 | 3 | +0.471 | 0.803 (0.711 to 1.080) | 0.709 | 0.565 | 0.428 | 0.370 | 0.544 | 0.477 | 0.393 | 0.352 | 0.214 | 0.000 | +0.235 / +0.078 |
+| best of 16 | 5 | +0.320 | 0.642 (0.558 to 0.968) | 0.725 | 0.578 | 0.437 | 0.378 | 0.501 | 0.443 | 0.376 | 0.344 | 0.218 | 0.001 | +0.200 / +0.080 |
+
+## D1. RL-2: bias of the naive report, and root-mean-square error of the naive, fresh and pooled reports, in unit (ii): the standard error computed from the winner's n selection seeds. Median over 19 landscapes.
+
+| Search | Seeds | naive bias | naive RMSE (quartiles) | fresh m=3 | fresh m=5 | fresh m=10 | fresh m=15 | pooled m=3 | pooled m=5 | pooled m=10 | pooled m=15 | truth noise (RMS) | largest |median fresh bias| | pooled bias, m=3 / m=15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | +0.488 | 1.864 (1.321 to 2.739) | 1.824 | 1.456 | 1.099 | 0.952 | 1.360 | 1.206 | 1.001 | 0.896 | 0.550 | 0.000 | +0.244 / +0.081 |
+| best of 4 | 5 | +0.382 | 1.695 (1.272 to 2.202) | 2.100 | 1.674 | 1.262 | 1.092 | 1.401 | 1.280 | 1.099 | 1.001 | 0.631 | 0.001 | +0.238 / +0.095 |
+| best of 8 | 3 | +0.747 | 1.618 (1.377 to 4.622) | 1.434 | 1.144 | 0.864 | 0.747 | 1.182 | 1.048 | 0.871 | 0.779 | 0.432 | 0.001 | +0.373 / +0.128 |
+| best of 8 | 5 | +0.586 | 1.522 (1.290 to 3.703) | 1.753 | 1.397 | 1.056 | 0.914 | 1.206 | 1.108 | 0.957 | 0.875 | 0.528 | 0.001 | +0.367 / +0.147 |
+| best of 16 | 3 | +1.014 | 2.085 (1.324 to 12.472) | 1.682 | 1.342 | 1.013 | 0.878 | 1.387 | 1.197 | 0.965 | 0.853 | 0.507 | 0.000 | +0.508 / +0.169 |
+| best of 16 | 5 | +0.824 | 1.716 (1.249 to 5.879) | 1.771 | 1.412 | 1.067 | 0.924 | 1.313 | 1.173 | 0.979 | 0.878 | 0.534 | 0.002 | +0.515 / +0.206 |
+
+Unit (ii) is degenerate where the winner's selection seeds are often identical (error bar of zero): landscapes with a zero standard error in more than 5% of searches, per cell: k=4 n=3: 9; k=4 n=5: 7; k=8 n=3: 7; k=8 n=5: 5; k=16 n=3: 5; k=16 n=5: 5. Medians without them:
+| Search | Seeds | landscapes kept | naive bias | naive RMSE | fresh m=3 | fresh m=5 | fresh m=10 | fresh m=15 | pooled m=3 | pooled m=5 | pooled m=10 | pooled m=15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | 10 | +0.560 | 2.080 | 2.006 | 1.602 | 1.209 | 1.046 | 1.507 | 1.334 | 1.106 | 0.990 |
+| best of 4 | 5 | 12 | +0.417 | 1.647 | 1.947 | 1.552 | 1.171 | 1.014 | 1.324 | 1.204 | 1.030 | 0.935 |
+| best of 8 | 3 | 12 | +0.730 | 1.617 | 1.361 | 1.084 | 0.820 | 0.711 | 1.136 | 0.998 | 0.818 | 0.728 |
+| best of 8 | 5 | 14 | +0.574 | 1.409 | 1.605 | 1.279 | 0.966 | 0.837 | 1.129 | 1.018 | 0.861 | 0.778 |
+| best of 16 | 3 | 14 | +0.901 | 1.801 | 1.343 | 1.071 | 0.810 | 0.700 | 1.104 | 0.923 | 0.748 | 0.667 |
+| best of 16 | 5 | 14 | +0.751 | 1.562 | 1.586 | 1.266 | 0.956 | 0.828 | 1.147 | 1.006 | 0.848 | 0.766 |
+
+## D1. NORMAL DATA, same code (synthetic landscapes at each landscape's reliability): bias of the naive report, and root-mean-square error of the naive, fresh and pooled reports, in gaps (per-repetition 95th percentile - median of the truth means; the draft's Table 4 unit). Median over 19 landscapes.
+
+| Search | Seeds | naive bias | naive RMSE (quartiles) | fresh m=3 | fresh m=5 | fresh m=10 | fresh m=15 | pooled m=3 | pooled m=5 | pooled m=10 | pooled m=15 | truth noise (RMS) | largest |median fresh bias| | pooled bias, m=3 / m=15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | +0.158 | 0.359 (0.208 to 0.458) | 0.341 | 0.272 | 0.205 | 0.178 | 0.258 | 0.228 | 0.189 | 0.169 | 0.103 | 0.000 | +0.079 / +0.026 |
+| best of 4 | 5 | +0.100 | 0.281 (0.164 to 0.357) | 0.341 | 0.272 | 0.206 | 0.178 | 0.228 | 0.209 | 0.180 | 0.164 | 0.103 | 0.000 | +0.062 / +0.025 |
+| best of 8 | 3 | +0.219 | 0.386 (0.215 to 0.504) | 0.341 | 0.272 | 0.206 | 0.178 | 0.268 | 0.234 | 0.192 | 0.171 | 0.103 | 0.000 | +0.109 / +0.037 |
+| best of 8 | 5 | +0.138 | 0.295 (0.168 to 0.381) | 0.341 | 0.272 | 0.206 | 0.178 | 0.235 | 0.214 | 0.182 | 0.165 | 0.103 | 0.000 | +0.086 / +0.035 |
+| best of 16 | 3 | +0.271 | 0.416 (0.223 to 0.554) | 0.341 | 0.272 | 0.206 | 0.178 | 0.279 | 0.241 | 0.195 | 0.173 | 0.103 | 0.000 | +0.135 / +0.046 |
+| best of 16 | 5 | +0.171 | 0.311 (0.172 to 0.409) | 0.341 | 0.272 | 0.206 | 0.178 | 0.243 | 0.219 | 0.185 | 0.167 | 0.103 | 0.000 | +0.107 / +0.043 |
+
+## D1. NORMAL DATA, same code (synthetic landscapes at each landscape's reliability): bias of the naive report, and root-mean-square error of the naive, fresh and pooled reports, in pooled seed SDs (the draft's Table 3b unit). Median over 19 landscapes.
+
+| Search | Seeds | naive bias | naive RMSE (quartiles) | fresh m=3 | fresh m=5 | fresh m=10 | fresh m=15 | pooled m=3 | pooled m=5 | pooled m=10 | pooled m=15 | truth noise (RMS) | largest |median fresh bias| | pooled bias, m=3 / m=15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | +0.281 | 0.638 (0.619 to 0.652) | 0.606 | 0.483 | 0.365 | 0.316 | 0.458 | 0.405 | 0.335 | 0.300 | 0.183 | 0.000 | +0.141 / +0.047 |
+| best of 4 | 5 | +0.177 | 0.500 (0.489 to 0.507) | 0.606 | 0.483 | 0.365 | 0.316 | 0.406 | 0.371 | 0.319 | 0.291 | 0.183 | 0.000 | +0.110 / +0.044 |
+| best of 8 | 3 | +0.388 | 0.686 (0.639 to 0.716) | 0.606 | 0.483 | 0.365 | 0.316 | 0.475 | 0.416 | 0.341 | 0.303 | 0.183 | 0.000 | +0.194 / +0.065 |
+| best of 8 | 5 | +0.244 | 0.524 (0.499 to 0.542) | 0.606 | 0.483 | 0.365 | 0.316 | 0.418 | 0.379 | 0.324 | 0.293 | 0.183 | 0.000 | +0.153 / +0.061 |
+| best of 16 | 3 | +0.481 | 0.739 (0.663 to 0.785) | 0.606 | 0.483 | 0.365 | 0.316 | 0.495 | 0.429 | 0.347 | 0.307 | 0.183 | 0.000 | +0.241 / +0.081 |
+| best of 16 | 5 | +0.303 | 0.552 (0.511 to 0.580) | 0.606 | 0.483 | 0.365 | 0.317 | 0.432 | 0.389 | 0.329 | 0.297 | 0.183 | 0.000 | +0.190 / +0.076 |
+
+## D1. NORMAL DATA, same code (synthetic landscapes at each landscape's reliability): bias of the naive report, and root-mean-square error of the naive, fresh and pooled reports, in unit (i): the winner's own seed SD on the truth seeds. Median over 19 landscapes.
+
+| Search | Seeds | naive bias | naive RMSE (quartiles) | fresh m=3 | fresh m=5 | fresh m=10 | fresh m=15 | pooled m=3 | pooled m=5 | pooled m=10 | pooled m=15 | truth noise (RMS) | largest |median fresh bias| | pooled bias, m=3 / m=15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | +0.283 | 0.644 (0.624 to 0.657) | 0.611 | 0.487 | 0.368 | 0.319 | 0.462 | 0.408 | 0.338 | 0.303 | 0.184 | 0.000 | +0.142 / +0.047 |
+| best of 4 | 5 | +0.178 | 0.504 (0.493 to 0.511) | 0.611 | 0.487 | 0.368 | 0.319 | 0.409 | 0.374 | 0.322 | 0.293 | 0.184 | 0.000 | +0.111 / +0.045 |
+| best of 8 | 3 | +0.391 | 0.691 (0.645 to 0.721) | 0.611 | 0.487 | 0.368 | 0.319 | 0.479 | 0.419 | 0.343 | 0.306 | 0.184 | 0.000 | +0.196 / +0.065 |
+| best of 8 | 5 | +0.246 | 0.528 (0.503 to 0.545) | 0.611 | 0.487 | 0.368 | 0.319 | 0.421 | 0.382 | 0.326 | 0.296 | 0.184 | 0.000 | +0.154 / +0.062 |
+| best of 16 | 3 | +0.484 | 0.744 (0.669 to 0.790) | 0.611 | 0.487 | 0.368 | 0.319 | 0.498 | 0.432 | 0.349 | 0.309 | 0.184 | 0.000 | +0.242 / +0.081 |
+| best of 16 | 5 | +0.305 | 0.556 (0.515 to 0.583) | 0.611 | 0.487 | 0.368 | 0.319 | 0.435 | 0.392 | 0.331 | 0.299 | 0.184 | 0.000 | +0.191 / +0.077 |
+
+## D1. NORMAL DATA, same code (synthetic landscapes at each landscape's reliability): bias of the naive report, and root-mean-square error of the naive, fresh and pooled reports, in unit (ii): the standard error computed from the winner's n selection seeds. Median over 19 landscapes.
+
+| Search | Seeds | naive bias | naive RMSE (quartiles) | fresh m=3 | fresh m=5 | fresh m=10 | fresh m=15 | pooled m=3 | pooled m=5 | pooled m=10 | pooled m=15 | truth noise (RMS) | largest |median fresh bias| | pooled bias, m=3 / m=15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | +0.549 | 1.247 (1.209 to 1.274) | 1.184 | 0.945 | 0.714 | 0.618 | 0.895 | 0.791 | 0.655 | 0.586 | 0.357 | 0.001 | +0.275 / +0.092 |
+| best of 4 | 5 | +0.420 | 1.188 (1.164 to 1.206) | 1.441 | 1.149 | 0.869 | 0.752 | 0.965 | 0.882 | 0.759 | 0.691 | 0.434 | 0.000 | +0.262 / +0.105 |
+| best of 8 | 3 | +0.758 | 1.339 (1.249 to 1.399) | 1.184 | 0.945 | 0.714 | 0.618 | 0.928 | 0.812 | 0.665 | 0.592 | 0.357 | 0.000 | +0.379 / +0.127 |
+| best of 8 | 5 | +0.581 | 1.245 (1.187 to 1.288) | 1.441 | 1.149 | 0.869 | 0.752 | 0.993 | 0.901 | 0.770 | 0.697 | 0.434 | 0.000 | +0.363 / +0.146 |
+| best of 16 | 3 | +0.939 | 1.442 (1.297 to 1.533) | 1.184 | 0.945 | 0.714 | 0.619 | 0.966 | 0.837 | 0.677 | 0.599 | 0.357 | 0.000 | +0.470 / +0.157 |
+| best of 16 | 5 | +0.719 | 1.311 (1.215 to 1.376) | 1.441 | 1.150 | 0.869 | 0.753 | 1.026 | 0.925 | 0.782 | 0.705 | 0.434 | 0.000 | +0.450 / +0.181 |
+
+Monte Carlo s.e. of one landscape's RMSE, pooled seed SDs: median 0.0006, max 0.0065; in gaps: median 0.0004.
+
+## D2. RL-2: landscapes of 19 in which the first report has the lower root-mean-square error [exact binomial 95% interval for the proportion]; in round brackets the landscapes whose difference is within 2 Monte Carlo s.e. of zero
+
+| Search | Seeds n | Fresh m | fresh beats naive | pooled beats naive | pooled beats fresh | fresh beats naive when errors are divided by each repetition's gap (the draft's count) |
+|---|---|---|---|---|---|---|
+| best of 4 | 3 | 3 | 16 of 19 [0.60, 0.97] (1) | 19 of 19 [0.82, 1.00] (0) | 18 of 19 [0.74, 1.00] (0) | 16 |
+| best of 4 | 3 | 5 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 18 of 19 [0.74, 1.00] (0) | 19 |
+| best of 4 | 3 | 10 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 18 of 19 [0.74, 1.00] (0) | 19 |
+| best of 4 | 3 | 15 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 18 of 19 [0.74, 1.00] (0) | 19 |
+| best of 4 | 5 | 3 | 1 of 19 [0.00, 0.26] (0) | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 1 |
+| best of 4 | 5 | 5 | 16 of 19 [0.60, 0.97] (2) | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 16 |
+| best of 4 | 5 | 10 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 |
+| best of 4 | 5 | 15 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 18 of 19 [0.74, 1.00] (0) | 19 |
+| best of 8 | 3 | 3 | 16 of 19 [0.60, 0.97] (0) | 19 of 19 [0.82, 1.00] (0) | 18 of 19 [0.74, 1.00] (0) | 16 |
+| best of 8 | 3 | 5 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 18 of 19 [0.74, 1.00] (0) | 19 |
+| best of 8 | 3 | 10 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 17 of 19 [0.67, 0.99] (0) | 19 |
+| best of 8 | 3 | 15 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 17 of 19 [0.67, 0.99] (0) | 19 |
+| best of 8 | 5 | 3 | 2 of 19 [0.01, 0.33] (0) | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 2 |
+| best of 8 | 5 | 5 | 16 of 19 [0.60, 0.97] (1) | 19 of 19 [0.82, 1.00] (0) | 18 of 19 [0.74, 1.00] (1) | 16 |
+| best of 8 | 5 | 10 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 17 of 19 [0.67, 0.99] (1) | 19 |
+| best of 8 | 5 | 15 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 17 of 19 [0.67, 0.99] (0) | 19 |
+| best of 16 | 3 | 3 | 16 of 19 [0.60, 0.97] (1) | 19 of 19 [0.82, 1.00] (0) | 18 of 19 [0.74, 1.00] (0) | 16 |
+| best of 16 | 3 | 5 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 17 of 19 [0.67, 0.99] (0) | 19 |
+| best of 16 | 3 | 10 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 17 of 19 [0.67, 0.99] (0) | 19 |
+| best of 16 | 3 | 15 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 17 of 19 [0.67, 0.99] (0) | 19 |
+| best of 16 | 5 | 3 | 3 of 19 [0.03, 0.40] (0) | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 3 |
+| best of 16 | 5 | 5 | 16 of 19 [0.60, 0.97] (0) | 19 of 19 [0.82, 1.00] (0) | 17 of 19 [0.67, 0.99] (0) | 16 |
+| best of 16 | 5 | 10 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 17 of 19 [0.67, 0.99] (0) | 19 |
+| best of 16 | 5 | 15 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 17 of 19 [0.67, 0.99] (0) | 19 |
+
+## D2. NORMAL DATA: landscapes of 19 in which the first report has the lower root-mean-square error [exact binomial 95% interval for the proportion]; in round brackets the landscapes whose difference is within 2 Monte Carlo s.e. of zero
+
+| Search | Seeds n | Fresh m | fresh beats naive | pooled beats naive | pooled beats fresh | fresh beats naive when errors are divided by each repetition's gap (the draft's count) |
+|---|---|---|---|---|---|---|
+| best of 4 | 3 | 3 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 |
+| best of 4 | 3 | 5 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 |
+| best of 4 | 3 | 10 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 |
+| best of 4 | 3 | 15 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 |
+| best of 4 | 5 | 3 | 0 of 19 [0.00, 0.18] (0) | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 0 |
+| best of 4 | 5 | 5 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 |
+| best of 4 | 5 | 10 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 |
+| best of 4 | 5 | 15 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 |
+| best of 8 | 3 | 3 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 |
+| best of 8 | 3 | 5 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 |
+| best of 8 | 3 | 10 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 |
+| best of 8 | 3 | 15 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 18 of 19 [0.74, 1.00] (1) | 19 |
+| best of 8 | 5 | 3 | 1 of 19 [0.00, 0.26] (0) | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 1 |
+| best of 8 | 5 | 5 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 |
+| best of 8 | 5 | 10 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 |
+| best of 8 | 5 | 15 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 |
+| best of 16 | 3 | 3 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 18 of 19 [0.74, 1.00] (0) | 19 |
+| best of 16 | 3 | 5 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 18 of 19 [0.74, 1.00] (0) | 19 |
+| best of 16 | 3 | 10 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 18 of 19 [0.74, 1.00] (0) | 19 |
+| best of 16 | 3 | 15 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 17 of 19 [0.67, 0.99] (1) | 19 |
+| best of 16 | 5 | 3 | 2 of 19 [0.01, 0.33] (0) | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 2 |
+| best of 16 | 5 | 5 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 19 |
+| best of 16 | 5 | 10 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 18 of 19 [0.74, 1.00] (0) | 19 |
+| best of 16 | 5 | 15 | 19 of 19 [0.82, 1.00] (0) | 19 of 19 [0.82, 1.00] (0) | 18 of 19 [0.74, 1.00] (0) | 19 |
+
+## D3. Coverage of nominal 95% Student-t intervals against the 30-seed truth mean. 'with selection' = the winner's n selection seeds; 'without' = n further seeds of the same winner. Paired per landscape.
+
+
+RL-2
+
+| Search | Seeds | with selection: median (min to max) | without selection: median (min to max) | paired difference, median [environments resampled] | landscapes lower with selection [binomial]; sign test | within 2 MC s.e. of zero | zero-width share with / without (medians) | fresh m=3 | fresh m=5 | fresh m=10 | fresh m=15 | pooled m=3 | pooled m=5 | pooled m=10 | pooled m=15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | 0.823 (0.48 to 0.95) | 0.779 (0.61 to 0.93) | -0.002 [-0.067, +0.032] | 10 of 19 [0.29, 0.76]; p = 1.000 | 0 | 0.005 / 0.045 | 0.779 | 0.820 | 0.861 | 0.861 | 0.855 | 0.863 | 0.867 | 0.858 |
+| best of 4 | 5 | 0.864 (0.62 to 0.95) | 0.806 (0.69 to 0.93) | -0.005 [-0.035, +0.024] | 10 of 19 [0.29, 0.76]; p = 1.000 | 0 | 0.001 / 0.018 | 0.768 | 0.806 | 0.852 | 0.855 | 0.873 | 0.875 | 0.866 | 0.860 |
+| best of 8 | 3 | 0.800 (0.26 to 0.95) | 0.758 (0.62 to 0.94) | -0.028 [-0.086, +0.010] | 13 of 19 [0.43, 0.87]; p = 0.167 | 0 | 0.001 / 0.013 | 0.758 | 0.785 | 0.842 | 0.854 | 0.876 | 0.874 | 0.866 | 0.854 |
+| best of 8 | 5 | 0.860 (0.42 to 0.95) | 0.772 (0.69 to 0.94) | -0.024 [-0.056, +0.008] | 13 of 19 [0.43, 0.87]; p = 0.167 | 1 | 0.000 / 0.003 | 0.761 | 0.772 | 0.821 | 0.844 | 0.873 | 0.871 | 0.861 | 0.849 |
+| best of 16 | 3 | 0.712 (0.09 to 0.96) | 0.764 (0.56 to 0.95) | -0.048 [-0.211, -0.002] | 15 of 19 [0.54, 0.94]; p = 0.019 | 1 | 0.000 / 0.024 | 0.764 | 0.794 | 0.842 | 0.848 | 0.840 | 0.869 | 0.873 | 0.860 |
+| best of 16 | 5 | 0.756 (0.22 to 0.96) | 0.786 (0.64 to 0.94) | -0.034 [-0.129, +0.001] | 14 of 19 [0.49, 0.91]; p = 0.064 | 0 | 0.000 / 0.005 | 0.767 | 0.786 | 0.819 | 0.842 | 0.844 | 0.858 | 0.864 | 0.855 |
+
+NORMAL DATA
+
+| Search | Seeds | with selection: median (min to max) | without selection: median (min to max) | paired difference, median [environments resampled] | landscapes lower with selection [binomial]; sign test | within 2 MC s.e. of zero | zero-width share with / without (medians) | fresh m=3 | fresh m=5 | fresh m=10 | fresh m=15 | pooled m=3 | pooled m=5 | pooled m=10 | pooled m=15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| best of 4 | 3 | 0.940 (0.92 to 0.94) | 0.945 (0.95 to 0.95) | -0.006 [-0.007, -0.003] | 19 of 19 [0.82, 1.00]; p = 0.000 | 1 | 0.000 / 0.000 | 0.945 | 0.938 | 0.918 | 0.898 | 0.930 | 0.923 | 0.904 | 0.885 |
+| best of 4 | 5 | 0.932 (0.91 to 0.94) | 0.938 (0.94 to 0.94) | -0.006 [-0.008, -0.003] | 19 of 19 [0.82, 1.00]; p = 0.000 | 0 | 0.000 / 0.000 | 0.945 | 0.938 | 0.918 | 0.898 | 0.922 | 0.915 | 0.896 | 0.877 |
+| best of 8 | 3 | 0.931 (0.89 to 0.94) | 0.945 (0.95 to 0.95) | -0.014 [-0.019, -0.007] | 19 of 19 [0.82, 1.00]; p = 0.000 | 0 | 0.000 / 0.000 | 0.945 | 0.938 | 0.918 | 0.898 | 0.924 | 0.919 | 0.902 | 0.883 |
+| best of 8 | 5 | 0.923 (0.86 to 0.94) | 0.938 (0.94 to 0.94) | -0.015 [-0.020, -0.007] | 19 of 19 [0.82, 1.00]; p = 0.000 | 0 | 0.000 / 0.000 | 0.946 | 0.938 | 0.918 | 0.898 | 0.916 | 0.910 | 0.892 | 0.874 |
+| best of 16 | 3 | 0.921 (0.85 to 0.94) | 0.946 (0.94 to 0.95) | -0.024 [-0.031, -0.013] | 19 of 19 [0.82, 1.00]; p = 0.000 | 0 | 0.000 / 0.000 | 0.946 | 0.938 | 0.918 | 0.898 | 0.917 | 0.913 | 0.898 | 0.881 |
+| best of 16 | 5 | 0.912 (0.80 to 0.94) | 0.938 (0.94 to 0.94) | -0.026 [-0.034, -0.013] | 19 of 19 [0.82, 1.00]; p = 0.000 | 0 | 0.000 / 0.000 | 0.946 | 0.938 | 0.918 | 0.898 | 0.908 | 0.903 | 0.888 | 0.871 |
+
+Monte Carlo s.e. of one landscape's coverage: median 0.0005; of a paired difference: 0.0006.
+An exact 95% interval on N normal seeds covers the MEAN OF 30 further seeds (not the true mean) with probability: N=3: 0.945, N=5: 0.938, N=8: 0.926, N=10: 0.918, N=13: 0.906, N=15: 0.898, N=18: 0.886, N=20: 0.879 (the benchmark for the NORMAL DATA rows without selection).
+
+Per landscape, best of 8 on 5 seeds: coverage with selection / without / fresh m = 15; reliability; (RL-2 against its normal twin)
+   ppo_cc_cartpole                    0.418 / 0.694 / 0.807   reliability 0.70   normal twin 0.930 / 0.938 / 0.898
+   sac_cc_continuous_mountain_car     0.693 / 0.709 / 0.764   reliability 0.06   normal twin 0.862 / 0.938 / 0.898
+   ppo_brax_fast                      0.458 / 0.727 / 0.856   reliability 0.39   normal twin 0.915 / 0.938 / 0.898
+   dqn_cc_acrobot                     0.819 / 0.731 / 0.810   reliability 0.52   normal twin 0.922 / 0.938 / 0.898
+   ppo_cc_acrobot                     0.600 / 0.733 / 0.792   reliability 0.49   normal twin 0.921 / 0.939 / 0.898
+   ppo_xland_empty_random             0.667 / 0.752 / 0.779   reliability 0.87   normal twin 0.935 / 0.938 / 0.898
+   ppo_cc_mountain_car                0.895 / 0.754 / 0.844   reliability 0.35   normal twin 0.912 / 0.938 / 0.898
+   sac_brax_fast                      0.546 / 0.766 / 0.833   reliability 0.23   normal twin 0.898 / 0.938 / 0.898
+   ppo_xland_door_key                 0.769 / 0.770 / 0.821   reliability 0.87   normal twin 0.935 / 0.939 / 0.898
+   dqn_xland_empty_random             0.948 / 0.772 / 0.830   reliability 0.46   normal twin 0.918 / 0.938 / 0.898
+   ppo_cc_continuous_mountain_car     0.745 / 0.784 / 0.825   reliability 0.66   normal twin 0.928 / 0.938 / 0.898
+   dqn_cc_mountain_car                0.917 / 0.806 / 0.855   reliability 0.54   normal twin 0.923 / 0.938 / 0.898
+   dqn_cc_cartpole                    0.860 / 0.887 / 0.897   reliability 0.51   normal twin 0.922 / 0.938 / 0.898
+   sac_cc_pendulum                    0.875 / 0.901 / 0.872   reliability 0.94   normal twin 0.936 / 0.938 / 0.898
+   ppo_cc_pendulum                    0.894 / 0.926 / 0.893   reliability 0.38   normal twin 0.913 / 0.938 / 0.899
+   ppo_brax_halfcheetah               0.929 / 0.931 / 0.894   reliability 0.94   normal twin 0.937 / 0.938 / 0.898
+   dqn_xland_four_rooms               0.945 / 0.931 / 0.895   reliability 0.73   normal twin 0.931 / 0.938 / 0.899
+   sac_brax_halfcheetah               0.908 / 0.932 / 0.896   reliability 0.64   normal twin 0.928 / 0.939 / 0.898
+   ppo_xland_four_rooms               0.940 / 0.938 / 0.898   reliability 0.82   normal twin 0.934 / 0.938 / 0.898
+
+## D5. Equal total runs: allocation A minus allocation B, per landscape (pooled report error in pooled seed SDs; quality = (winner's truth - median configuration) / gap; rank = percentile rank of the winner's truth)
+
+| Contrast (A vs B) | pooled report error: median [env. interval]; mean; landscapes | fresh-only error | quality of the selected configuration | rank of the selected configuration |
+|---|---|---|---|---|
+| 43 runs: (16, 2, 11) vs (8, 5, 3), the draft's item 5 | -0.078 [-0.084, -0.063]; mean -0.071 [-0.088, -0.055]; A better in 18 of 19 [0.74, 1.00] (1) | -0.333 [-0.389, -0.205]; mean -0.279 [-0.339, -0.227]; A better in 19 of 19 [0.82, 1.00] (0) | +0.060 [-0.022, +0.185]; mean +0.040 [-0.085, +0.153]; A better in 13 of 19 [0.43, 0.87] (0) | +0.022 [-0.016, +0.045]; mean +0.004 [-0.037, +0.034]; A better in 12 of 19 [0.38, 0.84] (0) |
+| 43 runs: (16, 2, 11) vs (8, 4, 11), equal m | +0.046 [+0.021, +0.079]; mean +0.053 [+0.028, +0.078]; A better in 4 of 19 [0.06, 0.46] (1) | +0.017 [-0.003, +0.045]; mean +0.031 [+0.009, +0.052]; A better in 5 of 19 [0.09, 0.51] (0) | +0.068 [+0.016, +0.191]; mean +0.059 [-0.058, +0.165]; A better in 15 of 19 [0.54, 0.94] (0) | +0.025 [-0.014, +0.052]; mean +0.012 [-0.025, +0.040]; A better in 13 of 19 [0.43, 0.87] (0) |
+| 55 runs: (16, 3, 7) vs (8, 6, 7), equal m | +0.076 [+0.037, +0.140]; mean +0.088 [+0.049, +0.129]; A better in 4 of 19 [0.06, 0.46] (0) | +0.019 [-0.013, +0.057]; mean +0.039 [+0.005, +0.072]; A better in 5 of 19 [0.09, 0.51] (0) | +0.079 [+0.032, +0.196]; mean +0.082 [-0.034, +0.191]; A better in 15 of 19 [0.54, 0.94] (0) | +0.032 [+0.005, +0.052]; mean +0.020 [-0.013, +0.045]; A better in 15 of 19 [0.54, 0.94] (0) |
+| 55 runs: (16, 3, 7) vs (8, 5, 15) | +0.143 [+0.076, +0.209]; mean +0.150 [+0.101, +0.204]; A better in 2 of 19 [0.01, 0.33] (0) | +0.173 [+0.095, +0.212]; mean +0.165 [+0.117, +0.218]; A better in 1 of 19 [0.00, 0.26] (0) | +0.085 [+0.032, +0.197]; mean +0.098 [-0.010, +0.202]; A better in 15 of 19 [0.54, 0.94] (0) | +0.035 [+0.010, +0.053]; mean +0.025 [-0.004, +0.049]; A better in 15 of 19 [0.54, 0.94] (0) |
+In round brackets: landscapes whose difference is within 2 Monte Carlo s.e. of zero. Errors include the noise of the 30-seed truth.
+   43 runs: (16, 2, 11) vs (8, 5, 3), the draft's item 5: bias of the pooled report, A / B, median over landscapes in pooled seed SDs: +0.111 / +0.169
+   43 runs: (16, 2, 11) vs (8, 4, 11), equal m: bias of the pooled report, A / B, median over landscapes in pooled seed SDs: +0.111 / +0.085
+   55 runs: (16, 3, 7) vs (8, 6, 7), equal m: bias of the pooled report, A / B, median over landscapes in pooled seed SDs: +0.166 / +0.107
+   55 runs: (16, 3, 7) vs (8, 5, 15): bias of the pooled report, A / B, median over landscapes in pooled seed SDs: +0.166 / +0.067
+
+## E1. Intervals for D summaries under four resampling schemes (percentile bootstrap, 4,000 resamples): landscapes (19 units), environments (10 clusters; the draft's), domains (3 clusters: brax, cc, xland); and a Student-t interval over the 10 environment means (for the mean)
+
+| Quantity (median over landscapes) | point | landscapes resampled | environments resampled | domains resampled | width relative to landscape resampling: environments / domains | mean of environment means [t interval, 9 d.f.] | environments with a negative / positive mean | intraclass correlation within environments | effective number of landscapes for a mean (Kish) |
+|---|---|---|---|---|---|---|---|---|---|
+| RMSE fresh3 - naive, best of 4 on 3 (pooled seed SDs) | -0.028 | [-0.087, -0.004] | [-0.087, -0.010] | [-0.070, -0.004] | 0.94 / 0.80 | -0.060 [-0.121, +0.001] | 9 / 1 of 10 | 0.28 | 15.0 |
+| RMSE pool3 - naive, best of 4 on 3 (pooled seed SDs) | -0.222 | [-0.248, -0.186] | [-0.248, -0.214] | [-0.248, -0.204] | 0.55 / 0.71 | -0.224 [-0.261, -0.186] | 10 / 0 of 10 | 0.00 | 19.0 |
+| RMSE pool3 - fresh3, best of 4 on 3 (pooled seed SDs) | -0.152 | [-0.224, -0.123] | [-0.224, -0.112] | [-0.224, -0.126] | 1.10 / 0.97 | -0.164 [-0.208, -0.119] | 10 / 0 of 10 | 0.39 | 13.9 |
+| RMSE pool15 - fresh15, best of 4 on 3 (pooled seed SDs) | -0.017 | [-0.024, -0.014] | [-0.024, -0.013] | [-0.024, -0.014] | 1.11 / 1.02 | -0.017 [-0.024, -0.011] | 9 / 1 of 10 | 0.43 | 13.5 |
+| RMSE pool3 - fresh3, best of 8 on 5 (pooled seed SDs) | -0.214 | [-0.310, -0.125] | [-0.332, -0.152] | [-0.332, -0.139] | 0.97 / 1.04 | -0.227 [-0.301, -0.153] | 10 / 0 of 10 | 0.27 | 15.1 |
+| RMSE fresh5 - naive, best of 8 on 5 (pooled seed SDs) | -0.045 | [-0.082, -0.026] | [-0.087, -0.026] | [-0.064, -0.013] | 1.10 / 0.91 | -0.067 [-0.127, -0.008] | 9 / 1 of 10 | 0.22 | 15.7 |
+| RMSE pool5 - naive, best of 8 on 5 (pooled seed SDs) | -0.196 | [-0.205, -0.173] | [-0.207, -0.185] | [-0.205, -0.187] | 0.69 / 0.57 | -0.192 [-0.236, -0.148] | 10 / 0 of 10 | 0.00 | 19.0 |
+| RMSE pool15 - fresh15, best of 8 on 5 (pooled seed SDs) | -0.024 | [-0.040, -0.016] | [-0.043, -0.016] | [-0.043, -0.016] | 1.13 / 1.12 | -0.027 [-0.039, -0.014] | 9 / 1 of 10 | 0.38 | 14.0 |
+| RMSE fresh3 - naive, best of 16 on 3 (pooled seed SDs) | -0.151 | [-0.222, -0.043] | [-0.222, -0.059] | [-0.185, -0.059] | 0.91 / 0.70 | -0.170 [-0.311, -0.029] | 9 / 1 of 10 | 0.16 | 16.6 |
+| RMSE pool3 - naive, best of 16 on 3 (pooled seed SDs) | -0.355 | [-0.387, -0.244] | [-0.392, -0.251] | [-0.361, -0.267] | 0.98 / 0.66 | -0.318 [-0.422, -0.215] | 10 / 0 of 10 | 0.00 | 19.0 |
+| RMSE pool3 - fresh3, best of 16 on 3 (pooled seed SDs) | -0.132 | [-0.209, -0.095] | [-0.235, -0.101] | [-0.235, -0.098] | 1.18 / 1.21 | -0.148 [-0.223, -0.074] | 9 / 1 of 10 | 0.28 | 15.0 |
+| RMSE pool15 - fresh15, best of 16 on 3 (pooled seed SDs) | -0.012 | [-0.023, -0.008] | [-0.024, -0.008] | [-0.024, -0.009] | 1.12 / 1.04 | -0.012 [-0.025, -0.000] | 9 / 1 of 10 | 0.24 | 15.5 |
+| RMSE pool3 - fresh3, best of 16 on 5 (pooled seed SDs) | -0.212 | [-0.286, -0.123] | [-0.339, -0.123] | [-0.339, -0.124] | 1.33 / 1.33 | -0.222 [-0.310, -0.134] | 10 / 0 of 10 | 0.26 | 15.3 |
+| RMSE fresh5 - naive, best of 16 on 5 (pooled seed SDs) | -0.083 | [-0.131, -0.031] | [-0.135, -0.044] | [-0.118, -0.031] | 0.91 / 0.87 | -0.104 [-0.189, -0.019] | 9 / 1 of 10 | 0.18 | 16.3 |
+| RMSE pool5 - naive, best of 16 on 5 (pooled seed SDs) | -0.245 | [-0.255, -0.182] | [-0.256, -0.182] | [-0.250, -0.192] | 1.01 / 0.80 | -0.223 [-0.292, -0.153] | 10 / 0 of 10 | 0.00 | 19.0 |
+| RMSE pool15 - fresh15, best of 16 on 5 (pooled seed SDs) | -0.021 | [-0.036, -0.010] | [-0.043, -0.010] | [-0.043, -0.013] | 1.26 / 1.14 | -0.024 [-0.039, -0.009] | 8 / 2 of 10 | 0.34 | 14.4 |
+| coverage with - without selection, best of 4 on 3 | -0.002 | [-0.067, +0.023] | [-0.067, +0.032] | [-0.090, +0.023] | 1.09 / 1.25 | -0.005 [-0.063, +0.054] | 4 / 6 of 10 | 0.14 | 16.8 |
+| coverage without selection (n = 3 unused seeds), best of 4 | +0.779 | [+0.717, +0.897] | [+0.717, +0.900] | [+0.752, +0.838] | 1.02 / 0.48 | +0.790 [+0.720, +0.860] | 0 / 10 of 10 | 0.75 | 11.1 |
+| coverage with - without selection, best of 8 on 5 | -0.024 | [-0.039, +0.001] | [-0.056, +0.008] | [-0.122, +0.001] | 1.60 / 3.08 | -0.031 [-0.104, +0.042] | 7 / 3 of 10 | 0.35 | 14.3 |
+| coverage without selection (n = 5 unused seeds), best of 8 | +0.772 | [+0.752, +0.901] | [+0.743, +0.928] | [+0.769, +0.848] | 1.24 / 0.53 | +0.811 [+0.752, +0.869] | 0 / 10 of 10 | 0.67 | 11.6 |
+| coverage with - without selection, best of 16 on 3 | -0.048 | [-0.113, -0.002] | [-0.211, -0.002] | [-0.272, -0.002] | 1.89 / 2.44 | -0.095 [-0.234, +0.043] | 7 / 3 of 10 | 0.75 | 11.1 |
+| coverage without selection (n = 3 unused seeds), best of 16 | +0.764 | [+0.696, +0.928] | [+0.696, +0.938] | [+0.744, +0.806] | 1.04 / 0.26 | +0.777 [+0.692, +0.862] | 0 / 10 of 10 | 0.73 | 11.2 |
+| coverage with - without selection, best of 16 on 5 | -0.034 | [-0.094, -0.003] | [-0.129, +0.001] | [-0.216, -0.003] | 1.43 / 2.34 | -0.075 [-0.185, +0.035] | 6 / 4 of 10 | 0.63 | 11.9 |
+| coverage without selection (n = 5 unused seeds), best of 16 | +0.786 | [+0.723, +0.920] | [+0.723, +0.931] | [+0.766, +0.828] | 1.06 / 0.31 | +0.802 [+0.734, +0.870] | 0 / 10 of 10 | 0.51 | 12.8 |
+| equal cost, 43 runs: (16, 2, 11) vs (8, 5, 3), the draft's item 5: q_pool | -0.078 | [-0.089, -0.032] | [-0.084, -0.063] | [-0.081, -0.052] | 0.35 / 0.49 | -0.073 [-0.095, -0.051] | 10 / 0 of 10 | 0.00 | 19.0 |
+| equal cost, 43 runs: (16, 2, 11) vs (8, 5, 3), the draft's item 5: q_fresh | -0.333 | [-0.380, -0.167] | [-0.389, -0.205] | [-0.389, -0.177] | 0.86 / 0.99 | -0.288 [-0.363, -0.214] | 10 / 0 of 10 | 0.00 | 19.0 |
+| equal cost, 43 runs: (16, 2, 11) vs (8, 5, 3), the draft's item 5: quality | +0.060 | [-0.002, +0.162] | [-0.022, +0.185] | [-0.041, +0.157] | 1.26 / 1.21 | +0.048 [-0.093, +0.189] | 3 / 7 of 10 | 0.42 | 13.6 |
+| equal cost, 43 runs: (16, 2, 11) vs (8, 5, 3), the draft's item 5: rank | +0.022 | [-0.016, +0.040] | [-0.016, +0.045] | [-0.021, +0.040] | 1.09 / 1.09 | +0.008 [-0.037, +0.053] | 3 / 7 of 10 | 0.54 | 12.6 |
+| equal cost, 43 runs: (16, 2, 11) vs (8, 4, 11), equal m: q_pool | +0.046 | [+0.021, +0.079] | [+0.021, +0.079] | [+0.036, +0.067] | 1.00 / 0.52 | +0.052 [+0.022, +0.081] | 1 / 9 of 10 | 0.05 | 18.2 |
+| equal cost, 43 runs: (16, 2, 11) vs (8, 4, 11), equal m: q_fresh | +0.017 | [+0.008, +0.051] | [-0.003, +0.045] | [+0.012, +0.031] | 1.12 / 0.44 | +0.030 [+0.003, +0.056] | 2 / 8 of 10 | 0.00 | 19.0 |
+| equal cost, 43 runs: (16, 2, 11) vs (8, 4, 11), equal m: quality | +0.068 | [+0.016, +0.191] | [+0.016, +0.191] | [-0.019, +0.163] | 1.00 / 1.04 | +0.065 [-0.067, +0.197] | 3 / 7 of 10 | 0.36 | 14.1 |
+| equal cost, 43 runs: (16, 2, 11) vs (8, 4, 11), equal m: rank | +0.025 | [-0.007, +0.043] | [-0.014, +0.052] | [-0.011, +0.042] | 1.29 / 1.05 | +0.015 [-0.025, +0.056] | 3 / 7 of 10 | 0.55 | 12.5 |
+| equal cost, 55 runs: (16, 3, 7) vs (8, 6, 7), equal m: q_pool | +0.076 | [+0.041, +0.133] | [+0.037, +0.140] | [+0.064, +0.099] | 1.12 / 0.38 | +0.086 [+0.038, +0.133] | 1 / 9 of 10 | 0.17 | 16.4 |
+| equal cost, 55 runs: (16, 3, 7) vs (8, 6, 7), equal m: q_fresh | +0.019 | [+0.007, +0.057] | [-0.013, +0.057] | [+0.015, +0.041] | 1.40 / 0.52 | +0.036 [-0.003, +0.076] | 2 / 8 of 10 | 0.00 | 19.0 |
+| equal cost, 55 runs: (16, 3, 7) vs (8, 6, 7), equal m: quality | +0.079 | [+0.032, +0.196] | [+0.032, +0.196] | [+0.009, +0.177] | 1.00 / 1.03 | +0.088 [-0.044, +0.220] | 2 / 8 of 10 | 0.32 | 14.6 |
+| equal cost, 55 runs: (16, 3, 7) vs (8, 6, 7), equal m: rank | +0.032 | [+0.007, +0.046] | [+0.005, +0.052] | [-0.000, +0.045] | 1.20 / 1.15 | +0.022 [-0.013, +0.058] | 2 / 8 of 10 | 0.53 | 12.6 |
+| equal cost, 55 runs: (16, 3, 7) vs (8, 5, 15): q_pool | +0.143 | [+0.098, +0.201] | [+0.076, +0.209] | [+0.126, +0.169] | 1.29 / 0.41 | +0.148 [+0.088, +0.208] | 0 / 10 of 10 | 0.13 | 16.9 |
+| equal cost, 55 runs: (16, 3, 7) vs (8, 5, 15): q_fresh | +0.173 | [+0.112, +0.212] | [+0.095, +0.212] | [+0.144, +0.182] | 1.17 / 0.38 | +0.165 [+0.107, +0.224] | 0 / 10 of 10 | 0.04 | 18.3 |
+| equal cost, 55 runs: (16, 3, 7) vs (8, 5, 15): quality | +0.085 | [+0.032, +0.197] | [+0.032, +0.197] | [+0.025, +0.181] | 1.00 / 0.95 | +0.103 [-0.020, +0.225] | 2 / 8 of 10 | 0.27 | 15.2 |
+| equal cost, 55 runs: (16, 3, 7) vs (8, 5, 15): rank | +0.035 | [+0.016, +0.052] | [+0.010, +0.053] | [+0.007, +0.047] | 1.17 / 1.08 | +0.028 [-0.005, +0.061] | 2 / 8 of 10 | 0.52 | 12.7 |
+| naive bias, best of 4 on 3 (unit (ii), own SE) | +0.488 | [+0.332, +0.804] | [+0.327, +0.882] | [+0.263, +0.836] | 1.18 / 1.22 | +0.640 [+0.322, +0.958] | 0 / 10 of 10 | 0.56 | 12.4 |
+| naive bias, best of 4 on 3 (pooled seed SDs) | +0.226 | [+0.162, +0.283] | [+0.175, +0.299] | [+0.129, +0.323] | 1.02 / 1.60 | +0.214 [+0.149, +0.278] | 0 / 10 of 10 | 0.22 | 15.7 |
+| coverage, fresh m = 15, best of 4 on 3 | +0.861 | [+0.827, +0.887] | [+0.816, +0.889] | [+0.836, +0.882] | 1.21 / 0.77 | +0.852 [+0.826, +0.878] | 0 / 10 of 10 | 0.66 | 11.7 |
+| naive bias, best of 8 on 5 (unit (ii), own SE) | +0.586 | [+0.365, +1.116] | [+0.356, +1.158] | [+0.308, +1.276] | 1.07 / 1.29 | +0.888 [+0.416, +1.360] | 0 / 10 of 10 | 0.33 | 14.5 |
+| naive bias, best of 8 on 5 (pooled seed SDs) | +0.270 | [+0.140, +0.305] | [+0.174, +0.297] | [+0.140, +0.321] | 0.74 / 1.10 | +0.229 [+0.176, +0.283] | 0 / 10 of 10 | 0.00 | 19.0 |
+| coverage, fresh m = 15, best of 8 on 5 | +0.844 | [+0.821, +0.893] | [+0.817, +0.894] | [+0.830, +0.875] | 1.06 / 0.63 | +0.844 [+0.817, +0.871] | 0 / 10 of 10 | 0.55 | 12.5 |
+| naive bias, best of 16 on 3 (unit (ii), own SE) | +1.014 | [+0.642, +1.897] | [+0.642, +5.005] | [+0.584, +8.697] | 3.48 / 6.47 | +5.146 [-0.569, +10.860] | 0 / 10 of 10 | 0.45 | 13.3 |
+| naive bias, best of 16 on 3 (pooled seed SDs) | +0.548 | [+0.351, +0.745] | [+0.392, +0.698] | [+0.351, +0.680] | 0.78 / 0.84 | +0.497 [+0.378, +0.617] | 0 / 10 of 10 | 0.00 | 19.0 |
+| coverage, fresh m = 15, best of 16 on 3 | +0.848 | [+0.793, +0.895] | [+0.790, +0.895] | [+0.836, +0.876] | 1.03 / 0.39 | +0.841 [+0.810, +0.873] | 0 / 10 of 10 | 0.47 | 13.1 |
+| naive bias, best of 16 on 5 (unit (ii), own SE) | +0.824 | [+0.492, +1.256] | [+0.492, +2.822] | [+0.461, +3.024] | 3.05 / 3.35 | +1.942 [+0.546, +3.338] | 0 / 10 of 10 | 0.26 | 15.3 |
+| naive bias, best of 16 on 5 (pooled seed SDs) | +0.340 | [+0.230, +0.439] | [+0.252, +0.432] | [+0.230, +0.403] | 0.87 / 0.83 | +0.332 [+0.242, +0.421] | 0 / 10 of 10 | 0.00 | 19.0 |
+| coverage, fresh m = 15, best of 16 on 5 | +0.842 | [+0.788, +0.895] | [+0.788, +0.895] | [+0.828, +0.869] | 1.00 / 0.38 | +0.838 [+0.806, +0.870] | 0 / 10 of 10 | 0.37 | 14.0 |
+
+Quantities whose interval excludes zero under one of landscape / environment resampling and not the other: 3
+   coverage with - without selection, best of 16 on 5
+   equal cost, 43 runs: (16, 2, 11) vs (8, 4, 11), equal m: q_fresh
+   equal cost, 55 runs: (16, 3, 7) vs (8, 6, 7), equal m: q_fresh
+Quantities whose environment-bootstrap interval (of the median) and t interval over environment means (of the mean) disagree about zero: 9
+   RMSE fresh3 - naive, best of 4 on 3 (pooled seed SDs)
+   coverage with - without selection, best of 16 on 3
+   equal cost, 43 runs: (16, 2, 11) vs (8, 4, 11), equal m: q_fresh
+   equal cost, 43 runs: (16, 2, 11) vs (8, 4, 11), equal m: quality
+   equal cost, 55 runs: (16, 3, 7) vs (8, 6, 7), equal m: quality
+   equal cost, 55 runs: (16, 3, 7) vs (8, 6, 7), equal m: rank
+   equal cost, 55 runs: (16, 3, 7) vs (8, 5, 15): quality
+   equal cost, 55 runs: (16, 3, 7) vs (8, 5, 15): rank
+   naive bias, best of 16 on 3 (unit (ii), own SE)
+
+## E2. Effective number of independent landscapes, RL-2
+
+(1) Design: 19 landscapes in 10 environments (sizes cc_acrobot 2, cc_cartpole 2, cc_mountain_car 2, xland_empty_random 2, xland_four_rooms 2, brax_fast 2, brax_halfcheetah 2, cc_continuous_mountain_car 2, cc_pendulum 2, xland_door_key 1) and 3 domains. If landscapes of one environment were perfectly dependent the effective number for a mean would be 19^2 / sum(n_e^2) = 9.8; the number of clusters is 10.
+(2) From the D statistics themselves (52 quantities above): intraclass correlation within environments, median 0.28, quartiles 0.11 to 0.48, range 0.00 to 0.75; Kish effective number of landscapes for a mean: median 15.0, quartiles 13.1 to 17.2, range 11.1 to 19.0. Each correlation is estimated from 19 values in 10 groups and is very imprecise.
+(3) ppo: 10 landscapes; 45 of 45 pairs share configurations (318 to 512 matched on clip_eps, ent_coef, gae_lambda, learning_rate, max_grad_norm, vf_clip_eps, vf_coef); mean Spearman correlation of configuration means over those pairs +0.08 (max +0.67); participation ratio 5.7 of 10, Kish 5.8
+(3) dqn: 5 landscapes; 10 of 10 pairs share configurations (512 to 512 matched on buffer_alpha, buffer_beta, buffer_epsilon, initial_epsilon, learning_rate, target_epsilon, tau); mean Spearman correlation of configuration means over those pairs -0.01 (max +0.53); participation ratio 3.2 of 5, Kish 5.3
+(3) sac: 4 landscapes; 2 of 6 pairs share configurations (510 to 512 matched on alpha, buffer_alpha, buffer_beta, buffer_epsilon, learning_rate, tau); mean Spearman correlation of configuration means over those pairs +0.28 (max +0.38); participation ratio 3.7 of 4, Kish 3.1
+(3) all 19, correlation between algorithms set to zero (an upper bound): participation ratio 12.1 (rev5_dependence.py: 12.1), Kish 13.3 (rev5: 13.3); with landscapes of the same environment under different algorithms set to perfectly dependent: 7.6 and 8.0 (rev5: 7.6 and 8.0).
+
+done in 257s

@@ -1,0 +1,9 @@
+rev15_coverage_split.py: coverage without selection (interval on n fresh seeds), Risk-Aware ARLBench; zero-error-bar landscapes against the rest
+search size | zero-error-bar: landscapes, median [lowest, highest] | rest: landscapes, median [lowest, highest] | rest below the normal baseline by, points | separate recomputation: medians
+best of  4 on 3 | 9, 0.709 [0.607, 0.805] | 10, 0.899 [0.717, 0.934] | 4.7 | same groups: True; 0.709, 0.899
+best of  4 on 5 | 7, 0.782 [0.733, 0.813] | 12, 0.886 [0.693, 0.931] | 5.2 | same groups: True; 0.781, 0.887
+best of  8 on 3 | 7, 0.736 [0.620, 0.787] | 12, 0.836 [0.668, 0.945] | 10.9 | same groups: True; 0.736, 0.836
+best of  8 on 5 | 5, 0.754 [0.694, 0.770] | 14, 0.847 [0.709, 0.938] | 9.1 | same groups: True; 0.754, 0.847
+best of 16 on 3 | 5, 0.672 [0.562, 0.772] | 14, 0.800 [0.672, 0.946] | 14.5 | same groups: True; 0.673, 0.801
+best of 16 on 5 | 5, 0.722 [0.635, 0.884] | 14, 0.846 [0.669, 0.939] | 9.2 | same groups: True; 0.720, 0.846
+medians over the six search sizes: zero-error-bar 0.672 to 0.782; rest 0.800 to 0.899; the rest is below the normal baseline (0.945 on 3 seeds, 0.938 on 5) by 4.7 to 14.5 points, the zero-error-bar landscapes by 15.6 to 27.3

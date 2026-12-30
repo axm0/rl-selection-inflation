@@ -1,0 +1,6 @@
+ 1 dqn_cc_cartpole                    cov k8n5 with 0.860 without 0.887 | normal 0.921 0.938 | pooled rmse (16,2,11) 0.477 (8,4,11) 0.438  t=8s
+ 5 ppo_brax_fast                      cov k8n5 with 0.461 without 0.727 | normal 0.914 0.938 | pooled rmse (16,2,11) 0.348 (8,4,11) 0.321  t=15s
+ 9 ppo_cc_continuous_mountain_car     cov k8n5 with 0.747 without 0.784 | normal 0.928 0.938 | pooled rmse (16,2,11) 0.451 (8,4,11) 0.325  t=20s
+13 ppo_xland_empty_random             cov k8n5 with 0.667 without 0.752 | normal 0.935 0.938 | pooled rmse (16,2,11) 0.078 (8,4,11) 0.079  t=27s
+17 sac_cc_continuous_mountain_car     cov k8n5 with 0.695 without 0.711 | normal 0.863 0.938 | pooled rmse (16,2,11) 0.588 (8,4,11) 0.509  t=33s
+done 33 s
